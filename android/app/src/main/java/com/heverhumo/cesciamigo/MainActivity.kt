@@ -188,7 +188,7 @@ private fun HomeScreen(modifier: Modifier = Modifier, xp: Int, onNavigate: (Stri
             Card(colors = CardDefaults.cardColors(containerColor = Olive), shape = RoundedCornerShape(24.dp)) {
                 Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text("TU PROGRESO", color = Color.White.copy(alpha = .8f), fontWeight = FontWeight.Bold)
-                    Text("Nivel A0 · Principiante", color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+                    Text("Tu recorrido de aprendizaje", color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.Bold)
                     Text("Progreso hacia los próximos 100 XP", color = Color.White.copy(alpha = .82f), fontSize = 12.sp)
                     LinearProgressIndicator(progress = { (xp % 100) / 100f }, color = Orange, trackColor = Color.White.copy(alpha = .25f), modifier = Modifier.fillMaxWidth())
                     Text("$xp XP acumulados", color = Color.White)

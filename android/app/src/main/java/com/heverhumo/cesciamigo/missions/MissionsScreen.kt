@@ -34,6 +34,7 @@ import android.speech.RecognizerIntent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import java.util.Locale
+import com.heverhumo.cesciamigo.learning.PolishDialogueAudio
 import com.heverhumo.cesciamigo.progress.ProgressStore
 import kotlinx.coroutines.launch
 import com.heverhumo.cesciamigo.ui.components.GlossyActionButton
@@ -153,7 +154,7 @@ fun MissionsScreen(modifier: Modifier = Modifier) {
                         Text(mission.lines[step].first, fontSize = 25.sp, fontWeight = FontWeight.Bold)
                         Text(mission.lines[step].second, fontSize = 17.sp, color = Color.DarkGray)
                         OutlinedButton(
-                            onClick = { speech?.speak(mission.lines[step].first, TextToSpeech.QUEUE_FLUSH, null, "mission-${mission.id}-${step}") },
+                            onClick = { val phrase = mission.lines[step].first; if (!PolishDialogueAudio.play(context, phrase)) speech?.speak(phrase, TextToSpeech.QUEUE_FLUSH, null, "mission-${mission.id}-${step}") },
                             shape = RoundedCornerShape(14.dp)
                         ) {
                             Icon(Icons.Default.VolumeUp, contentDescription = null)
