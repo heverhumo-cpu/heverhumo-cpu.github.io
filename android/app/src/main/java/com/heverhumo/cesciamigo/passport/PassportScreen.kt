@@ -24,6 +24,10 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.layout.ContentScale
+import coil.ImageLoader
+import coil.compose.AsyncImage
+import coil.decode.SvgDecoder
 import com.heverhumo.cesciamigo.R
 import com.heverhumo.cesciamigo.progress.ProgressStore
 import com.heverhumo.cesciamigo.ui.components.GlossyActionButton
@@ -73,6 +77,13 @@ fun PassportScreen(modifier: Modifier = Modifier) {
     val scope = rememberCoroutineScope()
     var expanded by remember { mutableStateOf<String?>(null) }
     var selectedTab by remember { mutableStateOf("Ciudades") }
+    var selectedRegion by remember { mutableStateOf("pomorskie") }
+    val regionData = remember {
+        org.json.JSONObject(context.assets.open("poland-regions.json").bufferedReader(Charsets.UTF_8).use { it.readText() })
+    }
+    val svgImageLoader = remember {
+        ImageLoader.Builder(context).components { add(SvgDecoder.Factory()) }.build()
+    }
     var speech by remember { mutableStateOf<TextToSpeech?>(null) }
     DisposableEffect(context) {
         var engine: TextToSpeech? = null
@@ -101,7 +112,7 @@ fun PassportScreen(modifier: Modifier = Modifier) {
         }
         item {
             Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
-                listOf("Ciudades","Cultura").forEach { tab ->
+                listOf("Ciudades","Regiones","Cultura").forEach { tab ->
                     FilterChip(selected=selectedTab==tab,onClick={selectedTab=tab;expanded=null},label={Text(tab,fontWeight=FontWeight.SemiBold)},colors=FilterChipDefaults.filterChipColors(selectedContainerColor=Color(0xFFE5EDCF),selectedLabelColor=olive,containerColor=Color.White,labelColor=ink))
                 }
             }
@@ -147,6 +158,71 @@ fun PassportScreen(modifier: Modifier = Modifier) {
                                 }
                             } else {
                                 Text("Toca para explorar esta ciudad",fontSize=12.sp,color=olive,fontWeight=FontWeight.SemiBold)
+                            }
+                        }
+                    }
+                }
+            }
+        } else if (selectedTab=="Regiones") {
+            item {
+                Text("Los 16 voivodatos",fontSize=21.sp,fontWeight=FontWeight.Bold,color=ink)
+                Text("Explora el mapa administrativo de Polonia y selecciona una región en la lista para conocer su capital, sus lugares y sus particularidades.",color=ink.copy(alpha=.72f),fontSize=13.sp,lineHeight=20.sp)
+                Card(shape=RoundedCornerShape(22.dp),colors=CardDefaults.cardColors(containerColor=Color.White)) {
+                    Column(Modifier.fillMaxWidth().padding(12.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
+                        Text("MAPA ADMINISTRATIVO · 16 REGIONES",fontSize=11.sp,fontWeight=FontWeight.Bold,color=olive,letterSpacing=1.sp)
+                        AsyncImage(
+                            model="file:///android_asset/voivodships-interactive.svg",
+                            imageLoader=svgImageLoader,
+                            contentDescription="Mapa de Polonia dividido en sus 16 voivodatos",
+                            modifier=Modifier.fillMaxWidth().height(280.dp),
+                            contentScale=ContentScale.Fit
+                        )
+                        Text("Límites administrativos: Geoportal de Polonia · agosto de 2025.",fontSize=10.sp,color=ink.copy(alpha=.58f))
+                    }
+                }
+            }
+            item {
+                val region = regionData.optJSONArray(selectedRegion)
+                if (region != null) {
+                    Card(shape=RoundedCornerShape(22.dp),colors=CardDefaults.cardColors(containerColor=Color(0xFFE7EED9))) {
+                        Column(Modifier.fillMaxWidth().padding(17.dp),verticalArrangement=Arrangement.spacedBy(7.dp)) {
+                            Text("REGIÓN SELECCIONADA",fontSize=10.sp,fontWeight=FontWeight.Bold,color=olive,letterSpacing=1.sp)
+                            Text(region.optString(0),fontSize=22.sp,fontWeight=FontWeight.Bold,color=ink)
+                            Text(region.optString(1),fontSize=13.sp,color=olive,fontWeight=FontWeight.SemiBold)
+                            Text("Capital: " + region.optString(2),fontWeight=FontWeight.SemiBold,color=ink)
+                            Text(region.optString(4),color=ink.copy(alpha=.82f),lineHeight=21.sp)
+                            Text("Lugares destacados",fontWeight=FontWeight.Bold,color=ink)
+                            Text(region.optString(3),color=ink.copy(alpha=.78f))
+                            Text("¿Sabías que…?",fontWeight=FontWeight.Bold,color=olive)
+                            Text(region.optString(5),color=ink.copy(alpha=.82f))
+                        }
+                    }
+                }
+            }
+            item {
+                Text("Selecciona un voivodato",fontSize=19.sp,fontWeight=FontWeight.Bold,color=ink)
+                Text("La selección actual se muestra arriba.",fontSize=12.sp,color=ink.copy(alpha=.68f))
+            }
+            val regionOrder = listOf("dolnoslaskie","kujawskopomorskie","lubelskie","lubuskie","lodzkie","malopolskie","mazowieckie","opolskie","podkarpackie","podlaskie","pomorskie","slaskie","swietokrzyskie","warminskomazurskie","wielkopolskie","zachodniopomorskie")
+            regionOrder.chunked(2).forEach { pair ->
+                item {
+                    Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+                        pair.forEach { id ->
+                            val region = regionData.optJSONArray(id)
+                            if (region != null) {
+                                val active = selectedRegion == id
+                                Card(
+                                    modifier=Modifier.weight(1f).clickable { selectedRegion=id },
+                                    shape=RoundedCornerShape(15.dp),
+                                    colors=CardDefaults.cardColors(containerColor=if(active) olive else Color.White),
+                                    border=BorderStroke(1.dp,olive.copy(alpha=if(active)0f else .16f))
+                                ) {
+                                    Column(Modifier.fillMaxWidth().padding(11.dp),verticalArrangement=Arrangement.spacedBy(3.dp)) {
+                                        Text(region.optString(0),fontWeight=FontWeight.Bold,fontSize=12.sp,color=if(active)Color.White else ink)
+                                        Text(region.optString(1),fontSize=10.sp,color=if(active)Color.White.copy(alpha=.84f) else olive)
+                                        Text(region.optString(2),fontSize=10.sp,color=if(active)Color.White.copy(alpha=.78f) else ink.copy(alpha=.65f))
+                                    }
+                                }
                             }
                         }
                     }
