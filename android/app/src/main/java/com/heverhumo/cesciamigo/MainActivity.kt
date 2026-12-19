@@ -91,14 +91,14 @@ fun CzescAmigoApp() {
                 "Biblioteca" -> NativeLibraryScreen(Modifier.padding(padding), progressStore)
                 "Misiones" -> MissionsScreen(Modifier.padding(padding))
                 "Pasaporte" -> PassportScreen(Modifier.padding(padding))
-                else -> ProfileScreen(Modifier.padding(padding), progress.xp, progress.completedLessons.count { !it.startsWith("mission-") }, progress.completedActivities.size)
+                else -> ProfileScreen(Modifier.padding(padding), progress.xp, progress.completedLessons.count { !it.startsWith("mission-") }, progress.completedActivities.size, progress.completedLessons.count { it.startsWith("mission-") }, progress.passportStamps.size)
             }
         }
     }
 }
 
 @Composable
-private fun ProfileScreen(modifier: Modifier = Modifier, xp: Int, completed: Int, activities: Int) {
+private fun ProfileScreen(modifier: Modifier = Modifier, xp: Int, completed: Int, activities: Int, missions: Int, stamps: Int) {
     LazyColumn(
         modifier.fillMaxSize(),
         contentPadding = PaddingValues(20.dp),
@@ -128,10 +128,16 @@ private fun ProfileScreen(modifier: Modifier = Modifier, xp: Int, completed: Int
             }
         }
         item {
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                ProfileStat("XP acumulados", xp.toString(), Modifier.weight(1f))
-                ProfileStat("Lecciones", completed.toString(), Modifier.weight(1f))
-                ProfileStat("Actividades", activities.toString(), Modifier.weight(1f))
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    ProfileStat("XP acumulados", xp.toString(), Modifier.weight(1f))
+                    ProfileStat("Lecciones", completed.toString(), Modifier.weight(1f))
+                }
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    ProfileStat("Misiones", missions.toString(), Modifier.weight(1f))
+                    ProfileStat("Actividades", activities.toString(), Modifier.weight(1f))
+                    ProfileStat("Sellos", stamps.toString(), Modifier.weight(1f))
+                }
             }
         }
         item {
