@@ -46,6 +46,8 @@ jobs:
         run: node android/scripts/export-curriculum.mjs
       - name: Download Alex and mission illustrations
         run: node android/scripts/download-visual-assets.mjs
+      - name: Package original Polish dialogue audio
+        run: node android/scripts/download-dialog-audio.mjs
       - name: Run unit tests and assemble debug APK
         working-directory: android
         run: gradle :app:testDebugUnitTest :app:assembleDebug
