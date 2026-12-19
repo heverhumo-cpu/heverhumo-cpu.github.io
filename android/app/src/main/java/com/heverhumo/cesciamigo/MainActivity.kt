@@ -306,7 +306,16 @@ private fun FeatureCard(title: String, description: String, action: String, acce
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(title, fontWeight = FontWeight.Bold, color = Ink)
                 Text(description, color = Ink.copy(alpha = .7f), fontSize = 13.sp)
-                Text(action + "  →", color = Olive, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                if (accent == Orange) {
+                    GlossyActionButton(
+                        text = action,
+                        onClick = onClick,
+                        modifier = Modifier.fillMaxWidth(),
+                        icon = Icons.Default.ArrowForward
+                    )
+                } else {
+                    Text(action + "  →", color = Olive, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                }
             }
         }
     }
