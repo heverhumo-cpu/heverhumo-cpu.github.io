@@ -161,7 +161,7 @@
   /* 3. PRÁCTICA ORAL EN EL CENTRO DE PRÁCTICA.
      SpeechRecognition compara transcripción, no mide fonética ni acento. */
   const oralItems=[
-    {pl:"Mam na imię Anna.",es:"Me llamo Anna.",say:"mam na Í-mye SO-fya"},
+    {pl:"Mam na imię Anna.",es:"Me llamo Anna.",say:"mam na Í-mye AN-na"},
     {pl:"Mieszkam w Polsce.",es:"Vivo en Polonia.",say:"MYESH-kam f PÓL-she"},
     {pl:"Pracuję na drugiej zmianie.",es:"Trabajo en el segundo turno.",say:"pra-TSÚ-ye na DRÚ-ghey ZMYÁ-nye"},
     {pl:"Poproszę kawę z mlekiem.",es:"Un café con leche, por favor.",say:"po-PRÓ-she KÁ-ve s MLE-kyem"},
