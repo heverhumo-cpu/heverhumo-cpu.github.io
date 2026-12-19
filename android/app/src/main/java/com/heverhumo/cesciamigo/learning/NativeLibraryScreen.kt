@@ -2,6 +2,7 @@ package com.heverhumo.cesciamigo.learning
 
 import android.content.Intent
 import android.speech.RecognizerIntent
+import android.speech.tts.TextToSpeech
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
@@ -14,6 +15,7 @@ import androidx.compose.material.icons.filled.VolumeUp
 import androidx.compose.runtime.*
 import com.heverhumo.cesciamigo.progress.ProgressStore
 import kotlinx.coroutines.launch
+import java.util.Locale
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -48,6 +50,15 @@ private data class LibraryCardData(
 fun NativeLibraryScreen(modifier: Modifier = Modifier, progressStore: ProgressStore) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
+    var speech by remember { mutableStateOf<TextToSpeech?>(null) }
+    DisposableEffect(context) {
+        var engine: TextToSpeech? = null
+        engine = TextToSpeech(context) { status ->
+            if (status == TextToSpeech.SUCCESS) engine?.language = Locale("pl", "PL")
+        }
+        speech = engine
+        onDispose { speech?.stop(); speech?.shutdown(); speech = null }
+    }
     val progress by progressStore.progress.collectAsState(initial = com.heverhumo.cesciamigo.progress.LearningProgress(0, emptySet()))
     val assets = remember {
         fun read(name: String): JSONObject = JSONObject(
