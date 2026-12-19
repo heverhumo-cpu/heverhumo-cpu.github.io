@@ -1556,6 +1556,15 @@ function renderPlacementResult() {
     if (scores[levels[i]]>=2) recommendation = i===levels.length-1 ? "B2" : levels[i+1];
     else break;
   }
+  const placementRecord = {
+    recommendedLevel: recommendation,
+    scores,
+    answers: placementTestState.answers.slice(),
+    completedAt: new Date().toISOString(),
+    questionCount: PLACEMENT_QUESTIONS.length
+  };
+  try { localStorage.setItem("cze-amigo-placement-result-v1", JSON.stringify(placementRecord)); }
+  catch (error) { console.warn("No se pudo guardar el resultado de nivelación:", error); }
   const descriptions = {A0:"Empieza por los sonidos, las palabras esenciales y las primeras frases.",A1:"Ya tienes una base. Trabaja presentaciones y conversaciones cotidianas.",A2:"Puedes ampliar estructuras y desenvolverte con más autonomía.",B1:"Estás preparado para trabajar la comunicación independiente y sus matices.",B2:"Puedes profundizar en precisión, fluidez y expresiones complejas."};
   screen.innerHTML = '<section class="page-heading"><button type="button" class="back-button" data-placement-action="back">← Volver a cursos</button><span class="eyebrow">RESULTADO ORIENTATIVO</span><h1>Tu punto de partida</h1><p>Esta recomendación se basa en tus respuestas; no es una certificación oficial.</p></section><section class="placement-result-card"><div class="placement-hero-icon">🎯</div><span class="eyebrow">TE RECOMENDAMOS</span><h2>Nivel ' + recommendation + '</h2><p>' + descriptions[recommendation] + '</p><div class="placement-score-grid">' + levels.map(level=>'<div class="placement-score"><strong>' + level + '</strong><span>' + scores[level] + ' / 3</span></div>').join("") + '</div><p class="placement-freedom">Puedes elegir libremente A0, A1, A2, B1 o B2. Ningún nivel exige completar otro.</p><button type="button" class="primary-button" data-placement-action="choose-recommended" data-level="' + recommendation + '">Comenzar en ' + recommendation + ' →</button><button type="button" class="text-button" data-placement-action="back">Elegir otro nivel</button><button type="button" class="text-button" data-placement-action="restart">Repetir la prueba</button></section>';
 }
