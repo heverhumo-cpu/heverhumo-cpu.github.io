@@ -50,6 +50,13 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.13"
+      - name: Verify voice recognition uses Android system service
+        run: |
+          if grep -q 'android.permission.RECORD_AUDIO' android/app/src/main/AndroidManifest.xml; then
+            echo "The app must not request direct microphone access for RecognizerIntent."
+            exit 1
+          fi
+          grep -R -q 'RecognizerIntent.ACTION_RECOGNIZE_SPEECH' android/app/src/main/java
       - name: Export verified A0-B2 curriculum into Android assets
         run: node android/scripts/export-curriculum.mjs
       - name: Download Alex and mission illustrations
