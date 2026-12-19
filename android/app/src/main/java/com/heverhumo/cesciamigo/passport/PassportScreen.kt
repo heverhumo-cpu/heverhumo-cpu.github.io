@@ -111,7 +111,7 @@ fun PassportScreen(modifier: Modifier = Modifier) {
         }
         item {
             Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
-                listOf("Ciudades","Regiones","Cultura").forEach { tab ->
+                listOf("Ciudades","Regiones","Cultura","Símbolos").forEach { tab ->
                     FilterChip(selected=selectedTab==tab,onClick={selectedTab=tab;expanded=null},label={Text(tab,fontWeight=FontWeight.SemiBold)},colors=FilterChipDefaults.filterChipColors(selectedContainerColor=Color(0xFFE5EDCF),selectedLabelColor=olive,containerColor=Color.White,labelColor=ink))
                 }
             }
@@ -224,6 +224,45 @@ fun PassportScreen(modifier: Modifier = Modifier) {
                                 }
                             }
                         }
+                    }
+                }
+            }
+        } else if (selectedTab=="Símbolos") {
+            item {
+                Text("Símbolos nacionales de Polonia",fontSize=21.sp,fontWeight=FontWeight.Bold,color=ink)
+                Text("Conoce los emblemas que representan la identidad y la soberanía del país.",color=ink.copy(alpha=.72f),fontSize=13.sp,lineHeight=20.sp)
+            }
+            item {
+                Card(shape=RoundedCornerShape(22.dp),colors=CardDefaults.cardColors(containerColor=Color.White),border=BorderStroke(1.dp,olive.copy(alpha=.12f))) {
+                    Column(Modifier.fillMaxWidth().padding(16.dp),verticalArrangement=Arrangement.spacedBy(10.dp)) {
+                        Text("EL ESCUDO · ORZEŁ BIAŁY",fontSize=11.sp,fontWeight=FontWeight.Bold,color=olive,letterSpacing=1.sp)
+                        Image(painter=painterResource(R.drawable.polish_eagle),contentDescription="Escudo oficial de Polonia con el águila blanca coronada",modifier=Modifier.fillMaxWidth().height(220.dp),contentScale=ContentScale.Fit)
+                        Text("El águila blanca coronada sobre un escudo rojo es el emblema oficial de la República de Polonia. Su diseño heráldico está definido por la legislación polaca.",color=ink.copy(alpha=.84f),lineHeight=22.sp)
+                        Text("Esta es una imagen del escudo nacional, no la mascota Álex de Cześć Amigo.",fontSize=12.sp,color=olive,fontWeight=FontWeight.SemiBold)
+                        Text("Imagen: Wikimedia Commons · Poland.gov.pl_edit.png",fontSize=10.sp,color=ink.copy(alpha=.58f))
+                    }
+                }
+            }
+            item {
+                Card(shape=RoundedCornerShape(22.dp),colors=CardDefaults.cardColors(containerColor=Color.White)) {
+                    Column(Modifier.fillMaxWidth().padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
+                        Box(Modifier.fillMaxWidth().height(92.dp).background(Color(0xFFFFFFFF),RoundedCornerShape(12.dp)),contentAlignment=Alignment.Center) {
+                            Text("BIAŁY",fontSize=17.sp,fontWeight=FontWeight.Black,color=olive)
+                        }
+                        Box(Modifier.fillMaxWidth().height(92.dp).background(Color(0xFFDC143C),RoundedCornerShape(12.dp)),contentAlignment=Alignment.Center) {
+                            Text("CZERWONY",fontSize=17.sp,fontWeight=FontWeight.Black,color=Color.White)
+                        }
+                        Text("La bandera tiene dos franjas horizontales iguales: blanca arriba y roja abajo.",color=ink.copy(alpha=.82f),lineHeight=21.sp)
+                    }
+                }
+            }
+            item {
+                Card(shape=RoundedCornerShape(22.dp),colors=CardDefaults.cardColors(containerColor=Color(0xFFE7EED9))) {
+                    Column(Modifier.fillMaxWidth().padding(16.dp),verticalArrangement=Arrangement.spacedBy(7.dp)) {
+                        Text("EL HIMNO NACIONAL",fontSize=11.sp,fontWeight=FontWeight.Bold,color=olive,letterSpacing=1.sp)
+                        Text("Mazurek Dąbrowskiego",fontSize=20.sp,fontWeight=FontWeight.Bold,color=ink)
+                        Text("La canción fue escrita por Józef Wybicki en 1797 y se convirtió en el himno nacional de Polonia. Su historia está ligada a la esperanza de recuperar la independencia.",color=ink.copy(alpha=.84f),lineHeight=22.sp)
+                        Text("Los tres símbolos nacionales están reconocidos en el artículo 28 de la Constitución polaca.",fontSize=12.sp,color=olive,fontWeight=FontWeight.SemiBold)
                     }
                 }
             }
