@@ -3,6 +3,7 @@ package com.heverhumo.cesciamigo.learning
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -17,6 +18,7 @@ import androidx.compose.material.icons.filled.Mic
 import androidx.compose.ui.Alignment
 import android.speech.tts.TextToSpeech
 import android.content.Intent
+import android.net.Uri
 import android.speech.RecognizerIntent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -35,6 +37,27 @@ import com.heverhumo.cesciamigo.ui.components.GlossyActionButton
 private val CourseOlive = Color(0xFF687B35)
 private val CourseOrange = Color(0xFFFF8A24)
 private val CourseInk = Color(0xFF243126)
+
+private fun isPolFonSoundUnit(value: String): Boolean =
+    value.trim().lowercase() in setOf("ch", "cz", "dz", "dź", "dż", "rz", "sz", "szcz", "dzi", "ć", "ś", "ź", "ż")
+
+private fun playCourseWord(context: android.content.Context, speech: TextToSpeech?, phrase: String) {
+    if (isPolFonSoundUnit(phrase)) {
+        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://polfon.upol.cz/index.php?page=orthography")))
+    } else if (!PolishDialogueAudio.play(context, phrase)) {
+        speech?.speak(phrase, TextToSpeech.QUEUE_FLUSH, null, phrase)
+    }
+}
+
+@Composable
+private fun CourseSoundButton(onClick: () -> Unit) {
+    Box(
+        modifier = Modifier.size(44.dp).background(Color(0xFFE7EFD6), CircleShape).clickable(onClick = onClick),
+        contentAlignment = Alignment.Center
+    ) {
+        Icon(Icons.Default.VolumeUp, contentDescription = "Escuchar", tint = CourseOlive, modifier = Modifier.size(23.dp))
+    }
+}
 
 @Composable
 fun NativeCoursesScreen(
@@ -212,7 +235,7 @@ fun NativeCoursesScreen(
                         Card(
                             modifier = Modifier.fillMaxWidth().clickable {
                                 activeWord = word.word
-                                if (!PolishDialogueAudio.play(context, word.word)) speech?.speak(word.word, TextToSpeech.QUEUE_FLUSH, null, word.word)
+                                playCourseWord(context, speech, word.word)
                             },
                             colors = CardDefaults.cardColors(
                                 containerColor = if (isActive) Color(0xFFF0F5E3) else Color.White
@@ -234,16 +257,12 @@ fun NativeCoursesScreen(
                                     if (word.pronunciation.isNotBlank()) {
                                         Text("Cómo suena: ${word.pronunciation}", color = CourseOlive, fontSize = 13.sp, fontWeight = FontWeight.Medium)
                                     }
-                                    Text(if (isActive) "Reproduciendo / toca para repetir" else "Toca la tarjeta para escuchar", color = CourseInk.copy(alpha = .55f), fontSize = 11.sp)
+                                    Text(if (isPolFonSoundUnit(word.word)) "Muestra de pronunciación en PolFon" else if (isActive) "Reproduciendo / toca para repetir" else "Toca la tarjeta para escuchar", color = CourseInk.copy(alpha = .55f), fontSize = 11.sp)
                                 }
-                                IconButton(onClick = {
+                                CourseSoundButton(onClick = {
                                     activeWord = word.word
-                                    if (!PolishDialogueAudio.play(context, word.word)) {
-                                        speech?.speak(word.word, TextToSpeech.QUEUE_FLUSH, null, word.word)
-                                    }
-                                }) {
-                                    Icon(Icons.Default.VolumeUp, contentDescription = "Escuchar ${word.word}", tint = CourseOlive)
-                                }
+                                    playCourseWord(context, speech, word.word)
+                                })
                             }
                         }
                     }
@@ -269,11 +288,9 @@ fun NativeCoursesScreen(
                                     Text(example.translation, color = CourseInk.copy(alpha = .78f))
                                     if (example.pronunciation.isNotBlank()) Text("Pronunciación: ${example.pronunciation}", color = CourseOlive, fontSize = 12.sp)
                                 }
-                                IconButton(onClick = {
-                                    if (!PolishDialogueAudio.play(context, example.polish)) speech?.speak(example.polish, TextToSpeech.QUEUE_FLUSH, null, example.polish)
-                                }) {
-                                    Icon(Icons.Default.VolumeUp, contentDescription = "Escuchar frase", tint = CourseOlive)
-                                }
+                                CourseSoundButton(onClick = {
+                                    playCourseWord(context, speech, example.polish)
+                                })
                             }
                         }
                     }
@@ -291,16 +308,21 @@ fun NativeCoursesScreen(
                                 Text("Escucha la frase y repítela en voz alta.", color = CourseInk, fontSize = 13.sp)
                                 Text(practicePhrase, color = CourseInk, fontWeight = FontWeight.Bold, fontSize = 18.sp)
                                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                                    OutlinedButton(onClick = {
-                                        val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
-                                            putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-                                            putExtra(RecognizerIntent.EXTRA_LANGUAGE, "pl-PL")
-                                            putExtra(RecognizerIntent.EXTRA_PROMPT, "Powtórz zdanie po polsku")
-                                        }
-                                        try { speakingLauncher.launch(intent) } catch (_: Exception) {
-                                            speechRecognitionMessage = "El reconocimiento de voz no está disponible en este dispositivo."
-                                        }
-                                    }) {
+                                    Button(
+                                        onClick = {
+                                            val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
+                                                putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+                                                putExtra(RecognizerIntent.EXTRA_LANGUAGE, "pl-PL")
+                                                putExtra(RecognizerIntent.EXTRA_PROMPT, "Powtórz zdanie po polsku")
+                                            }
+                                            try { speakingLauncher.launch(intent) } catch (_: Exception) {
+                                                speechRecognitionMessage = "El reconocimiento de voz no está disponible en este dispositivo."
+                                            }
+                                        },
+                                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFDDF2EC), contentColor = Color(0xFF287C72)),
+                                        shape = RoundedCornerShape(50),
+                                        elevation = ButtonDefaults.buttonElevation(defaultElevation = 0.dp, pressedElevation = 0.dp)
+                                    ) {
                                         Icon(Icons.Default.Mic, contentDescription = null)
                                         Spacer(Modifier.width(6.dp))
                                         Text("Practicar con micrófono")
