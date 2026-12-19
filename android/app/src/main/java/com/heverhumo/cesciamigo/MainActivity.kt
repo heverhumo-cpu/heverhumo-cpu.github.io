@@ -122,7 +122,7 @@ private fun ProfileScreen(modifier: Modifier = Modifier, xp: Int, completed: Int
                     Spacer(Modifier.width(14.dp))
                     Column {
                         Text("Explorador de Polonia", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 20.sp)
-                        Text("Nivel A0 · Principiante", color = Color.White.copy(alpha = .82f))
+                        Text("Aprendizaje de polaco · A0–B2", color = Color.White.copy(alpha = .82f))
                     }
                 }
             }
