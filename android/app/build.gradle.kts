@@ -70,6 +70,7 @@ dependencies {
     implementation("androidx.room:room-ktx:2.7.1")
     implementation("androidx.media3:media3-exoplayer:1.7.1")
     implementation("io.coil-kt:coil-compose:2.7.0")
+    implementation("io.coil-kt:coil-svg:2.7.0")
     implementation("io.github.jan-tennert.supabase:postgrest-kt:3.1.4")
     implementation("io.github.jan-tennert.supabase:auth-kt:3.1.4")
     implementation("io.ktor:ktor-client-android:3.1.3")
