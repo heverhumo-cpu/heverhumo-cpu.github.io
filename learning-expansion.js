@@ -463,7 +463,7 @@
         if(text.split(" ").filter(Boolean).length<7||patterns<2){const f=$(".capstone-feedback");if(f)f.textContent="Escribe al menos siete palabras y utiliza dos estructuras, por ejemplo «mam na imię» y «mieszkam».";return;}
         capstone.phase="oral";showCapstone();return;
       }
-      if(name==="capstone-listening-audio"){if(!speakPolish("Poproszę bilet do Warszawaa.")){capstone.listeningMode="text-fallback";const f=$("#capstone-listening-feedback");if(f)f.textContent="No hay una voz polaca instalada. Alternativa de lectura: «Poproszę bilet do Warszawaa». Después elige su significado.";}return;}
+      if(name==="capstone-listening-audio"){if(!speakPolish("Poproszę bilet do Warszawy.")){capstone.listeningMode="text-fallback";const f=$("#capstone-listening-feedback");if(f)f.textContent="No hay una voz polaca instalada. Alternativa de lectura: «Poproszę bilet do Warszawy». Después elige su significado.";}return;}
       if(name==="capstone-listen"){speakPolish("Mieszkam w Polsce i lubię czytać.");return;}
       if(name==="capstone-record"){
         const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -527,7 +527,7 @@
         capstone.listening=true;capstone.phase="writing";showCapstone();
       }else{
         const feedback=$("#capstone-listening-feedback");
-        if(feedback)feedback.textContent="No es esa respuesta. Escucha otra vez: «Poproszę bilet do Warszawaa» significa que pide un billete a Warszawa.";
+        if(feedback)feedback.textContent="No es esa respuesta. Escucha otra vez: «Poproszę bilet do Warszawy» significa que pide un billete a Warszawa.";
       }
       return;
     }
