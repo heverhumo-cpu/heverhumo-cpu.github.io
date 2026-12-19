@@ -1,5 +1,9 @@
 package com.heverhumo.cesciamigo.learning
 
+import android.content.Intent
+import android.speech.RecognizerIntent
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -62,6 +66,12 @@ fun NativeLibraryScreen(modifier: Modifier = Modifier) {
     val checked = remember { mutableStateMapOf<String, Boolean>() }
     val writingDrafts = remember { mutableStateMapOf<String, String>() }
     val writingChecked = remember { mutableStateMapOf<String, Boolean>() }
+    var spokenAttempt by remember { mutableStateOf<String?>(null) }
+    var speakingError by remember { mutableStateOf<String?>(null) }
+    val speakingLauncher = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        spokenAttempt = result.data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)?.firstOrNull()
+        speakingError = if (spokenAttempt == null) "No se reconoció la frase. Puedes intentarlo de nuevo." else null
+    }
     val sections = listOf("Gramática", "Historias", "Comunicación", "Verbos", "Polonia")
     val levels = listOf("A0", "A1", "A2", "B1", "B2")
 
@@ -156,7 +166,8 @@ fun NativeLibraryScreen(modifier: Modifier = Modifier) {
                     if (speak != null) result += LibraryCardData(
                         "Práctica oral", speak.optString("hint"),
                         speak.optString("question"),
-                        listOf("Repite: " + speak.optString("repeat"))
+                        listOf("Repite: " + speak.optString("repeat")),
+                        audioPhrase = speak.optString("repeat").takeIf { it.isNotBlank() }
                     )
                     val write = data.optJSONObject("write")
                     if (write != null) result += LibraryCardData(
@@ -364,7 +375,28 @@ fun NativeLibraryScreen(modifier: Modifier = Modifier) {
                             }
                         }
                         if (isExpanded) {
-                            if (section == "Comunicación" && item.title == "Expresión escrita") {
+                            if (section == "Comunicación" && item.title == "Práctica oral") {
+                                Text(item.body, color = LibraryInk, fontSize = 14.sp, lineHeight = 21.sp)
+                                Button(
+                                    onClick = {
+                                        val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
+                                            putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+                                            putExtra(RecognizerIntent.EXTRA_LANGUAGE, "pl-PL")
+                                            putExtra(RecognizerIntent.EXTRA_PROMPT, "Powtórz zdanie po polsku")
+                                        }
+                                        try { speakingLauncher.launch(intent); speakingError = null }
+                                        catch (_: Exception) { speakingError = "El reconocimiento de voz no está disponible en este dispositivo." }
+                                    },
+                                    colors = ButtonDefaults.buttonColors(containerColor = LibraryOrange, contentColor = Color.White)
+                                ) { Text("🎙 Practicar con micrófono") }
+                                spokenAttempt?.let {
+                                    Text("El dispositivo ha reconocido:", color = LibraryOlive, fontWeight = FontWeight.SemiBold, fontSize = 12.sp)
+                                    Text(it, color = LibraryInk)
+                                }
+                                speakingError?.let { Text(it, color = Color(0xFFB54735), fontSize = 12.sp) }
+                                Text("La transcripción sirve como referencia; no evalúa con precisión tu acento ni tu pronunciación.", color = LibraryInk.copy(alpha = .62f), fontSize = 11.sp)
+                                item.details.forEach { detail -> Text(detail, color = LibraryInk.copy(alpha = .78f), fontSize = 13.sp) }
+                            } else if (section == "Comunicación" && item.title == "Expresión escrita") {
                                 val writeKey = "\${level}_writing"
                                 val draft = writingDrafts[writeKey].orEmpty()
                                 val wordCount = draft.trim().split(Regex("\\s+")).count { it.isNotBlank() }
