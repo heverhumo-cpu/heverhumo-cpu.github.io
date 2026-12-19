@@ -209,7 +209,7 @@ fun NativeCoursesScreen(
                             }
                             Spacer(Modifier.width(12.dp))
                             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                Text(currentLesson.title, fontWeight = FontWeight.Bold, color = CourseInk, fontSize = 16.sp)
+                                Text("📖 " + currentLesson.title, fontWeight = FontWeight.Bold, color = CourseInk, fontSize = 16.sp)
                                 Text(currentLesson.objective, color = CourseInk.copy(alpha = .7f), fontSize = 13.sp, lineHeight = 18.sp)
                                 Text(if (done) "COMPLETADA · PUEDES REPASAR" else "LECCIÓN DISPONIBLE", color = CourseOlive, fontWeight = FontWeight.Bold, fontSize = 10.sp, letterSpacing = .5.sp)
                             }
@@ -319,7 +319,7 @@ fun NativeCoursesScreen(
                     }
                 }
                 item {
-                    Text("Ejemplos", fontSize = 19.sp, fontWeight = FontWeight.Bold, color = CourseInk)
+                    Text("💬 Ejemplos", fontSize = 19.sp, fontWeight = FontWeight.Bold, color = CourseInk)
                     Text("Escucha la frase completa y relaciona su significado.", color = CourseInk.copy(alpha = .65f), fontSize = 13.sp)
                 }
                 current.examples.forEach { example ->
@@ -355,7 +355,7 @@ fun NativeCoursesScreen(
                             shape = RoundedCornerShape(20.dp)
                         ) {
                             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
-                                Text("TU TURNO: HABLA EN POLACO", color = CourseOlive, fontWeight = FontWeight.Bold, fontSize = 11.sp, letterSpacing = .8.sp)
+                                Text("🎯 TU TURNO: HABLA EN POLACO", color = CourseOlive, fontWeight = FontWeight.Bold, fontSize = 11.sp, letterSpacing = .8.sp)
                                 Text("Escucha la frase y repítela en voz alta.", color = CourseInk, fontSize = 13.sp)
                                 Text(practicePhrase, color = CourseInk, fontWeight = FontWeight.Bold, fontSize = 18.sp)
                                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
