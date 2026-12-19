@@ -60,6 +60,8 @@ fun NativeLibraryScreen(modifier: Modifier = Modifier) {
     var expanded by remember { mutableIntStateOf(-1) }
     val answers = remember { mutableStateMapOf<String, Int>() }
     val checked = remember { mutableStateMapOf<String, Boolean>() }
+    val writingDrafts = remember { mutableStateMapOf<String, String>() }
+    val writingChecked = remember { mutableStateMapOf<String, Boolean>() }
     val sections = listOf("Gramática", "Historias", "Comunicación", "Verbos", "Polonia")
     val levels = listOf("A0", "A1", "A2", "B1", "B2")
 
@@ -362,6 +364,40 @@ fun NativeLibraryScreen(modifier: Modifier = Modifier) {
                             }
                         }
                         if (isExpanded) {
+                            if (section == "Comunicación" && item.title == "Expresión escrita") {
+                                val writeKey = "\${level}_writing"
+                                val draft = writingDrafts[writeKey].orEmpty()
+                                val wordCount = draft.trim().split(Regex("\\s+")).count { it.isNotBlank() }
+                                val minimum = Regex("\\d+").find(item.details.firstOrNull().orEmpty())?.value?.toIntOrNull() ?: 1
+                                Text(item.subtitle, color = LibraryInk, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
+                                OutlinedTextField(
+                                    value = draft,
+                                    onValueChange = { writingDrafts[writeKey] = it; writingChecked[writeKey] = false },
+                                    modifier = Modifier.fillMaxWidth(),
+                                    minLines = 5,
+                                    label = { Text("Escribe tu respuesta en polaco") },
+                                    placeholder = { Text("Empieza a escribir aquí…") }
+                                )
+                                Text("$wordCount / $minimum palabras como referencia", color = if (wordCount >= minimum) LibraryOlive else LibraryInk.copy(alpha = .65f), fontSize = 12.sp)
+                                Button(
+                                    onClick = { writingChecked[writeKey] = true },
+                                    enabled = draft.isNotBlank(),
+                                    colors = ButtonDefaults.buttonColors(containerColor = LibraryOrange, contentColor = Color.White)
+                                ) { Text("Revisar extensión") }
+                                if (writingChecked[writeKey] == true) {
+                                    Text(
+                                        if (wordCount >= minimum) "Has alcanzado la extensión orientativa. Revisa también los criterios de la actividad."
+                                        else "Tu texto todavía está por debajo de la extensión orientativa. Puedes ampliarlo.",
+                                        color = if (wordCount >= minimum) LibraryOlive else Color(0xFFB54735),
+                                        fontSize = 13.sp,
+                                        fontWeight = FontWeight.SemiBold
+                                    )
+                                }
+                                item.details.forEach { detail ->
+                                    if (detail.startsWith("Objetivo")) Text(detail, color = LibraryInk.copy(alpha = .7f), fontSize = 12.sp)
+                                    else Text(detail, color = LibraryInk.copy(alpha = .78f), fontSize = 13.sp)
+                                }
+                            } else {
                             item.details.forEach { detail ->
                                 Text(detail, color = LibraryInk.copy(alpha = .78f), fontSize = 13.sp)
                             }
@@ -402,6 +438,7 @@ fun NativeLibraryScreen(modifier: Modifier = Modifier) {
                                     if (quiz.explanation.isNotBlank()) Text(quiz.explanation, color = LibraryInk.copy(alpha = .75f), fontSize = 12.sp)
                                     TextButton(onClick = { answers.remove(key); checked.remove(key) }) { Text("Volver a intentarlo") }
                                 }
+                            }
                             }
                         } else if (item.details.isNotEmpty() || item.quizzes.isNotEmpty()) {
                             Text(
