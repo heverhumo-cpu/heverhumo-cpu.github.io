@@ -76,13 +76,21 @@ const world = {
 };
 
 const verbsSource = read("verbs-reference.js");
-const verbs = extractValue(
+const verbBase = extractValue(
   verbsSource,
   "const PEOPLE=",
   "const LEVELS=",
   "({ people: PEOPLE, data: DATA })",
   "verbs-reference.js"
 );
+const verbLevels = extractValue(
+  verbsSource,
+  "const LEVELS=",
+  "const $=",
+  "LEVELS",
+  "verbs-reference.js"
+);
+const verbs = { people: verbBase.people, data: verbBase.data, levels: verbLevels };
 
 const regions = extractValue(regionsSource, "const regions = {", ";\nconst order=", "regions", "integrate-poland-regions.js");
 
