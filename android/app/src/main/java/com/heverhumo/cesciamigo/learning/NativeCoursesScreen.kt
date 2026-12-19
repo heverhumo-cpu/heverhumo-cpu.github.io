@@ -212,7 +212,7 @@ fun NativeCoursesScreen(
                         Card(
                             modifier = Modifier.fillMaxWidth().clickable {
                                 activeWord = word.word
-                                speech?.speak(word.word, TextToSpeech.QUEUE_FLUSH, null, word.word)
+                                if (!PolishDialogueAudio.play(context, word.word)) speech?.speak(word.word, TextToSpeech.QUEUE_FLUSH, null, word.word)
                             },
                             colors = CardDefaults.cardColors(
                                 containerColor = if (isActive) Color(0xFFF0F5E3) else Color.White
@@ -268,7 +268,7 @@ fun NativeCoursesScreen(
                                     if (example.pronunciation.isNotBlank()) Text("Pronunciación: ${example.pronunciation}", color = CourseOlive, fontSize = 12.sp)
                                 }
                                 IconButton(onClick = {
-                                    speech?.speak(example.polish, TextToSpeech.QUEUE_FLUSH, null, example.polish)
+                                    if (!PolishDialogueAudio.play(context, example.polish)) speech?.speak(example.polish, TextToSpeech.QUEUE_FLUSH, null, example.polish)
                                 }) {
                                     Icon(Icons.Default.VolumeUp, contentDescription = "Escuchar frase", tint = CourseOlive)
                                 }
@@ -303,7 +303,7 @@ fun NativeCoursesScreen(
                                         Spacer(Modifier.width(6.dp))
                                         Text("Practicar con micrófono")
                                     }
-                                    IconButton(onClick = { speech?.speak(practicePhrase, TextToSpeech.QUEUE_FLUSH, null, "speak-practice") }) {
+                                    IconButton(onClick = { if (!PolishDialogueAudio.play(context, practicePhrase)) speech?.speak(practicePhrase, TextToSpeech.QUEUE_FLUSH, null, "speak-practice") }) {
                                         Icon(Icons.Default.VolumeUp, contentDescription = "Escuchar frase", tint = CourseOlive)
                                     }
                                 }
