@@ -238,7 +238,9 @@ fun NativeCoursesScreen(
                                 }
                                 IconButton(onClick = {
                                     activeWord = word.word
-                                    speech?.speak(word.word, TextToSpeech.QUEUE_FLUSH, null, word.word)
+                                    if (!PolishDialogueAudio.play(context, word.word)) {
+                                        speech?.speak(word.word, TextToSpeech.QUEUE_FLUSH, null, word.word)
+                                    }
                                 }) {
                                     Icon(Icons.Default.VolumeUp, contentDescription = "Escuchar ${word.word}", tint = CourseOlive)
                                 }
