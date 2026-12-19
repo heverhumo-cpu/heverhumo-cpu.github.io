@@ -12,6 +12,8 @@ import androidx.compose.material3.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.VolumeUp
 import androidx.compose.runtime.*
+import com.heverhumo.cesciamigo.progress.ProgressStore
+import kotlinx.coroutines.launch
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -43,8 +45,10 @@ private data class LibraryCardData(
 )
 
 @Composable
-fun NativeLibraryScreen(modifier: Modifier = Modifier) {
+fun NativeLibraryScreen(modifier: Modifier = Modifier, progressStore: ProgressStore) {
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val progress by progressStore.progress.collectAsState(initial = com.heverhumo.cesciamigo.progress.LearningProgress(0, emptySet()))
     val assets = remember {
         fun read(name: String): JSONObject = JSONObject(
             context.assets.open(name).bufferedReader(Charsets.UTF_8).use { it.readText() }
@@ -434,7 +438,9 @@ fun NativeLibraryScreen(modifier: Modifier = Modifier) {
                                 Text(detail, color = LibraryInk.copy(alpha = .78f), fontSize = 13.sp)
                             }
                             item.quizzes.forEachIndexed { quizIndex, quiz ->
-                                val key = "${section}_${level}_${index}_${quizIndex}"
+                                val key = "${section}_${level}_${item.title}_${quizIndex}"
+                                val activityId = key.lowercase().replace(Regex("[^a-z0-9]+"), "_").trim('_')
+                                val activityCompleted = activityId in progress.completedActivities
                                 Divider(color = LibraryOlive.copy(alpha = .18f))
                                 Text("Comprueba lo que has aprendido", color = LibraryOlive, fontWeight = FontWeight.Bold, fontSize = 13.sp)
                                 Text(quiz.question, color = LibraryInk, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
@@ -455,14 +461,19 @@ fun NativeLibraryScreen(modifier: Modifier = Modifier) {
                                     }
                                 }
                                 Button(
-                                    onClick = { checked[key] = true },
+                                    onClick = {
+                                        checked[key] = true
+                                        if (answers[key] == quiz.answer && !activityCompleted) {
+                                            scope.launch { progressStore.completeActivity(activityId, 5) }
+                                        }
+                                    },
                                     enabled = answers.containsKey(key) && checked[key] != true,
                                     colors = ButtonDefaults.buttonColors(containerColor = LibraryOrange, contentColor = Color.White)
                                 ) { Text("Comprobar") }
                                 if (checked[key] == true) {
                                     val correct = answers[key] == quiz.answer
                                     Text(
-                                        if (correct) "¡Correcto!" else "No es esa respuesta. Revisa la explicación.",
+                                        if (correct) if (activityCompleted) "¡Correcto! · XP ya recibido" else "¡Correcto! · +5 XP" else "No es esa respuesta. Revisa la explicación.",
                                         color = if (correct) LibraryOlive else Color(0xFFB54735),
                                         fontWeight = FontWeight.Bold,
                                         fontSize = 13.sp
