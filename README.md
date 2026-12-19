@@ -66,7 +66,7 @@ La aplicación incluye páginas informativas para privacidad, términos de uso y
 - `terminos.html`
 - `cookies.html`
 
-El titular del proyecto es Hever Humo Meta, persona física. La edad mínima configurada es de 16 años. El registro solicita aceptar los términos y la política de privacidad. Los textos identifican al titular personal y sus datos de contacto. Antes de activar publicidad, deben revisarse las condiciones concretas de Supabase, la CMP de Google y las obligaciones fiscales y migratorias aplicables.
+El proyecto es gestionado por una persona física; los datos identificativos del responsable se limitan a los textos legales pertinentes. La edad mínima configurada es de 16 años. El registro solicita aceptar los términos y la política de privacidad. Los textos identifican al titular personal y sus datos de contacto. Antes de activar publicidad, deben revisarse las condiciones concretas de Supabase, la CMP de Google y las obligaciones fiscales y migratorias aplicables.
 
 ## Monetización
 
