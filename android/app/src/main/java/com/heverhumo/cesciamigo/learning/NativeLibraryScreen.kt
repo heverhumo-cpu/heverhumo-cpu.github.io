@@ -441,9 +441,21 @@ fun NativeLibraryScreen(modifier: Modifier = Modifier, progressStore: ProgressSt
                                         fontWeight = FontWeight.SemiBold
                                     )
                                 }
-                                item.details.forEach { detail ->
-                                    if (detail.startsWith("Objetivo")) Text(detail, color = LibraryInk.copy(alpha = .7f), fontSize = 12.sp)
-                                    else Text(detail, color = LibraryInk.copy(alpha = .78f), fontSize = 13.sp)
+                                item.details.filter { it.startsWith("Objetivo") }.forEach { detail ->
+                                    Text(detail, color = LibraryInk.copy(alpha = .7f), fontSize = 12.sp)
+                                }
+                                val writingModel = item.details.firstOrNull { it.startsWith("Modelo:") }
+                                var showWritingModel by remember(writeKey) { mutableStateOf(false) }
+                                if (writingModel != null) {
+                                    TextButton(onClick = { showWritingModel = !showWritingModel }) {
+                                        Text(if (showWritingModel) "Ocultar ejemplo" else "Ver ejemplo orientativo")
+                                    }
+                                    if (showWritingModel) Text(
+                                        writingModel.removePrefix("Modelo:").trim(),
+                                        color = LibraryInk.copy(alpha = .78f),
+                                        fontSize = 13.sp,
+                                        lineHeight = 20.sp
+                                    )
                                 }
                             } else {
                             item.details.forEach { detail ->
