@@ -12,10 +12,6 @@ import androidx.compose.material.icons.filled.VolumeUp
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.School
 import androidx.compose.material.icons.filled.PlayCircle
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.VolumeUp
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.ui.Alignment
 import android.speech.tts.TextToSpeech
 import androidx.compose.ui.platform.LocalContext
