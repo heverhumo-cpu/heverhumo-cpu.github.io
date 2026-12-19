@@ -5,6 +5,8 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.*
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.VolumeUp
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -22,7 +24,8 @@ private data class LibraryCardData(
     val title: String,
     val subtitle: String = "",
     val body: String = "",
-    val details: List<String> = emptyList()
+    val details: List<String> = emptyList(),
+    val audioPhrase: String? = null
 )
 
 @Composable
@@ -104,7 +107,8 @@ fun NativeLibraryScreen(modifier: Modifier = Modifier) {
                         result += LibraryCardData(
                             "Escucha · " + item.optString("pl"),
                             item.optString("es"),
-                            details = (0 until opts.length()).map { opts.optString(it) }
+                            details = (0 until opts.length()).map { opts.optString(it) },
+                            audioPhrase = item.optString("pl").takeIf { it.isNotBlank() }
                         )
                     }
                     val speak = data.optJSONObject("speak")
@@ -167,6 +171,14 @@ fun NativeLibraryScreen(modifier: Modifier = Modifier) {
                         if (item.subtitle.isNotBlank()) Text(item.subtitle, color = LibraryOlive, fontSize = 12.sp)
                         if (item.body.isNotBlank()) Text(item.body, color = LibraryInk.copy(alpha = .82f), fontSize = 13.sp,
                             maxLines = if (expanded == index) Int.MAX_VALUE else 3)
+                        if (item.audioPhrase != null) {
+                            Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                                IconButton(onClick = { PolishDialogueAudio.play(context, item.audioPhrase) }) {
+                                    Icon(Icons.Default.VolumeUp, contentDescription = "Escuchar pronunciación en polaco", tint = LibraryOlive)
+                                }
+                                Text("Escuchar audio original", color = LibraryOlive, fontSize = 12.sp)
+                            }
+                        }
                         if (expanded == index) {
                             item.details.forEach { detail ->
                                 Text(detail, color = LibraryInk.copy(alpha = .78f), fontSize = 13.sp)
