@@ -4,9 +4,8 @@ Actualizado: 19 de diciembre de 2026.
 
 ## Titularidad
 
-- Titular del proyecto y responsable identificado en la web: Hever Humo Meta, persona física.
+- Titular del proyecto: persona física. La identidad legal se mantiene únicamente en los textos legales que requieren identificar al responsable.
 - Contacto publicado: afuegomedio7@gmail.com.
-- Dirección de contacto publicada conforme a la autorización del titular: Reduta Miś 2/18, 80-743 Gdańsk, Polonia.
 - No se constituye una sociedad para este proyecto.
 - Edad mínima de la aplicación: 16 años.
 - El titular de la cuenta Google AdSense debe ser mayor de 18 años.
