@@ -18,7 +18,7 @@
   const places=[
     {id:"market",icon:"🛒",name:"Supermercado",pl:"Sklep spożywczy",goal:"Comprar alimentos, preguntar precios y cantidades.",line:"Ile kosztuje chleb?",es:"¿Cuánto cuesta el pan?",pron:"Í-le kosh-TÚ-ye JLEP",tag:"Compras"},
     {id:"cafe",icon:"☕",name:"Cafetería",pl:"Kawiarnia",goal:"Pedir una bebida y entender una pregunta sencilla.",line:"Poproszę kawę.",es:"Un café, por favor.",pron:"po-PRÓ-she KÁ-ve",tag:"Comida"},
-    {id:"station",icon:"🚉",name:"Estación",pl:"Dworzec",goal:"Comprar billetes, preguntar por andenes y destinos.",line:"Poproszę bilet do Warszawaa.",es:"Un billete a Warszawa, por favor.",pron:"po-PRÓ-she BÍ-let do GDAÑ-ska",tag:"Transporte"},
+    {id:"station",icon:"🚉",name:"Estación",pl:"Dworzec",goal:"Comprar billetes, preguntar por andenes y destinos.",line:"Poproszę bilet do Warszawy.",es:"Un billete a Warszawa, por favor.",pron:"po-PRÓ-she BÍ-let do var-SHÁ-vɨ",tag:"Transporte"},
     {id:"home",icon:"🏠",name:"Vivienda",pl:"Mieszkanie",goal:"Hablar de alquiler, habitaciones y gastos.",line:"Szukam mieszkania.",es:"Estoy buscando apartamento.",pron:"SHÚ-kam myesh-KÁ-nya",tag:"Vivienda"},
     {id:"pharmacy",icon:"💊",name:"Farmacia",pl:"Apteka",goal:"Explicar una necesidad y entender preguntas básicas.",line:"Poproszę coś na ból głowy.",es:"Quisiera algo para el dolor de cabeza.",pron:"po-PRÓ-she tsosh na BUL GŁÓ-vi",tag:"Salud"},
     {id:"clinic",icon:"🏥",name:"Centro médico",pl:"Przychodnia",goal:"Dar datos básicos y describir cómo te encuentras.",line:"Źle się czuję.",es:"Me encuentro mal.",pron:"ZHLE she CHÚ-ye",tag:"Salud"},
@@ -36,10 +36,10 @@
     cafe:{name:"Barista",icon:"☕",turns:[
       {pl:"Dzień dobry! Co podać?",es:"¡Buenos días! ¿Qué le pongo?",opts:[["Poproszę kawę.","Un café, por favor.",1],["Gdzie jest dworzec?","¿Dónde está la estación?",0],["Szukam pracy.","Busco trabajo.",0]],reply:"Oczywiście. Mała czy duża?",next:"Te preguntan el tamaño."},
       {pl:"Mała czy duża?",es:"¿Pequeña o grande?",opts:[["Dużą, poproszę.","Grande, por favor.",1],["Na peronie drugim.","En el andén dos.",0],["Nie mam domu.","No tengo casa.",0]],reply:"Dobrze. Na miejscu czy na wynos?",next:"Ahora eliges dónde tomarla."},
-      {pl:"Na miejscu czy na wynos?",es:"¿Para tomar aquí o para llevar?",opts:[["Na miejscu, proszę.","Para tomar aquí, por favor.",1],["Do Warszawaa.","A Warszawa.",0],["Wczoraj rano.","Ayer por la mañana.",0]],reply:"Proszę bardzo. Miłego dnia!",next:"Has pedido un café y has respondido a las preguntas."}
+      {pl:"Na miejscu czy na wynos?",es:"¿Para tomar aquí o para llevar?",opts:[["Na miejscu, proszę.","Para tomar aquí, por favor.",1],["Do Warszawy.","A Warszawa.",0],["Wczoraj rano.","Ayer por la mañana.",0]],reply:"Proszę bardzo. Miłego dnia!",next:"Has pedido un café y has respondido a las preguntas."}
     ]},
     station:{name:"Personal de estación",icon:"🚆",turns:[
-      {pl:"Dzień dobry. Dokąd pan/pani jedzie?",es:"Buenos días. ¿Adónde viaja?",opts:[["Do Warszawaa, poproszę.","A Warszawa, por favor.",1],["Jestem głodny.","Tengo hambre.",0],["Szukam pracy.","Busco trabajo.",0]],reply:"Oczywiście. Bilet normalny?",next:"Te preguntan qué tipo de billete necesitas."},
+      {pl:"Dzień dobry. Dokąd pan/pani jedzie?",es:"Buenos días. ¿Adónde viaja?",opts:[["Do Warszawy, poproszę.","A Warszawa, por favor.",1],["Jestem głodny.","Tengo hambre.",0],["Szukam pracy.","Busco trabajo.",0]],reply:"Oczywiście. Bilet normalny?",next:"Te preguntan qué tipo de billete necesitas."},
       {pl:"Bilet normalny czy ulgowy?",es:"¿Billete normal o reducido?",opts:[["Normalny, poproszę.","Normal, por favor.",1],["Na zdrowie!","¡Salud!",0],["Dwie kawy.","Dos cafés.",0]],reply:"Proszę. Peron drugi.",next:"Recibes el billete y el andén."},
       {pl:"Pociąg odjeżdża z peronu drugiego.",es:"El tren sale del andén dos.",opts:[["Dziękuję za pomoc.","Gracias por la ayuda.",1],["Ile kosztuje jabłko?","¿Cuánto cuesta una manzana?",0],["Mam na imię bilet.","Me llamo billete.",0]],reply:"Nie ma za co. Miłej podróży!",next:"Has resuelto la situación."}
     ]},
