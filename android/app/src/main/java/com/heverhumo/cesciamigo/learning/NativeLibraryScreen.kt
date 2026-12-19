@@ -148,10 +148,10 @@ fun NativeLibraryScreen(modifier: Modifier = Modifier) {
         }
         if (section != "Polonia") {
             Spacer(Modifier.height(8.dp))
-            SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
-                levels.forEachIndexed { index, item ->
-                    SegmentedButton(selected = level == item, onClick = { level = item; expanded = -1 },
-                        shape = SegmentedButtonDefaults.itemShape(index, levels.size)) { Text(item) }
+            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                levels.forEach { item ->
+                    FilterChip(selected = level == item, onClick = { level = item; expanded = -1 },
+                        label = { Text(item, fontSize = 11.sp) })
                 }
             }
         }
