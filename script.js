@@ -3798,7 +3798,7 @@ const MISSION_DATA = {
  {speaker:"Tú",polish:"Dziękuję za pomoc. Do zobaczenia!",translation:"Gracias por la ayuda. ¡Hasta la vista!",pronunciation:"djen-KÚ-ye za PÓ-mots do zo-ba-CHÉ-nya",question:"¿Cómo te despides del agente?",options:["Dziękuję za pomoc. Do zobaczenia!","Ile to kosztuje?","Nie rozumiem adresu."],correct:0,explanation:"Dziękuję za pomoc es una forma cortés de agradecer."}
  ]},
  "transport-01": {id:"transport-01",reward:20,title:"Un viaje en tren",level:"A1",setting:"Estación de tren",scene:"transport",intro:"Compra un billete, encuentra el andén y confirma tu destino.",steps:[
- {speaker:"Taquilla",polish:"Dzień dobry. Dokąd?",translation:"Buenos días. ¿Adónde?",pronunciation:"DYEN DO-brɨ DÓ-kont",question:"Quieres viajar a Warszawa. ¿Qué pides?",options:["Poproszę bilet do Warszawy.","Poproszę kawę z mlekiem.","Szukam mieszkania."],correct:0,explanation:"Poproszę bilet do Gdańska significa «Un billete a Gdańsk, por favor»."},
+ {speaker:"Taquilla",polish:"Dzień dobry. Dokąd?",translation:"Buenos días. ¿Adónde?",pronunciation:"DYEN DO-brɨ DÓ-kont",question:"Quieres viajar a Warszawa. ¿Qué pides?",options:["Poproszę bilet do Warszawy.","Poproszę kawę z mlekiem.","Szukam mieszkania."],correct:0,explanation:"Poproszę bilet do Warszawy significa «Un billete a Varsovia, por favor»."},
  {speaker:"Taquilla",polish:"W jedną stronę czy w obie strony?",translation:"¿Solo ida o ida y vuelta?",pronunciation:"f YED-nong STRÓ-ne CHɨ f Ó-bye STRÓ-ni",question:"Necesitas un billete de ida y vuelta. ¿Qué dices?",options:["W obie strony, proszę.","Na peronie.","O siódmej rano."],correct:0,explanation:"W obie strony significa «ida y vuelta»."},
  {speaker:"Viajero",polish:"Z którego peronu odjeżdża pociąg?",translation:"¿De qué andén sale el tren?",pronunciation:"z KTÚ-re-go pe-RÓ-nu od-YEZH-zha PÓ-chong",question:"Quieres preguntar por el andén. ¿Qué dices?",options:["Z którego peronu?","Ile kosztuje mieszkanie?","Gdzie pracujesz?"],correct:0,explanation:"Z którego peronu? pregunta por el número de andén."},
  {speaker:"Información",polish:"Pociąg odjeżdża o dziesiątej.",translation:"El tren sale a las diez.",pronunciation:"PÓ-chong od-YEZH-zha o dje-SHON-tey",question:"¿Cómo confirmas que has entendido?",options:["Dobrze, dziękuję.","Nie mam domu.","Poproszę wodę."],correct:0,explanation:"Dobrze, dziękuję significa «De acuerdo, gracias»."},
@@ -3806,7 +3806,7 @@ const MISSION_DATA = {
  ]},
  "work-01": {id:"work-01",reward:20,title:"Tu primer día de trabajo",level:"A1",setting:"Lugar de trabajo",scene:"work",intro:"Habla con tus compañeros, pregunta por tus tareas y pide ayuda.",steps:[
  {speaker:"Compañero",polish:"Czy to twój pierwszy dzień?",translation:"¿Es tu primer día?",pronunciation:"CHɨ to tvuy PYER-fshɨ DYEN",question:"Es tu primer día. ¿Qué respondes?",options:["Tak, to mój pierwszy dzień.","Poproszę bilet.","Szukam mieszkania."],correct:0,explanation:"Tak, to mój pierwszy dzień significa «Sí, es mi primer día»."},
- {speaker:"Compañero",polish:"Gdzie była twoja poprzednia praca?",translation:"¿Dónde estaba tu trabajo anterior?",pronunciation:"GDYE Bɨ-ua TVÓ-ya po-PSHED-nya PRA-tsa",question:"Quieres decir que tu trabajo anterior estaba en otro país. ¿Qué dices?",options:["Moja poprzednia praca była w innym kraju.","Mieszkam na dworcu.","Jadę do Warszawy."],correct:0,explanation:"Moja poprzednia praca była w Kolumbii significa «Mi trabajo anterior estaba en otro país». La frase evita cambiar la forma verbal según el género."},
+ {speaker:"Compañero",polish:"Gdzie była twoja poprzednia praca?",translation:"¿Dónde estaba tu trabajo anterior?",pronunciation:"GDYE Bɨ-ua TVÓ-ya po-PSHED-nya PRA-tsa",question:"Quieres decir que tu trabajo anterior estaba en otro país. ¿Qué dices?",options:["Moja poprzednia praca była w innym kraju.","Mieszkam na dworcu.","Jadę do Warszawy."],correct:0,explanation:"Moja poprzednia praca była w innym kraju significa «Mi trabajo anterior estaba en otro país». La frase evita cambiar la forma verbal según el género."},
  {speaker:"Supervisor",polish:"Proszę zacząć od pakowania.",translation:"Por favor, empieza por el empaquetado.",pronunciation:"PRÓ-she ZA-chonch ot pa-ko-VA-nya",question:"Quieres preguntar dónde está tu puesto. ¿Qué dices?",options:["Gdzie mam pracować?","Ile kosztuje bilet?","Czy jest wolny pokój?"],correct:0,explanation:"Gdzie mam pracować? significa «¿Dónde debo trabajar?»."},
  {speaker:"Compañero",polish:"Czy wszystko jasne?",translation:"¿Está todo claro?",pronunciation:"CHɨ FSHɨST-ko YAS-ne",question:"Necesitas pedir que te lo muestren. ¿Qué dices?",options:["Czy możesz mi pokazać?","Dziękuję za kawę.","Mieszkam w Polsce."],correct:0,explanation:"Czy możesz mi pokazać? significa «¿Puedes mostrármelo?»."},
  {speaker:"Tú",polish:"Zadanie jest gotowe. Dziękuję!",translation:"La tarea está lista. ¡Gracias!",pronunciation:"za-DA-nye yest go-TÓ-ve djen-KÚ-ye",question:"Has terminado tu tarea. ¿Qué comunicas?",options:["Zadanie jest gotowe. Dziękuję!","Nie rozumiem biletu.","Poproszę mieszkanie."],correct:0,explanation:"Zadanie jest gotowe significa «La tarea está lista». Es una forma natural y no cambia según el género."}
@@ -3981,7 +3981,7 @@ function getCountryFlagIllustration(word) {
  const value=(String(word.word||"")+" "+String(word.meaning||"")).toLocaleLowerCase("es").normalize("NFD").replace(/[\u0300-\u036f]/g,"");
  const flags=[
  {pattern:/\bpolska\b|\bpolonia\b|\bpolski\b|\bpolaco\b/,name:"Polonia",svg:'<rect width="96" height="48" fill="#FFFFFF"/><rect y="48" width="96" height="48" fill="#DC143C"/>'},
- {pattern:/\bpolska\b|\bcolombia\b|\bkolumbii\b/,name:"Colombia",svg:'<rect width="96" height="48" fill="#FCD116"/><rect y="48" width="96" height="24" fill="#003893"/><rect y="72" width="96" height="24" fill="#CE1126"/>'},
+ {pattern:/\bpolska\b|\bpolonia\b/,name:"Polonia",svg:'<rect width="96" height="48" fill="#fff"/><rect y="48" width="96" height="48" fill="#dc143c"/>'},
  {pattern:/\bukraina\b|\bucrania\b|\bukrainy\b/,name:"Ucrania",svg:'<rect width="96" height="48" fill="#0057B7"/><rect y="48" width="96" height="48" fill="#FFD700"/>'},
  {pattern:/\bhiszpania\b|\bespana\b|\bhiszpanski\b|\bespanol\b/,name:"España",svg:'<rect width="96" height="24" fill="#AA151B"/><rect y="24" width="96" height="48" fill="#F1BF00"/><rect y="72" width="96" height="24" fill="#AA151B"/>'}
  ];
@@ -4949,13 +4949,13 @@ de la preposición z. Aprende estas expresiones completas.`,
           ],
           [
             A0E("Skąd jesteś?", "¿De dónde eres?", "SKONT YES-tesh"),
-            A0E("Jestem z innego kraju.", "Soy de otro país.", "YES-tem s ko-LUM-byi"),
+            A0E("Jestem z innego kraju.", "Soy de otro país.", "YES-tem s Í-nɨn KRA-yu"),
             A0E("Mówię po polsku.", "Hablo polaco.", "MÚ-vye po POL-sku"),
             A0E("Mówię po hiszpańsku.", "Hablo español.", "MÚ-vye po hish-PAN-sku")
           ],
           [
             A0Q("¿Qué significa Skąd jesteś?", ["¿Cómo estás?", "¿De dónde eres?", "¿Cuántos años tienes?"], 1, "Skąd jesteś? pregunta de dónde eres."),
-            A0Q("¿Cómo dices «Soy de otro país»?", ["Jestem z innego kraju", "Mam kraj", "Mówię po polsku"], 0, "Jestem z Kolumbii significa Soy de otro país."),
+            A0Q("¿Cómo dices «Soy de otro país»?", ["Jestem z innego kraju", "Mam kraj", "Mówię po polsku"], 0, "Jestem z innego kraju significa Soy de otro país."),
             A0Q("¿Qué significa Mówię po hiszpańsku?", ["Soy español", "Hablo español", "Vivo en España"], 1, "Mówię po hiszpańsku significa Hablo español.")
           ]
         )
@@ -4964,7 +4964,7 @@ de la preposición z. Aprende estas expresiones completas.`,
         A0Q("¿Qué significa trzy?", ["Dos", "Tres", "Cuatro"], 1, "Trzy significa tres."),
         A0Q("¿Cómo se dice cinco?", ["pięć", "sześć", "siedem"], 0, "Pięć significa cinco."),
         A0Q("¿Cómo preguntas la edad?", ["Ile masz lat?", "Jak się masz?", "Skąd jesteś?"], 0, "Ile masz lat? pregunta la edad."),
-        A0Q("¿Qué significa Jestem z innego kraju?", ["Hablo polaco", "Soy de otro país", "Vivo en Polonia"], 1, "Jestem z Kolumbii significa Soy de otro país."),
+        A0Q("¿Qué significa Jestem z innego kraju?", ["Hablo polaco", "Soy de otro país", "Vivo en Polonia"], 1, "Jestem z innego kraju significa Soy de otro país."),
         A0Q("¿Qué significa Mówię po polsku?", ["Hablo polaco", "Soy polaco", "Estudio en Polonia"], 0, "Mówię po polsku significa Hablo polaco.")
       ]
     ),
@@ -5371,7 +5371,7 @@ No necesitas decir siempre ja jestem.`,
           ],
           [
             
-            A0E("Jestem z innego kraju.", "Soy de otro país.", "YES-tem s ko-LUM-byi"),
+            A0E("Jestem z innego kraju.", "Soy de otro país.", "YES-tem s Í-nɨn KRA-yu"),
             A0E("Jesteś w domu.", "Estás en casa.", "YES-tesh v DO-mu"),
             A0E("Ona jest tutaj.", "Ella está aquí.", "Ó-na YES TÚ-tay"),
             A0E("Oni są w Polsce.", "Ellos están en Polonia.", "Ó-ñi SON f POL-she")
@@ -7507,12 +7507,12 @@ const A1_UNITS = [
       A1L("a1-u1-l1","Decir quién eres","Presentarte, decir de dónde eres, dónde vives y qué idiomas hablas.",
         "En A1 empezamos a unir las expresiones que ya conoces para construir una presentación breve.\n\n• Mam na imię… = Me llamo…\n• Nazywam się… = Me llamo… / Mi nombre es…\n• Jestem z… = Soy de…\n• Mieszkam w… = Vivo en…\n• Mówię po… = Hablo en…\n\nEn polaco suele omitirse el pronombre ja (yo), porque la forma del verbo ya indica quién habla.",
         [A1V("a1-word-mam-na-imie","Mam na imię","Me llamo","mam na Í-mye"),A1V("a1-word-nazywam-sie","Nazywam się","Me llamo / Mi nombre es","na-Zɨ-vam shye"),A1V("a1-word-jestem-z","Jestem z","Soy de","YES-tem s"),A1V("a1-word-mieszkam-w","Mieszkam w","Vivo en","MYESH-kam f"),A1V("a1-word-mowie-po","Mówię po","Hablo en","MÚ-vye po")],
-        [A1E("Mam na imię Anna.","Me llamo Anna.","mam na Í-mye SO-fya"),A1E("Jestem z innego kraju.","Soy de otro país.","YES-tem s ko-LUM-byi"),A1E("Mieszkam w Polsce i mówię po hiszpańsku.","Vivo en Polonia y hablo español.","MYESH-kam f PÓL-she i MÚ-vye po hisz-PÁN-sku")],
+        [A1E("Mam na imię Anna.","Me llamo Anna.","mam na Í-mye AN-na"),A1E("Jestem z innego kraju.","Soy de otro país.","YES-tem s Í-nɨn KRA-yu"),A1E("Mieszkam w Polsce i mówię po hiszpańsku.","Vivo en Polonia y hablo español.","MYESH-kam f PÓL-she i MÚ-vye po hisz-PÁN-sku")],
         [A1Q("¿Cómo dices «Me llamo Anna»?",["Jestem Anna.","Mam na imię Anna.","Mieszkam Anna."],1,"Mam na imię… es una forma habitual de decir tu nombre."),A1Q("¿Qué significa «Mieszkam w Polsce»?",["Trabajo en Polonia.","Soy de Polonia.","Vivo en Polonia."],2,"Mieszkam significa vivo y w Polsce significa en Polonia."),A1Q("¿Qué expresión significa «Hablo español»?",["Mówię po hiszpańsku.","Jestem z Hiszpanii.","Uczę się polskiego."],0,"Mówię po hiszpańsku significa hablo español.")]),
       A1L("a1-u1-l2","Tu familia y las personas","Hablar de familiares y utilizar posesivos sencillos.",
         "Los sustantivos polacos tienen género gramatical. Por eso el posesivo cambia según el sustantivo:\n\n• mój brat = mi hermano\n• moja mama = mi mamá\n• moje dziecko = mi hijo / mi hija\n\nTambién practicamos mam (tengo) para hablar de familiares. Aprende las expresiones completas y observa el género de cada nombre.",
         [A1V("a1-word-rodzina","rodzina","familia","ro-DZÍ-na"),A1V("a1-word-mama","mama","mamá","MÁ-ma"),A1V("a1-word-tata","tata","papá","TÁ-ta"),A1V("a1-word-corka","córka","hija","TSÚR-ka"),A1V("a1-word-brat","brat","hermano","BRAT"),A1V("a1-word-siostra","siostra","hermana","SHÓ-stra"),A1V("a1-word-moja","moja","mi (femenino)","MÓ-ya")],
-        [A1E("To jest moja rodzina.","Esta es mi familia.","to yest MÓ-ya ro-DZÍ-na"),A1E("Mam córkę i brata.","Tengo una hija y un hermano.","mam TSÚR-ke i BRÁ-ta"),A1E("Moja siostra mieszka w Polsce.","Mi hermana vive en Polonia.","MÓ-ya SHÓ-stra MYESH-ka f PÓL-she"),A1E("Moja córka ma na imię Anna.","Mi hija se llama Anna.","MÓ-ya TSÚR-ka ma na Í-mye SO-fya")],
+        [A1E("To jest moja rodzina.","Esta es mi familia.","to yest MÓ-ya ro-DZÍ-na"),A1E("Mam córkę i brata.","Tengo una hija y un hermano.","mam TSÚR-ke i BRÁ-ta"),A1E("Moja siostra mieszka w Polsce.","Mi hermana vive en Polonia.","MÓ-ya SHÓ-stra MYESH-ka f PÓL-she"),A1E("Moja córka ma na imię Anna.","Mi hija se llama Anna.","MÓ-ya TSÚR-ka ma na Í-mye AN-na")],
         [A1Q("¿Cómo se dice «mi familia»?",["mój rodzina","moja rodzina","moje rodzina"],1,"Rodzina es femenino; por eso usamos moja."),A1Q("¿Qué significa «córka»?",["madre","hermana","hija"],2,"Córka significa hija."),A1Q("¿Qué significa «Mam brata»?",["Tengo un hermano.","Soy un hermano.","Veo a mi hermano."],0,"Mam es la forma de primera persona del verbo mieć: tener.")]),
       A1L("a1-u1-l3","Edad, profesión y datos personales","Preguntar la edad y hablar de tu ocupación con expresiones sencillas.",
         "Para preguntar la edad decimos Ile masz lat? (¿Cuántos años tienes?). La respuesta habitual es Mam … lat, literalmente «tengo … años».\n\nCon profesiones aparece una forma del instrumental después de być:\n\n• Jestem studentem. = Soy estudiante (masculino).\n• Jestem studentką. = Soy estudiante (femenino).\n\nTambién puedes decir Pracuję jako… (Trabajo como…). Aprende primero las expresiones completas; más adelante ampliaremos las terminaciones de los casos.",
@@ -7551,7 +7551,7 @@ const A1_UNITS = [
       A1L("a1-u3-l1","Alimentos y bebidas","Reconocer alimentos básicos y pedir algo para comer o beber.",
         "En los pedidos aparece con frecuencia el acusativo: la forma que usamos para el objeto directo.\n\n• woda → wodę: Poproszę wodę. (Quisiera agua.)\n• kawa → kawę: Poproszę kawę. (Quisiera café.)\n• chleb permanece chleb: Poproszę chleb.\n\nNo hace falta memorizar todas las terminaciones de una vez. Aprende primero las combinaciones frecuentes y escucha cómo cambian.",
         [A1V("a1-u3-chleb","chleb","pan","JLEP"),A1V("a1-u3-ser","ser","queso","SER"),A1V("a1-u3-jajko","jajko","huevo","YÁY-ko"),A1V("a1-u3-jablko","jabłko","manzana","YÁP-uko"),A1V("a1-u3-woda","woda","agua","VÓ-da"),A1V("a1-u3-mleko","mleko","leche","MLE-ko"),A1V("a1-u3-zupa","zupa","sopa","ZÚ-pa")],
-        [A1E("Jem chleb i ser.","Como pan y queso.","YEM JLEP i SER"),A1E("Poproszę wodę.","Quisiera agua, por favor.","po-PRÓ-she VÓ-de"),A1E("Lubię jabłka.","Me gustan las manzanas.","LÚ-bye YÁP-uka"),A1E("Anna lubi jabłka.","A Anna le gustan las manzanas.","SO-fya LÚ-bi YÁP-uka")],
+        [A1E("Jem chleb i ser.","Como pan y queso.","YEM JLEP i SER"),A1E("Poproszę wodę.","Quisiera agua, por favor.","po-PRÓ-she VÓ-de"),A1E("Lubię jabłka.","Me gustan las manzanas.","LÚ-bye YÁP-uka"),A1E("Anna lubi jabłka.","A Anna le gustan las manzanas.","AN-na LÚ-bi YÁP-uka")],
         [A1Q("¿Qué significa «jajko»?",["queso","huevo","pan"],1,"Jajko significa huevo."),A1Q("¿Cómo pides agua?",["Poproszę wodę.","Poproszę woda.","Mam woda."],0,"En esta expresión, woda cambia a wodę."),A1Q("¿Qué significa «Jem chleb i ser»?",["Bebo agua y leche.","Como pan y queso.","Compro pan y huevos."],1,"Jem significa como; chleb es pan e ser es queso.")]),
       A1L("a1-u3-l2","Pedir en una cafetería","Pedir bebidas, consultar el menú y solicitar la cuenta.",
         "Para pedir con educación puedes usar Poproszę… (Quisiera…). También puedes preguntar Czy mogę prosić…? (¿Me puede dar…?).\n\n• Poproszę kawę z mlekiem. = Un café con leche, por favor.\n• Czy mogę prosić menu? = ¿Me puede dar el menú?\n• Poproszę rachunek. = La cuenta, por favor.\n\nObserva que kawa pasa a kawę cuando la pedimos. Aprende las frases como bloques útiles para una conversación.",
@@ -7617,7 +7617,7 @@ const A1_UNITS = [
       A1L("a1-u6-l1","Aficiones y gustos","Decir qué te gusta hacer en tu tiempo libre.",
         "Para expresar gustos usamos lubię + infinitivo:\n\n• Lubię czytać. = Me gusta leer.\n• Lubię słuchać muzyki. = Me gusta escuchar música.\n• Lubię gotować. = Me gusta cocinar.\n\nEl verbo que sigue a lubię suele aparecer en infinitivo. Aprende la estructura como una unidad para hablar de tus aficiones.",
         [A1V("a1-u6-lubie","lubię","me gusta","LÚ-bye"),A1V("a1-u6-czytac","czytać","leer","CHɨ-tach"),A1V("a1-u6-sluchac","słuchać muzyki","escuchar música","SUÚ-jach MÚ-zɨ-ki"),A1V("a1-u6-ogladac","oglądać","ver / mirar","o-GLÓN-dach"),A1V("a1-u6-gotowac","gotować","cocinar","go-to-VACH"),A1V("a1-u6-spacer","spacer","paseo","SPÁ-tser"),A1V("a1-u6-sport","sport","deporte","SPORT")],
-        [A1E("Lubię czytać książki.","Me gusta leer libros.","LÚ-bye CHɨ-tach KSHONSH-ki"),A1E("Anna lubi czytać.","A Anna le gusta leer.","SO-fya LÚ-bi CHɨ-tach"),A1E("Lubię słuchać muzyki.","Me gusta escuchar música.","LÚ-bye SUÚ-jach MÚ-zɨ-ki"),A1E("W weekend gotuję.","El fin de semana cocino.","f VÍ-kent go-TÚ-ye")],
+        [A1E("Lubię czytać książki.","Me gusta leer libros.","LÚ-bye CHɨ-tach KSHONSH-ki"),A1E("Anna lubi czytać.","A Anna le gusta leer.","AN-na LÚ-bi CHɨ-tach"),A1E("Lubię słuchać muzyki.","Me gusta escuchar música.","LÚ-bye SUÚ-jach MÚ-zɨ-ki"),A1E("W weekend gotuję.","El fin de semana cocino.","f VÍ-kent go-TÚ-ye")],
         [A1Q("¿Qué significa «lubię»?",["me gusta","trabajo","escucho"],0,"Lubię expresa que algo te gusta."),A1Q("¿Cómo dices «Me gusta leer»?",["Lubię czytać.","Czytam lubię.","Jestem czytać."],0,"Después de lubię usamos el infinitivo czytać."),A1Q("¿Qué significa «spacer»?",["trabajo","paseo","deporte"],1,"Spacer significa paseo.")]),
       A1L("a1-u6-l2","Invitar y quedar","Proponer actividades, preguntar si alguien tiene tiempo y responder a una invitación.",
         "Para organizar un plan puedes preguntar:\n\n• Czy masz czas w sobotę? = ¿Tienes tiempo el sábado?\n• Chcesz iść do kina? = ¿Quieres ir al cine?\n• Chodźmy razem. = Vamos juntos.\n• Tak, chętnie. = Sí, con gusto.\n\nChcesz es una forma de «quieres». Chętnie es una respuesta positiva y natural a una invitación.",
