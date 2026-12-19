@@ -37,8 +37,8 @@ object PolishDialogueAudio {
                 true
             }
             player = next
-            next.prepareAsync()
             next.setOnPreparedListener { it.start() }
+            next.prepareAsync()
             true
         } catch (_: Exception) {
             false
