@@ -49,7 +49,8 @@ fun NativeLibraryScreen(modifier: Modifier = Modifier) {
             "grammar" to read("grammar.json"),
             "communication" to read("communication.json"),
             "world" to read("poland-world.json"),
-            "regions" to read("poland-regions.json")
+            "regions" to read("poland-regions.json"),
+            "verbs" to read("verbs.json")
         ) + ("stories" to JSONObject().put("items", JSONArray(
             context.assets.open("stories.json").bufferedReader(Charsets.UTF_8).use { it.readText() }
         )))
@@ -59,7 +60,7 @@ fun NativeLibraryScreen(modifier: Modifier = Modifier) {
     var expanded by remember { mutableIntStateOf(-1) }
     val answers = remember { mutableStateMapOf<String, Int>() }
     val checked = remember { mutableStateMapOf<String, Boolean>() }
-    val sections = listOf("Gramática", "Historias", "Comunicación", "Polonia")
+    val sections = listOf("Gramática", "Historias", "Comunicación", "Verbos", "Polonia")
     val levels = listOf("A0", "A1", "A2", "B1", "B2")
 
     val cards = remember(section, level, assets) {
@@ -160,6 +161,27 @@ fun NativeLibraryScreen(modifier: Modifier = Modifier) {
                         "Expresión escrita", write.optString("prompt"),
                         "Modelo: " + write.optString("model"),
                         listOf("Objetivo orientativo: " + write.optInt("minimum") + " palabras")
+                    )
+                }
+            }
+            "Verbos" -> {
+                val root = assets.getValue("verbs")
+                val people = root.optJSONArray("people") ?: JSONArray()
+                val catalog = root.optJSONObject("levels")?.optJSONArray(level) ?: JSONArray()
+                for (i in 0 until catalog.length()) {
+                    val verb = catalog.optJSONObject(i) ?: continue
+                    val forms = verb.optJSONArray("p") ?: JSONArray()
+                    val conjugations = mutableListOf<String>()
+                    for (j in 0 until minOf(forms.length(), people.length())) {
+                        conjugations += people.optString(j) + " → " + forms.optString(j)
+                    }
+                    val note = verb.optString("note").takeIf { it.isNotBlank() }
+                    result += LibraryCardData(
+                        verb.optString("v"),
+                        verb.optString("m") + " · presente",
+                        verb.optString("ex") + " — " + verb.optString("tr"),
+                        conjugations + listOfNotNull(note),
+                        audioPhrase = verb.optString("ex").takeIf { it.isNotBlank() }
                     )
                 }
             }
