@@ -10,6 +10,11 @@ import androidx.compose.material3.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.VolumeUp
 import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.School
+import androidx.compose.material.icons.filled.PlayCircle
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.VolumeUp
+import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.ui.Alignment
 import android.speech.tts.TextToSpeech
@@ -23,6 +28,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.heverhumo.cesciamigo.progress.ProgressStore
 import kotlinx.coroutines.launch
+import com.heverhumo.cesciamigo.ui.components.GlossyActionButton
 
 private val CourseOlive = Color(0xFF687B35)
 private val CourseOrange = Color(0xFFFF8A24)
@@ -72,8 +78,8 @@ fun NativeCoursesScreen(
 
     LazyColumn(
         modifier = modifier.fillMaxSize(),
-        contentPadding = PaddingValues(20.dp),
-        verticalArrangement = Arrangement.spacedBy(13.dp)
+        contentPadding = PaddingValues(start = 18.dp, end = 18.dp, top = 18.dp, bottom = 40.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         if (lesson == null && unit == null) {
             item { Text("Cursos", fontSize = 28.sp, fontWeight = FontWeight.Bold, color = CourseInk) }
@@ -101,24 +107,42 @@ fun NativeCoursesScreen(
                     }
                 }
             }
-            item { Text(course?.let { "${it.units.size} unidades disponibles" } ?: "Cargando nivel…", color = CourseOlive, fontWeight = FontWeight.Bold) }
-            course?.units?.forEach { currentUnit ->
+            item {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                    Text(course?.let { "${it.units.size} unidades" } ?: "Cargando nivel…", color = CourseOlive, fontWeight = FontWeight.Bold, fontSize = 16.sp)
+                    Text("${course?.units?.sumOf { it.lessons.size } ?: 0} lecciones", color = CourseInk.copy(alpha = .58f), fontSize = 12.sp)
+                }
+            }
+            course?.units?.forEachIndexed { unitIndex, currentUnit ->
                 item(key = currentUnit.id) {
-                    val cardElevation by animateDpAsState(if (unit?.id == currentUnit.id) 8.dp else 2.dp, label = "unit-card-elevation")
+                    val doneCount = currentUnit.lessons.count { it.id in completedLessons }
+                    val total = currentUnit.lessons.size.coerceAtLeast(1)
+                    val cardElevation by animateDpAsState(if (unit?.id == currentUnit.id) 6.dp else 2.dp, label = "unit-card-elevation")
                     Card(
                         modifier = Modifier.fillMaxWidth().clickable { unit = currentUnit },
                         shape = RoundedCornerShape(22.dp),
-                        border = BorderStroke(1.dp, CourseOlive.copy(alpha = .10f)),
+                        border = BorderStroke(1.dp, CourseOlive.copy(alpha = .12f)),
                         elevation = CardDefaults.cardElevation(defaultElevation = cardElevation),
                         colors = CardDefaults.cardColors(containerColor = Color.White)
                     ) {
-                        Row(Modifier.fillMaxWidth().padding(17.dp), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
-                            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(7.dp)) {
-                            Text(currentUnit.title, fontWeight = FontWeight.Bold, color = CourseInk, fontSize = 17.sp)
-                            Text(currentUnit.description, color = CourseInk.copy(alpha = .72f), fontSize = 13.sp)
-                            Text("${currentUnit.lessons.size} lecciones", color = CourseOlive, fontWeight = FontWeight.SemiBold, fontSize = 12.sp)
+                        Column(Modifier.fillMaxWidth().padding(17.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                            Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                                Box(Modifier.size(42.dp).background(Color(0xFFEAF0DC), RoundedCornerShape(13.dp)), contentAlignment = androidx.compose.ui.Alignment.Center) {
+                                    Text("${(unitIndex + 1).toString().padStart(2, '0')}", color = CourseOlive, fontWeight = FontWeight.Black)
+                                }
+                                Spacer(Modifier.width(12.dp))
+                                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                                    Text(currentUnit.title, fontWeight = FontWeight.Bold, color = CourseInk, fontSize = 17.sp)
+                                    Text(currentUnit.description, color = CourseInk.copy(alpha = .72f), fontSize = 13.sp, lineHeight = 18.sp)
+                                }
+                                Icon(Icons.Default.School, contentDescription = null, tint = CourseOlive)
                             }
-                            Text("›", color = CourseOlive, fontSize = 28.sp, fontWeight = FontWeight.Bold)
+                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                                Text("${currentUnit.lessons.size} lecciones", color = CourseOlive, fontWeight = FontWeight.SemiBold, fontSize = 12.sp)
+                                Text("$doneCount completadas", color = CourseInk.copy(alpha = .6f), fontSize = 12.sp)
+                            }
+                            LinearProgressIndicator(progress = { doneCount.toFloat() / total }, modifier = Modifier.fillMaxWidth().height(6.dp), color = CourseOlive, trackColor = Color(0xFFE9EDDF))
+                            Text("Explorar unidad  →", color = CourseOlive, fontWeight = FontWeight.Bold, fontSize = 13.sp)
                         }
                     }
                 }
@@ -139,18 +163,24 @@ fun NativeCoursesScreen(
                             selectedAnswer = -1
                             correctCount = 0
                             finished = false
+                            activeWord = null
                         },
                         colors = CardDefaults.cardColors(containerColor = Color.White),
-                        shape = RoundedCornerShape(20.dp),
-                        elevation = CardDefaults.cardElevation(defaultElevation = 3.dp)
+                        shape = RoundedCornerShape(19.dp),
+                        border = BorderStroke(1.dp, CourseOlive.copy(alpha = .10f)),
+                        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
                     ) {
-                        Row(Modifier.fillMaxWidth().padding(16.dp), horizontalArrangement = Arrangement.SpaceBetween) {
-                            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                Text(currentLesson.title, fontWeight = FontWeight.Bold, color = CourseInk)
-                                Text(currentLesson.objective, color = CourseInk.copy(alpha = .7f), fontSize = 13.sp)
-                                Text(if (done) "COMPLETADA" else "ABRIR LECCIÓN", color = CourseOlive, fontWeight = FontWeight.Bold, fontSize = 11.sp)
+                        Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                            Box(Modifier.size(42.dp).background(if(done) Color(0xFFE5F1DD) else Color(0xFFFFF0DF), RoundedCornerShape(13.dp)), contentAlignment = androidx.compose.ui.Alignment.Center) {
+                                Icon(if(done) Icons.Default.CheckCircle else Icons.Default.PlayCircle, contentDescription = null, tint = if(done) CourseOlive else CourseOrange, modifier = Modifier.size(25.dp))
                             }
-                            Text(if (done) "✓" else "›", color = CourseOlive, fontSize = 22.sp)
+                            Spacer(Modifier.width(12.dp))
+                            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                Text(currentLesson.title, fontWeight = FontWeight.Bold, color = CourseInk, fontSize = 16.sp)
+                                Text(currentLesson.objective, color = CourseInk.copy(alpha = .7f), fontSize = 13.sp, lineHeight = 18.sp)
+                                Text(if (done) "COMPLETADA · PUEDES REPASAR" else "LECCIÓN DISPONIBLE", color = CourseOlive, fontWeight = FontWeight.Bold, fontSize = 10.sp, letterSpacing = .5.sp)
+                            }
+                            Text("›", color = CourseOlive, fontSize = 26.sp, fontWeight = FontWeight.Bold)
                         }
                     }
                 }
@@ -237,25 +267,14 @@ fun NativeCoursesScreen(
                     }
                 }
                 item {
-                    Button(
-                        onClick = { questionIndex = 0 },
-                        modifier = Modifier.fillMaxWidth(),
-                        colors = ButtonDefaults.buttonColors(containerColor = CourseOrange)
-                    ) { Text("Comenzar ejercicios", color = Color.White) }
+                    GlossyActionButton(text = "Comenzar ejercicios", onClick = { questionIndex = 0 }, modifier = Modifier.fillMaxWidth(), icon = Icons.Default.PlayCircle)
                 }
             } else if (finished) {
                 item { Text("¡Lección completada!", fontSize = 25.sp, fontWeight = FontWeight.Bold, color = CourseOlive) }
                 item { Text("Respuestas correctas: $correctCount de ${current.questions.size}.", color = CourseInk) }
                 item {
                     val alreadyDone = current.id in completedLessons
-                    Button(
-                        onClick = {
-                            if (!alreadyDone) scope.launch { progressStore.completeLesson(current.id, 20) }
-                            resetLesson()
-                        },
-                        modifier = Modifier.fillMaxWidth(),
-                        colors = ButtonDefaults.buttonColors(containerColor = CourseOrange)
-                    ) { Text(if (alreadyDone) "Volver · XP ya recibido" else "Guardar progreso · +20 XP") }
+                    GlossyActionButton(text = if (alreadyDone) "Volver · XP ya recibido" else "Guardar progreso · +20 XP", onClick = { if (!alreadyDone) scope.launch { progressStore.completeLesson(current.id, 20) }; resetLesson() }, modifier = Modifier.fillMaxWidth(), enabled = true)
                 }
             } else {
                 val q = current.questions[questionIndex]
@@ -292,18 +311,7 @@ fun NativeCoursesScreen(
                         Text(q.explanation, color = CourseInk.copy(alpha = .8f))
                     }
                     item {
-                        Button(
-                            onClick = {
-                                if (questionIndex < current.questions.lastIndex) {
-                                    questionIndex++
-                                    selectedAnswer = -1
-                                } else {
-                                    finished = true
-                                }
-                            },
-                            modifier = Modifier.fillMaxWidth(),
-                            colors = ButtonDefaults.buttonColors(containerColor = CourseOrange)
-                        ) { Text(if (questionIndex < current.questions.lastIndex) "Siguiente" else "Ver resultado") }
+                        GlossyActionButton(text = if (questionIndex < current.questions.lastIndex) "Siguiente pregunta" else "Ver resultado", onClick = { if (questionIndex < current.questions.lastIndex) { questionIndex++; selectedAnswer = -1 } else finished = true }, modifier = Modifier.fillMaxWidth(), icon = Icons.Default.PlayCircle)
                     }
                 }
             }
