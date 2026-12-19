@@ -248,7 +248,7 @@
       return '<div class="growth-card capstone-card"><span class="eyebrow">RETO FINAL A1 · PREGUNTA '+(capstone.index+1)+' DE 12</span><h2>'+esc(q.q)+'</h2><div class="capstone-options">'+q.o.map((o,i)=>'<button type="button" class="experience-option" data-capstone-answer="'+i+'">'+esc(o)+'</button>').join("")+'</div><p class="growth-note">Unidad '+q.u+' de 6 · Respuestas correctas: '+capstone.score+'</p><div class="capstone-feedback" aria-live="polite"></div></div>';
     }
     if(capstone.phase==="listening"){
-      return '<div class="growth-card capstone-card"><span class="eyebrow">COMPRENSIÓN AUDITIVA</span><h2>Escucha y comprende</h2><p>Pulsa escuchar y elige qué está pidiendo la persona.</p><button type="button" class="experience-action secondary audio-play-button" data-growth-action="capstone-listening-audio" aria-label="Escuchar en polaco" title="Reproducir audio en polaco">▶</button><div class="capstone-options"><button type="button" class="experience-option" data-capstone-listening-answer="0">Está preguntando dónde está la estación.</button><button type="button" class="experience-option" data-capstone-listening-answer="1">Está pidiendo un billete a Gdańsk.</button><button type="button" class="experience-option" data-capstone-listening-answer="2">Está preguntando cuánto cuesta el café.</button></div><div class="capstone-feedback" id="capstone-listening-feedback" aria-live="polite">La frase no aparece escrita: escucha con atención.</div><p class="growth-note">Si tu dispositivo no tiene voz polaca, podrás utilizar una alternativa de lectura; quedará identificada como tal.</p></div>';
+      return '<div class="growth-card capstone-card"><span class="eyebrow">COMPRENSIÓN AUDITIVA</span><h2>Escucha y comprende</h2><p>Pulsa escuchar y elige qué está pidiendo la persona.</p><button type="button" class="experience-action secondary audio-play-button" data-growth-action="capstone-listening-audio" aria-label="Escuchar en polaco" title="Reproducir audio en polaco">▶</button><div class="capstone-options"><button type="button" class="experience-option" data-capstone-listening-answer="0">Está preguntando dónde está la estación.</button><button type="button" class="experience-option" data-capstone-listening-answer="1">Está pidiendo un billete a Warszawa.</button><button type="button" class="experience-option" data-capstone-listening-answer="2">Está preguntando cuánto cuesta el café.</button></div><div class="capstone-feedback" id="capstone-listening-feedback" aria-live="polite">La frase no aparece escrita: escucha con atención.</div><p class="growth-note">Si tu dispositivo no tiene voz polaca, podrás utilizar una alternativa de lectura; quedará identificada como tal.</p></div>';
     }
     if(capstone.phase==="writing"){
       return '<div class="growth-card capstone-card"><span class="eyebrow">EXPRESIÓN ESCRITA</span><h2>Preséntate en polaco</h2><p>Escribe dos o tres frases. Puedes incluir tu nombre, dónde vives y algo que te gusta hacer.</p><textarea id="capstone-writing" rows="4" maxlength="400" placeholder="Mam na imię… Mieszkam w… Lubię…">'+esc(capstone.writing)+'</textarea><p class="growth-note">Ejemplo de estructura: Mam na imię… · Mieszkam w… · Lubię…</p><button type="button" class="primary-button" data-growth-action="capstone-writing-next">Continuar →</button><div class="capstone-feedback" aria-live="polite"></div></div>';
@@ -416,7 +416,7 @@
 
   /* 6. CULTURA: pequeño reto de comprensión integrado en el pasaporte existente. */
   const cultureQuestions=[
-    {q:"¿Qué ciudad alberga el castillo de Wawel?",o:["Cracovia","Gdańsk","Poznań"],a:0},
+    {q:"¿Qué ciudad alberga el castillo de Wawel?",o:["Cracovia","Warszawa","Poznań"],a:0},
     {q:"¿Qué es el piernik de Toruń?",o:["Un queso ahumado","Un pan de jengibre tradicional","Una sopa"],a:1},
     {q:"¿Qué representa la Wigilia?",o:["La cena de Nochebuena","La llegada de la primavera","Una fiesta de verano"],a:0},
     {q:"¿Qué colores tiene la bandera de Polonia?",o:["Azul y amarillo","Blanco y rojo","Verde y blanco"],a:1},
@@ -463,7 +463,7 @@
         if(text.split(" ").filter(Boolean).length<7||patterns<2){const f=$(".capstone-feedback");if(f)f.textContent="Escribe al menos siete palabras y utiliza dos estructuras, por ejemplo «mam na imię» y «mieszkam».";return;}
         capstone.phase="oral";showCapstone();return;
       }
-      if(name==="capstone-listening-audio"){if(!speakPolish("Poproszę bilet do Gdańska.")){capstone.listeningMode="text-fallback";const f=$("#capstone-listening-feedback");if(f)f.textContent="No hay una voz polaca instalada. Alternativa de lectura: «Poproszę bilet do Gdańska». Después elige su significado.";}return;}
+      if(name==="capstone-listening-audio"){if(!speakPolish("Poproszę bilet do Warszawaa.")){capstone.listeningMode="text-fallback";const f=$("#capstone-listening-feedback");if(f)f.textContent="No hay una voz polaca instalada. Alternativa de lectura: «Poproszę bilet do Warszawaa». Después elige su significado.";}return;}
       if(name==="capstone-listen"){speakPolish("Mieszkam w Polsce i lubię czytać.");return;}
       if(name==="capstone-record"){
         const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -527,7 +527,7 @@
         capstone.listening=true;capstone.phase="writing";showCapstone();
       }else{
         const feedback=$("#capstone-listening-feedback");
-        if(feedback)feedback.textContent="No es esa respuesta. Escucha otra vez: «Poproszę bilet do Gdańska» significa que pide un billete a Gdańsk.";
+        if(feedback)feedback.textContent="No es esa respuesta. Escucha otra vez: «Poproszę bilet do Warszawaa» significa que pide un billete a Warszawa.";
       }
       return;
     }
