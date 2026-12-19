@@ -53,10 +53,14 @@ const communicationSource = read("learning-communication.js");
 const worldSource = read("poland-world.js");
 const regionsSource = read("integrate-poland-regions.js");
 
-const grammar = {
-  levels: extractValue(grammarSource, "const LEVELS={", "const EXTENSIONS={", "LEVELS", "grammar-course.js"),
-  extensions: extractValue(grammarSource, "const EXTENSIONS={", "const STORE=", "EXTENSIONS", "grammar-course.js")
-};
+const grammarData = extractValue(
+  grammarSource,
+  "const LEVELS={",
+  "const STORE=",
+  "({ levels: LEVELS, extensions: EXTENSIONS })",
+  "grammar-course.js"
+);
+const grammar = { levels: grammarData.levels, extensions: grammarData.extensions };
 const stories = extractValue(storySource, "const stories=", ";\\nconst $=", "stories", "story-library.js");
 const communication = {
   levels: extractValue(communicationSource, "const LEVELS={", "const DAILY_PROMPTS=", "LEVELS", "learning-communication.js"),
