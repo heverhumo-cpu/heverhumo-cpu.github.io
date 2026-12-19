@@ -61,7 +61,7 @@ const grammarData = extractValue(
   "grammar-course.js"
 );
 const grammar = { levels: grammarData.levels, extensions: grammarData.extensions };
-const stories = extractValue(storySource, "const stories=", ";\\nconst $=", "stories", "story-library.js");
+const stories = extractValue(storySource, "const stories=", ";\nconst $=", "stories", "story-library.js");
 const communication = {
   levels: extractValue(communicationSource, "const LEVELS={", "const DAILY_PROMPTS=", "LEVELS", "learning-communication.js"),
   dailyPrompts: extractValue(communicationSource, "const DAILY_PROMPTS={", "const DAILY_KEY=", "DAILY_PROMPTS", "learning-communication.js")
@@ -74,7 +74,7 @@ const world = {
   grammarQuestions: extractValue(worldSource, "  const grammarQ=[", "  const stories=[", "grammarQ", "poland-world.js"),
   stories: extractValue(worldSource, "  const stories=[", "  const daily=[", "stories", "poland-world.js")
 };
-const regions = extractValue(regionsSource, "const regions = {", ";\\nconst order=", "regions", "integrate-poland-regions.js");
+const regions = extractValue(regionsSource, "const regions = {", ";\nconst order=", "regions", "integrate-poland-regions.js");
 
 for (const [name, value] of Object.entries({ grammar, stories, communication, world, regions })) {
   if (!value || typeof value !== "object") throw new Error("Exportación incompleta: " + name);
