@@ -74,9 +74,19 @@ const world = {
   grammarQuestions: extractValue(worldSource, "  const grammarQ=[", "  const stories=[", "grammarQ", "poland-world.js"),
   stories: extractValue(worldSource, "  const stories=[", "  const daily=[", "stories", "poland-world.js")
 };
+
+const verbsSource = read("verbs-reference.js");
+const verbs = extractValue(
+  verbsSource,
+  "const PEOPLE=",
+  "const LEVELS=",
+  "({ people: PEOPLE, data: DATA })",
+  "verbs-reference.js"
+);
+
 const regions = extractValue(regionsSource, "const regions = {", ";\nconst order=", "regions", "integrate-poland-regions.js");
 
-for (const [name, value] of Object.entries({ grammar, stories, communication, world, regions })) {
+for (const [name, value] of Object.entries({ grammar, stories, communication, world, regions, verbs })) {
   if (!value || typeof value !== "object") throw new Error("Exportación incompleta: " + name);
 }
 if (stories.length < 5 || Object.keys(grammar.levels).length !== 5 || Object.keys(communication.levels).length !== 5 || Object.keys(regions).length !== 16) {
@@ -88,5 +98,6 @@ writeJson("stories.json", stories);
 writeJson("communication.json", communication);
 writeJson("poland-world.json", world);
 writeJson("poland-regions.json", regions);
-console.log("Biblioteca complementaria exportada: gramática A0-B2, " + stories.length + " historias, comunicación A0-B2, " + world.places.length + " escenarios y " + Object.keys(regions).length + " regiones.");
+writeJson("verbs.json", verbs);
+console.log("Biblioteca complementaria exportada: gramática A0-B2, " + stories.length + " historias, comunicación A0-B2, " + world.places.length + " escenarios y " + Object.keys(regions).length + " regiones y " + verbs.data.length + " verbos de referencia.");
 
