@@ -60,7 +60,7 @@ function inspectLevel(name, units, expectedEvaluations) {
   const exampleCount = lessons.reduce((sum, lesson) => sum + lesson.examples.length, 0);
   const expected = {
     A0: { vocabulary: 139, examples: 77, lessonQuestions: 54, evaluationQuestions: 30 },
-    A1: { vocabulary: 122, examples: 57, lessonQuestions: 54, evaluationQuestions: 36 },
+    A1: { vocabulary: 141, examples: 60, lessonQuestions: 54, evaluationQuestions: 36 },
     A2: { vocabulary: 90, examples: 36, lessonQuestions: 54, evaluationQuestions: 36 },
     B1: { vocabulary: 90, examples: 36, lessonQuestions: 54, evaluationQuestions: 36 },
     B2: { vocabulary: 90, examples: 36, lessonQuestions: 54, evaluationQuestions: 36 }
