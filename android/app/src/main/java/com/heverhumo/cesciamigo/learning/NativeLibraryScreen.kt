@@ -187,8 +187,8 @@ fun NativeLibraryScreen(modifier: Modifier = Modifier, progressStore: ProgressSt
                     val write = data.optJSONObject("write")
                     if (write != null) result += LibraryCardData(
                         "Expresión escrita", write.optString("prompt"),
-                        "Modelo: " + write.optString("model"),
-                        listOf("Objetivo orientativo: " + write.optInt("minimum") + " palabras")
+                        "",
+                        listOf("Objetivo orientativo: " + write.optInt("minimum") + " palabras", "Modelo: " + write.optString("model"))
                     )
                 }
             }
@@ -241,7 +241,8 @@ fun NativeLibraryScreen(modifier: Modifier = Modifier, progressStore: ProgressSt
                     result += LibraryCardData(
                         word.optString(2) + " · " + word.optString(3),
                         word.optString(0) + " " + word.optString(1),
-                        "Pronunciación aproximada: " + word.optString(4)
+                        "Pronunciación aproximada: " + word.optString(4),
+                        audioPhrase = word.optString(2).takeIf { it.isNotBlank() }
                     )
                 }
 
@@ -383,7 +384,7 @@ fun NativeLibraryScreen(modifier: Modifier = Modifier, progressStore: ProgressSt
                         )
                         if (item.audioPhrase != null) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                IconButton(onClick = { PolishDialogueAudio.play(context, item.audioPhrase) }) {
+                                IconButton(onClick = { item.audioPhrase?.let { phrase -> if (!PolishDialogueAudio.play(context, phrase)) speech?.speak(phrase, TextToSpeech.QUEUE_FLUSH, null, "library-audio") } }) {
                                     Icon(Icons.Default.VolumeUp, contentDescription = "Escuchar pronunciación en polaco", tint = LibraryOlive)
                                 }
                                 Text("Escuchar audio original", color = LibraryOlive, fontSize = 12.sp)
@@ -412,7 +413,7 @@ fun NativeLibraryScreen(modifier: Modifier = Modifier, progressStore: ProgressSt
                                 Text("La transcripción sirve como referencia; no evalúa con precisión tu acento ni tu pronunciación.", color = LibraryInk.copy(alpha = .62f), fontSize = 11.sp)
                                 item.details.forEach { detail -> Text(detail, color = LibraryInk.copy(alpha = .78f), fontSize = 13.sp) }
                             } else if (section == "Comunicación" && item.title == "Expresión escrita") {
-                                val writeKey = "\${level}_writing"
+                                val writeKey = "${level}_writing"
                                 val draft = writingDrafts[writeKey].orEmpty()
                                 val wordCount = draft.trim().split(Regex("\\s+")).count { it.isNotBlank() }
                                 val minimum = Regex("\\d+").find(item.details.firstOrNull().orEmpty())?.value?.toIntOrNull() ?: 1
@@ -449,7 +450,7 @@ fun NativeLibraryScreen(modifier: Modifier = Modifier, progressStore: ProgressSt
                                 Text(detail, color = LibraryInk.copy(alpha = .78f), fontSize = 13.sp)
                             }
                             item.quizzes.forEachIndexed { quizIndex, quiz ->
-                                val key = "${section}_${level}_${item.title}_${quizIndex}"
+                                val key = "${section}_${level}_${index}_${item.title}_${quizIndex}"
                                 val activityId = key.lowercase().replace(Regex("[^a-z0-9]+"), "_").trim('_')
                                 val activityCompleted = activityId in progress.completedActivities
                                 Divider(color = LibraryOlive.copy(alpha = .18f))
