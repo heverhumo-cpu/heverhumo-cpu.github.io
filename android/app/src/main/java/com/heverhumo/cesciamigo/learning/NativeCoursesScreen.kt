@@ -13,8 +13,13 @@ import androidx.compose.material.icons.filled.VolumeUp
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.School
 import androidx.compose.material.icons.filled.PlayCircle
+import androidx.compose.material.icons.filled.Mic
 import androidx.compose.ui.Alignment
 import android.speech.tts.TextToSpeech
+import android.content.Intent
+import android.speech.RecognizerIntent
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.ui.platform.LocalContext
 import java.util.Locale
 import androidx.compose.runtime.*
@@ -46,6 +51,12 @@ fun NativeCoursesScreen(
     var correctCount by remember { mutableIntStateOf(0) }
     var finished by remember { mutableStateOf(false) }
     var activeWord by remember { mutableStateOf<String?>(null) }
+    var spokenAttempt by remember { mutableStateOf<String?>(null) }
+    var speechRecognitionMessage by remember { mutableStateOf<String?>(null) }
+    val speakingLauncher = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        spokenAttempt = result.data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)?.firstOrNull()
+        speechRecognitionMessage = if (spokenAttempt == null) "No se reconoció la frase. Puedes intentarlo de nuevo." else null
+    }
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
     var speech by remember { mutableStateOf<TextToSpeech?>(null) }
@@ -161,6 +172,8 @@ fun NativeCoursesScreen(
                             correctCount = 0
                             finished = false
                             activeWord = null
+                            spokenAttempt = null
+                            speechRecognitionMessage = null
                         },
                         colors = CardDefaults.cardColors(containerColor = Color.White),
                         shape = RoundedCornerShape(19.dp),
@@ -259,6 +272,47 @@ fun NativeCoursesScreen(
                                 }) {
                                     Icon(Icons.Default.VolumeUp, contentDescription = "Escuchar frase", tint = CourseOlive)
                                 }
+                            }
+                        }
+                    }
+                }
+                item {
+                    val practicePhrase = current.examples.firstOrNull()?.polish ?: current.vocabulary.firstOrNull()?.word.orEmpty()
+                    if (practicePhrase.isNotBlank()) {
+                        Card(
+                            modifier = Modifier.fillMaxWidth(),
+                            colors = CardDefaults.cardColors(containerColor = Color(0xFFEAF0DC)),
+                            shape = RoundedCornerShape(20.dp)
+                        ) {
+                            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
+                                Text("TU TURNO: HABLA EN POLACO", color = CourseOlive, fontWeight = FontWeight.Bold, fontSize = 11.sp, letterSpacing = .8.sp)
+                                Text("Escucha la frase y repítela en voz alta.", color = CourseInk, fontSize = 13.sp)
+                                Text(practicePhrase, color = CourseInk, fontWeight = FontWeight.Bold, fontSize = 18.sp)
+                                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                                    OutlinedButton(onClick = {
+                                        val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
+                                            putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+                                            putExtra(RecognizerIntent.EXTRA_LANGUAGE, "pl-PL")
+                                            putExtra(RecognizerIntent.EXTRA_PROMPT, "Powtórz zdanie po polsku")
+                                        }
+                                        try { speakingLauncher.launch(intent) } catch (_: Exception) {
+                                            speechRecognitionMessage = "El reconocimiento de voz no está disponible en este dispositivo."
+                                        }
+                                    }) {
+                                        Icon(Icons.Default.Mic, contentDescription = null)
+                                        Spacer(Modifier.width(6.dp))
+                                        Text("Practicar con micrófono")
+                                    }
+                                    IconButton(onClick = { speech?.speak(practicePhrase, TextToSpeech.QUEUE_FLUSH, null, "speak-practice") }) {
+                                        Icon(Icons.Default.VolumeUp, contentDescription = "Escuchar frase", tint = CourseOlive)
+                                    }
+                                }
+                                spokenAttempt?.let {
+                                    Text("El dispositivo ha reconocido:", color = CourseOlive, fontWeight = FontWeight.SemiBold, fontSize = 12.sp)
+                                    Text(it, color = CourseInk)
+                                }
+                                speechRecognitionMessage?.let { Text(it, color = Color(0xFFB34B35), fontSize = 12.sp) }
+                                Text("La transcripción sirve como referencia; no califica con precisión tu acento.", color = CourseInk.copy(alpha = .62f), fontSize = 11.sp)
                             }
                         }
                     }
