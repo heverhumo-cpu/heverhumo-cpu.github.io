@@ -7,6 +7,7 @@ import org.json.JSONObject
 object PolishDialogueAudio {
     private var player: MediaPlayer? = null
     private var index: JSONObject? = null
+    private var vocabularyIndex: JSONObject? = null
 
     @Synchronized
     fun play(context: Context, phrase: String): Boolean {
@@ -14,7 +15,13 @@ object PolishDialogueAudio {
             val lookup = index ?: JSONObject(
                 context.assets.open("dialog-audio-index.json").bufferedReader(Charsets.UTF_8).use { it.readText() }
             ).also { index = it }
-            val assetPath = lookup.optString(phrase)
+            var assetPath = lookup.optString(phrase)
+            if (assetPath.isBlank()) {
+                val vocabulary = vocabularyIndex ?: JSONObject(
+                    context.assets.open("vocabulary-audio-index.json").bufferedReader(Charsets.UTF_8).use { it.readText() }
+                ).also { vocabularyIndex = it }
+                assetPath = vocabulary.optString(phrase)
+            }
             if (assetPath.isBlank()) return false
 
             player?.runCatching { stop(); release() }
