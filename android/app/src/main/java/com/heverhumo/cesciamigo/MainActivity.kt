@@ -26,6 +26,7 @@ import androidx.compose.ui.layout.ContentScale
 import com.heverhumo.cesciamigo.learning.StarterLessons
 import com.heverhumo.cesciamigo.learning.CourseCatalog
 import com.heverhumo.cesciamigo.learning.NativeCoursesScreen
+import com.heverhumo.cesciamigo.learning.NativeLibraryScreen
 import com.heverhumo.cesciamigo.progress.ProgressStore
 import com.heverhumo.cesciamigo.missions.MissionsScreen
 import com.heverhumo.cesciamigo.passport.PassportScreen
@@ -59,8 +60,8 @@ fun CzescAmigoApp() {
             containerColor = Canvas,
             bottomBar = {
                 NavigationBar(containerColor = Color.White) {
-                    val tabs = listOf("Inicio", "Misiones", "Cursos", "Pasaporte", "Perfil")
-                    val icons = listOf(Icons.Default.Home, Icons.Default.Flag, Icons.Default.School, Icons.Default.Map, Icons.Default.Person)
+                    val tabs = listOf("Inicio", "Misiones", "Cursos", "Biblioteca", "Pasaporte", "Perfil")
+                    val icons = listOf(Icons.Default.Home, Icons.Default.Flag, Icons.Default.School, Icons.Default.Book, Icons.Default.Map, Icons.Default.Person)
                     tabs.forEachIndexed { index, tab ->
                         NavigationBarItem(
                             selected = selected == tab,
@@ -87,6 +88,7 @@ fun CzescAmigoApp() {
                     progressStore = progressStore,
                     completedLessons = progress.completedLessons
                 )
+                "Biblioteca" -> NativeLibraryScreen(Modifier.padding(padding))
                 "Misiones" -> MissionsScreen(Modifier.padding(padding))
                 "Pasaporte" -> PassportScreen(Modifier.padding(padding))
                 else -> ProfileScreen(Modifier.padding(padding), progress.xp, progress.completedLessons.count { !it.startsWith("mission-") })
