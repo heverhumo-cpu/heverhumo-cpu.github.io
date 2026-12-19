@@ -29,7 +29,7 @@
   ];
   const conversations={
     shop:{name:"Dependiente",icon:"🛍️",turns:[
-      {pl:"Dzień dobry! W czym mogę pomóc?",es:"¡Buenos días! ¿En qué puedo ayudar?",opts:[["Szukam chleba.","Busco pan.",1],["Mam na imię Ana.","Me llamo Ana.",0],["Jestem z Kolumbii.","Soy de Colombia.",0]],reply:"Oczywiście. Chleb jest tam, po lewej.",next:"Perfecto. Ahora preguntas el precio."},
+      {pl:"Dzień dobry! W czym mogę pomóc?",es:"¡Buenos días! ¿En qué puedo ayudar?",opts:[["Szukam chleba.","Busco pan.",1],["Mam na imię Ana.","Me llamo Ana.",0],["Jestem z innego kraju.","Soy de otro país.",0]],reply:"Oczywiście. Chleb jest tam, po lewej.",next:"Perfecto. Ahora preguntas el precio."},
       {pl:"Czy coś jeszcze?",es:"¿Algo más?",opts:[["Poproszę mleko.","Leche, por favor.",1],["Gdzie jest dworzec?","¿Dónde está la estación?",0],["Do widzenia wczoraj.","Adiós ayer.",0]],reply:"Proszę bardzo. Czy to wszystko?",next:"Una pregunta más: cuánto cuesta."},
       {pl:"Razem będzie 8 złotych.",es:"En total son 8 zlotys.",opts:[["Dziękuję. Do widzenia!","Gracias. ¡Hasta luego!",1],["Nie rozumiem pociągu.","No entiendo el tren.",0],["Mieszkam w domu.","Vivo en una casa.",0]],reply:"Dziękuję i zapraszam ponownie!",next:"Has terminado la compra con cortesía."}
     ]},
