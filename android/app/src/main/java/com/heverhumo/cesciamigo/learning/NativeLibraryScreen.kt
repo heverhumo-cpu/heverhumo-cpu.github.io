@@ -184,6 +184,105 @@ fun NativeLibraryScreen(modifier: Modifier = Modifier) {
                         r.optString(2), r.optString(4), listOf(r.optString(3), r.optString(5))
                     )
                 }
+
+                val vocabulary = world.optJSONArray("vocabulary") ?: JSONArray()
+                for (i in 0 until vocabulary.length()) {
+                    val word = vocabulary.optJSONArray(i) ?: continue
+                    result += LibraryCardData(
+                        word.optString(2) + " · " + word.optString(3),
+                        word.optString(0) + " " + word.optString(1),
+                        "Pronunciación aproximada: " + word.optString(4)
+                    )
+                }
+
+                val cases = world.optJSONArray("cases") ?: JSONArray()
+                for (i in 0 until cases.length()) {
+                    val item = cases.optJSONArray(i) ?: continue
+                    result += LibraryCardData(
+                        "Caso: " + item.optString(1) + " · " + item.optString(0),
+                        "Gramática polaca",
+                        item.optString(2),
+                        listOf(
+                            item.optString(3) + " — " + item.optString(4),
+                            item.optString(5),
+                            item.optString(6),
+                            item.optString(7),
+                            item.optString(8)
+                        )
+                    )
+                }
+
+                val grammarQuestions = world.optJSONArray("grammarQuestions") ?: JSONArray()
+                for (i in 0 until grammarQuestions.length()) {
+                    val q = grammarQuestions.optJSONObject(i) ?: continue
+                    val opts = q.optJSONArray("opts") ?: JSONArray()
+                    result += LibraryCardData(
+                        "Reto de casos · ${i + 1}",
+                        "Gramática aplicada",
+                        "Selecciona la forma correcta para completar la frase.",
+                        quizzes = listOf(LibraryQuiz(
+                            q.optString("q"),
+                            (0 until opts.length()).map { opts.optString(it) },
+                            q.optInt("a", -1),
+                            q.optString("why")
+                        ))
+                    )
+                }
+
+                val worldStories = world.optJSONArray("stories") ?: JSONArray()
+                for (i in 0 until worldStories.length()) {
+                    val story = worldStories.optJSONObject(i) ?: continue
+                    val opts = story.optJSONArray("opts") ?: JSONArray()
+                    result += LibraryCardData(
+                        story.optString("title"),
+                        "Historia breve · Polonia",
+                        story.optString("pl"),
+                        listOf(
+                            story.optString("es"),
+                            "Pronunciación: " + story.optString("say")
+                        ),
+                        quizzes = listOf(LibraryQuiz(
+                            story.optString("q"),
+                            (0 until opts.length()).map { opts.optString(it) },
+                            story.optInt("a", -1),
+                            "Comprueba la respuesta en la traducción de la historia."
+                        ))
+                    )
+                }
+
+                val conversations = world.optJSONObject("conversations") ?: JSONObject()
+                val conversationKeys = conversations.keys()
+                while (conversationKeys.hasNext()) {
+                    val conversationKey = conversationKeys.next()
+                    val conversation = conversations.optJSONObject(conversationKey) ?: continue
+                    val turns = conversation.optJSONArray("turns") ?: JSONArray()
+                    for (i in 0 until turns.length()) {
+                        val turn = turns.optJSONObject(i) ?: continue
+                        val turnLevel = turn.optString("level", "A1")
+                        if (turnLevel != level) continue
+                        val options = turn.optJSONArray("opts") ?: JSONArray()
+                        val choices = mutableListOf<String>()
+                        var correctIndex = -1
+                        for (j in 0 until options.length()) {
+                            val option = options.optJSONArray(j) ?: continue
+                            choices += option.optString(0) + " — " + option.optString(1)
+                            if (option.optInt(2) == 1) correctIndex = choices.lastIndex
+                        }
+                        result += LibraryCardData(
+                            conversation.optString("name") + " · " + (i + 1),
+                            "Diálogo práctico · ${level}",
+                            turn.optString("pl") + "\\n" + turn.optString("es"),
+                            listOfNotNull(turn.optString("reply").takeIf { it.isNotBlank() }),
+                            audioPhrase = turn.optString("pl").takeIf { it.isNotBlank() },
+                            quizzes = if (choices.isNotEmpty()) listOf(LibraryQuiz(
+                                "¿Cómo responderías?",
+                                choices,
+                                correctIndex,
+                                turn.optString("next")
+                            )) else emptyList()
+                        )
+                    }
+                }
             }
         }
         result
