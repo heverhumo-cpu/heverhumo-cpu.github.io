@@ -161,7 +161,7 @@
   /* 3. PRÁCTICA ORAL EN EL CENTRO DE PRÁCTICA.
      SpeechRecognition compara transcripción, no mide fonética ni acento. */
   const oralItems=[
-    {pl:"Mam na imię Sofía.",es:"Me llamo Sofía.",say:"mam na Í-mye SO-fya"},
+    {pl:"Mam na imię Anna.",es:"Me llamo Anna.",say:"mam na Í-mye SO-fya"},
     {pl:"Mieszkam w Polsce.",es:"Vivo en Polonia.",say:"MYESH-kam f PÓL-she"},
     {pl:"Pracuję na drugiej zmianie.",es:"Trabajo en el segundo turno.",say:"pra-TSÚ-ye na DRÚ-ghey ZMYÁ-nye"},
     {pl:"Poproszę kawę z mlekiem.",es:"Un café con leche, por favor.",say:"po-PRÓ-she KÁ-ve s MLE-kyem"},
@@ -211,8 +211,8 @@
 
   /* 4. RETO INTEGRADOR A1: comprensión, lectura, escritura e interacción oral. */
   const capstoneQuestions=[
-    {u:1,q:"¿Qué expresión significa «Soy de Colombia»?",o:["Mieszkam w Kolumbii.","Jestem z Kolumbii.","Mówię po kolumbijsku."],a:1},
-    {u:1,q:"¿Cómo dices «Mi hija se llama Sofía»?",o:["Moja córka ma na imię Sofía.","Mój córka jest Sofía.","Mam Sofía córka."],a:0},
+    {u:1,q:"¿Qué expresión significa «Soy de otro país»?",o:["Mieszkam w innym kraju.","Jestem z innego kraju.","Mówię po polsku."],a:1},
+    {u:1,q:"¿Cómo dices «Mi amiga se llama Marta»?",o:["Moja koleżanka ma na imię Marta.","Mój córka jest Anna.","Mam Anna córka."],a:0},
     {u:2,q:"¿Qué significa «Wstaję o siódmej»?",o:["Me acuesto a las siete.","Me levanto a las siete.","Trabajo hasta las siete."],a:1},
     {u:2,q:"¿Cómo dices «Trabajo en el segundo turno»?",o:["Pracuję na drugiej zmianie.","Odpoczywam w weekend.","Zaczynam o szóstej."],a:0},
     {u:3,q:"¿Cómo pides agua de forma natural?",o:["Poproszę woda.","Poproszę wodę.","Mam wodą."],a:1},
