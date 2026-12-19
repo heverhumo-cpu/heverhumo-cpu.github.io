@@ -4,9 +4,9 @@
 
 ## 1. Responsable del tratamiento
 
-- Titular legal: **Hever Humo Meta**, persona física residente en Polonia.
+- Titular legal: **[completar en la versión legal final]**, persona física.
 - Nombre comercial/producto: Cześć Amigo.
-- Dirección postal de contacto: **Reduta Miś 2/18, 80-743 Gdańsk, Polonia**.
+- Dirección postal de contacto: **[utilizar un domicilio profesional o canal postal válido; no publicar domicilio residencial]**.
 - Correo de privacidad: **afuegomedio7@gmail.com**
 - Delegado de protección de datos: **[PENDIENTE: determinar si aplica; no inventar uno]**
 
