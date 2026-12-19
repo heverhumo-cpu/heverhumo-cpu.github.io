@@ -88,17 +88,17 @@ fun CzescAmigoApp() {
                     progressStore = progressStore,
                     completedLessons = progress.completedLessons
                 )
-                "Biblioteca" -> NativeLibraryScreen(Modifier.padding(padding))
+                "Biblioteca" -> NativeLibraryScreen(Modifier.padding(padding), progressStore)
                 "Misiones" -> MissionsScreen(Modifier.padding(padding))
                 "Pasaporte" -> PassportScreen(Modifier.padding(padding))
-                else -> ProfileScreen(Modifier.padding(padding), progress.xp, progress.completedLessons.count { !it.startsWith("mission-") })
+                else -> ProfileScreen(Modifier.padding(padding), progress.xp, progress.completedLessons.count { !it.startsWith("mission-") }, progress.completedActivities.size)
             }
         }
     }
 }
 
 @Composable
-private fun ProfileScreen(modifier: Modifier = Modifier, xp: Int, completed: Int) {
+private fun ProfileScreen(modifier: Modifier = Modifier, xp: Int, completed: Int, activities: Int) {
     LazyColumn(
         modifier.fillMaxSize(),
         contentPadding = PaddingValues(20.dp),
@@ -131,6 +131,7 @@ private fun ProfileScreen(modifier: Modifier = Modifier, xp: Int, completed: Int
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 ProfileStat("XP acumulados", xp.toString(), Modifier.weight(1f))
                 ProfileStat("Lecciones", completed.toString(), Modifier.weight(1f))
+                ProfileStat("Actividades", activities.toString(), Modifier.weight(1f))
             }
         }
         item {
