@@ -37,3 +37,52 @@ const target = path.join(root, "android/app/src/main/assets");
 fs.mkdirSync(target, { recursive: true });
 fs.writeFileSync(path.join(target, "curriculum.json"), JSON.stringify(courses), "utf8");
 console.log("Currículo nativo exportado: " + Object.entries(courses).map(([k,v]) => k + "=" + v.length + " unidades").join(", "));
+
+function extractValue(source, startMarker, endMarker, variableName, file) {
+  const start = source.indexOf(startMarker);
+  if (start < 0) throw new Error(file + ": falta " + startMarker);
+  const end = source.indexOf(endMarker, start);
+  if (end < 0) throw new Error(file + ": falta " + endMarker);
+  const snippet = source.slice(start, end);
+  return vm.runInNewContext("(()=>{" + snippet + ";return " + variableName + ";})()", { document: null, window: null, localStorage: null });
+}
+
+const grammarSource = read("grammar-course.js");
+const storySource = read("story-library.js");
+const communicationSource = read("learning-communication.js");
+const worldSource = read("poland-world.js");
+const regionsSource = read("integrate-poland-regions.js");
+
+const grammar = {
+  levels: extractValue(grammarSource, "const LEVELS={", "const EXTENSIONS={", "LEVELS", "grammar-course.js"),
+  extensions: extractValue(grammarSource, "const EXTENSIONS={", "const STORE=", "EXTENSIONS", "grammar-course.js")
+};
+const stories = extractValue(storySource, "const stories=", ";\\nconst $=", "stories", "story-library.js");
+const communication = {
+  levels: extractValue(communicationSource, "const LEVELS={", "const DAILY_PROMPTS=", "LEVELS", "learning-communication.js"),
+  dailyPrompts: extractValue(communicationSource, "const DAILY_PROMPTS={", "const DAILY_KEY=", "DAILY_PROMPTS", "learning-communication.js")
+};
+const world = {
+  places: extractValue(worldSource, "const places=[", "const conversations={", "places", "poland-world.js"),
+  conversations: extractValue(worldSource, "const conversations={", "  const vocab=[", "conversations", "poland-world.js"),
+  vocabulary: extractValue(worldSource, "  const vocab=[", "  const cases=[", "vocab", "poland-world.js"),
+  cases: extractValue(worldSource, "  const cases=[", "  const grammarQ=[", "cases", "poland-world.js"),
+  grammarQuestions: extractValue(worldSource, "  const grammarQ=[", "  const stories=[", "grammarQ", "poland-world.js"),
+  stories: extractValue(worldSource, "  const stories=[", "  const daily=[", "stories", "poland-world.js")
+};
+const regions = extractValue(regionsSource, "const regions = {", ";\\nconst order=", "regions", "integrate-poland-regions.js");
+
+for (const [name, value] of Object.entries({ grammar, stories, communication, world, regions })) {
+  if (!value || typeof value !== "object") throw new Error("Exportación incompleta: " + name);
+}
+if (stories.length < 5 || Object.keys(grammar.levels).length !== 5 || Object.keys(communication.levels).length !== 5 || Object.keys(regions).length !== 16) {
+  throw new Error("La biblioteca complementaria no contiene todos los niveles, historias o regiones.");
+}
+const writeJson = (name, value) => fs.writeFileSync(path.join(target, name), JSON.stringify(value), "utf8");
+writeJson("grammar.json", grammar);
+writeJson("stories.json", stories);
+writeJson("communication.json", communication);
+writeJson("poland-world.json", world);
+writeJson("poland-regions.json", regions);
+console.log("Biblioteca complementaria exportada: gramática A0-B2, " + stories.length + " historias, comunicación A0-B2, " + world.places.length + " escenarios y " + Object.keys(regions).length + " regiones.");
+
