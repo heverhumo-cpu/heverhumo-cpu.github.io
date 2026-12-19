@@ -30,6 +30,7 @@ import com.heverhumo.cesciamigo.progress.ProgressStore
 import com.heverhumo.cesciamigo.missions.MissionsScreen
 import com.heverhumo.cesciamigo.passport.PassportScreen
 import kotlinx.coroutines.launch
+import com.heverhumo.cesciamigo.ui.components.GlossyActionButton
 
 private val Olive = Color(0xFF687B35)
 private val Orange = Color(0xFFFF8A24)
@@ -162,12 +163,12 @@ private fun ProfileStat(label: String, value: String, modifier: Modifier = Modif
 
 @Composable
 private fun HomeScreen(modifier: Modifier = Modifier, xp: Int, onNavigate: (String) -> Unit) {
-    LazyColumn(modifier.fillMaxSize(), contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+    LazyColumn(modifier.fillMaxSize(), contentPadding = PaddingValues(start = 18.dp, end = 18.dp, top = 14.dp, bottom = 40.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         item {
             Image(
                 painter = painterResource(id = R.drawable.alex_full_body),
                 contentDescription = "Álex, mascota de Cześć Amigo",
-                modifier = Modifier.fillMaxWidth().height(150.dp),
+                modifier = Modifier.fillMaxWidth().height(112.dp),
                 contentScale = ContentScale.Fit
             )
             Text("CZEŚĆ AMIGO", color = Olive, fontWeight = FontWeight.Black, letterSpacing = 2.sp)
@@ -188,7 +189,28 @@ private fun HomeScreen(modifier: Modifier = Modifier, xp: Int, onNavigate: (Stri
         item { FeatureCard("Continúa aprendiendo", "Empieza con saludos y expresiones esenciales.", "Abrir curso", Orange) { onNavigate("Cursos") } }
         item { FeatureCard("Tu próxima misión", "Un café en Polonia · A0", "Ver misiones", Cyan) { onNavigate("Misiones") } }
         item { FeatureCard("Descubre Polonia", "Lugares, tradiciones y cultura.", "Abrir pasaporte", Olive) { onNavigate("Pasaporte") } }
-        item { Text("Álex te acompaña", fontWeight = FontWeight.Bold, fontSize = 18.sp, color = Ink) }
+        item {
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                colors = CardDefaults.cardColors(containerColor = Color.White),
+                shape = RoundedCornerShape(24.dp),
+                elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+            ) {
+                Row(Modifier.fillMaxWidth().padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Image(
+                        painter = painterResource(id = R.drawable.alex_full_body),
+                        contentDescription = "Álex, tu compañero de aprendizaje",
+                        modifier = Modifier.size(104.dp),
+                        contentScale = ContentScale.Fit
+                    )
+                    Spacer(Modifier.width(10.dp))
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                        Text("Álex te acompaña", fontWeight = FontWeight.Bold, fontSize = 18.sp, color = Ink)
+                        Text("Practica un poco cada día. ¡Das un paso más hacia tu polaco!", color = Ink.copy(alpha = .7f), fontSize = 13.sp)
+                    }
+                }
+            }
+        }
     }
 }
 
