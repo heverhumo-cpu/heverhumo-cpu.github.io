@@ -14,6 +14,9 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.VolumeUp
+import androidx.compose.material.icons.filled.Mic
+import androidx.compose.material.icons.filled.StopCircle
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -26,9 +29,14 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.layout.ContentScale
 import android.speech.tts.TextToSpeech
+import android.content.Intent
+import android.speech.RecognizerIntent
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import java.util.Locale
 import com.heverhumo.cesciamigo.progress.ProgressStore
 import kotlinx.coroutines.launch
+import com.heverhumo.cesciamigo.ui.components.GlossyActionButton
 
 private data class Mission(
     val id: String,
@@ -68,6 +76,13 @@ fun MissionsScreen(modifier: Modifier = Modifier) {
     val progress by store.progress.collectAsState(initial = com.heverhumo.cesciamigo.progress.LearningProgress(0, emptySet()))
     var active by remember { mutableStateOf<Mission?>(null) }
     var step by remember { mutableIntStateOf(0) }
+    var heardText by remember { mutableStateOf<String?>(null) }
+    var recognitionError by remember { mutableStateOf<String?>(null) }
+    val voiceLauncher = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        val spoken = result.data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)?.firstOrNull()
+        heardText = spoken
+        recognitionError = if (spoken == null) "No se reconoció ninguna respuesta. Inténtalo otra vez." else null
+    }
     val scope = rememberCoroutineScope()
     var speech by remember { mutableStateOf<TextToSpeech?>(null) }
     DisposableEffect(context) {
@@ -127,24 +142,66 @@ fun MissionsScreen(modifier: Modifier = Modifier) {
                 LinearProgressIndicator(progress = { (step + 1).toFloat() / mission.lines.size }, modifier = Modifier.fillMaxWidth())
             }
             item {
-                Text("Expresión ${step + 1} de ${mission.lines.size}", color = Color(0xFF687B35), fontWeight = FontWeight.Bold)
-                Text(mission.lines[step].first, fontSize = 23.sp, fontWeight = FontWeight.Bold)
-                Text(mission.lines[step].second, fontSize = 17.sp, color = Color.DarkGray)
-                TextButton(onClick = { speech?.speak(mission.lines[step].first, TextToSpeech.QUEUE_FLUSH, null, "mission-${mission.id}-${step}") }) {
-                    Text("🔊 Escuchar pronunciación")
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = CardDefaults.cardColors(containerColor = Color.White),
+                    shape = RoundedCornerShape(22.dp),
+                    border = BorderStroke(1.dp, Color(0xFF687B35).copy(alpha = .12f))
+                ) {
+                    Column(Modifier.fillMaxWidth().padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                        Text("ESCUCHA Y PRACTICA", color = Color(0xFF687B35), fontWeight = FontWeight.Bold, fontSize = 11.sp, letterSpacing = 1.sp)
+                        Text(mission.lines[step].first, fontSize = 25.sp, fontWeight = FontWeight.Bold)
+                        Text(mission.lines[step].second, fontSize = 17.sp, color = Color.DarkGray)
+                        OutlinedButton(
+                            onClick = { speech?.speak(mission.lines[step].first, TextToSpeech.QUEUE_FLUSH, null, "mission-${mission.id}-${step}") },
+                            shape = RoundedCornerShape(14.dp)
+                        ) {
+                            Icon(Icons.Default.VolumeUp, contentDescription = null)
+                            Spacer(Modifier.width(8.dp))
+                            Text("Escuchar pronunciación")
+                        }
+                        Button(
+                            onClick = {
+                                heardText = null
+                                recognitionError = null
+                                val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
+                                    putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+                                    putExtra(RecognizerIntent.EXTRA_LANGUAGE, "pl-PL")
+                                    putExtra(RecognizerIntent.EXTRA_PROMPT, "Repite la frase en polaco")
+                                }
+                                try { voiceLauncher.launch(intent) } catch (_: Exception) {
+                                    recognitionError = "El reconocimiento de voz no está disponible en este dispositivo."
+                                }
+                            },
+                            shape = RoundedCornerShape(14.dp),
+                            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFE5EDCF), contentColor = Color(0xFF52652A))
+                        ) {
+                            Icon(Icons.Default.Mic, contentDescription = null)
+                            Spacer(Modifier.width(8.dp))
+                            Text("Repetir con micrófono")
+                        }
+                        heardText?.let {
+                            Text("El dispositivo ha reconocido:", color = Color(0xFF687B35), fontWeight = FontWeight.SemiBold, fontSize = 12.sp)
+                            Text(it, color = Color(0xFF243126), fontWeight = FontWeight.Medium)
+                        }
+                        recognitionError?.let { Text(it, color = Color(0xFFB34B35), fontSize = 12.sp) }
+                        Text("La transcripción es orientativa; no mide con precisión tu pronunciación.", color = Color.Gray, fontSize = 11.sp)
+                    }
                 }
             }
             item {
-                Button(
+                GlossyActionButton(
+                    text = if (step < mission.lines.lastIndex) "Siguiente expresión" else "Completar misión",
                     onClick = {
+                        heardText = null
+                        recognitionError = null
                         if (step < mission.lines.lastIndex) step++ else {
                             scope.launch { store.completeLesson(mission.id, mission.reward) }
                             active = null
                         }
                     },
-                    modifier = Modifier.fillMaxWidth(),
-                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFFF8A24))
-                ) { Text(if (step < mission.lines.lastIndex) "Siguiente expresión" else "Completar misión") }
+                    modifier = Modifier.fillMaxWidth()
+                )
             }
             if (mission.id in progress.completedLessons) {
                 item { Text("Ya completaste esta misión. Puedes repetirla, pero no recibirás XP adicional.", color = Color(0xFF687B35), fontSize = 13.sp) }
