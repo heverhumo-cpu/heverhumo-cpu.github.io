@@ -22,3 +22,15 @@ for (const [name, relative] of Object.entries(assets)) {
   fs.writeFileSync(path.join(target, name + ".webp"), bytes);
   console.log("Recurso Android: " + name + " (" + bytes.length + " bytes)");
 }
+
+const mapUrl = "https://raw.githubusercontent.com/heverhumo-cpu/heverhumo-cpu.github.io/main/assets/cultura/voivodships-interactive.svg";
+const mapResponse = await fetch(mapUrl);
+if (!mapResponse.ok) throw new Error("No se pudo descargar el mapa administrativo: HTTP " + mapResponse.status);
+const mapSvg = await mapResponse.text();
+if (!mapSvg.includes("region-pomorskie") || (mapSvg.match(/data-region=/g) || []).length !== 16) {
+  throw new Error("El mapa administrativo no contiene las 16 regiones esperadas.");
+}
+const assetDir = path.join(root, "android/app/src/main/assets");
+fs.mkdirSync(assetDir, { recursive: true });
+fs.writeFileSync(path.join(assetDir, "voivodships-interactive.svg"), mapSvg, "utf8");
+console.log("Mapa administrativo de Polonia empaquetado: 16 voivodatos.");
