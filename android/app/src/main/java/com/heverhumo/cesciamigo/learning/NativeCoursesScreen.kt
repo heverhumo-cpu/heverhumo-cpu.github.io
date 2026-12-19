@@ -226,9 +226,60 @@ fun NativeCoursesScreen(
                 Text(current.objective, color = CourseInk.copy(alpha = .75f))
             }
             if (questionIndex == -1 && !finished) {
-                item { Text("APRENDE", color = CourseOlive, fontWeight = FontWeight.Bold, letterSpacing = 1.sp) }
-                item { Text(current.explanation, color = CourseInk, lineHeight = 23.sp) }
-                item { Text("Vocabulario", fontSize = 19.sp, fontWeight = FontWeight.Bold, color = CourseInk) }
+                val explanationCards = run {
+                    val paragraphs = current.explanation.trim().split(Regex("\\n\\s*\\n+")).map { it.trim() }.filter { it.isNotBlank() }
+                    if (paragraphs.size <= 1) {
+                        val sentences = current.explanation.trim().split(Regex("(?<=[.!?])\\s+")).filter { it.isNotBlank() }
+                        if (sentences.size <= 3) sentences else sentences.chunked(kotlin.math.ceil(sentences.size / 3.0).toInt()).map { it.joinToString(" ") }
+                    } else {
+                        (0 until 3).map { page ->
+                            paragraphs.filterIndexed { index, _ -> (index * 3 / paragraphs.size).coerceAtMost(2) == page }.joinToString("\\n\\n")
+                        }.filter { it.isNotBlank() }
+                    }
+                }
+                if (explanationPage < explanationCards.size) {
+                    item {
+                        Text("APRENDE · PASO A PASO", color = CourseOlive, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            repeat(explanationCards.size) { index ->
+                                Box(Modifier.weight(1f).height(5.dp).background(if (index <= explanationPage) CourseOlive else CourseOlive.copy(alpha = .16f), RoundedCornerShape(8.dp)))
+                            }
+                        }
+                        Card(
+                            modifier = Modifier.fillMaxWidth(),
+                            colors = CardDefaults.cardColors(containerColor = Color.White),
+                            shape = RoundedCornerShape(24.dp),
+                            border = BorderStroke(1.dp, CourseOlive.copy(alpha = .14f)),
+                            elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+                        ) {
+                            Column(Modifier.fillMaxWidth().padding(20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                                Text("IDEA ${explanationPage + 1} DE ${explanationCards.size}", color = CourseOlive, fontWeight = FontWeight.Bold, fontSize = 11.sp, letterSpacing = 1.sp)
+                                Text(
+                                    listOf("La idea principal", "Las formas que debes conocer", "Cómo usarlo al hablar")[explanationPage.coerceAtMost(2)],
+                                    color = CourseInk, fontWeight = FontWeight.Bold, fontSize = 20.sp
+                                )
+                                Text(explanationCards[explanationPage], color = CourseInk, lineHeight = 25.sp, fontSize = 16.sp)
+                            }
+                        }
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                            OutlinedButton(
+                                onClick = { explanationPage = (explanationPage - 1).coerceAtLeast(0) },
+                                enabled = explanationPage > 0,
+                                modifier = Modifier.weight(1f),
+                                shape = RoundedCornerShape(16.dp)
+                            ) { Text("← Anterior") }
+                            GlossyActionButton(
+                                text = if (explanationPage < explanationCards.lastIndex) "Siguiente →" else "Ver vocabulario",
+                                onClick = { if (explanationPage < explanationCards.lastIndex) explanationPage++ else explanationPage = explanationCards.size },
+                                modifier = Modifier.weight(1.5f),
+                                icon = Icons.Default.PlayCircle
+                            )
+                        }
+                    }
+                } else {
+                    item { Text("📚 Vocabulario", fontSize = 19.sp, fontWeight = FontWeight.Bold, color = CourseInk) }
+                }
+                if (explanationPage >= explanationCards.size) {
                 current.vocabulary.forEach { word ->
                     item(key = "vocab-${word.word}") {
                         val isActive = activeWord == word.word
@@ -343,6 +394,7 @@ fun NativeCoursesScreen(
                 }
                 item {
                     GlossyActionButton(text = "Comenzar ejercicios", onClick = { questionIndex = 0 }, modifier = Modifier.fillMaxWidth(), icon = Icons.Default.PlayCircle)
+                }
                 }
             } else if (finished) {
                 item { Text("¡Lección completada!", fontSize = 25.sp, fontWeight = FontWeight.Bold, color = CourseOlive) }
