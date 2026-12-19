@@ -1,0 +1,80 @@
+/* Cześć Amigo · selector horizontal de niveles y cuentas */
+.level-grid{
+  display:flex;
+  gap:16px;
+  overflow-x:auto;
+  overflow-y:hidden;
+  padding:4px 2px 18px;
+  margin:0 -2px 8px;
+  scroll-snap-type:x mandatory;
+  overscroll-behavior-x:contain;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:thin;
+  scrollbar-color:#91A58A transparent;
+}
+.level-grid::-webkit-scrollbar{height:6px}
+.level-grid::-webkit-scrollbar-track{background:rgba(95,117,91,.12);border-radius:99px}
+.level-grid::-webkit-scrollbar-thumb{background:#91A58A;border-radius:99px}
+.level-card{
+  flex:0 0 clamp(218px,34vw,252px);
+  width:clamp(218px,34vw,252px);
+  min-height:260px;
+  padding:24px 20px;
+  gap:12px;
+  border:2px solid #DCE4D7;
+  border-radius:27px;
+  background:#FBFCF8;
+  color:#526D8D;
+  box-shadow:0 8px 20px rgba(58,78,59,.08);
+  scroll-snap-align:start;
+}
+.level-card strong{font-size:38px;line-height:1.15}
+.level-card span{font-size:17px}
+.level-card small{font-size:14px;line-height:1.5;color:#788477}
+.level-card.selected{
+  background:linear-gradient(145deg,#F7B15D 0%,#E97B27 58%,#C75D20 100%)!important;
+  color:#fff!important;
+  border:3px solid #B95419;
+  box-shadow:0 8px 18px rgba(190,93,30,.22);
+}
+.level-card.selected small,.level-card.selected span{color:#fff!important}
+.level-card:not(.selected){border-color:#9FB7D9}
+.level-card:focus-visible,.placement-test-launch:focus-visible{outline:3px solid #6E9BCB;outline-offset:3px}
+.placement-test-launch{
+  min-height:118px;
+  padding:20px 22px;
+  border-radius:24px;
+  border:1px solid #D8E2EF;
+  border-left:7px solid #9DB5D9;
+  box-shadow:0 8px 20px rgba(58,78,59,.07);
+}
+.placement-launch-icon{width:72px;height:72px;border-radius:22px;font-size:38px}
+.placement-test-launch strong{font-size:18px;color:#344638}
+.placement-test-launch small{font-size:15px;line-height:1.45}
+.placement-launch-arrow{font-size:28px;color:#9DB5D9}
+.placement-intro-card,.placement-question-card,.placement-result-card{
+  border:1px solid #DCE4D7;
+  border-top:5px solid #9DB5D9;
+  border-radius:25px;
+  box-shadow:0 8px 24px rgba(58,78,59,.08);
+}
+.placement-option{min-height:54px;border:1px solid #D8E2EF;border-radius:15px;background:#FBFCF8;color:#344638;text-align:left;padding:13px 16px;font:inherit;cursor:pointer}
+.placement-option.correct{border-color:#7EA77D;background:#EAF3E5}
+.placement-option.incorrect{border-color:#D78C7D;background:#FBECE8}
+.placement-score{border:1px solid #DCE4D7;border-radius:15px;background:#F7F9F2;padding:14px;text-align:center}
+.placement-score strong{display:block;color:#526D8D;font-size:20px}
+.placement-score span{color:#718071;font-size:13px}
+.account-card{background:#FBFCF8;border:1px solid #DCE4D7;border-radius:24px;color:#344638;box-shadow:0 8px 24px rgba(58,78,59,.08)}
+.account-card h2,.account-data-actions h3{color:#344638}
+.account-card p,.account-form label{color:#667565}
+.account-tabs{gap:9px}
+.account-tab{background:#EEF3E7;border-color:#C9D7C2;color:#536B59;border-radius:14px}
+.account-tab.active{background:#8CA77A;color:#fff;border-color:#718F66}
+.account-form input,.account-form select{border-color:#D4DFCE;border-radius:14px;color:#344638}
+.account-primary{background:linear-gradient(145deg,#F7B15D,#E97B27 58%,#C75D20);color:#fff;border-radius:15px}
+.account-secondary{background:#EEF3E7;color:#536B59;border-color:#C9D7C2;border-radius:15px}
+.account-link{color:#607B52}
+.account-status[data-type=success]{color:#397B55}
+.account-legal-consent{background:#F2F6EC;border-color:#D4DFCE}
+@media(min-width:900px){.level-grid{gap:18px}.level-card{flex-basis:235px;width:235px;min-height:250px}}
+@media(max-width:520px){.level-grid{margin-right:-18px;padding-right:18px}.level-card{flex-basis:232px;width:232px;min-height:260px}}
