@@ -1,0 +1,53 @@
+package com.heverhumo.cesciamigo.learning
+
+import android.content.Context
+import android.media.MediaPlayer
+import org.json.JSONObject
+
+object PolishDialogueAudio {
+    private var player: MediaPlayer? = null
+    private var index: JSONObject? = null
+
+    @Synchronized
+    fun play(context: Context, phrase: String): Boolean {
+        return try {
+            val lookup = index ?: JSONObject(
+                context.assets.open("dialog-audio-index.json").bufferedReader(Charsets.UTF_8).use { it.readText() }
+            ).also { index = it }
+            val assetPath = lookup.optString(phrase)
+            if (assetPath.isBlank()) return false
+
+            player?.runCatching { stop(); release() }
+            player = null
+            val descriptor = context.assets.openFd(assetPath)
+            val next = MediaPlayer()
+            next.setDataSource(descriptor.fileDescriptor, descriptor.startOffset, descriptor.length)
+            descriptor.close()
+            next.setOnCompletionListener { finished ->
+                synchronized(this) {
+                    if (player === finished) player = null
+                    finished.release()
+                }
+            }
+            next.setOnErrorListener { failed, _, _ ->
+                synchronized(this) {
+                    if (player === failed) player = null
+                    failed.release()
+                }
+                true
+            }
+            player = next
+            next.prepareAsync()
+            next.setOnPreparedListener { it.start() }
+            true
+        } catch (_: Exception) {
+            false
+        }
+    }
+
+    @Synchronized
+    fun stop() {
+        player?.runCatching { stop(); release() }
+        player = null
+    }
+}
