@@ -1,49 +1,69 @@
 package com.heverhumo.cesciamigo.passport
 
+import android.speech.tts.TextToSpeech
 import androidx.compose.animation.animateContentSize
-import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ExpandLess
+import androidx.compose.material.icons.filled.ExpandMore
+import androidx.compose.material.icons.filled.VolumeUp
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.heverhumo.cesciamigo.R
 import com.heverhumo.cesciamigo.progress.ProgressStore
+import com.heverhumo.cesciamigo.ui.components.GlossyActionButton
+import java.util.Locale
 import kotlinx.coroutines.launch
 
 private data class PassportPlace(
-    val id: String,
-    val city: String,
-    val region: String,
-    val fact: String,
-    val phrase: String,
-    val translation: String,
-    val image: Int? = null
+    val id: String, val city: String, val region: String, val symbol: String,
+    val intro: String, val highlight: String, val phrase: String, val translation: String,
+    val pronunciation: String
 )
 
 private val places = listOf(
-    PassportPlace("warszawa", "Warszawa", "Mazowieckie", "La capital de Polonia. El casco antiguo fue reconstruido después de la Segunda Guerra Mundial y hoy es Patrimonio de la Humanidad.", "Gdzie jest centrum?", "¿Dónde está el centro?", R.drawable.poland_warsaw),
-    PassportPlace("gdansk", "Gdańsk", "Pomorskie · Mar Báltico", "Ciudad portuaria junto al Báltico, conocida por su arquitectura histórica, el ámbar y el paseo junto al río Motława.", "Gdzie jest morze?", "¿Dónde está el mar?"),
-    PassportPlace("krakow", "Kraków", "Małopolskie", "Antigua capital real. Su plaza del mercado, el castillo de Wawel y el barrio de Kazimierz forman parte de su identidad cultural.", "Poproszę bilet do Krakowa.", "Un billete a Cracovia, por favor."),
-    PassportPlace("wroclaw", "Wrocław", "Dolnośląskie", "Una ciudad de puentes e islas sobre el río Odra. Es famosa por sus pequeñas figuras de gnomos repartidas por las calles.", "Szukam rynku.", "Estoy buscando la plaza del mercado."),
-    PassportPlace("poznan", "Poznań", "Wielkopolskie", "Conocida por sus cabritos mecánicos del ayuntamiento y por el rogale świętomarcińskie, un dulce tradicional.", "Czy to jest blisko?", "¿Está cerca?")
+    PassportPlace("warszawa","Warszawa","Mazowieckie","🏛️","La capital polaca combina una ciudad moderna con un casco antiguo reconstruido tras la Segunda Guerra Mundial.","Ciudad histórica · capital","Chciałbym zobaczyć Stare Miasto.","Quisiera conocer el casco antiguo.","JCHÁŁ-bym zo-BÁ-chich STÁ-re MYÁS-to"),
+    PassportPlace("gdansk","Gdańsk","Pomorskie · Mar Báltico","⚓","Ciudad portuaria famosa por el ámbar, sus fachadas históricas y el paseo junto al río Motława.","Mar · ámbar · historia","Gdzie jest Długi Targ?","¿Dónde está el Mercado Largo?","GDYE yest DÚ-gui TARK"),
+    PassportPlace("krakow","Kraków","Małopolskie","🏰","Antigua capital real. La plaza del mercado, Wawel y Kazimierz son parte esencial de su patrimonio.","Castillo · plaza histórica","Gdzie jest zamek na Wawelu?","¿Dónde está el castillo de Wawel?","GDYE yest ZÁ-mek na VÁ-ve-lu"),
+    PassportPlace("wroclaw","Wrocław","Dolnośląskie","🌉","Ciudad de puentes e islas sobre el río Odra, conocida también por sus pequeñas figuras de gnomos.","Puentes · gnomos","Szukam Rynku.","Estoy buscando la plaza del mercado.","SHÚ-kam RÍN-ku"),
+    PassportPlace("poznan","Poznań","Wielkopolskie","🐐","Conocida por los cabritos mecánicos del ayuntamiento y el dulce tradicional rogale świętomarcińskie.","Tradición · gastronomía","Czy Stary Rynek jest blisko?","¿Está cerca la plaza antigua?","CHI STÁ-ri RÍ-nek yest BLÍS-ko"),
+    PassportPlace("torun","Toruń","Kujawsko-Pomorskie","🍪","Ciudad medieval asociada a Nicolás Copérnico y al famoso pan de jengibre, pierniki.","Copérnico · pan de jengibre","Gdzie mogę kupić pierniki?","¿Dónde puedo comprar pan de jengibre?","GDYE MÓ-gue KÚ-pich pyér-NÍ-ki"),
+    PassportPlace("lublin","Lublin","Lubelskie","🏘️","Su casco antiguo conserva calles estrechas, puertas históricas y una importante tradición universitaria.","Casco antiguo · cultura","Poproszę bilet do centrum.","Un billete al centro, por favor.","po-PRÓ-she BÍ-let do TSÉN-trum"),
+    PassportPlace("zakopane","Zakopane","Małopolskie · Tatras","🏔️","Localidad de montaña al pie de los Tatras, conocida por sus rutas, madera tallada y cultura góral.","Montaña · naturaleza","Czy ten szlak jest trudny?","¿Es difícil esta ruta?","CHI ten SHLAK yest TRÚD-ni"),
+    PassportPlace("lodz","Łódź","Łódzkie","🎬","Ciudad de historia industrial, grandes fábricas reconvertidas en espacios culturales y la calle Piotrkowska.","Diseño · cine · industria","Gdzie jest ulica Piotrkowska?","¿Dónde está la calle Piotrkowska?","GDYE yest u-LÍ-tsa pyotr-KÓV-ska"),
+    PassportPlace("szczecin","Szczecin","Zachodniopomorskie","⛵","Ciudad portuaria del noroeste, con arquitectura monumental, parques y una fuerte relación con el agua.","Puerto · parques","Jak dojść do portu?","¿Cómo llego al puerto?","YAK DOYSHCH do PÓR-tu")
+)
+
+private data class CultureTopic(val title:String,val category:String,val icon:String,val body:String,val example:String)
+private val culture = listOf(
+    CultureTopic("Pierogi","Gastronomía","🥟","Empanadillas de masa rellenas. Pueden llevar patata y queso (ruskie), carne, col y setas o fruta.","Poproszę pierogi ruskie. · Unos pierogi ruskie, por favor."),
+    CultureTopic("Żurek","Gastronomía","🍲","Sopa tradicional de sabor ligeramente ácido, preparada con masa fermentada de centeno y servida a menudo con huevo y salchicha.","Poproszę żurek. · Un żurek, por favor."),
+    CultureTopic("Bigos","Gastronomía","🥬","Plato cocinado lentamente con col, chucrut y diferentes ingredientes. Es conocido como uno de los platos tradicionales polacos.","Czy jest bigos? · ¿Hay bigos?"),
+    CultureTopic("Wigilia","Tradiciones","🕯️","La cena de Nochebuena es una celebración familiar importante. En muchas casas se comparte una cena tradicional y se deja un sitio simbólico en la mesa.","Wesołych Świąt! · ¡Felices fiestas!"),
+    CultureTopic("Dzień Niepodległości","Historia","🇵🇱","El 11 de noviembre se celebra el Día de la Independencia de Polonia, con actos oficiales y actividades en distintas ciudades.","11 listopada · 11 de noviembre"),
+    CultureTopic("Wawel","Patrimonio","🏰","El castillo y la colina de Wawel, en Cracovia, están ligados a la historia de la monarquía polaca.","To jest zamek. · Esto es un castillo."),
+    CultureTopic("Tatry","Naturaleza","🏔️","Los montes Tatras forman parte de los Cárpatos y ofrecen rutas de montaña. Conviene comprobar el estado de los senderos antes de salir.","Lubię góry. · Me gustan las montañas."),
+    CultureTopic("Muzyka ludowa","Música","🎻","La música y los bailes regionales conservan tradiciones locales. El estilo góral de la región de Podhale es uno de los más reconocibles.","Lubię tę muzykę. · Me gusta esta música.")
 )
 
 private val olive = Color(0xFF687B35)
 private val ink = Color(0xFF243126)
+private val canvas = Color(0xFFF3F5E9)
 
 @Composable
 fun PassportScreen(modifier: Modifier = Modifier) {
@@ -52,106 +72,119 @@ fun PassportScreen(modifier: Modifier = Modifier) {
     val progress by store.progress.collectAsState(initial = com.heverhumo.cesciamigo.progress.LearningProgress(0, emptySet()))
     val scope = rememberCoroutineScope()
     var expanded by remember { mutableStateOf<String?>(null) }
+    var selectedTab by remember { mutableStateOf("Ciudades") }
+    var speech by remember { mutableStateOf<TextToSpeech?>(null) }
+    DisposableEffect(context) {
+        var engine: TextToSpeech? = null
+        engine = TextToSpeech(context) { status -> if (status == TextToSpeech.SUCCESS) engine?.language = Locale("pl","PL") }
+        speech = engine
+        onDispose { speech?.stop(); speech?.shutdown(); speech = null }
+    }
 
-    LazyColumn(
-        modifier = modifier.fillMaxSize(),
-        contentPadding = PaddingValues(20.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp)
-    ) {
+    LazyColumn(modifier.fillMaxSize(), contentPadding = PaddingValues(start=18.dp,end=18.dp,top=18.dp,bottom=32.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         item {
-            Text("Pasaporte de Polonia", fontSize = 28.sp, fontWeight = FontWeight.Bold, color = ink)
-            Text("Descubre ciudades, aprende expresiones y reúne sellos en tu pasaporte.", color = ink.copy(alpha = .72f))
+            Text("Pasaporte de Polonia", fontSize=28.sp, fontWeight=FontWeight.Bold, color=ink)
+            Text("Explora el país, descubre sus costumbres y aprende polaco en cada parada.", color=ink.copy(alpha=.72f), lineHeight=22.sp)
         }
         item {
-            Card(colors = CardDefaults.cardColors(containerColor = olive), shape = RoundedCornerShape(20.dp)) {
-                Column(Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("TU PASAPORTE", color = Color.White.copy(alpha = .8f), fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
-                    Text("${progress.passportStamps.size} de ${places.size} sellos", color = Color.White, fontSize = 24.sp, fontWeight = FontWeight.Bold)
-                    LinearProgressIndicator(
-                        progress = { progress.passportStamps.size.toFloat() / places.size },
-                        modifier = Modifier.fillMaxWidth(),
-                        color = Color(0xFFFF8A24),
-                        trackColor = Color.White.copy(alpha = .25f)
-                    )
-                    Text("+10 XP por cada ciudad descubierta", color = Color.White)
+            Card(colors=CardDefaults.cardColors(containerColor=olive),shape=RoundedCornerShape(24.dp)) {
+                Column(Modifier.fillMaxWidth().padding(20.dp),verticalArrangement=Arrangement.spacedBy(9.dp)) {
+                    Text("TU PASAPORTE",color=Color.White.copy(alpha=.8f),fontWeight=FontWeight.Bold,letterSpacing=1.5.sp)
+                    Row(verticalAlignment=Alignment.Bottom) {
+                        Text("${progress.passportStamps.size}",fontSize=34.sp,fontWeight=FontWeight.Black,color=Color.White)
+                        Text(" / ${places.size} ciudades exploradas",color=Color.White.copy(alpha=.9f),modifier=Modifier.padding(start=8.dp,bottom=5.dp))
+                    }
+                    LinearProgressIndicator(progress={ (progress.passportStamps.size.toFloat()/places.size).coerceIn(0f,1f) },modifier=Modifier.fillMaxWidth().height(8.dp),color=Color(0xFFFFA23D),trackColor=Color.White.copy(alpha=.25f))
+                    Text("Cada sello se consigue al descubrir una ciudad. +10 XP por ciudad.",color=Color.White.copy(alpha=.9f),fontSize=13.sp)
                 }
             }
         }
-        places.forEach { place ->
-            item(key = place.id) {
-                val stamped = place.id in progress.passportStamps
-                val isExpanded = expanded == place.id
-                val cardElevation by animateDpAsState(if (isExpanded) 9.dp else 2.dp, label = "passport-card-elevation")
-                Card(
-                    modifier = Modifier.fillMaxWidth()
-                        .animateContentSize()
-                        .clickable { expanded = if (isExpanded) null else place.id },
-                    shape = RoundedCornerShape(22.dp),
-                    border = if (isExpanded) BorderStroke(1.dp, olive.copy(alpha = .35f)) else null,
-                    elevation = CardDefaults.cardElevation(defaultElevation = cardElevation),
-                    colors = CardDefaults.cardColors(containerColor = Color.White)
-                ) {
-                    Column(Modifier.padding(17.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                        if (place.image != null) {
-                            Image(
-                                painter = painterResource(place.image),
-                                contentDescription = "Vista de ${place.city}",
-                                modifier = Modifier.fillMaxWidth().height(145.dp),
-                                contentScale = ContentScale.Crop
-                            )
-                        }
-                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                            Box(
-                                modifier = Modifier.size(58.dp).background(
-                                    when (place.id) {
-                                        "gdansk" -> Color(0xFFDDF2F0)
-                                        "krakow" -> Color(0xFFF8E8D8)
-                                        "wroclaw" -> Color(0xFFE9E2F7)
-                                        "poznan" -> Color(0xFFE8EFD9)
-                                        else -> Color(0xFFE5EDCF)
-                                    },
-                                    RoundedCornerShape(17.dp)
-                                ),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Text(
-                                    when (place.id) {
-                                        "gdansk" -> "⚓"
-                                        "krakow" -> "🏰"
-                                        "wroclaw" -> "🌉"
-                                        "poznan" -> "🐐"
-                                        else -> "🏛️"
-                                    },
-                                    fontSize = 28.sp
-                                )
+        item {
+            Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+                listOf("Ciudades","Cultura").forEach { tab ->
+                    FilterChip(selected=selectedTab==tab,onClick={selectedTab=tab;expanded=null},label={Text(tab,fontWeight=FontWeight.SemiBold)},colors=FilterChipDefaults.filterChipColors(selectedContainerColor=Color(0xFFE5EDCF),selectedLabelColor=olive,containerColor=Color.White,labelColor=ink))
+                }
+            }
+        }
+        if (selectedTab=="Ciudades") {
+            item {
+                Text("Rutas para descubrir",fontSize=20.sp,fontWeight=FontWeight.Bold,color=ink)
+                Text("Diez destinos de norte a sur. Abre cada ficha para conocer su historia y practicar una expresión.",color=ink.copy(alpha=.7f),fontSize=13.sp)
+            }
+            places.forEach { place ->
+                item(key=place.id) {
+                    val stamped=place.id in progress.passportStamps
+                    val open=expanded==place.id
+                    Card(modifier=Modifier.fillMaxWidth().animateContentSize().clickable { expanded=if(open)null else place.id },shape=RoundedCornerShape(22.dp),border=BorderStroke(1.dp,olive.copy(alpha=if(open).32f else .10f)),elevation=CardDefaults.cardElevation(defaultElevation=if(open)5.dp else 1.dp),colors=CardDefaults.cardColors(containerColor=Color.White)) {
+                        Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(10.dp)) {
+                            Row(verticalAlignment=Alignment.CenterVertically) {
+                                Box(Modifier.size(58.dp).background(Color(0xFFEAF0DC),RoundedCornerShape(17.dp)),contentAlignment=Alignment.Center){Text(place.symbol,fontSize=29.sp)}
+                                Spacer(Modifier.width(13.dp))
+                                Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(3.dp)) {
+                                    Text(place.city,fontSize=20.sp,fontWeight=FontWeight.Bold,color=ink)
+                                    Text(place.region,fontSize=12.sp,color=olive,fontWeight=FontWeight.SemiBold)
+                                    Text(place.highlight,fontSize=11.sp,color=ink.copy(alpha=.58f))
+                                }
+                                Column(horizontalAlignment=Alignment.End) {
+                                    Text(if(stamped)"✦ SELLO" else "○ PENDIENTE",fontSize=10.sp,fontWeight=FontWeight.Bold,color=olive)
+                                    Icon(if(open)Icons.Default.ExpandLess else Icons.Default.ExpandMore,contentDescription=if(open)"Cerrar" else "Explorar",tint=olive)
+                                }
                             }
-                            Spacer(Modifier.width(13.dp))
-                            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                                Text(place.city, fontSize = 21.sp, fontWeight = FontWeight.Bold, color = ink)
-                                Text(place.region, color = olive, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                            if(open) {
+                                HorizontalDivider(color=olive.copy(alpha=.15f))
+                                Text(place.intro,color=ink.copy(alpha=.84f),lineHeight=22.sp)
+                                Text("UNA FRASE PARA TU VIAJE",fontSize=11.sp,color=olive,fontWeight=FontWeight.Bold,letterSpacing=1.sp)
+                                Text(place.phrase,fontSize=19.sp,color=ink,fontWeight=FontWeight.Bold)
+                                Text(place.translation,color=ink.copy(alpha=.78f))
+                                Text("Pronunciación: ${place.pronunciation}",fontSize=12.sp,color=olive)
+                                Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+                                    OutlinedButton(onClick={speech?.speak(place.phrase,TextToSpeech.QUEUE_FLUSH,null,place.id)},shape=RoundedCornerShape(14.dp)) {
+                                        Icon(Icons.Default.VolumeUp,contentDescription=null)
+                                        Spacer(Modifier.width(6.dp))
+                                        Text("Escuchar")
+                                    }
+                                    GlossyActionButton(text=if(stamped)"Sello conseguido" else "Conseguir sello · +10 XP",onClick={scope.launch { store.collectPassportStamp(place.id) }},modifier=Modifier.weight(1f),enabled=!stamped)
+                                }
+                            } else {
+                                Text("Toca para explorar esta ciudad",fontSize=12.sp,color=olive,fontWeight=FontWeight.SemiBold)
                             }
-                            Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                                Text(if (stamped) "✦ SELLO" else "○ PENDIENTE", color = olive, fontWeight = FontWeight.Bold, fontSize = 11.sp)
-                                Text(if (isExpanded) "⌃" else "›", color = olive, fontSize = 25.sp, fontWeight = FontWeight.Bold)
-                            }
-                        }
-                        Text(if (isExpanded) place.fact else place.fact.take(105) + if (place.fact.length > 105) "…" else "", color = ink.copy(alpha = .78f))
-                        if (!isExpanded) {
-                            Text("Toca para explorar esta ciudad", color = olive, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
-                        }
-                        if (isExpanded) {
-                            HorizontalDivider()
-                            Text("Polaco en esta ciudad", fontWeight = FontWeight.Bold, color = ink)
-                            Text(place.phrase, fontSize = 18.sp, fontWeight = FontWeight.Bold, color = olive)
-                            Text(place.translation, color = ink.copy(alpha = .75f))
-                            Button(
-                                onClick = { scope.launch { store.collectPassportStamp(place.id) } },
-                                enabled = !stamped,
-                                modifier = Modifier.fillMaxWidth(),
-                                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFFF8A24))
-                            ) { Text(if (stamped) "Sello conseguido" else "Conseguir sello · +10 XP") }
                         }
                     }
+                }
+            }
+        } else {
+            item {
+                Text("Cultura y vida cotidiana",fontSize=20.sp,fontWeight=FontWeight.Bold,color=ink)
+                Text("Comida, celebraciones, historia, naturaleza y música para entender mejor Polonia.",color=ink.copy(alpha=.7f),fontSize=13.sp)
+            }
+            culture.forEach { topic ->
+                item(key=topic.title) {
+                    val open=expanded==topic.title
+                    Card(modifier=Modifier.fillMaxWidth().animateContentSize().clickable{expanded=if(open)null else topic.title},shape=RoundedCornerShape(20.dp),colors=CardDefaults.cardColors(containerColor=Color.White),border=BorderStroke(1.dp,olive.copy(alpha=.10f))) {
+                        Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
+                            Row(verticalAlignment=Alignment.CenterVertically) {
+                                Text(topic.icon,fontSize=27.sp)
+                                Spacer(Modifier.width(12.dp))
+                                Column(Modifier.weight(1f)) {
+                                    Text(topic.title,fontSize=17.sp,fontWeight=FontWeight.Bold,color=ink)
+                                    Text(topic.category.uppercase(),fontSize=10.sp,color=olive,fontWeight=FontWeight.Bold,letterSpacing=1.sp)
+                                }
+                                Icon(if(open)Icons.Default.ExpandLess else Icons.Default.ExpandMore,contentDescription=null,tint=olive)
+                            }
+                            if(open) {
+                                Text(topic.body,color=ink.copy(alpha=.82f),lineHeight=22.sp)
+                                Text(topic.example,color=olive,fontWeight=FontWeight.SemiBold)
+                            } else Text("Toca para conocer más",fontSize=12.sp,color=olive)
+                        }
+                    }
+                }
+            }
+        }
+        item {
+            Card(colors=CardDefaults.cardColors(containerColor=Color(0xFFE7EED9)),shape=RoundedCornerShape(18.dp)) {
+                Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(5.dp)) {
+                    Text("Tu próxima aventura",fontWeight=FontWeight.Bold,color=ink)
+                    Text("Explora una ciudad, escucha su frase y consigue un nuevo sello. Tu avance se guarda en este dispositivo.",fontSize=13.sp,color=ink.copy(alpha=.75f))
                 }
             }
         }
