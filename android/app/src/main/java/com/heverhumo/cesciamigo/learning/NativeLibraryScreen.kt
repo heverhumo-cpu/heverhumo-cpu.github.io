@@ -3,11 +3,12 @@ package com.heverhumo.cesciamigo.learning
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.VolumeUp
 import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
@@ -19,13 +20,22 @@ import org.json.JSONObject
 
 private val LibraryInk = Color(0xFF243126)
 private val LibraryOlive = Color(0xFF687B35)
+private val LibraryOrange = Color(0xFFFF8A24)
+
+private data class LibraryQuiz(
+    val question: String,
+    val options: List<String>,
+    val answer: Int,
+    val explanation: String = ""
+)
 
 private data class LibraryCardData(
     val title: String,
     val subtitle: String = "",
     val body: String = "",
     val details: List<String> = emptyList(),
-    val audioPhrase: String? = null
+    val audioPhrase: String? = null,
+    val quizzes: List<LibraryQuiz> = emptyList()
 )
 
 @Composable
@@ -46,9 +56,12 @@ fun NativeLibraryScreen(modifier: Modifier = Modifier) {
     }
     var section by remember { mutableStateOf("Gramática") }
     var level by remember { mutableStateOf("A0") }
-    var expanded by remember { mutableStateOf(-1) }
+    var expanded by remember { mutableIntStateOf(-1) }
+    val answers = remember { mutableStateMapOf<String, Int>() }
+    val checked = remember { mutableStateMapOf<String, Boolean>() }
     val sections = listOf("Gramática", "Historias", "Comunicación", "Polonia")
     val levels = listOf("A0", "A1", "A2", "B1", "B2")
+
     val cards = remember(section, level, assets) {
         val result = mutableListOf<LibraryCardData>()
         when (section) {
@@ -66,12 +79,18 @@ fun NativeLibraryScreen(modifier: Modifier = Modifier) {
                         }
                         val options = item.optJSONArray("o") ?: JSONArray()
                         val choices = (0 until options.length()).map { options.optString(it) }
+                        val question = item.optString("q")
+                        val quiz = if (question.isNotBlank() && choices.isNotEmpty())
+                            listOf(LibraryQuiz(question, choices, item.optInt("a", -1), item.optString("why")))
+                        else emptyList()
                         result += LibraryCardData(
                             title = item.optString("t"),
                             subtitle = item.optString("cat"),
                             body = item.optString("g"),
-                            details = examples + listOfNotNull(item.optString("tip").takeIf { it.isNotBlank() },
-                                item.optString("q").takeIf { it.isNotBlank() }) + choices
+                            details = examples + listOfNotNull(
+                                item.optString("tip").takeIf { it.isNotBlank() }
+                            ),
+                            quizzes = quiz
                         )
                     }
                 }
@@ -89,12 +108,24 @@ fun NativeLibraryScreen(modifier: Modifier = Modifier) {
                         val word = vocab.optJSONArray(j) ?: continue
                         details += word.optString(0) + " — " + word.optString(1) + " · " + word.optString(2)
                     }
+                    val quizzes = mutableListOf<LibraryQuiz>()
                     val questions = item.optJSONArray("questions") ?: JSONArray()
                     for (j in 0 until questions.length()) {
                         val q = questions.optJSONObject(j) ?: continue
-                        details += q.optString("q") + " " + q.optString("e")
+                        val opts = q.optJSONArray("o") ?: JSONArray()
+                        quizzes += LibraryQuiz(
+                            q.optString("q"),
+                            (0 until opts.length()).map { opts.optString(it) },
+                            q.optInt("a", -1),
+                            q.optString("e")
+                        )
                     }
-                    result += LibraryCardData(item.optString("title"), item.optString("topic") + " · " + item.optString("duration"), details = details)
+                    result += LibraryCardData(
+                        item.optString("title"),
+                        item.optString("topic") + " · " + item.optString("duration"),
+                        details = details,
+                        quizzes = quizzes
+                    )
                 }
             }
             "Comunicación" -> {
@@ -104,19 +135,32 @@ fun NativeLibraryScreen(modifier: Modifier = Modifier) {
                     for (i in 0 until listen.length()) {
                         val item = listen.optJSONObject(i) ?: continue
                         val opts = item.optJSONArray("options") ?: JSONArray()
+                        val choices = (0 until opts.length()).map { opts.optString(it) }
                         result += LibraryCardData(
                             "Escucha · " + item.optString("pl"),
                             item.optString("es"),
-                            details = (0 until opts.length()).map { opts.optString(it) },
-                            audioPhrase = item.optString("pl").takeIf { it.isNotBlank() }
+                            "Escucha la frase, identifica su significado y selecciona la traducción correcta.",
+                            audioPhrase = item.optString("pl").takeIf { it.isNotBlank() },
+                            quizzes = listOf(LibraryQuiz(
+                                "¿Qué significa esta expresión?",
+                                choices,
+                                choices.indexOf(item.optString("es")),
+                                "La traducción correcta es: " + item.optString("es")
+                            ))
                         )
                     }
                     val speak = data.optJSONObject("speak")
-                    if (speak != null) result += LibraryCardData("Práctica oral", speak.optString("hint"),
-                        speak.optString("question"), listOf("Repite: " + speak.optString("repeat")))
+                    if (speak != null) result += LibraryCardData(
+                        "Práctica oral", speak.optString("hint"),
+                        speak.optString("question"),
+                        listOf("Repite: " + speak.optString("repeat"))
+                    )
                     val write = data.optJSONObject("write")
-                    if (write != null) result += LibraryCardData("Expresión escrita", write.optString("prompt"),
-                        "Modelo: " + write.optString("model"), listOf("Objetivo orientativo: " + write.optInt("minimum") + " palabras"))
+                    if (write != null) result += LibraryCardData(
+                        "Expresión escrita", write.optString("prompt"),
+                        "Modelo: " + write.optString("model"),
+                        listOf("Objetivo orientativo: " + write.optInt("minimum") + " palabras")
+                    )
                 }
             }
             "Polonia" -> {
@@ -124,67 +168,125 @@ fun NativeLibraryScreen(modifier: Modifier = Modifier) {
                 val places = world.optJSONArray("places") ?: JSONArray()
                 for (i in 0 until places.length()) {
                     val p = places.optJSONObject(i) ?: continue
-                    result += LibraryCardData(p.optString("name") + " · " + p.optString("pl"),
+                    result += LibraryCardData(
+                        p.optString("name") + " · " + p.optString("pl"),
                         p.optString("tag"), p.optString("goal"),
-                        listOf(p.optString("line") + " — " + p.optString("es"), p.optString("pron")))
+                        listOf(p.optString("line") + " — " + p.optString("es"), p.optString("pron"))
+                    )
                 }
                 val regions = assets.getValue("regions")
                 val keys = regions.keys()
                 while (keys.hasNext()) {
                     val key = keys.next()
                     val r = regions.optJSONArray(key) ?: continue
-                    result += LibraryCardData(r.optString(0) + " · " + r.optString(1), r.optString(2),
-                        r.optString(4), listOf(r.optString(3), r.optString(5)))
+                    result += LibraryCardData(
+                        r.optString(0) + " · " + r.optString(1),
+                        r.optString(2), r.optString(4), listOf(r.optString(3), r.optString(5))
+                    )
                 }
             }
         }
         result
     }
+
     Column(modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 12.dp)) {
         Text("Biblioteca de aprendizaje", fontSize = 25.sp, fontWeight = FontWeight.Bold, color = LibraryInk)
         Text("Contenido original de Cześć Amigo · organizado por nivel", color = LibraryInk.copy(alpha = .7f), fontSize = 13.sp)
         Spacer(Modifier.height(12.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             sections.forEach { item ->
-                FilterChip(selected = section == item, onClick = { section = item; expanded = -1 },
-                    label = { Text(item, fontSize = 11.sp) })
+                FilterChip(selected = section == item, onClick = {
+                    section = item
+                    expanded = -1
+                    answers.clear()
+                    checked.clear()
+                }, label = { Text(item, fontSize = 11.sp) })
             }
         }
         if (section != "Polonia") {
             Spacer(Modifier.height(8.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 levels.forEach { item ->
-                    FilterChip(selected = level == item, onClick = { level = item; expanded = -1 },
-                        label = { Text(item, fontSize = 11.sp) })
+                    FilterChip(selected = level == item, onClick = {
+                        level = item
+                        expanded = -1
+                        answers.clear()
+                        checked.clear()
+                    }, label = { Text(item, fontSize = 11.sp) })
                 }
             }
         }
         Text("${cards.size} contenidos", color = LibraryOlive, fontWeight = FontWeight.SemiBold,
             modifier = Modifier.padding(vertical = 8.dp))
         LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp), contentPadding = PaddingValues(bottom = 24.dp)) {
-            items(cards.size) { index ->
-                val item = cards[index]
-                Card(modifier = Modifier.fillMaxWidth().clickable { expanded = if (expanded == index) -1 else index },
-                    colors = CardDefaults.cardColors(containerColor = Color.White)) {
-                    Column(Modifier.padding(15.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            itemsIndexed(cards) { index, item ->
+                val isExpanded = expanded == index
+                Card(
+                    modifier = Modifier.fillMaxWidth().clickable { expanded = if (isExpanded) -1 else index },
+                    colors = CardDefaults.cardColors(containerColor = Color.White)
+                ) {
+                    Column(Modifier.padding(15.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(item.title, fontWeight = FontWeight.Bold, color = LibraryInk, fontSize = 16.sp)
                         if (item.subtitle.isNotBlank()) Text(item.subtitle, color = LibraryOlive, fontSize = 12.sp)
-                        if (item.body.isNotBlank()) Text(item.body, color = LibraryInk.copy(alpha = .82f), fontSize = 13.sp,
-                            maxLines = if (expanded == index) Int.MAX_VALUE else 3)
+                        if (item.body.isNotBlank()) Text(
+                            item.body, color = LibraryInk.copy(alpha = .82f), fontSize = 13.sp,
+                            maxLines = if (isExpanded) Int.MAX_VALUE else 3
+                        )
                         if (item.audioPhrase != null) {
-                            Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
                                 IconButton(onClick = { PolishDialogueAudio.play(context, item.audioPhrase) }) {
                                     Icon(Icons.Default.VolumeUp, contentDescription = "Escuchar pronunciación en polaco", tint = LibraryOlive)
                                 }
                                 Text("Escuchar audio original", color = LibraryOlive, fontSize = 12.sp)
                             }
                         }
-                        if (expanded == index) {
+                        if (isExpanded) {
                             item.details.forEach { detail ->
                                 Text(detail, color = LibraryInk.copy(alpha = .78f), fontSize = 13.sp)
                             }
-                        } else if (item.details.isNotEmpty()) {
-                            Text("Toca para ver ejemplos y actividades", color = LibraryOlive, fontSize = 12.sp)
+                            item.quizzes.forEachIndexed { quizIndex, quiz ->
+                                val key = "${section}_${level}_${index}_${quizIndex}"
+                                Divider(color = LibraryOlive.copy(alpha = .18f))
+                                Text("Comprueba lo que has aprendido", color = LibraryOlive, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                                Text(quiz.question, color = LibraryInk, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
+                                quiz.options.forEachIndexed { optionIndex, option ->
+                                    val selected = answers[key] == optionIndex
+                                    Row(
+                                        Modifier.fillMaxWidth().clickable(enabled = checked[key] != true) {
+                                            answers[key] = optionIndex
+                                        }.padding(vertical = 5.dp),
+                                        verticalAlignment = Alignment.CenterVertically
+                                    ) {
+                                        RadioButton(
+                                            selected = selected,
+                                            onClick = { if (checked[key] != true) answers[key] = optionIndex },
+                                            enabled = checked[key] != true
+                                        )
+                                        Text(option, color = LibraryInk, fontSize = 13.sp)
+                                    }
+                                }
+                                Button(
+                                    onClick = { checked[key] = true },
+                                    enabled = answers.containsKey(key) && checked[key] != true,
+                                    colors = ButtonDefaults.buttonColors(containerColor = LibraryOrange, contentColor = Color.White)
+                                ) { Text("Comprobar") }
+                                if (checked[key] == true) {
+                                    val correct = answers[key] == quiz.answer
+                                    Text(
+                                        if (correct) "¡Correcto!" else "No es esa respuesta. Revisa la explicación.",
+                                        color = if (correct) LibraryOlive else Color(0xFFB54735),
+                                        fontWeight = FontWeight.Bold,
+                                        fontSize = 13.sp
+                                    )
+                                    if (quiz.explanation.isNotBlank()) Text(quiz.explanation, color = LibraryInk.copy(alpha = .75f), fontSize = 12.sp)
+                                    TextButton(onClick = { answers.remove(key); checked.remove(key) }) { Text("Volver a intentarlo") }
+                                }
+                            }
+                        } else if (item.details.isNotEmpty() || item.quizzes.isNotEmpty()) {
+                            Text(
+                                if (item.quizzes.isNotEmpty()) "Toca para abrir la actividad y responder" else "Toca para ver más contenido",
+                                color = LibraryOlive, fontSize = 12.sp
+                            )
                         }
                     }
                 }
