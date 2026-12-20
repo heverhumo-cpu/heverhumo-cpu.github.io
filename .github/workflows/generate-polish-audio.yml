@@ -55,6 +55,7 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add assets/audio
             git commit -m "Generate reusable Polish character audio"
+            git pull --rebase origin main
             git push
           else
             echo "Audio assets are already up to date."
