@@ -63,7 +63,7 @@ class SupabaseAccountRepository(context: Context, private val progressStore: Pro
     suspend fun signOut() = withContext(Dispatchers.IO) { sessions.clear() }
 
     suspend fun sendPasswordReset(email: String) = withContext(Dispatchers.IO) {
-        request("POST", "/auth/v1/recover", JSONObject().put("email", email.trim()).put("redirect_to", "https://heverhumo-cpu.github.io/"))
+        request("POST", "/auth/v1/recover?redirect_to=https%3A%2F%2Fheverhumo-cpu.github.io%2F", JSONObject().put("email", email.trim()))
     }
 
     suspend fun sync(session: AccountSession): String = withContext(Dispatchers.IO) {
@@ -73,7 +73,8 @@ class SupabaseAccountRepository(context: Context, private val progressStore: Pro
             token = session.accessToken,
             acceptArray = true
         )
-        val remoteProgress = if (remote.optJSONArray("rows")?.length() ?: 0 > 0) remote.getJSONArray("rows").getJSONObject(0).optJSONObject("progress") ?: JSONObject() else JSONObject()
+        val rows = remote.optJSONArray("rows")
+        val remoteProgress = if (rows != null && rows.length() > 0) rows.getJSONObject(0).optJSONObject("progress") ?: JSONObject() else JSONObject()
         val remoteAndroid = remoteProgress.optJSONObject("android") ?: JSONObject()
         val merged = progressStore.mergeWithRemote(
             remoteAndroid.optInt("xp", 0),
@@ -123,7 +124,7 @@ class SupabaseAccountRepository(context: Context, private val progressStore: Pro
             connectTimeout = 15000
             readTimeout = 20000
             setRequestProperty("apikey", SUPABASE_PUBLIC_KEY)
-            setRequestProperty("Authorization", "Bearer ${token ?: SUPABASE_PUBLIC_KEY}")
+            if (token != null) setRequestProperty("Authorization", "Bearer $token")
             setRequestProperty("Content-Type", "application/json")
             setRequestProperty("Accept", "application/json")
             if (prefer != null) setRequestProperty("Prefer", prefer)
