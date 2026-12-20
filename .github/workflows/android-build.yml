@@ -62,6 +62,12 @@ jobs:
           fi
           grep -q 'WebView' android/app/src/main/java/com/heverhumo/cesciamigo/MainActivity.kt
           grep -q 'SITE_URL?app=android' android/app/src/main/java/com/heverhumo/cesciamigo/MainActivity.kt
+      - name: Verify café mission uses the female Polish recording
+        run: |
+          grep -q '"cafe|Dzień dobry!"' assets/audio/manifest.json
+          grep -q 'data-polish-audio-role' script.js
+          grep -q 'data-require-piper="true"' script.js
+          grep -q 'LaunchedEffect(active?.id, step)' android/app/src/main/java/com/heverhumo/cesciamigo/missions/MissionsScreen.kt
       - name: Export verified A0-B2 curriculum into Android assets
         run: node android/scripts/export-curriculum.mjs
       - name: Download Alex and mission illustrations
