@@ -8,6 +8,7 @@ const experience=fs.readFileSync(path.join(root,"experience.js"),"utf8");
 const mascot=fs.readFileSync(path.join(root,"mascot-life.js"),"utf8");
 const expansion=fs.readFileSync(path.join(root,"learning-expansion.js"),"utf8");
 const communication=fs.readFileSync(path.join(root,"learning-communication.js"),"utf8");
+const world=fs.readFileSync(path.join(root,"poland-world.js"),"utf8");
 const vocab=JSON.parse(fs.readFileSync(path.join(root,"assets/audio/vocabulary-manifest.json"),"utf8"));
 const dialogues=JSON.parse(fs.readFileSync(path.join(root,"assets/audio/manifest.json"),"utf8"));
 const match=source.match(/const A0_ALPHABET = \[([\s\S]*?)\n  \];/);
@@ -34,6 +35,17 @@ assert.ok(experience.includes("CzeAmigoAudio?.playText"),"Los botones de Álex y
 assert.ok(mascot.includes("CzeAmigoAudio?.playText"),"Las reacciones de la mascota deben usar el motor compartido.");
 assert.ok(expansion.includes("CzeAmigoAudio?.playText"),"Los consejos de Álex deben usar el motor compartido.");
 assert.ok(communication.includes("window.CzeAmigoAudio.playText(phrase,button)"),"El laboratorio de comunicación debe usar el motor compartido.");
+assert.ok(source.includes("Promise.allSettled(["),"Un manifiesto fallido no debe bloquear el otro catálogo de audio.");
+assert.ok(source.includes("polishAudioRequestVersion"),"Las peticiones tardías deben invalidarse al cambiar o detener el audio.");
+assert.ok(source.includes("pendingPolishAudioButton"),"El usuario debe poder cancelar una carga de audio pendiente.");
+assert.ok(source.includes("window.CzeAmigoAudio.stop = function()"),"Los módulos deben poder detener el audio compartido.");
+assert.ok(source.includes("playText = function(text, control, role = \"\" )") || source.includes('playText = function(text, control, role = "")'),"El motor compartido debe admitir selección de voz por personaje.");
+assert.ok(world.includes('window.CzeAmigoAudio.playText(text,null,character)'),"Los diálogos de Polonia deben usar el motor único y respetar el personaje.");
+for(const [key,audioPath] of Object.entries({...dialogues,...vocab})){
+ assert.ok(typeof audioPath==="string"&&audioPath.startsWith("./assets/audio/"),"Ruta de audio inválida en "+key);
+ assert.ok(fs.existsSync(path.join(root,audioPath.replace(/^\.\//,""))),"Falta el WAV del catálogo: "+key+" -> "+audioPath);
+}
+
 assert.ok(source.includes('"y": { ipa: "ɨ", id: "4"'),"La vocal Y debe usar el audio fonético real de PolFon.");
 assert.ok(source.includes('button.hasAttribute("data-comm-audio")'),"El motor compartido no debe interceptar dos veces los botones del laboratorio.");
 const vocabularyManifest=JSON.parse(fs.readFileSync(new URL("../assets/audio/vocabulary-manifest.json",import.meta.url),"utf8"));
