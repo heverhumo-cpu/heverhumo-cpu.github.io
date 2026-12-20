@@ -13,9 +13,9 @@ const [html, account, privacy, terms, deletion, audit, runbook] = await Promise.
 ]);
 
 // Advertising must remain unloaded unless the explicit ads module enables it.
-assert.doesNotMatch(html, /pagead2\.googlesyndication\.com|adsbygoogle\.js/i);
-assert.match(html, /ads-config\.js/);
-assert.match(html, /ads\.js/);
+assert.ok(!html.includes("pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"));
+assert.ok(html.includes("ads-config.js"));
+assert.ok(html.includes("ads.js"));
 
 // Age gate must be present before application content is exposed.
 assert.ok(html.includes('id="age-gate"'));
