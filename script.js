@@ -4219,7 +4219,8 @@ function renderInteractiveVocabularyScene(vocabulary, sceneLabel) {
     "dz": { ipa: "d͡z", id: "3401", description: "Africada alveolar sonora" },
     "dź": { ipa: "d͡ʑ", id: "5411", description: "Africada alveolopalatal sonora" },
     "dż": { ipa: "d͡ʐ", id: "4401", description: "Africada retrofleja sonora" },
-    "ń": { ipa: "ɲ", id: "5111", description: "Nasal palatal sonora" }
+    "ń": { ipa: "ɲ", id: "5111", description: "Nasal palatal sonora" },
+    "y": { ipa: "ɨ", id: "4", description: "Vocal central cerrada no redondeada; no suena como la i española" }
   };
   const useIsolatedSounds = String(sceneLabel || "").startsWith("a0-");
   return '<section class="section-block visual-vocabulary-section"><div class="section-heading"><span class="eyebrow">DESCUBRE TOCANDO</span><h2>Explora las palabras</h2><p>Toca cada ilustración para descubrir su significado y escuchar cómo se pronuncia.</p></div><div class="visual-word-grid">' +
