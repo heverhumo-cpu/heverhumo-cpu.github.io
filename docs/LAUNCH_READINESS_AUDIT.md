@@ -1,6 +1,6 @@
 # Cześć Amigo — auditoría y plan de preparación internacional
 
-Fecha de revisión: 19 de diciembre de 2026  
+Fecha de revisión: 20 de diciembre de 2026  
 Estado: documento interno de trabajo. No es una certificación legal ni de seguridad.
 
 ## Situación comprobada en el repositorio y servicios
@@ -8,7 +8,7 @@ Estado: documento interno de trabajo. No es una certificación legal ni de segur
 - Aplicación web estática publicada mediante GitHub Pages; manifest PWA y service worker presentes.
 - Interfaz y contenidos principales en español; cursos A0–B2, misiones, audio, pasaporte y práctica.
 - Cuentas opcionales con Supabase Auth. El código de cuenta usa correo, contraseña gestionada por Supabase, apodo y campos opcionales de país y objetivo de aprendizaje.
-- La sincronización guarda en `public.user_progress` un objeto JSON con claves de progreso local. El proyecto conectado está en `eu-central-1` (Frankfurt). RLS está activada y las políticas restringen el acceso al usuario autenticado. Advisors de seguridad, rendimiento y salud completados sin findings en la última consulta; esto no equivale a auditoría independiente.
+- La sincronización guarda en `public.user_progress` un objeto JSON con claves de progreso local. Las recompensas XP se registran además en `public.user_progress_events` con clave única por usuario y actividad; `sync_user_progress` bloquea la fila del usuario y combina los cambios en una transacción con `SECURITY INVOKER`. La tabla de progreso está en `supabase_realtime` para actualizaciones entre dispositivos. El proyecto conectado está en `eu-central-1` (Frankfurt). RLS está activada y las políticas restringen el acceso al usuario autenticado. Se probaron en PostgreSQL dos recompensas simultáneas (20 + 25 XP) y el reintento idempotente; la transacción de prueba se revirtió. Advisors de seguridad, rendimiento y salud completados sin findings en la última consulta; esto no equivale a auditoría independiente.
 - El progreso sin cuenta se conserva en `localStorage`; el service worker instala y mantiene caché de recursos de la PWA.
 - Se retiró el chat libre con IA y su backend Cloudflare asociado. Se mantienen diálogos guiados con frases preparadas y audio.
 - SpeechRecognition del navegador se usa en prácticas de micrófono. Su proveedor y tratamiento dependen del navegador/dispositivo; no afirmar que el audio siempre permanece en el teléfono.
@@ -18,6 +18,8 @@ Estado: documento interno de trabajo. No es una certificación legal ni de segur
 - **Prueba E2E QA completada el 19-12-2026:** se confirmó correo, inicio de sesión, sincronización en `public.user_progress`, eliminación desde la interfaz, ausencia del usuario QA en `auth.users` y cero filas restantes en `public.user_progress`. No demuestra eliminación inmediata de backups, logs o almacenamiento local de otros dispositivos.
 - No se detectó integración de AdSense, analítica propia ni pagos en los archivos revisados. Esto no excluye logs o datos técnicos de hosting/CDN/proveedores.
 - El README documenta que el reconocimiento de voz compara transcripciones aproximadas y no certifica pronunciación; los certificados internos no son titulaciones oficiales.
+- La caché offline del Service Worker se actualizó a `cze-amigo-shell-v173` para obligar a instalar la nueva versión del módulo de cuentas y sincronización.
+- La prueba E2E de eliminación de cuenta con una cuenta QA desechable se documentó como completada el 19-12-2026; siguen pendientes pruebas negativas y verificación de retención de backups/logs.
 - El borrador legal sigue sin completar bases jurídicas, conservación, inventario de proveedores/transferencias y revisión profesional.
 
 ## Bloqueos antes de abrir el servicio como producto comercial
