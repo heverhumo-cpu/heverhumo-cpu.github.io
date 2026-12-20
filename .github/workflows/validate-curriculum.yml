@@ -32,6 +32,7 @@ on:
       - "scripts/test_progress_sync.mjs"
       - "scripts/test_local_asset_integrity.mjs"
       - "scripts/test_offline_audio_policy.mjs"
+      - "scripts/test_audio_network_policy.mjs"
       - ".github/workflows/validate-curriculum.yml"
   pull_request:
     branches: [main]
@@ -124,3 +125,5 @@ jobs:
         run: node scripts/test_local_asset_integrity.mjs
       - name: Ensure audio is not bulk-downloaded on page load
         run: node scripts/test_offline_audio_policy.mjs
+      - name: Verify origin-first audio playback and safe offline fallback
+        run: node scripts/test_audio_network_policy.mjs
