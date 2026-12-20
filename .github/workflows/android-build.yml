@@ -50,16 +50,18 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.13"
-      - name: Verify voice recognition uses Android system service
+      - name: Verify in-app Android speech recognition
         run: |
-          if grep -q 'android.permission.RECORD_AUDIO' android/app/src/main/AndroidManifest.xml; then
-            echo "The app must not request direct microphone access for RecognizerIntent."
+          grep -q 'android.permission.RECORD_AUDIO' android/app/src/main/AndroidManifest.xml
+          grep -q 'SpeechRecognizer.createSpeechRecognizer' android/app/src/main/java/com/heverhumo/cesciamigo/MainActivity.kt
+          grep -q 'CzescAndroidSpeech' android/app/src/main/java/com/heverhumo/cesciamigo/MainActivity.kt
+          grep -q 'ca-native-speech-panel' android/app/src/main/java/com/heverhumo/cesciamigo/MainActivity.kt
+          if grep -q 'speechLauncher.launch' android/app/src/main/java/com/heverhumo/cesciamigo/MainActivity.kt; then
+            echo "Speech recognition must not launch the external Google recognition dialog."
             exit 1
           fi
-          grep -R -q 'RecognizerIntent.ACTION_RECOGNIZE_SPEECH' android/app/src/main/java
           grep -q 'WebView' android/app/src/main/java/com/heverhumo/cesciamigo/MainActivity.kt
           grep -q 'SITE_URL?app=android' android/app/src/main/java/com/heverhumo/cesciamigo/MainActivity.kt
-          grep -q 'CzescAndroidSpeech' android/app/src/main/java/com/heverhumo/cesciamigo/MainActivity.kt
       - name: Export verified A0-B2 curriculum into Android assets
         run: node android/scripts/export-curriculum.mjs
       - name: Download Alex and mission illustrations
