@@ -1,6 +1,6 @@
 # Procedimiento interno: eliminación de cuenta y datos asociados
 
-**Estado: Edge Function desplegada en versión 2; pruebas de extremo a extremo pendientes con una cuenta QA desechable. No declarar el flujo probado hasta completar esa prueba.**
+**Estado: Edge Function desplegada en versión 2; prueba E2E completada el 19 de diciembre de 2026 con una cuenta QA desechable. Las pruebas negativas y los plazos de conservación de backups/logs siguen pendientes.**
 
 ## Flujo visible para el usuario
 
@@ -19,13 +19,16 @@ La acción separada «Borrar progreso de este dispositivo» elimina únicamente 
 7. Si el servidor confirma la eliminación, el cliente borra también el progreso local, cierra la sesión local y recarga la aplicación.
 8. Si la función devuelve error o la red falla, la interfaz no debe afirmar que la cuenta fue eliminada. Revisar Auth y `user_progress` antes de reintentar para evitar confusión por un resultado incierto.
 
-## Pruebas pendientes antes del lanzamiento
+## Prueba E2E completada
 
-- Crear una cuenta de prueba desechable y guardar progreso sincronizado.
-- Iniciar sesión desde la aplicación y ejecutar la eliminación.
-- Verificar que la cuenta desaparece de Supabase Auth y que la fila de `user_progress` desaparece por cascada.
-- Verificar que el progreso local se limpia y que la sesión queda cerrada.
-- Probar solicitud sin JWT, sesión caducada, origen no permitido, fallo de red y reintento.
+El 19 de diciembre de 2026 se ejecutó el flujo con una cuenta QA desechable: registro y acceso, guardado de progreso, eliminación desde la interfaz, desaparición de la cuenta en Supabase Auth, eliminación por cascada de la fila de `user_progress`, limpieza del progreso local y cierre de la sesión. La cuenta QA se eliminó; no se conservan usuarios de prueba.
+
+## Pruebas negativas pendientes antes del lanzamiento
+
+- Solicitud sin JWT y con sesión caducada.
+- Origen no permitido y método HTTP no admitido.
+- Fallo de red durante la eliminación y reintento posterior.
+- Confirmar qué sucede si el servidor elimina la cuenta pero se pierde la respuesta al cliente.
 - No realizar estas pruebas con la cuenta personal del titular ni con cuentas de usuarios finales.
 - Mantener logs mínimos; nunca registrar tokens ni contenido del progreso.
 
