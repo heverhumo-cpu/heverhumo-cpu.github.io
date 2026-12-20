@@ -6565,11 +6565,11 @@ textarea:focus-visible {
 
 /* CURSOS EN MÓVIL · selector de nivel y ejemplos sin espacio muerto */
 @media(max-width:600px){
-  #inicio .level-grid{gap:10px!important;padding:4px 2px 12px!important;margin-right:-18px!important;padding-right:18px!important}
-  #inicio .level-card{flex:0 0 154px!important;width:154px!important;min-width:154px!important;max-width:154px!important;height:166px!important;min-height:166px!important;padding:14px 11px!important;gap:6px!important;border-radius:21px!important}
-  #inicio .level-card strong{font-size:29px!important;line-height:1.05!important}
-  #inicio .level-card span{font-size:13px!important;line-height:1.2!important}
-  #inicio .level-card small{font-size:10px!important;line-height:1.3!important}
+  #cursos .level-grid{gap:10px!important;padding:4px 2px 12px!important;margin-right:-18px!important;padding-right:18px!important}
+  #cursos .level-card{flex:0 0 154px!important;width:154px!important;min-width:154px!important;max-width:154px!important;height:166px!important;min-height:166px!important;padding:14px 11px!important;gap:6px!important;border-radius:21px!important}
+  #cursos .level-card strong{font-size:29px!important;line-height:1.05!important}
+  #cursos .level-card span{font-size:13px!important;line-height:1.2!important}
+  #cursos .level-card small{font-size:10px!important;line-height:1.3!important}
   #curso-a0 #a0-course-lessons .a0-examples-section .feature-card{min-height:0!important;height:auto!important;padding:13px 15px!important;margin:0!important;border-left-width:3px!important;border-radius:15px!important;box-shadow:0 3px 10px rgba(45,65,48,.055)!important}
   #curso-a0 #a0-course-lessons .a0-examples-section .feature-content{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;gap:5px 12px!important}
   #curso-a0 #a0-course-lessons .a0-examples-section .feature-content h3{grid-column:1!important;margin:0!important;font-size:20px!important;line-height:1.2!important}
