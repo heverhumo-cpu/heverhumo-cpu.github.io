@@ -40,8 +40,10 @@ const missions=Function("return ("+missionBlock[1]+")")();
 for(const mission of Object.values(missions)){
   const role=({cafe:"cafe",home:"office",transport:"station",work:"work"})[mission.scene];
   for(const step of mission.steps){
-    assert.ok(dialogues[role+"|"+step.polish]||Object.keys(dialogues).some(key=>key.endsWith("|"+step.polish)),
-      "Falta audio Piper para la misión "+mission.id+": "+step.polish);
+    const audioPath=dialogues[role+"|"+step.polish]||Object.entries(dialogues).find(([key])=>key.endsWith("|"+step.polish))?.[1];
+    assert.ok(audioPath,"Falta audio Piper para la misión "+mission.id+": "+step.polish);
+    assert.ok(fs.existsSync(path.join(root,audioPath.replace(/^\.\//,""))),
+      "El archivo WAV no existe para la misión "+mission.id+": "+step.polish);
   }
 }
 
