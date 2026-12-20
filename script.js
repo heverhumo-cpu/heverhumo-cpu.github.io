@@ -2600,15 +2600,32 @@ function getPiperAudioSourceSync(text, role = "") {
   return Object.entries(dialogues).find(([key]) => key.endsWith("|" + value))?.[1] || null;
 }
 async function getPiperAudioSource(text, role = "") {
-  const vocab = await getVocabularyPiperManifest();
-  if (vocab["vocab|" + text]) return vocab["vocab|" + text];
-  const dialogues = await getDialoguePiperManifest();
+  // Cada catálogo es independiente: un fallo en uno no debe bloquear el otro.
+  const [vocabResult, dialogueResult] = await Promise.allSettled([
+    getVocabularyPiperManifest(),
+    getDialoguePiperManifest()
+  ]);
+  const vocab = vocabResult.status === "fulfilled" ? vocabResult.value : null;
+  const dialogues = dialogueResult.status === "fulfilled" ? dialogueResult.value : null;
+  if (vocab?.["vocab|" + text]) return vocab["vocab|" + text];
+  if (!dialogues) return null;
   if (role && dialogues[role + "|" + text]) return dialogues[role + "|" + text];
-  const match = Object.entries(dialogues).find(([key]) => key.endsWith("|" + text));
-  return match?.[1] || null;
+  return Object.entries(dialogues).find(([key]) => key.endsWith("|" + text))?.[1] || null;
 }
 
+let polishAudioRequestVersion = 0;
+let pendingPolishAudioButton = null;
+
 function stopActivePiperAudio() {
+  // Invalida también las peticiones pendientes para impedir que una respuesta
+  // de red tardía inicie un audio antiguo por encima del que eligió el usuario.
+  polishAudioRequestVersion++;
+  if (pendingPolishAudioButton) {
+    const pending = pendingPolishAudioButton;
+    pendingPolishAudioButton = null;
+    delete pending.dataset.audioRoutePending;
+    resetPolishAudioButton(pending, pending.dataset.polishAudio || "");
+  }
   if (!activePolishAudio) return;
   const audio = activePolishAudio;
   const button = activePolishAudioButton;
@@ -2806,13 +2823,27 @@ function playPolishAudioLegacy(text, button) {
 
 function playPolishAudio(text, button) {
   const requirePiper = button?.dataset?.requirePiper === "true";
-  if (!button || button.dataset.audioRoutePending === "true") return;
+  if (!button) return;
+  // Un segundo toque en el mismo botón cancela la espera de red.
+  if (button.dataset.audioRoutePending === "true" && pendingPolishAudioButton === button) {
+    stopActivePiperAudio();
+    return;
+  }
   if (activePolishAudioButton === button && activePolishAudio) {
     playPiperVocabularyAudio(text, button);
     return;
   }
-  // Si el catálogo ya está cargado, iniciar Audio.play() dentro del mismo
-  // gesto del usuario evita que Android/Chrome pierda la autorización temporal.
+
+  // Detiene el audio anterior e invalida cualquier resolución asíncrona antigua.
+  stopActivePiperAudio();
+  const requestVersion = polishAudioRequestVersion;
+  if (activePolishSpeechButton) {
+    resetPolishAudioButton(activePolishSpeechButton, activePolishSpeechButton.dataset.polishAudio || "");
+    activePolishSpeechButton = null;
+  }
+  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+
+  // Si ya conocemos la ruta, Audio.play() se ejecuta en el gesto original.
   const source = getPiperAudioSourceSync(text, button.dataset.polishAudioRole || "");
   if (source) {
     playPiperVocabularyAudio(text, button, source);
@@ -2826,10 +2857,15 @@ function playPolishAudio(text, button) {
     playPolishAudioLegacy(text, button);
     return;
   }
+
+  pendingPolishAudioButton = button;
   button.dataset.audioRoutePending = "true";
   button.disabled = true;
   button.textContent = "…";
+  button.setAttribute("aria-label", "Cargando audio en polaco: " + text);
   getPiperAudioSource(text, button.dataset.polishAudioRole || "").then(src => {
+    if (requestVersion !== polishAudioRequestVersion || pendingPolishAudioButton !== button) return;
+    pendingPolishAudioButton = null;
     delete button.dataset.audioRoutePending;
     if (src) playPiperVocabularyAudio(text, button, src);
     else if (requirePiper) {
@@ -2839,6 +2875,8 @@ function playPolishAudio(text, button) {
       playPolishAudioLegacy(text, button);
     }
   }).catch(() => {
+    if (requestVersion !== polishAudioRequestVersion || pendingPolishAudioButton !== button) return;
+    pendingPolishAudioButton = null;
     delete button.dataset.audioRoutePending;
     resetPolishAudioButton(button, text);
     button.title = "No se pudo cargar el catálogo de audio. Comprueba la conexión e inténtalo de nuevo.";
@@ -2849,19 +2887,22 @@ function playPolishAudio(text, button) {
 // API única para que los módulos de aprendizaje y Álex utilicen las mismas grabaciones Piper.
 window.CzeAmigoAudio = window.CzeAmigoAudio || {};
 const sharedPolishAudioControls = new Map();
-window.CzeAmigoAudio.playText = function(text, control) {
+window.CzeAmigoAudio.playText = function(text, control, role = "") {
   const value = String(text || "").trim();
   if (!value) return false;
+  const key = String(role || "") + "|" + value;
   let button = control;
   if (button) {
     button.dataset.polishAudio = value;
+    if (role) button.dataset.polishAudioRole = role;
   } else {
-    button = sharedPolishAudioControls.get(value);
+    button = sharedPolishAudioControls.get(key);
     if (!button) {
       button = document.createElement("button");
       button.type = "button";
       button.dataset.polishAudio = value;
-      sharedPolishAudioControls.set(value, button);
+      if (role) button.dataset.polishAudioRole = role;
+      sharedPolishAudioControls.set(key, button);
     }
   }
   playPolishAudio(value, button);
