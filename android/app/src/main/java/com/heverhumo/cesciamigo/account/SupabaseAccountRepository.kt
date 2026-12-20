@@ -108,8 +108,10 @@ class SupabaseAccountRepository(context: Context, private val progressStore: Pro
         return AccountSession(user.getString("id"), user.optString("email"), access, refresh)
     }
 
-    private fun JSONArray.optStringSet(key: String): Set<String> =
-        buildSet { for (i in 0 until length()) optString(i).takeIf { it.isNotBlank() }?.let(::add) }
+    private fun JSONObject.optStringSet(key: String): Set<String> {
+        val values = optJSONArray(key) ?: return emptySet()
+        return buildSet { for (i in 0 until values.length()) values.optString(i).takeIf { it.isNotBlank() }?.let(::add) }
+    }
 
     private fun request(
         method: String,
