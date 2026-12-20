@@ -27,6 +27,7 @@ on:
       - "learning-communication.js"
       - "learning-communication.css"
       - "scripts/test_communication_lab.mjs"
+      - "scripts/test_audio_routing.mjs"
       - "scripts/test_privacy_guardrails.mjs"
       - "scripts/test_local_asset_integrity.mjs"
       - ".github/workflows/validate-curriculum.yml"
@@ -111,6 +112,8 @@ jobs:
         run: node scripts/test_adaptive_memory.mjs
       - name: Test the communication lab and audio coverage
         run: node scripts/test_communication_lab.mjs
+      - name: Test Piper audio routing and all 32 alphabet examples
+        run: node scripts/test_audio_routing.mjs
       - name: Test privacy, account deletion and advertising guardrails
         run: node scripts/test_privacy_guardrails.mjs
       - name: Test local app assets and all audio manifest paths
