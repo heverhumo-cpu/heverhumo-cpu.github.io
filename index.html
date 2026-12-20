@@ -32,7 +32,7 @@
     }
   </style>
   <script src="age-gate.js?v=20261219-02" defer></script>
-  <script src="script.js?v=20261220-mission-auto-audio-02" defer></script>
+  <script src="script.js?v=20261220-backup-migration-01" defer></script>
   <script src="vocabulary-practice.js?v=20261220-voice-feedback-01" defer></script>
   <script src="a2-course.js?v=20261218-01" defer></script>
   <script src="b1-b2-courses.js?v=20261217-04" defer></script>
@@ -669,6 +669,22 @@
         <div id="profile-history" class="history-list">
           <p>Aquí aparecerá tu actividad.</p>
         </div>
+      </section>
+
+      <section class="section-block data-backup-section">
+        <div class="section-heading">
+          <h2>Copia de seguridad</h2>
+          <p>Guarda tu progreso para poder recuperarlo si cambias de teléfono o reinstalas Cześć Amigo.</p>
+        </div>
+        <div class="data-backup-actions">
+          <button type="button" class="secondary-button" id="export-progress-backup">Preparar copia de mi progreso</button>
+          <button type="button" class="secondary-button" id="copy-progress-backup" hidden>Copiar copia</button>
+        </div>
+        <textarea id="progress-backup-data" class="data-backup-textarea" rows="5" spellcheck="false" placeholder="Aquí aparecerá la copia. También puedes pegar aquí una copia anterior para restaurarla." aria-label="Datos de copia de seguridad"></textarea>
+        <div class="data-backup-actions">
+          <button type="button" class="secondary-button" id="restore-progress-backup">Restaurar progreso desde esta copia</button>
+        </div>
+        <p id="progress-backup-status" class="data-backup-status" role="status" aria-live="polite">La copia incluye el progreso y los datos de aprendizaje guardados en este dispositivo; no incluye contraseñas ni sesiones de cuenta.</p>
       </section>
 
     </section>
