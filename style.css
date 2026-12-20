@@ -6429,3 +6429,80 @@ textarea:focus-visible {
   background:linear-gradient(135deg,#EADDEC,#DCCBE3)!important;
   color:#503858!important;
 }
+
+
+/* AUDIO Y MICRÓFONO · mismo lenguaje visual que los enlaces de PolFon */
+.audio-play-button,
+.polish-audio-button,
+.mission-audio-button,
+.story-audio-button,
+.comm-audio,
+.phoneme-isolated-button{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  vertical-align:middle;
+  width:40px!important;
+  height:40px!important;
+  min-width:40px!important;
+  min-height:40px!important;
+  max-width:40px!important;
+  max-height:40px!important;
+  padding:0!important;
+  margin:4px 0!important;
+  border:0!important;
+  border-radius:50%!important;
+  background:#EAF0D9!important;
+  color:#536B35!important;
+  box-shadow:none!important;
+  font-family:inherit!important;
+  font-size:18px!important;
+  font-weight:700!important;
+  line-height:1!important;
+  text-shadow:none!important;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.audio-play-button:hover,
+.polish-audio-button:hover,
+.mission-audio-button:hover,
+.story-audio-button:hover,
+.comm-audio:hover,
+.phoneme-isolated-button:hover{
+  background:#DDE8C5!important;
+  color:#40572A!important;
+  box-shadow:none!important;
+  transform:none!important;
+}
+.audio-play-button:active,
+.polish-audio-button:active,
+.mission-audio-button:active,
+.story-audio-button:active,
+.comm-audio:active,
+.phoneme-isolated-button:active{transform:scale(.94)!important}
+.word-mic-button,
+.mission-mic-button,
+.comm-mic-start,
+.comm-mic-stop{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  vertical-align:middle;
+  text-align:center;
+}
+.word-mic-button{
+  width:40px!important;height:40px!important;
+  min-width:40px!important;min-height:40px!important;
+  max-width:40px!important;max-height:40px!important;
+  padding:0!important;border:0!important;border-radius:50%!important;
+  background:#DDF2EB!important;color:#286B5D!important;
+  box-shadow:none!important;font-size:0!important;line-height:0!important;
+}
+.word-mic-button svg{
+  display:block!important;width:21px!important;height:21px!important;
+  flex:0 0 21px;overflow:visible;
+}
+.word-mic-button:hover{background:#CDE9DF!important;color:#205B50!important;transform:none!important;box-shadow:none!important}
+.word-mic-button:active{transform:scale(.94)!important}
+.word-mic-button.is-listening{background:#F9E2DE!important;color:#B44F45!important}
+.word-practice-controls{display:flex;align-items:center;justify-content:flex-start;gap:10px}
