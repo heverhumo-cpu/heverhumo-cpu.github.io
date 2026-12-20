@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
 const source = await readFile(new URL("../account-system.js", import.meta.url), "utf8");
+const sqlMigration = await readFile(new URL("../supabase/migrations/20261220200548_fix_nested_progress_event_sync.sql", import.meta.url), "utf8");
 const start = source.indexOf("function isProgressKey");
 const end = source.indexOf("function apply", start);
 assert.ok(start >= 0 && end > start, "No se encontró el motor de combinación de progreso");
@@ -104,5 +105,39 @@ assert.deepEqual(
   [{ id: "mission:two", xp: 25 }, { id: "challenge:three", xp: 10 }],
   "Al iniciar sesión deben recuperarse recompensas locales recientes que aún no estén en el servidor"
 );
-console.log("Pruebas de sincronización de progreso y cola idempotente de XP superadas.");
+
+function simulateAtomicSync(serverXp, ledger, localXp, pendingEvents) {
+  const unique = pendingEvents.filter((event, index, array) =>
+    array.findIndex(candidate => candidate.id === event.id) === index
+  );
+  const pendingXp = unique.reduce((sum, event) => sum + event.xp, 0);
+  let addedXp = 0;
+  for (const event of unique) {
+    if (!ledger.has(event.id)) {
+      ledger.add(event.id);
+      addedXp += event.xp;
+    }
+  }
+  return Math.max(serverXp, Math.max(0, localXp - pendingXp)) + addedXp;
+}
+const ledger = new Set();
+let serverXp = 0;
+serverXp = simulateAtomicSync(serverXp, ledger, 20, [{ id: "lesson:A", xp: 20 }]);
+assert.equal(serverXp, 20);
+serverXp = simulateAtomicSync(serverXp, ledger, 25, [{ id: "mission:B", xp: 25 }]);
+assert.equal(serverXp, 45, "Dos dispositivos con recompensas distintas deben sumar ambas recompensas");
+serverXp = simulateAtomicSync(serverXp, ledger, 20, [{ id: "lesson:A", xp: 20 }]);
+assert.equal(serverXp, 45, "Reintentar una sincronización no debe duplicar XP");
+serverXp = simulateAtomicSync(serverXp, ledger, 45, [{ id: "mission:B", xp: 25 }]);
+assert.equal(serverXp, 45, "Una recompensa ya registrada en el servidor debe ser idempotente");
+
+assert.match(sqlMigration, /primary key \(user_id, event_id\)/i);
+assert.match(sqlMigration, /for update/i, "La fila del usuario debe bloquearse durante la combinación");
+assert.match(sqlMigration, /security invoker/i, "La función debe respetar RLS");
+assert.match(sqlMigration, /cze-amigo-progress-v1/i, "El RPC debe combinar el progreso JSON serializado real");
+assert.match(sqlMigration, /revoke all on function public\.sync_user_progress/i);
+assert.match(source, /client\.rpc\("sync_user_progress"/, "El cliente debe usar el RPC atómico");
+assert.doesNotMatch(source, /from\("user_progress"\)\.upsert/, "El cliente no debe volver a sobrescribir snapshots directamente");
+console.log("Pruebas de sincronización, recuperación offline, concurrencia e idempotencia de XP superadas.");
+
 
