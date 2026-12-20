@@ -12,9 +12,10 @@
     }
   </script>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#E7ECD9">
   <meta name="description" content="Aprende polaco desde cero con Cześć Amigo. Cursos, misiones y aventuras para desenvolverte en Polonia.">
+  <script>window.CZE_AMIGO_NATIVE_APP = new URLSearchParams(location.search).get("app") === "android"; if (window.CZE_AMIGO_NATIVE_APP) document.documentElement.classList.add("native-app");</script>
   <title>Cześć Amigo | Aprende polaco</title>
   <script>try{if(localStorage.getItem("ca-age-16-v1")!=="accepted")document.documentElement.classList.add("age-gate-pending");}catch(e){document.documentElement.classList.add("age-gate-pending");}</script>
   <link rel="stylesheet" href="age-gate.css?v=20261219-01">
@@ -835,5 +836,14 @@
     </nav>
     <small class="footer-age-note">Edad mínima: 16 años · Sin publicidad de Google AdSense</small>
   </footer>
+  <script>
+    if ("serviceWorker" in navigator && location.protocol === "https:") {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js").catch(error => {
+          console.warn("No se pudo activar el modo sin conexión.", error);
+        });
+      }, { once: true });
+    }
+  </script>
 </body>
 </html>
