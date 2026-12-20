@@ -79,12 +79,11 @@
   }
   function panelButton(text,action,extra=""){return '<button type="button" class="experience-action '+extra+'" data-exp-action="'+action+'">'+text+'</button>';}
   function speak(text,rate=.86){
-    if(!("speechSynthesis" in window)||typeof SpeechSynthesisUtterance==="undefined")return false;
-    const voices=window.speechSynthesis.getVoices();
-    const voice=voices.find(v=>/^pl([_-]|$)/i.test(v.lang));
-    if(!voice){announce("No hay una voz polaca instalada en este dispositivo. Puedes practicar leyendo la guía de pronunciación.");return false;}
-    window.speechSynthesis.cancel();
-    const utterance=new SpeechSynthesisUtterance(text);utterance.lang="pl-PL";utterance.voice=voice;utterance.rate=rate;window.speechSynthesis.speak(utterance);return true;
+    if(window.CzeAmigoAudio?.playText)return window.CzeAmigoAudio.playText(text);
+    if(!("speechSynthesis" in window)||typeof SpeechSynthesisUtterance==="undefined"){announce("Este navegador no permite reproducir audio.");return false;}
+    const synth=window.speechSynthesis,voices=synth.getVoices(),voice=voices.find(v=>/^pl([_-]|$)/i.test(v.lang));
+    if(!voice){announce("No hay una voz ni una grabación polaca disponible para esta expresión. Comprueba la conexión e inténtalo de nuevo.");return false;}
+    synth.cancel();const utterance=new SpeechSynthesisUtterance(text);utterance.lang="pl-PL";utterance.voice=voice;utterance.rate=rate;synth.speak(utterance);return true;
   }
   function announce(message,kind=""){
     const box=$('[data-exp-panel="'+activeTab+'"] .experience-feedback',root);if(box){box.textContent=message;box.className="experience-feedback "+kind;}
