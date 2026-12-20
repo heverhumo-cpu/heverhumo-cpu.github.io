@@ -19,6 +19,14 @@ def main():
     for source in (A2,B1B2):
         for match in re.finditer(pattern,source):
             words.add(unescape(match.group(1)))
+    # Añade frases completas de lecciones, ejemplos y laboratorio para que
+    # también tengan grabación Piper y no dependan de la voz del dispositivo.
+    polish_pattern=r'\bpolish:"((?:\\.|[^"\\])*)"'
+    for raw in re.findall(polish_pattern,SCRIPT):
+        words.add(unescape(raw))
+    communication=(ROOT/"learning-communication.js").read_text(encoding="utf-8")
+    for raw in re.findall(r'\bpl:"((?:\\.|[^"\\])*)"',communication):
+        words.add(unescape(raw))
     words={w.strip() for w in words if w.strip()}
     model=ROOT/"voices"/"pl_PL-gosia-medium.onnx"
     if not model.exists():
