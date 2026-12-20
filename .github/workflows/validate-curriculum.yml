@@ -28,6 +28,7 @@ on:
       - "learning-communication.css"
       - "scripts/test_communication_lab.mjs"
       - "scripts/test_privacy_guardrails.mjs"
+      - "scripts/test_local_asset_integrity.mjs"
       - ".github/workflows/validate-curriculum.yml"
   pull_request:
     branches: [main]
@@ -57,6 +58,7 @@ on:
       - "learning-communication.css"
       - "scripts/test_communication_lab.mjs"
       - "scripts/test_privacy_guardrails.mjs"
+      - "scripts/test_local_asset_integrity.mjs"
       - ".github/workflows/validate-curriculum.yml"
   workflow_dispatch:
 permissions:
@@ -111,3 +113,5 @@ jobs:
         run: node scripts/test_communication_lab.mjs
       - name: Test privacy, account deletion and advertising guardrails
         run: node scripts/test_privacy_guardrails.mjs
+      - name: Test local app assets and all audio manifest paths
+        run: node scripts/test_local_asset_integrity.mjs
