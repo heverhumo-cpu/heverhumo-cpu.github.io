@@ -307,3 +307,23 @@ button[data-action]::after,button[data-a0-action]::after{
  100%{transform:translateY(0) rotate(0) scale(1)}
 }
 @media(prefers-reduced-motion:reduce){.welcome-mascot.alex-tapped img{animation:none}}
+
+
+/* Botón «Volver a cursos»: acción naranja metálica, no cian. */
+.app-screen .back-button,
+#curso-a0 .back-button,
+#curso-a0 [data-course-back],
+#curso-a0 [data-a0-action="dashboard"]{
+  background:linear-gradient(145deg,#FFE0B5 0%,#FFB45F 38%,#F28A2D 72%,#D96B1D 100%)!important;
+  color:#713A16!important;
+  border:1px solid rgba(190,103,34,.34)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.88),inset 0 -2px 3px rgba(145,69,20,.16),0 4px 11px rgba(177,94,34,.18)!important;
+  text-shadow:0 1px rgba(255,255,255,.42)!important;
+}
+.app-screen .back-button:hover,
+#curso-a0 .back-button:hover,
+#curso-a0 [data-course-back]:hover,
+#curso-a0 [data-a0-action="dashboard"]:hover{
+  background:linear-gradient(145deg,#FFE9CC 0%,#FFC27B 38%,#F59A43 72%,#E47B28 100%)!important;
+  color:#65300F!important;
+}
