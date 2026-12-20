@@ -160,16 +160,18 @@ private class SecureSessionStore(context: Context) {
             .putString("data", Base64.encodeToString(encrypted, Base64.NO_WRAP)).apply()
     }
 
-    fun read(): AccountSession? = try {
-        val iv = prefs.getString("iv", null) ?: return null
-        val data = prefs.getString("data", null) ?: return null
-        val cipher = Cipher.getInstance("AES/GCM/NoPadding")
-        cipher.init(Cipher.DECRYPT_MODE, key(), GCMParameterSpec(128, Base64.decode(iv, Base64.NO_WRAP)))
-        val json = JSONObject(String(cipher.doFinal(Base64.decode(data, Base64.NO_WRAP)), Charsets.UTF_8))
-        AccountSession(json.getString("userId"), json.getString("email"), json.getString("accessToken"), json.getString("refreshToken"))
-    } catch (_: Exception) {
-        clear()
-        null
+    fun read(): AccountSession? {
+        return try {
+            val iv = prefs.getString("iv", null) ?: return null
+            val data = prefs.getString("data", null) ?: return null
+            val cipher = Cipher.getInstance("AES/GCM/NoPadding")
+            cipher.init(Cipher.DECRYPT_MODE, key(), GCMParameterSpec(128, Base64.decode(iv, Base64.NO_WRAP)))
+            val json = JSONObject(String(cipher.doFinal(Base64.decode(data, Base64.NO_WRAP)), Charsets.UTF_8))
+            AccountSession(json.getString("userId"), json.getString("email"), json.getString("accessToken"), json.getString("refreshToken"))
+        } catch (_: Exception) {
+            clear()
+            null
+        }
     }
 
     fun clear() { prefs.edit().clear().apply() }
