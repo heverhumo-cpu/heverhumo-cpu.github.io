@@ -4,6 +4,7 @@ import { readFile } from "node:fs/promises";
 const source = await readFile(new URL("../account-system.js", import.meta.url), "utf8");
 const sqlMigration = await readFile(new URL("../supabase/migrations/20261220200450_atomic_progress_event_sync.sql", import.meta.url), "utf8");
 const sqlFix = await readFile(new URL("../supabase/migrations/20261220200548_fix_nested_progress_event_sync.sql", import.meta.url), "utf8");
+const realtimeMigration = await readFile(new URL("../supabase/migrations/20261220200831_enable_live_progress_sync.sql", import.meta.url), "utf8");
 const start = source.indexOf("function isProgressKey");
 const end = source.indexOf("function apply", start);
 assert.ok(start >= 0 && end > start, "No se encontró el motor de combinación de progreso");
@@ -139,6 +140,9 @@ assert.match(sqlFix, /cze-amigo-progress-v1/i, "El RPC debe combinar el progreso
 assert.match(sqlMigration, /revoke all on function public\.sync_user_progress/i);
 assert.match(source, /client\.rpc\("sync_user_progress"/, "El cliente debe usar el RPC atómico");
 assert.doesNotMatch(source, /from\("user_progress"\)\.upsert/, "El cliente no debe volver a sobrescribir snapshots directamente");
+assert.match(realtimeMigration, /alter publication supabase_realtime add table public\.user_progress/i);
+assert.match(realtimeMigration, /if v_merged is distinct from v_remote/i, "Un eco de Realtime sin cambios no debe generar un bucle de sincronización");
+assert.match(source, /\.on\("postgres_changes",\{event:"UPDATE",schema:"public",table:"user_progress"/, "La cuenta debe escuchar cambios de progreso en tiempo real");
 console.log("Pruebas de sincronización, recuperación offline, concurrencia e idempotencia de XP superadas.");
 
 
