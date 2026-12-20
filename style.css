@@ -6587,3 +6587,12 @@ textarea:focus-visible {
   #curso-a0 #a0-course-lessons .a1-example-card>p{margin:4px 0!important;line-height:1.35!important}
   #curso-a0 #a0-course-lessons .a1-example-card .pronunciation{margin:5px 0 0!important;padding:8px 9px!important;line-height:1.35!important}
 }
+@media(max-width:600px){
+  .a1-example-grid{grid-template-columns:minmax(0,1fr)!important;gap:9px!important}
+  .a1-example-card{min-height:0!important;height:auto!important;padding:12px!important;border-radius:15px!important}
+  .a1-example-card h3{margin:0 0 4px!important;font-size:18px!important;line-height:1.2!important}
+  .a1-example-card .language-label{margin:5px 0 3px!important}
+  .a1-example-card .polish-audio-button{margin:3px 0!important}
+  .a1-example-card>p{margin:4px 0!important;line-height:1.35!important}
+  .a1-example-card .pronunciation{margin:5px 0 0!important;padding:8px 9px!important;line-height:1.35!important}
+}
