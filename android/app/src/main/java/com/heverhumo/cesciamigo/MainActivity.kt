@@ -312,7 +312,41 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun installAndroidNativeControls() {
-        webView.evaluateJavascript("(function(){if(!window.CzescAndroidNotifications||document.getElementById('ca-android-reminder'))return;var home=document.querySelector('[data-screen=\\\"inicio\\\"]');var p=home&&home.querySelector('.progress');if(!p)return;var b=document.createElement('button');b.id='ca-android-reminder';b.type='button';b.textContent='Configurar recordatorio diario';b.style.cssText='display:block;width:100%;margin:14px 0;padding:13px;border:1px solid #d5dfcc;border-radius:15px;background:#fff;color:#40543e;font-weight:700';b.onclick=function(){window.CzescAndroidNotifications.chooseDailyReminder()};p.insertAdjacentElement('afterend',b);})();", null)
+        webView.evaluateJavascript("""
+            (function(){
+              if(window.CzescAndroid && !window.__caHapticsBound){
+                window.__caHapticsBound=true;
+                document.addEventListener('click',function(event){
+                  var target=event.target;
+                  var control=target&&target.closest('button,a,[role="button"]');
+                  if(!control||control.disabled||control.getAttribute('aria-disabled')==='true')return;
+                  if(target&&/^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))return;
+                  try{window.CzescAndroid.vibrate('tap')}catch(e){}
+                },true);
+              }
+              if(!window.CzescAndroidNotifications||document.getElementById('ca-android-reminder'))return;
+              var home=document.querySelector('[data-screen="inicio"]');
+              var anchor=home&&home.querySelector('.progress');
+              if(!anchor)return;
+              var wrap=document.createElement('section');
+              wrap.id='ca-android-reminder';
+              wrap.setAttribute('aria-label','Recordatorios de estudio');
+              wrap.style.cssText='display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0 18px;padding:12px;border:1px solid #dce5d2;border-radius:16px;background:rgba(255,255,255,.82)';
+              var copy=document.createElement('div');
+              copy.style.cssText='flex:1 1 150px;color:#40543e;font-size:12px;line-height:1.35';
+              copy.innerHTML='<strong style="display:block;font-size:13px;margin-bottom:3px">Recordatorio de estudio</strong>Alex puede avisarte cada día para practicar polaco.';
+              var choose=document.createElement('button');
+              choose.type='button';choose.textContent='🔔 Configurar';
+              choose.style.cssText='padding:10px 12px;border:1px solid #c9d9b8;border-radius:12px;background:linear-gradient(145deg,#edf5df,#c9dfa9);color:#354b30;font-weight:750;font-size:12px';
+              choose.onclick=function(){window.CzescAndroidNotifications.chooseDailyReminder()};
+              var disable=document.createElement('button');
+              disable.type='button';disable.textContent='Desactivar';
+              disable.style.cssText='padding:10px 11px;border:1px solid #d8ded2;border-radius:12px;background:#fff;color:#65715f;font-weight:650;font-size:12px';
+              disable.onclick=function(){window.CzescAndroidNotifications.disableDailyReminder()};
+              wrap.append(copy,choose,disable);
+              anchor.insertAdjacentElement('afterend',wrap);
+            })();
+        """.trimIndent(), null)
     }
 
     private fun normalizeLinksForSingleWindow() {
