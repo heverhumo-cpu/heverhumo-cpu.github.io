@@ -2886,6 +2886,10 @@ function playPolishAudio(text, button) {
 
 // API única para que los módulos de aprendizaje y Álex utilicen las mismas grabaciones Piper.
 window.CzeAmigoAudio = window.CzeAmigoAudio || {};
+window.CzeAmigoAudio.stop = function() {
+  stopActivePiperAudio();
+  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+};
 const sharedPolishAudioControls = new Map();
 window.CzeAmigoAudio.playText = function(text, control, role = "") {
   const value = String(text || "").trim();
