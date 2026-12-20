@@ -141,6 +141,20 @@ private val culture = listOf(
     CultureTopic("Muzyka ludowa","Música","🎻","La música y los bailes regionales conservan tradiciones locales. El estilo góral de la región de Podhale es uno de los más reconocibles.","Lubię tę muzykę. · Me gusta esta música.")
 )
 
+private fun cityPhoto(id: String): Int = when (id) {
+    "warszawa" -> R.drawable.passport_warszawa
+    "gdansk" -> R.drawable.passport_gdansk
+    "krakow" -> R.drawable.passport_krakow
+    "wroclaw" -> R.drawable.passport_wroclaw
+    "poznan" -> R.drawable.passport_poznan
+    "torun" -> R.drawable.passport_torun
+    "lublin" -> R.drawable.passport_lublin
+    "zakopane" -> R.drawable.passport_zakopane
+    "lodz" -> R.drawable.passport_lodz
+    "szczecin" -> R.drawable.passport_szczecin
+    else -> R.drawable.poland_warsaw
+}
+
 private val olive = Color(0xFF687B35)
 private val ink = Color(0xFF243126)
 private val canvas = Color(0xFFF3F5E9)
@@ -212,8 +226,14 @@ fun PassportScreen(modifier: Modifier = Modifier) {
                 item(key=place.id) {
                     val stamped=place.id in progress.passportStamps
                     val open=expanded==place.id
-                    Card(modifier=Modifier.fillMaxWidth().animateContentSize().clickable { expanded=if(open)null else place.id },shape=RoundedCornerShape(22.dp),border=BorderStroke(1.dp,olive.copy(alpha=if(open).32f else .10f)),elevation=CardDefaults.cardElevation(defaultElevation=if(open)5.dp else 1.dp),colors=CardDefaults.cardColors(containerColor=Color.White)) {
-                        Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(10.dp)) {
+                    Card(modifier=Modifier.fillMaxWidth().animateContentSize(),shape=RoundedCornerShape(22.dp),border=BorderStroke(1.dp,olive.copy(alpha=if(open).32f else .10f)),elevation=CardDefaults.cardElevation(defaultElevation=if(open)5.dp else 1.dp),colors=CardDefaults.cardColors(containerColor=Color.White)) {
+                        Column(Modifier.padding(12.dp),verticalArrangement=Arrangement.spacedBy(10.dp)) {
+                            Image(
+                                painter=painterResource(id=cityPhoto(place.id)),
+                                contentDescription="Fotografía de ${place.city}, Polonia",
+                                modifier=Modifier.fillMaxWidth().height(156.dp),
+                                contentScale=ContentScale.Crop
+                            )
                             Row(verticalAlignment=Alignment.CenterVertically) {
                                 Box(Modifier.size(58.dp).background(Color(0xFFEAF0DC),RoundedCornerShape(17.dp)),contentAlignment=Alignment.Center){Text(place.symbol,fontSize=29.sp)}
                                 Spacer(Modifier.width(13.dp))
@@ -224,7 +244,14 @@ fun PassportScreen(modifier: Modifier = Modifier) {
                                 }
                                 Column(horizontalAlignment=Alignment.End) {
                                     Text(if(stamped)"✦ SELLO" else "○ PENDIENTE",fontSize=10.sp,fontWeight=FontWeight.Bold,color=olive)
-                                    Icon(if(open)Icons.Default.ExpandLess else Icons.Default.ExpandMore,contentDescription=if(open)"Cerrar" else "Explorar",tint=olive)
+                                    OutlinedButton(
+                                        onClick={expanded=if(open)null else place.id},
+                                        contentPadding=PaddingValues(horizontal=10.dp,vertical=5.dp),
+                                        shape=RoundedCornerShape(12.dp)
+                                    ) {
+                                        Text(if(open)"Cerrar" else "Ver detalles",fontSize=11.sp,fontWeight=FontWeight.Bold)
+                                        Icon(if(open)Icons.Default.ExpandLess else Icons.Default.ExpandMore,contentDescription=null,modifier=Modifier.size(17.dp))
+                                    }
                                 }
                             }
                             if(open) {
