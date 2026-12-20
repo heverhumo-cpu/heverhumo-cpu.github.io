@@ -1,6 +1,15 @@
 package com.heverhumo.cesciamigo
 
 import android.content.Intent
+import android.app.AlertDialog
+import android.app.DownloadManager
+import android.content.BroadcastReceiver
+import android.content.IntentFilter
+import android.os.Environment
+import android.provider.Settings
+import androidx.core.content.ContextCompat
+import java.net.HttpURLConnection
+import java.net.URL
 import android.app.AlarmManager
 import android.app.PendingIntent
 import android.app.TimePickerDialog
@@ -52,6 +61,33 @@ class MainActivity : ComponentActivity() {
     private var pendingSpeechRequestId: String? = null
     private var pendingSpeechLanguage: String = "pl-PL"
     private var pageLoaded = false
+    private var updateDownloadId: Long = -1L
+    private var pendingInstallUri: Uri? = null
+    private var updateReceiverRegistered = false
+
+    private val updateDownloadReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context?, intent: Intent?) {
+            val completedId = intent?.getLongExtra(DownloadManager.EXTRA_DOWNLOAD_ID, -1L) ?: -1L
+            if (completedId != updateDownloadId || completedId < 0L) return
+            val manager = getSystemService(Context.DOWNLOAD_SERVICE) as DownloadManager
+            val query = DownloadManager.Query().setFilterById(completedId)
+            manager.query(query)?.use { cursor ->
+                if (!cursor.moveToFirst()) return
+                val statusIndex = cursor.getColumnIndex(DownloadManager.COLUMN_STATUS)
+                val status = if (statusIndex >= 0) cursor.getInt(statusIndex) else -1
+                if (status != DownloadManager.STATUS_SUCCESSFUL) {
+                    Toast.makeText(this@MainActivity, "No se pudo descargar la actualización.", Toast.LENGTH_LONG).show()
+                    return
+                }
+            }
+            pendingInstallUri = manager.getUriForDownloadedFile(completedId)
+            if (pendingInstallUri == null) {
+                Toast.makeText(this@MainActivity, "No se pudo abrir el archivo descargado.", Toast.LENGTH_LONG).show()
+            } else {
+                installDownloadedUpdateIfAllowed()
+            }
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -127,6 +163,8 @@ class MainActivity : ComponentActivity() {
         webView.addJavascriptInterface(AndroidHapticsBridge(this), "CzescAndroid")
         webView.addJavascriptInterface(AndroidNotificationsBridge(this), "CzescAndroidNotifications")
         webView.loadUrl("$SITE_URL?app=android")
+        registerUpdateDownloadReceiver()
+        checkForAppUpdate()
 
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
@@ -145,6 +183,142 @@ class MainActivity : ComponentActivity() {
                 }
             }
         })
+    }
+
+    private fun registerUpdateDownloadReceiver() {
+        if (updateReceiverRegistered) return
+        val filter = IntentFilter(DownloadManager.ACTION_DOWNLOAD_COMPLETE)
+        ContextCompat.registerReceiver(this, updateDownloadReceiver, filter, ContextCompat.RECEIVER_EXPORTED)
+        updateReceiverRegistered = true
+    }
+
+    private fun checkForAppUpdate() {
+        val prefs = getSharedPreferences("czesc_amigo_native", MODE_PRIVATE)
+        val lastCheck = prefs.getLong("last_update_check", 0L)
+        if (System.currentTimeMillis() - lastCheck < 12L * 60L * 60L * 1000L) return
+        prefs.edit().putLong("last_update_check", System.currentTimeMillis()).apply()
+
+        Thread {
+            var connection: HttpURLConnection? = null
+            try {
+                connection = (URL("$GITHUB_RELEASES_URL/latest").openConnection() as HttpURLConnection).apply {
+                    connectTimeout = 8000
+                    readTimeout = 8000
+                    setRequestProperty("Accept", "application/vnd.github+json")
+                    setRequestProperty("User-Agent", "CzescAmigo-Android")
+                }
+                if (connection.responseCode !in 200..299) return@Thread
+                val release = JSONObject(connection.inputStream.bufferedReader().use { it.readText() })
+                val remoteTag = release.optString("tag_name")
+                if (remoteTag.isBlank() || !isRemoteVersionNewer(remoteTag, BuildConfig.VERSION_NAME)) return@Thread
+                val assets = release.optJSONArray("assets") ?: return@Thread
+                var apkUrl = ""
+                for (index in 0 until assets.length()) {
+                    val asset = assets.optJSONObject(index) ?: continue
+                    val name = asset.optString("name")
+                    if (name.endsWith(".apk", ignoreCase = true)) {
+                        apkUrl = asset.optString("browser_download_url")
+                        if (apkUrl.isNotBlank()) break
+                    }
+                }
+                if (apkUrl.isBlank()) return@Thread
+                val notes = release.optString("body").take(1200)
+                runOnUiThread {
+                    if (isFinishing || isDestroyed) return@runOnUiThread
+                    AlertDialog.Builder(this)
+                        .setTitle("¡Alex tiene una actualización!")
+                        .setMessage(
+                            "Cześć Amigo $remoteTag está disponible.\n\n" +
+                                (if (notes.isBlank()) "Incluye mejoras y correcciones." else notes) +
+                                "\n\nPuedes descargarla ahora. Android te pedirá confirmar la instalación."
+                        )
+                        .setNegativeButton("Más tarde", null)
+                        .setPositiveButton("Descargar") { _, _ -> downloadAppUpdate(apkUrl, remoteTag) }
+                        .show()
+                }
+            } catch (_: Exception) {
+                // La comprobación es opcional: un fallo de red nunca bloquea el aprendizaje.
+            } finally {
+                connection?.disconnect()
+            }
+        }.start()
+    }
+
+    private fun isRemoteVersionNewer(remoteTag: String, installedVersion: String): Boolean {
+        fun parts(value: String): List<Int> =
+            Regex("\\d+").findAll(value).mapNotNull { it.value.toIntOrNull() }.toList()
+        val remote = parts(remoteTag)
+        val installed = parts(installedVersion)
+        if (remote.isEmpty()) return false
+        for (index in 0 until maxOf(remote.size, installed.size)) {
+            val r = remote.getOrElse(index) { 0 }
+            val i = installed.getOrElse(index) { 0 }
+            if (r != i) return r > i
+        }
+        return false
+    }
+
+    private fun downloadAppUpdate(apkUrl: String, version: String) {
+        try {
+            val request = DownloadManager.Request(Uri.parse(apkUrl)).apply {
+                setTitle("Cześć Amigo $version")
+                setDescription("Descargando actualización de Cześć Amigo…")
+                setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
+                setDestinationInExternalFilesDir(
+                    this@MainActivity,
+                    Environment.DIRECTORY_DOWNLOADS,
+                    "czesc-amigo-update.apk"
+                )
+                setMimeType("application/vnd.android.package-archive")
+            }
+            val manager = getSystemService(Context.DOWNLOAD_SERVICE) as DownloadManager
+            updateDownloadId = manager.enqueue(request)
+            getSharedPreferences("czesc_amigo_native", MODE_PRIVATE)
+                .edit().putLong("update_download_id", updateDownloadId).apply()
+            Toast.makeText(this, "Descargando actualización…", Toast.LENGTH_LONG).show()
+        } catch (_: Exception) {
+            Toast.makeText(this, "No se pudo iniciar la descarga.", Toast.LENGTH_LONG).show()
+        }
+    }
+
+    private fun installDownloadedUpdateIfAllowed() {
+        val apkUri = pendingInstallUri ?: return
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && !packageManager.canRequestPackageInstalls()) {
+            AlertDialog.Builder(this)
+                .setTitle("Permitir actualización")
+                .setMessage("Android necesita tu permiso para instalar actualizaciones descargadas desde Cześć Amigo.")
+                .setNegativeButton("Ahora no", null)
+                .setPositiveButton("Abrir ajustes") { _, _ ->
+                    try {
+                        startActivity(
+                            Intent(
+                                Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                                Uri.parse("package:$packageName")
+                            )
+                        )
+                    } catch (_: Exception) {
+                        Toast.makeText(this, "Activa «Instalar aplicaciones desconocidas» para Cześć Amigo.", Toast.LENGTH_LONG).show()
+                    }
+                }
+                .show()
+            return
+        }
+        try {
+            val installIntent = Intent(Intent.ACTION_VIEW).apply {
+                setDataAndType(apkUri, "application/vnd.android.package-archive")
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+            startActivity(installIntent)
+            pendingInstallUri = null
+        } catch (_: Exception) {
+            Toast.makeText(this, "No se pudo abrir el instalador de Android.", Toast.LENGTH_LONG).show()
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (pendingInstallUri != null) installDownloadedUpdateIfAllowed()
     }
 
     private fun configureWebView() {
@@ -499,6 +673,10 @@ class MainActivity : ComponentActivity() {
     private fun dp(value: Int): Int = (value * resources.displayMetrics.density).toInt()
 
     override fun onDestroy() {
+        if (updateReceiverRegistered) {
+            try { unregisterReceiver(updateDownloadReceiver) } catch (_: Exception) { }
+            updateReceiverRegistered = false
+        }
         if (::webView.isInitialized) {
             speechRecognizer?.cancel()
             speechRecognizer?.destroy()
@@ -608,6 +786,7 @@ class MainActivity : ComponentActivity() {
     companion object {
         private const val SPEECH_PERMISSION_REQUEST = 6202
         private const val SITE_HOST = "heverhumo-cpu.github.io"
+        private const val GITHUB_RELEASES_URL = "https://api.github.com/repos/heverhumo-cpu/heverhumo-cpu.github.io/releases"
         private const val SITE_URL = "https://heverhumo-cpu.github.io/"
     }
 }
