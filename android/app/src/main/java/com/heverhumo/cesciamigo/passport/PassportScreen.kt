@@ -24,9 +24,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import coil.ImageLoader
-import coil.compose.AsyncImage
-import coil.decode.SvgDecoder
 import com.heverhumo.cesciamigo.R
 import com.heverhumo.cesciamigo.progress.ProgressStore
 import com.heverhumo.cesciamigo.ui.components.GlossyActionButton
@@ -170,9 +167,6 @@ fun PassportScreen(modifier: Modifier = Modifier) {
     var selectedRegion by remember { mutableStateOf("pomorskie") }
     val regionData = remember {
         org.json.JSONObject(context.assets.open("poland-regions.json").bufferedReader(Charsets.UTF_8).use { it.readText() })
-    }
-    val svgImageLoader = remember {
-        ImageLoader.Builder(context).components { add(SvgDecoder.Factory()) }.build()
     }
     var speech by remember { mutableStateOf<TextToSpeech?>(null) }
     DisposableEffect(context) {
