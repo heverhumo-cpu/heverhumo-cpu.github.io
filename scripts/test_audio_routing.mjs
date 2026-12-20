@@ -51,4 +51,4 @@ for(const mission of Object.values(missions)){
   }
 }
 
-console.log("Audio: 32/32 ejemplos del alfabeto con archivos Piper existentes; Chleb, Álex, misiones, laboratorio y motor compartido verificados.");
+console.log("Audio: 32/32 letras, ejemplos A0/A1, 20 pasos de misión, laboratorio, PolFon Y y motor compartido verificados.");
