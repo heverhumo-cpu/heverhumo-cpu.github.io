@@ -51,7 +51,7 @@ async function cacheRemoteImages(cache){
 self.addEventListener("install",event=>event.waitUntil((async()=>{
  const cache=await caches.open(CACHE);
  await cache.addAll(ASSETS);
- await Promise.allSettled([cacheLocalAudio(cache),cacheRemoteImages(cache)]);
+ await cacheRemoteImages(cache);
  await self.skipWaiting();
 })()));
 
@@ -60,6 +60,16 @@ self.addEventListener("activate",event=>event.waitUntil((async()=>{
  await Promise.all(keys.filter(key=>key.startsWith("cze-amigo-")&&key!==CACHE).map(key=>caches.delete(key)));
  await self.clients.claim();
 })()));
+
+self.addEventListener("message",event=>{
+ if(event.data?.type==="CACHE_OFFLINE_MEDIA"){
+  event.waitUntil((async()=>{
+   const cache=await caches.open(CACHE);
+   await Promise.allSettled([cacheLocalAudio(cache),cacheRemoteImages(cache)]);
+   event.source?.postMessage({type:"OFFLINE_MEDIA_READY"});
+  })());
+ }
+});
 
 self.addEventListener("fetch",event=>{
  const request=event.request,url=new URL(request.url);
