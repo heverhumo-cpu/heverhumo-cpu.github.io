@@ -107,3 +107,5 @@ jobs:
         run: node scripts/test_adaptive_memory.mjs
       - name: Test the communication lab and audio coverage
         run: node scripts/test_communication_lab.mjs
+      - name: Test privacy, account deletion and advertising guardrails
+        run: node scripts/test_privacy_guardrails.mjs
