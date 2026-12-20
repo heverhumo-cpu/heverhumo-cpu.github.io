@@ -2979,6 +2979,9 @@ function renderPassportMap(snapshot) {
   const map = passportElement("div", "passport-map-surface");
   map.setAttribute("role", "group");
   map.setAttribute("aria-label", "Mapa real de Polonia con ciudades seleccionables");
+  const mapPhoto = passportElement("div", "passport-map-photo");
+  mapPhoto.setAttribute("aria-hidden", "true");
+  map.appendChild(mapPhoto);
   const mapImage = passportElement("img", "passport-poland-shape");
   mapImage.src = "https://commons.wikimedia.org/wiki/Special:FilePath/Poland_-_shape.svg";
   mapImage.alt = "Silueta real de las fronteras de Polonia";
