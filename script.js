@@ -6210,7 +6210,7 @@ function renderA0Lesson(lessonId) {
       </div>
     </section>
 
-    <section class="section-block">
+    <section class="section-block a0-examples-section">
       <div class="section-heading">
         <h2>Ejemplos</h2>
       </div>
