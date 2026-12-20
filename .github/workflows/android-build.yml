@@ -61,6 +61,8 @@ jobs:
         run: node android/scripts/export-curriculum.mjs
       - name: Download Alex and mission illustrations
         run: node android/scripts/download-visual-assets.mjs
+      - name: Download city photos with Wikimedia Commons credits
+        run: node android/scripts/download-passport-photos.mjs
       - name: Package original Polish dialogue audio
         run: node android/scripts/download-dialog-audio.mjs
       - name: Run unit tests and assemble debug APK
