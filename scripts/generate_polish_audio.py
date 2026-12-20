@@ -16,6 +16,7 @@ VOICES = {
 }
 ROLE_RE = re.compile(r'(?m)^\s{4}([a-z]+):\{name:"[^"]*",icon:"[^"]*",turns:\[(.*?)\]\},?', re.S)
 PL_RE = re.compile(r'\bpl:"((?:\\.|[^"\\])*)"')
+MISSION_PL_RE = re.compile(r'\bpolish:"((?:\\.|[^"\\])*)"')
 OPT_RE = re.compile(r'opts:\[(.*?)\]\s*,reply:', re.S)
 STRING_RE = re.compile(r'\["((?:\\.|[^"\\])*)","')
 def unescape(value):
@@ -36,7 +37,7 @@ def main():
             scene_match = re.search(r'scene:"([^"]+)"', block)
             role = {"cafe":"cafe", "home":"office", "transport":"station", "work":"work"}.get(scene_match.group(1) if scene_match else "")
             if role:
-                mission_texts[role].update(unescape(x) for x in PL_RE.findall(block))
+                mission_texts[role].update(unescape(x) for x in MISSION_PL_RE.findall(block))
     for role, block in ROLE_RE.findall(source):
         voice_name = VOICES.get(role, "pl_PL-gosia-medium")
         if voice_name not in voices:
