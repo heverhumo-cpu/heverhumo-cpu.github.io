@@ -4272,13 +4272,13 @@ document.addEventListener("click",event=>{
 
   const A0_ALPHABET = [
     ["A","autobus","autobús"],["Ą","są","son / están"],["B","brat","hermano"],["C","co","qué"],
-    ["Ć","pięć","cinco"],["D","dom","casa"],["E","ekran","pantalla"],["Ę","ręka","mano"],
-    ["F","film","película"],["G","góra","montaña"],["H","herbata","té"],["I","imię","nombre"],
-    ["J","jabłko","manzana"],["K","kot","gato"],["L","lato","verano"],["Ł","łóżko","cama"],
-    ["M","mama","mamá"],["N","noc","noche"],["Ń","koń","caballo"],["O","okno","ventana"],
-    ["Ó","ósmy","octavo"],["P","pies","perro"],["R","ryba","pescado"],["S","sok","zumo"],
-    ["Ś","środa","miércoles"],["T","tata","papá"],["U","ulica","calle"],["W","woda","agua"],
-    ["Y","syn","hijo"],["Z","zupa","sopa"],["Ź","źle","mal"],["Ż","żaba","rana"]
+    ["Ć","pięć","cinco"],["D","dom","casa"],["E","etap","etapa"],["Ę","dziękuję","gracias"],
+    ["F","formularz","formulario"],["G","gdzie","dónde"],["H","herbata","té"],["I","imię","nombre"],
+    ["J","jabłko","manzana"],["K","kot","gato"],["L","lata","años / veranos"],["Ł","łóżko","cama"],
+    ["M","mama","mamá"],["N","nie","no"],["Ń","dzień","día"],["O","okno","ventana"],
+    ["Ó","ósma","octava"],["P","pięć","cinco"],["R","rano","por la mañana"],["S","sok","zumo"],
+    ["Ś","środa","miércoles"],["T","tata","papá"],["U","ubezpieczenie","seguro"],["W","woda","agua"],
+    ["Y","my","nosotros"],["Z","zupa","sopa"],["Ź","źle","mal"],["Ż","żaba","rana"]
   ];
 
   function createA0State() {
