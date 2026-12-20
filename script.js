@@ -2816,13 +2816,23 @@ function playPolishAudio(text, button) {
 
 // API única para que los módulos de aprendizaje y Álex utilicen las mismas grabaciones Piper.
 window.CzeAmigoAudio = window.CzeAmigoAudio || {};
-window.CzeAmigoAudio.playText = function(text) {
+const sharedPolishAudioControls = new Map();
+window.CzeAmigoAudio.playText = function(text, control) {
   const value = String(text || "").trim();
   if (!value) return false;
-  const control = document.createElement("button");
-  control.type = "button";
-  control.dataset.polishAudio = value;
-  playPolishAudio(value, control);
+  let button = control;
+  if (button) {
+    button.dataset.polishAudio = value;
+  } else {
+    button = sharedPolishAudioControls.get(value);
+    if (!button) {
+      button = document.createElement("button");
+      button.type = "button";
+      button.dataset.polishAudio = value;
+      sharedPolishAudioControls.set(value, button);
+    }
+  }
+  playPolishAudio(value, button);
   return true;
 };
 
@@ -3935,13 +3945,13 @@ function startMissionMicrophone(){
 }
 
 function listenToMissionPhrase(button){
- const m=MISSION_DATA[activeMissionId],s=m&&m.steps[activeMissionStep];if(!s||!("speechSynthesis" in window))return;
- if(window.speechSynthesis.speaking){window.speechSynthesis.cancel();if(button){button.textContent="▶";button.setAttribute("aria-label","Escuchar diálogo en polaco");}return;}
- window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(s.polish);utterance.lang="pl-PL";utterance.rate=.88;
- if(button){button.textContent="Ⅱ";button.setAttribute("aria-label","Detener audio en polaco");}
- utterance.onend=()=>{if(button){button.textContent="▶";button.setAttribute("aria-label","Escuchar diálogo en polaco");}};
- utterance.onerror=()=>{if(button){button.textContent="▶";button.setAttribute("aria-label","Escuchar diálogo en polaco");}};
- window.speechSynthesis.speak(utterance);
+ const m=MISSION_DATA[activeMissionId],s=m&&m.steps[activeMissionStep];if(!s)return;
+ if(window.CzeAmigoAudio?.playText){window.CzeAmigoAudio.playText(s.polish,button);return;}
+ if(!("speechSynthesis" in window)||typeof SpeechSynthesisUtterance==="undefined")return;
+ const voice=window.speechSynthesis.getVoices().find(item=>/^pl([_-]|$)/i.test(item.lang));
+ if(!voice){button.title="No hay una grabación ni una voz polaca disponible.";return;}
+ window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(s.polish);utterance.lang="pl-PL";utterance.voice=voice;utterance.rate=.88;
+ utterance.onend=()=>{button.textContent="▶";};utterance.onerror=()=>{button.textContent="▶";};button.textContent="Ⅱ";window.speechSynthesis.speak(utterance);
 }
 
 function advanceMission(){const m=MISSION_DATA[activeMissionId];if(!m)return;activeMissionStep++;if(activeMissionStep>=m.steps.length){finishMission();return;}stopMissionRecognition();renderMissionStage();}
