@@ -6221,3 +6221,112 @@ textarea:focus-visible {
 #profile-rank-bar .progress-fill {
   background: linear-gradient(90deg, #ff8a24 0%, #ffad32 55%, #f06b16 100%);
 }
+
+
+/* PASAPORTE · MAPA ILUSTRADO Y PALETA CIRUELA / ORO */
+#pasaporte .passport-map-surface{
+  isolation:isolate;
+  overflow:hidden;
+  border:1px solid rgba(89,115,91,.22);
+  border-radius:26px;
+  background:
+    radial-gradient(ellipse at 50% 42%,rgba(255,255,255,.55),transparent 68%),
+    linear-gradient(145deg,#E7F0E7 0%,#DCE9DF 52%,#E9EDE0 100%);
+}
+#pasaporte .passport-map-surface::before{
+  content:"";
+  position:absolute;
+  z-index:0;
+  inset:2% 5%;
+  pointer-events:none;
+  background-image:
+    linear-gradient(180deg,rgba(239,245,233,.28),rgba(229,240,226,.42)),
+    url("https://commons.wikimedia.org/wiki/Special:FilePath/Gdansk%20stare%20miasto.jpg");
+  background-position:center,center 48%;
+  background-size:cover;
+  opacity:.72;
+  -webkit-mask-image:url("https://commons.wikimedia.org/wiki/Special:FilePath/Poland_-_shape.svg");
+  mask-image:url("https://commons.wikimedia.org/wiki/Special:FilePath/Poland_-_shape.svg");
+  -webkit-mask-repeat:no-repeat;
+  mask-repeat:no-repeat;
+  -webkit-mask-position:center;
+  mask-position:center;
+  -webkit-mask-size:100% 100%;
+  mask-size:100% 100%;
+}
+#pasaporte .passport-poland-shape{
+  z-index:1;
+  mix-blend-mode:multiply;
+  opacity:.82;
+}
+#pasaporte .passport-map-country-label{
+  z-index:1;
+  color:rgba(91,70,94,.22);
+  letter-spacing:8px;
+  text-shadow:0 1px 0 rgba(255,255,255,.35);
+}
+#pasaporte .passport-tabs button{
+  min-height:48px;
+  border:1px solid rgba(115,82,125,.18);
+  border-radius:16px;
+  background:linear-gradient(145deg,#F7F1F8 0%,#EAE0EF 100%);
+  color:#634C6B;
+  box-shadow:0 3px 9px rgba(78,55,83,.07),inset 0 1px 0 rgba(255,255,255,.95);
+  transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+}
+#pasaporte .passport-tabs button:active{transform:translateY(1px)}
+#pasaporte .passport-tabs button.active{
+  border-color:#795B80;
+  background:linear-gradient(135deg,#806188 0%,#60456D 100%);
+  color:#FFFDF7;
+  box-shadow:0 5px 13px rgba(75,48,82,.2),inset 0 1px 0 rgba(255,255,255,.28);
+}
+#pasaporte .passport-map-pin{
+  border-color:rgba(255,255,255,.96);
+  box-shadow:0 5px 15px rgba(65,57,51,.2),inset 0 1px 0 rgba(255,255,255,.5);
+}
+#pasaporte .passport-map-pin.discovered{
+  background:linear-gradient(145deg,#4F8A61,#286B49);
+}
+#pasaporte .passport-map-section>h2,
+#pasaporte .passport-heading h1,
+#pasaporte .passport-content>h2,
+#pasaporte .passport-destination-detail h2{color:#66506D}
+
+/* A0 · botón de regreso propio, suave y claramente separado del nivel */
+#curso-a0 .back-button,
+#curso-a0 [data-course-back],
+#curso-a0 [data-a0-action="dashboard"]{
+  display:inline-flex;
+  width:fit-content;
+  min-height:44px;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  margin:0 0 17px;
+  padding:11px 18px;
+  border:1px solid rgba(115,82,125,.28);
+  border-radius:999px;
+  background:linear-gradient(135deg,#F7F0F8 0%,#E8DDEC 100%);
+  color:#65496E;
+  font-size:14px;
+  font-weight:800;
+  line-height:1.15;
+  text-decoration:none;
+  box-shadow:0 4px 12px rgba(77,57,85,.09),inset 0 1px 0 rgba(255,255,255,.96);
+  transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+}
+#curso-a0 .back-button:hover,
+#curso-a0 [data-course-back]:hover,
+#curso-a0 [data-a0-action="dashboard"]:hover{
+  background:linear-gradient(135deg,#EADDEC,#DCCBE3);
+  color:#503858;
+  text-decoration:none;
+  transform:translateY(-1px);
+  box-shadow:0 6px 15px rgba(77,57,85,.14),inset 0 1px 0 rgba(255,255,255,.96);
+}
+@media(max-width:520px){
+  #pasaporte .passport-tabs{gap:7px}
+  #pasaporte .passport-tabs button{min-height:45px;padding:10px 8px;border-radius:14px;font-size:12px}
+  #pasaporte .passport-map-surface{min-height:380px}
+}
