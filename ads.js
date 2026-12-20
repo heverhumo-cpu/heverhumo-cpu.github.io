@@ -45,8 +45,6 @@
     document.head.appendChild(script);
   }
 
-  let ageAccepted = false;
-  try { ageAccepted = localStorage.getItem("ca-age-16-v1") === "accepted"; } catch (_) {}
-  if (ageAccepted) start();
-  else window.addEventListener("ca:age-confirmed", start, {once: true});
+  // La publicidad permanece desactivada hasta configurar consentimiento, edad/audiencia y CMP.
+  // No se bloquea el acceso educativo por edad.
 })();
