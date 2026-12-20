@@ -61,6 +61,7 @@ function persist(){
   const sentIds=new Set(sentEvents.map(item=>item.id));
   const {data,error}=await client.rpc("sync_user_progress",{p_progress:localBundle,p_events:sentEvents});
   if(error)throw error;
+  if(!user||user.id!==userId)return;
   const serverBundle=data&&typeof data==="object"&&!Array.isArray(data)?data:{};
   const latestLocal=capture();
   const merged=mergeProgress(latestLocal,serverBundle);
