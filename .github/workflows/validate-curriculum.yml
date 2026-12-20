@@ -27,6 +27,7 @@ on:
       - "learning-communication.js"
       - "learning-communication.css"
       - "scripts/test_communication_lab.mjs"
+      - "scripts/test_privacy_guardrails.mjs"
       - ".github/workflows/validate-curriculum.yml"
   pull_request:
     branches: [main]
@@ -55,6 +56,7 @@ on:
       - "learning-communication.js"
       - "learning-communication.css"
       - "scripts/test_communication_lab.mjs"
+      - "scripts/test_privacy_guardrails.mjs"
       - ".github/workflows/validate-curriculum.yml"
   workflow_dispatch:
 permissions:
