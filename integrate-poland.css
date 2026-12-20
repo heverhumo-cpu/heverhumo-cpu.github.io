@@ -73,3 +73,42 @@ html.native-app .welcome-mascot img{width:100%!important;max-width:148px!importa
   html.native-app .welcome-mascot{width:88px!important;max-width:88px!important;}
   html.native-app .welcome-mascot img{max-width:88px!important;}
 }
+
+
+/* AJUSTES DE LEGIBILIDAD · INDEPENDENCIA Y FUENTES */
+.ip-independence-callout{
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:18px;
+  background:#fff!important;
+  border:1px solid #e4e9df!important;
+  border-bottom:9px solid #dc143c!important;
+}
+.ip-independence-callout strong{color:#294c35!important}
+.ip-independence-callout span{color:#405347!important}
+.ip-sources-details{padding:0!important}
+.ip-sources-details>summary{
+  display:inline-flex;
+  align-items:center;
+  min-height:42px;
+  padding:10px 15px;
+  border:1px solid #cbd9c5;
+  border-radius:12px;
+  background:#f4f8ef;
+  color:#28563a;
+  font-weight:800;
+  cursor:pointer;
+  list-style:none;
+}
+.ip-sources-details>summary::-webkit-details-marker{display:none}
+.ip-sources-details>summary::after{content:"＋";margin-left:10px;font-size:1.1em}
+.ip-sources-details[open]>summary::after{content:"−"}
+.ip-sources-details .ip-sources-body{padding-top:14px}
+.ip-sources-details .ip-sources-body>p{color:#46564b}
+.ip-sources-details .ip-legal-note{color:#526457}
+@media(max-width:520px){
+  .ip-independence-callout{align-items:flex-start!important;flex-direction:column!important;gap:7px!important;background:#fff!important}
+  .ip-independence-callout strong{white-space:normal!important}
+  .ip-independence-callout span{max-width:none!important}
+}
