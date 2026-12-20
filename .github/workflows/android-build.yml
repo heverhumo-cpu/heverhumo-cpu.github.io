@@ -1,4 +1,4 @@
-name: Android native build
+name: Android web-experience build
 
 on:
   push:
@@ -57,6 +57,9 @@ jobs:
             exit 1
           fi
           grep -R -q 'RecognizerIntent.ACTION_RECOGNIZE_SPEECH' android/app/src/main/java
+          grep -q 'WebView' android/app/src/main/java/com/heverhumo/cesciamigo/MainActivity.kt
+          grep -q 'SITE_URL?app=android' android/app/src/main/java/com/heverhumo/cesciamigo/MainActivity.kt
+          grep -q 'CzescAndroidSpeech' android/app/src/main/java/com/heverhumo/cesciamigo/MainActivity.kt
       - name: Export verified A0-B2 curriculum into Android assets
         run: node android/scripts/export-curriculum.mjs
       - name: Download Alex and mission illustrations
