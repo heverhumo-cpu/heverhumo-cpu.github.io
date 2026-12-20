@@ -1,6 +1,7 @@
 /* Cześć Amigo · Carga controlada de Google AdSense */
 (() => {
   "use strict";
+  if (new URLSearchParams(location.search).get("app") === "android") return;
   let started = false;
 
   function start() {
