@@ -69,3 +69,67 @@ internal fun PassportMapView(points: List<PassportMapPoint>, height: Dp, modifie
         }
     )
 }
+
+
+private class RegionSelectionBridge(private val onSelect: (String) -> Unit) {
+    @android.webkit.JavascriptInterface
+    fun select(id: String) {
+        android.os.Handler(android.os.Looper.getMainLooper()).post { onSelect(id) }
+    }
+}
+
+@Composable
+internal fun PassportRegionMapView(
+    selectedRegion: String,
+    onSelect: (String) -> Unit,
+    height: Dp,
+    modifier: Modifier = Modifier
+) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val svg = remember {
+        context.assets.open("voivodships-interactive.svg").bufferedReader(Charsets.UTF_8).use { it.readText() }
+    }
+    val html = remember(svg, selectedRegion) {
+        """
+        <!doctype html><html lang="es"><head>
+        <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+        <style>
+          html,body,#map{margin:0;width:100%;height:100%;background:#fff}
+          svg{width:100%;height:100%;display:block}
+          path{cursor:pointer;outline:none}
+          path:focus{stroke:#243126;stroke-width:5}
+        </style></head><body><div id="map">$svg</div><script>
+        document.querySelectorAll('path[data-region]').forEach(p=>{
+          p.setAttribute('tabindex','0');
+          p.setAttribute('role','button');
+          p.addEventListener('click',()=>Native.select(p.dataset.region));
+          p.addEventListener('keydown',e=>{
+            if(e.key==='Enter'||e.key===' '){e.preventDefault();Native.select(p.dataset.region)}
+          });
+        });
+        const active=document.querySelector('[data-region="$selectedRegion"]');
+        if(active) active.classList.add('is-selected');
+        </script></body></html>
+        """.trimIndent()
+    }
+    AndroidView(
+        modifier = modifier.fillMaxWidth().height(height),
+        factory = { ctx ->
+            WebView(ctx).apply {
+                webViewClient = WebViewClient()
+                settings.javaScriptEnabled = true
+                settings.allowFileAccess = false
+                settings.allowContentAccess = false
+                addJavascriptInterface(RegionSelectionBridge(onSelect), "Native")
+                setBackgroundColor(android.graphics.Color.WHITE)
+                loadDataWithBaseURL("https://www.openstreetmap.org/", html, "text/html", "UTF-8", null)
+            }
+        },
+        update = { webView ->
+            if (webView.tag != selectedRegion) {
+                webView.tag = selectedRegion
+                webView.loadDataWithBaseURL("https://www.openstreetmap.org/", html, "text/html", "UTF-8", null)
+            }
+        }
+    )
+}
