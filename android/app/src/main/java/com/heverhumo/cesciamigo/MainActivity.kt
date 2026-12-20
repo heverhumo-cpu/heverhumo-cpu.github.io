@@ -16,7 +16,8 @@ import android.content.Context
 import android.graphics.Color as AndroidColor
 import android.net.Uri
 import android.os.Bundle
-import android.speech.RecognizerIntent
+import android.speech.SpeechRecognizer
+import android.speech.RecognitionListener
 import android.view.View
 import android.view.ViewGroup
 import android.webkit.CookieManager
@@ -31,8 +32,6 @@ import android.widget.FrameLayout
 import android.widget.ProgressBar
 import android.widget.TextView
 import androidx.activity.OnBackPressedCallback
-import androidx.activity.result.ActivityResultLauncher
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.ComponentActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -49,8 +48,9 @@ class MainActivity : ComponentActivity() {
     private lateinit var webView: WebView
     private lateinit var progressBar: ProgressBar
     private lateinit var errorView: TextView
-    private lateinit var speechLauncher: ActivityResultLauncher<Intent>
+    private var speechRecognizer: SpeechRecognizer? = null
     private var pendingSpeechRequestId: String? = null
+    private var pendingSpeechLanguage: String = "pl-PL"
     private var pageLoaded = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -62,25 +62,6 @@ class MainActivity : ComponentActivity() {
         run {
             window.decorView.systemUiVisibility =
                 View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR or View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR
-        }
-
-        speechLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-            val requestId = pendingSpeechRequestId ?: return@registerForActivityResult
-            pendingSpeechRequestId = null
-            if (result.resultCode == RESULT_OK) {
-                val data = result.data
-                val phrases = data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)
-                val scores = data?.getFloatArrayExtra(RecognizerIntent.EXTRA_CONFIDENCE_SCORES)
-                val transcript = phrases?.firstOrNull().orEmpty()
-                if (transcript.isNotBlank()) {
-                    val confidence = scores?.firstOrNull()?.toDouble() ?: 0.0
-                    deliverSpeechResult(requestId, transcript, confidence)
-                } else {
-                    deliverSpeechError(requestId, "no-speech")
-                }
-            } else {
-                deliverSpeechError(requestId, "aborted")
-            }
         }
 
         val root = FrameLayout(this)
@@ -137,7 +118,10 @@ class MainActivity : ComponentActivity() {
 
         configureWebView()
         webView.addJavascriptInterface(
-            NativeSpeechBridge { language, requestId -> launchSystemSpeech(language, requestId) },
+            NativeSpeechBridge(
+                onStart = { language, requestId -> launchSystemSpeech(language, requestId) },
+                onStop = { requestId, abort -> stopSystemSpeech(requestId, abort) }
+            ),
             "CzescAndroidSpeech"
         )
         webView.addJavascriptInterface(AndroidHapticsBridge(this), "CzescAndroid")
@@ -272,6 +256,32 @@ class MainActivity : ComponentActivity() {
               if(!window.CzescAndroidSpeech) return;
               const instances = new Map();
               let nextId = 0;
+              let speechPanel = null;
+              function showSpeechPanel(){
+                if(speechPanel)return;
+                speechPanel=document.createElement('div');
+                speechPanel.id='ca-native-speech-panel';
+                speechPanel.setAttribute('role','dialog');
+                speechPanel.setAttribute('aria-modal','true');
+                speechPanel.setAttribute('aria-label','Práctica de pronunciación');
+                speechPanel.style.cssText='position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:22px;background:rgba(25,34,27,.68);font-family:inherit';
+                speechPanel.innerHTML='<section style="width:min(100%,420px);padding:28px 22px 22px;border-radius:26px;background:#fffdf6;color:#354638;text-align:center;box-shadow:0 18px 60px rgba(0,0,0,.24)"><div style="font-size:12px;letter-spacing:.12em;font-weight:800;color:#71804c">CZEŚĆ AMIGO · VOZ</div><h2 style="margin:12px 0 8px;font-size:25px">Di la frase en polaco</h2><div class="ca-speech-pulse" style="width:92px;height:92px;margin:22px auto;border-radius:50%;display:grid;place-items:center;background:#e8f3d9;color:#3d7049;font-size:38px">🎙️</div><p data-ca-speech-status style="min-height:44px;margin:8px 0 20px;color:#66715f">Preparando el micrófono…</p><button type="button" data-ca-speech-cancel style="border:0;border-radius:14px;padding:13px 22px;background:#edf1df;color:#354638;font:inherit;font-weight:750">Cancelar</button></section>';
+                const style=document.createElement('style');style.textContent='@keyframes caSpeechPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(87,151,87,.18)}50%{transform:scale(1.06);box-shadow:0 0 0 13px rgba(87,151,87,0)}}#ca-native-speech-panel .ca-speech-pulse{animation:caSpeechPulse 1.4s ease-in-out infinite}';
+                speechPanel.appendChild(style);
+                speechPanel.querySelector('[data-ca-speech-cancel]').addEventListener('click',function(){
+                  const instance=Array.from(instances.values()).find(item=>item.__id);
+                  if(instance)instance.abort();
+                });
+                document.body.appendChild(speechPanel);
+              }
+              function updateSpeechPanel(status){
+                if(!speechPanel)return;
+                const label=speechPanel.querySelector('[data-ca-speech-status]');
+                if(label)label.textContent=status==='listening'?'Escuchando… habla con naturalidad.':status==='hearing'?'Te estoy escuchando…':status==='processing'?'Comprobando lo que has dicho…':'Preparando el micrófono…';
+              }
+              function hideSpeechPanel(){
+                if(speechPanel){speechPanel.remove();speechPanel=null;}
+              }
               class CzescRecognition {
                 constructor(){
                   this.lang='pl-PL'; this.continuous=false; this.interimResults=false;
@@ -281,19 +291,28 @@ class MainActivity : ComponentActivity() {
                 start(){
                   if(this.__id) return;
                   const id='ca-speech-'+(++nextId);
-                  this.__id=id; instances.set(id,this);
+                  this.__id=id; instances.set(id,this); showSpeechPanel();
                   if(this.onstart)this.onstart();
                   try { window.CzescAndroidSpeech.start(this.lang||'pl-PL',id); }
-                  catch(e){ this.__id=null; instances.delete(id); if(this.onerror)this.onerror({error:'not-allowed',message:String(e)}); if(this.onend)this.onend(); }
+                  catch(e){ this.__id=null; instances.delete(id); hideSpeechPanel(); if(this.onerror)this.onerror({error:'not-allowed',message:String(e)}); if(this.onend)this.onend(); }
                 }
                 stop(){ if(this.__id && window.CzescAndroidSpeech) window.CzescAndroidSpeech.stop(this.__id); }
-                abort(){ if(this.__id){ instances.delete(this.__id); this.__id=null; if(this.onend)this.onend(); } }
+                abort(){
+                  if(this.__id){
+                    const id=this.__id;
+                    if(window.CzescAndroidSpeech)window.CzescAndroidSpeech.abort(id);
+                    instances.delete(id);this.__id=null;hideSpeechPanel();if(this.onend)this.onend();
+                  }
+                }
               }
               window.SpeechRecognition=CzescRecognition;
               window.webkitSpeechRecognition=CzescRecognition;
+              window.__caNativeSpeechStatus=function(id,status){
+                if(instances.has(id))updateSpeechPanel(status);
+              };
               window.__caNativeSpeechResult=function(id,transcript,confidence){
                 const instance=instances.get(id); if(!instance)return;
-                instances.delete(id); instance.__id=null;
+                instances.delete(id); instance.__id=null; hideSpeechPanel();
                 const alternative={transcript:transcript,confidence:confidence||0};
                 const result=[alternative]; result.isFinal=true; result.length=1;
                 const results=[result]; results.length=1;
@@ -302,7 +321,7 @@ class MainActivity : ComponentActivity() {
               };
               window.__caNativeSpeechError=function(id,code){
                 const instance=instances.get(id); if(!instance)return;
-                instances.delete(id); instance.__id=null;
+                instances.delete(id); instance.__id=null; hideSpeechPanel();
                 if(instance.onerror)instance.onerror({error:code||'network'});
                 if(instance.onend)instance.onend();
               };
@@ -362,20 +381,106 @@ class MainActivity : ComponentActivity() {
                 deliverSpeechError(requestId, "busy")
                 return@runOnUiThread
             }
-            pendingSpeechRequestId = requestId
-            val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
-                putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-                putExtra(RecognizerIntent.EXTRA_LANGUAGE, language.ifBlank { "pl-PL" })
-                putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, language.ifBlank { "pl-PL" })
-                putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 3)
-                putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, false)
-                putExtra(RecognizerIntent.EXTRA_PROMPT, "Di la frase en polaco")
+            if (!SpeechRecognizer.isRecognitionAvailable(this)) {
+                deliverSpeechError(requestId, "service-not-allowed")
+                return@runOnUiThread
             }
-            try {
-                speechLauncher.launch(intent)
-            } catch (_: Exception) {
+            pendingSpeechRequestId = requestId
+            pendingSpeechLanguage = language.ifBlank { "pl-PL" }
+            if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+                requestPermissions(arrayOf(Manifest.permission.RECORD_AUDIO), SPEECH_PERMISSION_REQUEST)
+                return@runOnUiThread
+            }
+            startNativeSpeechRecognition()
+        }
+    }
+
+    private fun startNativeSpeechRecognition() {
+        val requestId = pendingSpeechRequestId ?: return
+        try {
+            speechRecognizer?.destroy()
+            speechRecognizer = SpeechRecognizer.createSpeechRecognizer(this).apply {
+                setRecognitionListener(object : RecognitionListener {
+                    override fun onReadyForSpeech(params: Bundle?) {
+                        deliverSpeechStatus(requestId, "listening")
+                    }
+                    override fun onBeginningOfSpeech() {
+                        deliverSpeechStatus(requestId, "hearing")
+                    }
+                    override fun onRmsChanged(rmsdB: Float) {
+                        deliverSpeechStatus(requestId, "hearing")
+                    }
+                    override fun onBufferReceived(buffer: ByteArray?) {}
+                    override fun onEndOfSpeech() {
+                        deliverSpeechStatus(requestId, "processing")
+                    }
+                    override fun onError(error: Int) {
+                        val code = when (error) {
+                            SpeechRecognizer.ERROR_AUDIO -> "audio-capture"
+                            SpeechRecognizer.ERROR_CLIENT -> "aborted"
+                            SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS -> "not-allowed"
+                            SpeechRecognizer.ERROR_NETWORK, SpeechRecognizer.ERROR_NETWORK_TIMEOUT -> "network"
+                            SpeechRecognizer.ERROR_NO_MATCH, SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> "no-speech"
+                            SpeechRecognizer.ERROR_LANGUAGE_NOT_SUPPORTED,
+                            SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE -> "language-not-supported"
+                            else -> "service-not-allowed"
+                        }
+                        if (pendingSpeechRequestId == requestId) {
+                            pendingSpeechRequestId = null
+                            deliverSpeechError(requestId, code)
+                        }
+                        speechRecognizer?.destroy()
+                        speechRecognizer = null
+                    }
+                    override fun onResults(results: Bundle?) {
+                        val phrases = results?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)
+                        val scores = results?.getFloatArray(SpeechRecognizer.CONFIDENCE_SCORES)
+                        val transcript = phrases?.firstOrNull().orEmpty()
+                        if (pendingSpeechRequestId == requestId) {
+                            pendingSpeechRequestId = null
+                            if (transcript.isNotBlank()) {
+                                deliverSpeechResult(requestId, transcript, scores?.firstOrNull()?.toDouble() ?: 0.0)
+                            } else {
+                                deliverSpeechError(requestId, "no-speech")
+                            }
+                        }
+                        speechRecognizer?.destroy()
+                        speechRecognizer = null
+                    }
+                    override fun onPartialResults(partialResults: Bundle?) {
+                        val partial = partialResults?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull()
+                        if (!partial.isNullOrBlank()) deliverSpeechStatus(requestId, "hearing")
+                    }
+                    override fun onEvent(eventType: Int, params: Bundle?) {}
+                })
+                val intent = Intent(android.speech.RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
+                    putExtra(android.speech.RecognizerIntent.EXTRA_LANGUAGE_MODEL, android.speech.RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+                    putExtra(android.speech.RecognizerIntent.EXTRA_LANGUAGE, pendingSpeechLanguage)
+                    putExtra(android.speech.RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, pendingSpeechLanguage)
+                    putExtra(android.speech.RecognizerIntent.EXTRA_MAX_RESULTS, 3)
+                    putExtra(android.speech.RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
+                }
+                startListening(intent)
+            }
+        } catch (_: Exception) {
+            pendingSpeechRequestId = null
+            deliverSpeechError(requestId, "not-allowed")
+            speechRecognizer?.destroy()
+            speechRecognizer = null
+        }
+    }
+
+    private fun stopSystemSpeech(requestId: String, abort: Boolean = false) {
+        runOnUiThread {
+            if (pendingSpeechRequestId != requestId) return@runOnUiThread
+            if (abort) {
+                speechRecognizer?.cancel()
                 pendingSpeechRequestId = null
-                deliverSpeechError(requestId, "not-allowed")
+                speechRecognizer?.destroy()
+                speechRecognizer = null
+                deliverSpeechError(requestId, "aborted")
+            } else {
+                speechRecognizer?.stopListening()
             }
         }
     }
@@ -402,10 +507,25 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    private fun deliverSpeechStatus(requestId: String, status: String) {
+        val id = JSONObject.quote(requestId)
+        val state = JSONObject.quote(status)
+        webView.post {
+            webView.evaluateJavascript(
+                "window.__caNativeSpeechStatus && window.__caNativeSpeechStatus($id,$state);",
+                null
+            )
+        }
+    }
+
     private fun dp(value: Int): Int = (value * resources.displayMetrics.density).toInt()
 
     override fun onDestroy() {
         if (::webView.isInitialized) {
+            speechRecognizer?.cancel()
+            speechRecognizer?.destroy()
+            speechRecognizer = null
+            pendingSpeechRequestId = null
             webView.removeJavascriptInterface("CzescAndroidSpeech")
             webView.removeJavascriptInterface("CzescAndroid")
             webView.removeJavascriptInterface("CzescAndroidNotifications")
@@ -458,6 +578,17 @@ class MainActivity : ComponentActivity() {
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == SPEECH_PERMISSION_REQUEST) {
+            val requestId = pendingSpeechRequestId
+            if (requestId != null) {
+                if (grantResults.firstOrNull() == PackageManager.PERMISSION_GRANTED) {
+                    startNativeSpeechRecognition()
+                } else {
+                    pendingSpeechRequestId = null
+                    deliverSpeechError(requestId, "not-allowed")
+                }
+            }
+        }
         if (requestCode == 6201 && grantResults.firstOrNull() == PackageManager.PERMISSION_GRANTED) showReminderTimePicker()
     }
 
@@ -477,7 +608,8 @@ class MainActivity : ComponentActivity() {
     }
 
     private class NativeSpeechBridge(
-        private val onStart: (language: String, requestId: String) -> Unit
+        private val onStart: (language: String, requestId: String) -> Unit,
+        private val onStop: (requestId: String, abort: Boolean) -> Unit
     ) {
         @JavascriptInterface
         fun start(language: String, requestId: String) {
@@ -485,12 +617,18 @@ class MainActivity : ComponentActivity() {
         }
 
         @JavascriptInterface
-        fun stop(@Suppress("UNUSED_PARAMETER") requestId: String) {
-            // The system recognizer owns the recording session and its UI.
+        fun stop(requestId: String) {
+            onStop(requestId.take(80), false)
+        }
+
+        @JavascriptInterface
+        fun abort(requestId: String) {
+            onStop(requestId.take(80), true)
         }
     }
 
     companion object {
+        private const val SPEECH_PERMISSION_REQUEST = 6202
         private const val SITE_HOST = "heverhumo-cpu.github.io"
         private const val SITE_URL = "https://heverhumo-cpu.github.io/"
     }
