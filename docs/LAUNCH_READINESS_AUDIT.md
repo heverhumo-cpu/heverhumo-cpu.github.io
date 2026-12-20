@@ -13,7 +13,7 @@ Estado: documento interno de trabajo. No es una certificación legal ni de segur
 - Se retiró el chat libre con IA y su backend Cloudflare asociado. Se mantienen diálogos guiados con frases preparadas y audio.
 - SpeechRecognition del navegador se usa en prácticas de micrófono. Su proveedor y tratamiento dependen del navegador/dispositivo; no afirmar que el audio siempre permanece en el teléfono.
 - El SDK de Supabase se carga desde jsDelivr y el código de cuenta conserva una alternativa unpkg.
-- La puerta de edad persiste una declaración de 16 años en `localStorage`; no recoge fecha de nacimiento ni verifica edad de forma resistente a manipulación.
+- Se eliminó la barrera general de 16 años para permitir el acceso educativo a estudiantes de todas las edades. La disponibilidad de cursos no equivale a consentimiento para crear cuentas ni a autorización para tratar datos personales de menores.
 - Edge Function `delete-account`: ACTIVE, versión 2, `verify_jwt: true`. Usa claves actuales `SUPABASE_SECRET_KEYS` y `SUPABASE_PUBLISHABLE_KEYS`, con compatibilidad legacy.
 - **Prueba E2E QA completada el 19-12-2026:** se confirmó correo, inicio de sesión, sincronización en `public.user_progress`, eliminación desde la interfaz, ausencia del usuario QA en `auth.users` y cero filas restantes en `public.user_progress`. No demuestra eliminación inmediata de backups, logs o almacenamiento local de otros dispositivos.
 - No se detectó integración de AdSense, analítica propia ni pagos en los archivos revisados. Esto no excluye logs o datos técnicos de hosting/CDN/proveedores.
@@ -29,7 +29,7 @@ Estado: documento interno de trabajo. No es una certificación legal ni de segur
 3. **Privacidad y términos:** completar bases jurídicas por finalidad, conservación, derechos, almacenamiento local/PWA, logs de IP, transferencias y contacto. Revisar versiones polaca y española profesionalmente.
 4. **GitHub Pages:** confirmar con GitHub que el uso actual y cualquier futura explotación comercial son compatibles con las condiciones de Pages; migrar hosting si corresponde.
 5. **Micrófono:** identificar proveedor por navegador, explicar el posible procesamiento remoto antes de iniciar la captura y ofrecer alternativa táctil.
-6. **Menores:** decidir si 16+ es una restricción de producto; la puerta actual es una auto-declaración local fácilmente eludible. No llamarla verificación de edad.
+6. **Menores:** antes de habilitar cuentas, sincronización, reconocimiento de voz con servicios externos o publicidad para menores, definir bases jurídicas, consentimiento parental verificable cuando corresponda, minimización de datos y salvaguardas apropiadas. La aplicación permite el acceso educativo sin una barrera general de edad.
 7. **Almacenamiento:** evaluar `localStorage`, service worker/caché y tecnologías futuras bajo el art. 399 PKE polaco; no asumir que la ausencia de cookies equivale a ausencia de obligaciones.
 8. **Calidad y accesibilidad:** pruebas manuales Android/iOS, teclado, lector de pantalla, contraste, fallos de red, restauración de progreso y pruebas negativas de eliminación.
 9. **Distribución y monetización:** no activar anuncios, analítica ni pagos hasta cerrar las cuestiones legales, fiscales, de consentimiento y hosting.
