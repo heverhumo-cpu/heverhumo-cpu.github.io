@@ -51,6 +51,83 @@ private val places = listOf(
     PassportPlace("lodz","Łódź","Łódzkie","🎬","Ciudad de historia industrial, grandes fábricas reconvertidas en espacios culturales y la calle Piotrkowska.","Diseño · cine · industria","Gdzie jest ulica Piotrkowska?","¿Dónde está la calle Piotrkowska?","GDYE yest u-LÍ-tsa pyotr-KÓV-ska"),
     PassportPlace("szczecin","Szczecin","Zachodniopomorskie","⛵","Ciudad portuaria del noroeste, con arquitectura monumental, parques y una fuerte relación con el agua.","Puerto · parques","Jak dojść do portu?","¿Cómo llego al puerto?","YAK DOYSHCH do PÓR-tu")
 )
+ 
+private val cityOverviewPoints = listOf(
+    PassportMapPoint("Szczecin",53.4285,14.5528,"Puerto y castillo de los duques de Pomerania."),
+    PassportMapPoint("Gdańsk",54.3520,18.6466,"Ciudad histórica del Báltico."),
+    PassportMapPoint("Poznań",52.4083,16.9335,"Plaza del Mercado Antiguo."),
+    PassportMapPoint("Warszawa",52.2297,21.0122,"Capital de Polonia."),
+    PassportMapPoint("Łódź",51.7592,19.4550,"Calle Piotrkowska."),
+    PassportMapPoint("Wrocław",51.1079,17.0385,"Plaza del Mercado."),
+    PassportMapPoint("Lublin",51.2465,22.5684,"Casco antiguo y castillo."),
+    PassportMapPoint("Kraków",50.0647,19.9450,"Plaza del Mercado y Wawel."),
+    PassportMapPoint("Toruń",53.0138,18.5984,"Centro medieval."),
+    PassportMapPoint("Zakopane",49.2992,19.9496,"Puerta de entrada a los Tatras.")
+)
+
+private val cityMapPoints = mapOf(
+    "warszawa" to listOf(
+        PassportMapPoint("Plaza del Castillo",52.2479,21.0141,"Entrada al casco antiguo."),
+        PassportMapPoint("Plaza del Mercado Antiguo",52.2497,21.0122,"Corazón histórico de Varsovia."),
+        PassportMapPoint("Palacio de la Cultura",52.2319,21.0067,"Edificio emblemático del centro."),
+        PassportMapPoint("Parque Łazienki",52.2151,21.0359,"Jardines y palacio sobre el agua.")
+    ),
+    "gdansk" to listOf(
+        PassportMapPoint("Długi Targ",54.3480,18.6538,"Mercado Largo, en el centro histórico."),
+        PassportMapPoint("Fuente de Neptuno",54.3489,18.6536,"Símbolo de Gdańsk."),
+        PassportMapPoint("Basílica de Santa María",54.3490,18.6533,"Gran iglesia de ladrillo."),
+        PassportMapPoint("Centro Europeo de Solidarność",54.3612,18.6502,"Museo y memoria del movimiento Solidarność."),
+        PassportMapPoint("Westerplatte",54.4077,18.6708,"Lugar histórico junto al puerto.")
+    ),
+    "krakow" to listOf(
+        PassportMapPoint("Rynek Główny",50.0617,19.9373,"Gran plaza medieval."),
+        PassportMapPoint("Castillo de Wawel",50.0540,19.9353,"Residencia histórica de los reyes."),
+        PassportMapPoint("Kazimierz",50.0515,19.9450,"Barrio histórico y cultural."),
+        PassportMapPoint("Fábrica de Schindler",50.0478,19.9614,"Museo de la historia de la ciudad.")
+    ),
+    "wroclaw" to listOf(
+        PassportMapPoint("Rynek",51.1094,17.0326,"Plaza principal de Wrocław."),
+        PassportMapPoint("Ostrów Tumski",51.1145,17.0467,"Isla de la Catedral."),
+        PassportMapPoint("Universidad de Wrocław",51.1140,17.0355,"Edificio histórico junto al Odra."),
+        PassportMapPoint("Sala del Centenario",51.1069,17.0775,"Patrimonio arquitectónico.")
+    ),
+    "poznan" to listOf(
+        PassportMapPoint("Stary Rynek",52.4081,16.9340,"Plaza del Mercado Antiguo."),
+        PassportMapPoint("Ayuntamiento",52.4083,16.9347,"Famoso por los cabritos mecánicos."),
+        PassportMapPoint("Catedral de Poznań",52.4115,16.9480,"En la isla de Ostrów Tumski."),
+        PassportMapPoint("Castillo Imperial",52.4067,16.9186,"Antigua residencia imperial.")
+    ),
+    "torun" to listOf(
+        PassportMapPoint("Plaza del Mercado",53.0100,18.6050,"Centro de la ciudad medieval."),
+        PassportMapPoint("Casa de Copérnico",53.0105,18.6060,"Museo dedicado al astrónomo."),
+        PassportMapPoint("Torre Inclinada",53.0083,18.6057,"Una de las construcciones más conocidas."),
+        PassportMapPoint("Museo del Pan de Jengibre",53.0093,18.6072,"Tradición local de pierniki.")
+    ),
+    "lublin" to listOf(
+        PassportMapPoint("Castillo de Lublin",51.2490,22.5731,"Castillo histórico y museo."),
+        PassportMapPoint("Puerta de Cracovia",51.2477,22.5653,"Acceso monumental al casco antiguo."),
+        PassportMapPoint("Plaza Łokietka",51.2470,22.5684,"Entrada al centro histórico."),
+        PassportMapPoint("Museo de Majdanek",51.2189,22.6066,"Lugar de memoria histórica.")
+    ),
+    "zakopane" to listOf(
+        PassportMapPoint("Krupówki",49.2937,19.9517,"Calle peatonal principal."),
+        PassportMapPoint("Museo de los Tatras",49.2936,19.9530,"Cultura e historia de la montaña."),
+        PassportMapPoint("Funicular de Gubałówka",49.2992,19.9496,"Acceso a un mirador sobre Zakopane."),
+        PassportMapPoint("Wielka Krokiew",49.2774,19.9627,"Salto de esquí.")
+    ),
+    "lodz" to listOf(
+        PassportMapPoint("Calle Piotrkowska",51.7592,19.4560,"Eje peatonal y comercial."),
+        PassportMapPoint("Manufaktura",51.7798,19.4486,"Antiguo complejo industrial reconvertido."),
+        PassportMapPoint("EC1",51.7680,19.4660,"Centro de ciencia y cultura."),
+        PassportMapPoint("Księży Młyn",51.7535,19.4805,"Conjunto histórico industrial.")
+    ),
+    "szczecin" to listOf(
+        PassportMapPoint("Castillo de los Duques de Pomerania",53.4240,14.5550,"Castillo renacentista."),
+        PassportMapPoint("Wały Chrobrego",53.4286,14.5610,"Terrazas panorámicas junto al río."),
+        PassportMapPoint("Filarmónica",53.4264,14.5530,"Edificio contemporáneo premiado."),
+        PassportMapPoint("Parque Kasprowicza",53.4440,14.5300,"Gran espacio verde urbano.")
+    )
+)
 
 private data class CultureTopic(val title:String,val category:String,val icon:String,val body:String,val example:String)
 private val culture = listOf(
@@ -118,6 +195,16 @@ fun PassportScreen(modifier: Modifier = Modifier) {
         }
         if (selectedTab=="Ciudades") {
             item {
+                Text("Explora el mapa de Polonia",fontSize=20.sp,fontWeight=FontWeight.Bold,color=ink)
+                Text("Toca los marcadores para localizar las diez ciudades del pasaporte. Puedes ampliar y mover el mapa.",color=ink.copy(alpha=.7f),fontSize=13.sp,lineHeight=19.sp)
+                Card(shape=RoundedCornerShape(22.dp),colors=CardDefaults.cardColors(containerColor=Color.White),border=BorderStroke(1.dp,olive.copy(alpha=.12f))) {
+                    Column(Modifier.fillMaxWidth().padding(8.dp),verticalArrangement=Arrangement.spacedBy(6.dp)) {
+                        PassportMapView(points=cityOverviewPoints,height=245.dp)
+                        Text("Mapa y datos cartográficos: © OpenStreetMap contributors.",fontSize=10.sp,color=ink.copy(alpha=.55f),modifier=Modifier.padding(horizontal=6.dp))
+                    }
+                }
+            }
+            item {
                 Text("Rutas para descubrir",fontSize=20.sp,fontWeight=FontWeight.Bold,color=ink)
                 Text("Diez destinos de norte a sur. Abre cada ficha para conocer su historia y practicar una expresión.",color=ink.copy(alpha=.7f),fontSize=13.sp)
             }
@@ -143,6 +230,25 @@ fun PassportScreen(modifier: Modifier = Modifier) {
                             if(open) {
                                 HorizontalDivider(color=olive.copy(alpha=.15f))
                                 Text(place.intro,color=ink.copy(alpha=.84f),lineHeight=22.sp)
+                                Text("MAPA DE ${place.city.uppercase()}",fontSize=11.sp,color=olive,fontWeight=FontWeight.Bold,letterSpacing=1.sp)
+                                Card(shape=RoundedCornerShape(18.dp),colors=CardDefaults.cardColors(containerColor=Color(0xFFF7F9F2))) {
+                                    Column(Modifier.fillMaxWidth().padding(7.dp),verticalArrangement=Arrangement.spacedBy(6.dp)) {
+                                        PassportMapView(points=cityMapPoints[place.id] ?: emptyList(),height=220.dp)
+                                        Text("Puntos de interés seleccionables · © OpenStreetMap contributors.",fontSize=10.sp,color=ink.copy(alpha=.55f),modifier=Modifier.padding(horizontal=5.dp))
+                                    }
+                                }
+                                Text("PUNTOS PARA VISITAR",fontSize=11.sp,color=olive,fontWeight=FontWeight.Bold,letterSpacing=1.sp)
+                                cityMapPoints[place.id].orEmpty().forEachIndexed { index, point ->
+                                    Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+                                        Box(Modifier.size(25.dp).background(Color(0xFFFFE7D1),RoundedCornerShape(50)),contentAlignment=Alignment.Center) {
+                                            Text((index+1).toString(),fontSize=11.sp,fontWeight=FontWeight.Bold,color=Color(0xFFB85B18))
+                                        }
+                                        Column(Modifier.weight(1f)) {
+                                            Text(point.name,fontSize=13.sp,fontWeight=FontWeight.SemiBold,color=ink)
+                                            Text(point.description,fontSize=11.sp,color=ink.copy(alpha=.65f))
+                                        }
+                                    }
+                                }
                                 Text("UNA FRASE PARA TU VIAJE",fontSize=11.sp,color=olive,fontWeight=FontWeight.Bold,letterSpacing=1.sp)
                                 Text(place.phrase,fontSize=19.sp,color=ink,fontWeight=FontWeight.Bold)
                                 Text(place.translation,color=ink.copy(alpha=.78f))
@@ -169,12 +275,11 @@ fun PassportScreen(modifier: Modifier = Modifier) {
                 Card(shape=RoundedCornerShape(22.dp),colors=CardDefaults.cardColors(containerColor=Color.White)) {
                     Column(Modifier.fillMaxWidth().padding(12.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
                         Text("MAPA ADMINISTRATIVO · 16 REGIONES",fontSize=11.sp,fontWeight=FontWeight.Bold,color=olive,letterSpacing=1.sp)
-                        AsyncImage(
-                            model="file:///android_asset/voivodships-interactive.svg",
-                            imageLoader=svgImageLoader,
-                            contentDescription="Mapa de Polonia dividido en sus 16 voivodatos",
-                            modifier=Modifier.fillMaxWidth().height(280.dp),
-                            contentScale=ContentScale.Fit
+                        PassportRegionMapView(
+                            selectedRegion=selectedRegion,
+                            onSelect={ selectedRegion=it },
+                            height=280.dp,
+                            modifier=Modifier.fillMaxWidth()
                         )
                         Text("Límites administrativos: Geoportal de Polonia · agosto de 2025.",fontSize=10.sp,color=ink.copy(alpha=.58f))
                     }
