@@ -2578,6 +2578,11 @@ function getDialoguePiperManifest() {
   }
   return dialoguePiperManifestPromise;
 }
+// Los catálogos se precargan al iniciar para evitar que la primera pulsación
+// tenga que esperar una petición de red antes de iniciar la reproducción.
+getVocabularyPiperManifest().catch(() => {});
+getDialoguePiperManifest().catch(() => {});
+
 async function getPiperAudioSource(text) {
   const vocab = await getVocabularyPiperManifest();
   if (vocab["vocab|" + text]) return vocab["vocab|" + text];
