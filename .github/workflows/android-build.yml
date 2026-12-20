@@ -55,7 +55,13 @@ jobs:
           grep -q 'android.permission.RECORD_AUDIO' android/app/src/main/AndroidManifest.xml
           grep -q 'SpeechRecognizer.createSpeechRecognizer' android/app/src/main/java/com/heverhumo/cesciamigo/MainActivity.kt
           grep -q 'CzescAndroidSpeech' android/app/src/main/java/com/heverhumo/cesciamigo/MainActivity.kt
-          grep -q 'ca-native-speech-panel' android/app/src/main/java/com/heverhumo/cesciamigo/MainActivity.kt
+          if grep -q 'ca-native-speech-panel' android/app/src/main/java/com/heverhumo/cesciamigo/MainActivity.kt; then
+            echo "Speech recognition must stay inline; modal overlay panels are not allowed."
+            exit 1
+          fi
+          grep -q 'checkForAppUpdate' android/app/src/main/java/com/heverhumo/cesciamigo/MainActivity.kt
+          grep -q 'DownloadManager' android/app/src/main/java/com/heverhumo/cesciamigo/MainActivity.kt
+          grep -q 'REQUEST_INSTALL_PACKAGES' android/app/src/main/AndroidManifest.xml
           if grep -q 'speechLauncher.launch' android/app/src/main/java/com/heverhumo/cesciamigo/MainActivity.kt; then
             echo "Speech recognition must not launch the external Google recognition dialog."
             exit 1
