@@ -2511,7 +2511,7 @@ function polishAudioButton(text, extraClass = "") {
   button.setAttribute("aria-label", "Escuchar en polaco: " + text);
   if (button?.dataset?.requirePiper === "true") { playPiperVocabularyAudio(text, button); return; }
   const recording = POLISH_AUDIO_RECORDINGS[normalizePolishAudioText(text)];
-  button.textContent = "🔊";
+  button.textContent = "▶";
   button.title = recording
     ? "Grabación humana en polaco · " + recording.author + " · " + recording.license
     : "Usa una voz polaca instalada en el dispositivo; esta alternativa es voz sintética, no una grabación humana.";
