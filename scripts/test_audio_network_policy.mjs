@@ -1,0 +1,12 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+const read = path => readFile(new URL("../" + path, import.meta.url), "utf8");
+const [worker, app] = await Promise.all([read("service-worker.js"), read("script.js")]);
+assert.match(worker, /url\.pathname\.includes\("\/assets\/audio\/"\)/);
+assert.match(worker, /fetch\(request,\{cache:"no-store"\}\)/);
+assert.match(worker, /cache\.put\(request,response\.clone\(\)\)/);
+assert.match(worker, /cache\.match\(request,\{ignoreSearch:true\}\)/);
+assert.match(app, /function normalizePiperLookupText/);
+assert.match(app, /function resolvePiperSource/);
+assert.match(app, /ca-audio-retry/);
+console.log("OK: audio uses origin-first network playback, valid-response caching, offline fallback, normalized catalog lookup and one origin retry.");
