@@ -33,6 +33,15 @@ def main():
                 raise FileNotFoundError(f"Missing Piper model: {model}")
             voices[voice_name] = PiperVoice.load(str(model))
         texts = set(unescape(x) for x in PL_RE.findall(block))
+        # Expresiones habladas por la camarera en la misión web "Un café en Polonia".
+        # Se sintetizan con Gosia (voz femenina), no con la voz del dispositivo.
+        if role == "cafe":
+            texts.update([
+                "Dzień dobry!",
+                "Co podać?",
+                "Z mlekiem czy bez?",
+                "Płatność kartą czy gotówką?",
+            ])
         for option_block in OPT_RE.findall(block):
             texts.update(unescape(x) for x in STRING_RE.findall(option_block))
         role_dir = OUT / role
