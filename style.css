@@ -6067,3 +6067,61 @@ textarea:focus-visible {
 .footer-legal-links{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin:12px auto 6px}
 .footer-legal-links a{color:inherit;font-size:.88rem;text-decoration:underline;text-underline-offset:3px}
 .footer-age-note{display:block;margin-top:6px;opacity:.78;font-size:.78rem}
+
+
+/* Ajuste móvil: controles compactos y uniformes en el alfabeto A0. */
+.a0-alphabet-card{
+  grid-template-columns:38px minmax(0,1fr) 36px;
+  gap:4px 8px;
+  padding:9px;
+  border-radius:16px;
+  box-shadow:0 3px 10px rgba(48,64,42,.06);
+}
+.a0-alphabet-letter{width:38px;height:42px;border-radius:12px;font-size:21px}
+.a0-alphabet-card .polish-audio-button{
+  width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;
+  max-width:36px!important;max-height:36px!important;padding:0!important;border-radius:50%!important;
+  background:linear-gradient(145deg,#F0E8FF,#D9C8F2 60%,#C4ACE6)!important;
+  border:1px solid rgba(112,83,158,.22)!important;color:#514078!important;
+  box-shadow:0 3px 8px rgba(81,64,120,.14),inset 0 1px 0 rgba(255,255,255,.95)!important;
+  font-size:17px!important;
+}
+@media(max-width:420px){
+ .a0-alphabet-card{grid-template-columns:32px minmax(0,1fr) 32px;padding:7px;gap:3px 6px}
+ .a0-alphabet-letter{width:32px;height:38px;font-size:19px}
+ .a0-alphabet-card .polish-audio-button{width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important;max-width:32px!important;max-height:32px!important}
+}
+
+/* Fichas de vocabulario de lección: menos altura y espacios muertos en móvil. */
+.lesson-card:has(.word-practice-controls),
+.a1-word-card{
+  min-height:0!important;
+  padding:14px!important;
+  gap:9px!important;
+  border-radius:18px!important;
+}
+.lesson-card:has(.word-practice-controls) .unit-content{width:100%;min-width:0}
+.lesson-card:has(.word-practice-controls) h3,
+.a1-word-card h3{margin:0 0 5px!important;font-size:19px!important;line-height:1.25!important}
+.lesson-card:has(.word-practice-controls) .language-label,
+.a1-word-card .language-label{display:block;margin:7px 0 5px!important;font-size:10px!important;letter-spacing:.11em}
+.lesson-card:has(.word-practice-controls) .word-practice-controls,
+.a1-word-card .word-practice-controls{margin:5px 0!important;gap:9px!important}
+.lesson-card:has(.word-practice-controls) .pronunciation-feedback,
+.a1-word-card .pronunciation-feedback{min-height:0!important;margin:3px 0 5px!important;font-size:12px!important}
+.lesson-card:has(.word-practice-controls) .spanish-language,
+.a1-word-card .spanish-language{margin:5px 0!important;font-size:14px!important}
+.lesson-card:has(.word-practice-controls) .pronunciation,
+.a1-word-card .pronunciation{margin:7px 0!important;padding:9px 11px!important;font-size:12px!important;line-height:1.4!important}
+.lesson-card:has(.word-practice-controls) .text-button,
+.a1-word-card .text-button{margin-top:5px!important;padding:9px 12px!important;font-size:13px!important}
+@media(max-width:520px){
+ .lesson-card:has(.word-practice-controls),.a1-word-card{padding:12px!important}
+ .lesson-card:has(.word-practice-controls) .word-practice-controls .polish-audio-button,
+ .lesson-card:has(.word-practice-controls) .word-practice-controls .word-mic-button,
+ .a1-word-card .word-practice-controls .polish-audio-button,
+ .a1-word-card .word-practice-controls .word-mic-button{
+  width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;
+  max-width:42px!important;max-height:42px!important;border-radius:13px!important
+ }
+}
