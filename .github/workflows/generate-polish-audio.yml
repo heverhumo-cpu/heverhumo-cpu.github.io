@@ -10,6 +10,7 @@ on:
       - "scripts/generate_vocabulary_audio.py"
       - "scripts/generate_polish_audio.py"
       - "scripts/validate_world_dialogues.mjs"
+      - "scripts/test_audio_routing.mjs"
       - ".github/workflows/generate-polish-audio.yml"
     branches: [main]
 permissions:
