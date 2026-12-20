@@ -2790,7 +2790,7 @@ function playPolishAudio(text, button) {
   button.dataset.audioRoutePending = "true";
   button.disabled = true;
   button.textContent = "…";
-  getPiperAudioSource(text).then(src => {
+  getPiperAudioSource(text, button.dataset.polishAudioRole || "").then(src => {
     delete button.dataset.audioRoutePending;
     if (src) {
       playPiperVocabularyAudio(text, button);
