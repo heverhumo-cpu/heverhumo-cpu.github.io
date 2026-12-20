@@ -8399,7 +8399,6 @@ document.addEventListener("click", event => {
       status.textContent = "La copia no contiene datos de progreso reconocidos.";
       return;
     }
-    if (!window.confirm("Se restaurarán " + entries.length + " elementos de progreso. Los datos actuales con las mismas claves serán reemplazados. ¿Continuar?")) return;
     try {
       entries.forEach(([key, value]) => {
         if (value === null) localStorage.removeItem(key);
