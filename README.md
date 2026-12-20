@@ -74,3 +74,5 @@ La preparación y los requisitos están documentados en `MONETIZACION.md`. No ha
 
 
 También se ha añadido `sobre.html`, `sitemap.xml` y `robots.txt` para explicar el proyecto y facilitar la indexación de las páginas públicas.
+
+Android account and cloud-progress sync changes are verified through the Android CI build before a new APK is published.
