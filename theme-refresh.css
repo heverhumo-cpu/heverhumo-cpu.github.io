@@ -294,3 +294,21 @@ button[data-action]::after,button[data-a0-action]::after{
  #inicio .progress .rank-information div span{font-size:22px!important}
  #inicio .progress .progress-details{font-size:14px!important}
 }
+
+
+/* Álex en la portada: un poco más grande y con reacción al tocarlo. */
+@media(max-width:700px){
+ .welcome-mascot img{width:min(100%,185px)!important;max-width:185px!important}
+}
+.welcome-mascot[role="button"]{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.welcome-mascot[role="button"]:focus-visible{outline:3px solid #E87925;outline-offset:7px;border-radius:18px}
+.welcome-mascot.alex-tapped img{animation:alex-friendly-hop .82s cubic-bezier(.22,.75,.32,1) both;transform-origin:50% 88%}
+@keyframes alex-friendly-hop{
+ 0%{transform:translateY(0) rotate(0) scale(1)}
+ 18%{transform:translateY(-13px) rotate(-5deg) scale(1.035)}
+ 38%{transform:translateY(0) rotate(4deg) scale(.99,1.025)}
+ 58%{transform:translateY(-7px) rotate(-3deg) scale(1.02)}
+ 78%{transform:translateY(0) rotate(2deg) scale(.995,1.01)}
+ 100%{transform:translateY(0) rotate(0) scale(1)}
+}
+@media(prefers-reduced-motion:reduce){.welcome-mascot.alex-tapped img{animation:none}}
