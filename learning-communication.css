@@ -13,7 +13,7 @@
 .comm-task>*{min-width:0}
 .comm-eyebrow{font-size:.72rem;font-weight:800;letter-spacing:.08em;color:#687A24}
 .comm-task h3{margin:8px 0;color:#354438;font-size:1.25rem}
-.comm-audio{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;margin:12px 0;padding:10px 18px;border:1px solid #D8E4BC;border-radius:13px;background:#F0F6DF;color:#40532C;font:inherit;font-weight:750;cursor:pointer}
+.comm-audio{display:inline-flex;align-items:center;justify-content:center;width:44px;min-width:44px;height:44px;min-height:44px;margin:7px 0;padding:0;border:1px solid rgba(112,83,158,.22);border-radius:50%;background:linear-gradient(145deg,#F0E8FF,#D9C8F2 60%,#C4ACE6);color:#514078;font:inherit;font-size:19px;font-weight:800;cursor:pointer;box-shadow:0 3px 8px rgba(81,64,120,.14),inset 0 1px 0 rgba(255,255,255,.95)}
 .comm-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
 .comm-option{min-height:54px;padding:12px;text-align:left;border:1px solid #E2E6D8;border-radius:13px;background:#FBFCF8;color:#354438;font:inherit;line-height:1.4;cursor:pointer}
 .comm-option:disabled{opacity:.82;cursor:default}
