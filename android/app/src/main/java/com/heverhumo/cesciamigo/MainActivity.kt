@@ -34,6 +34,7 @@ import org.json.JSONObject
 class MainActivity : ComponentActivity() {
     private lateinit var webView: WebView
     private lateinit var progressBar: ProgressBar
+    private lateinit var errorView: TextView
     private lateinit var speechLauncher: ActivityResultLauncher<Intent>
     private var pendingSpeechRequestId: String? = null
     private var pageLoaded = false
@@ -90,6 +91,27 @@ class MainActivity : ComponentActivity() {
                 dp(3)
             )
         )
+        errorView = TextView(this).apply {
+            text = "No se pudo conectar con Cześć Amigo.\nComprueba tu conexión y toca aquí para volver a intentar."
+            textSize = 16f
+            setTextColor(AndroidColor.rgb(36, 49, 38))
+            gravity = android.view.Gravity.CENTER
+            setPadding(dp(28), dp(28), dp(28), dp(28))
+            setBackgroundColor(AndroidColor.rgb(243, 245, 233))
+            visibility = View.GONE
+            setOnClickListener {
+                visibility = View.GONE
+                progressBar.visibility = View.VISIBLE
+                webView.reload()
+            }
+        }
+        root.addView(
+            errorView,
+            FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.MATCH_PARENT
+            )
+        )
         setContentView(root)
 
         configureWebView()
@@ -136,6 +158,9 @@ class MainActivity : ComponentActivity() {
                 javaScriptCanOpenWindowsAutomatically = false
                 setSupportMultipleWindows(false)
                 mediaPlaybackRequiresUserGesture = false
+                setSupportZoom(false)
+                builtInZoomControls = false
+                displayZoomControls = false
                 cacheMode = WebSettings.LOAD_DEFAULT
                 mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
                 allowFileAccess = false
@@ -170,6 +195,7 @@ class MainActivity : ComponentActivity() {
                 override fun onPageFinished(view: WebView, url: String) {
                     super.onPageFinished(view, url)
                     pageLoaded = true
+                    errorView.visibility = View.GONE
                     installAndroidSpeechFallback()
                     normalizeLinksForSingleWindow()
                 }
@@ -182,6 +208,7 @@ class MainActivity : ComponentActivity() {
                     super.onReceivedError(view, request, error)
                     if (request.isForMainFrame) {
                         progressBar.visibility = View.GONE
+                        errorView.visibility = View.VISIBLE
                         android.util.Log.e(
                             "CzescAmigoWeb",
                             "No se pudo cargar Cześć Amigo: ${error.description}"
