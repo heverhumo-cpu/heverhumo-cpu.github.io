@@ -422,7 +422,7 @@ class MainActivity : ComponentActivity() {
         runOnUiThread { Toast.makeText(this, "Recordatorio desactivado", Toast.LENGTH_SHORT).show() }
     }
 
-    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         if (requestCode == 6201 && grantResults.firstOrNull() == PackageManager.PERMISSION_GRANTED) showReminderTimePicker()
     }
