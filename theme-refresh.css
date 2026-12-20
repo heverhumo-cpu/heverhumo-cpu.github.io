@@ -239,38 +239,29 @@ button[data-action]::after,button[data-a0-action]::after{
 @media(max-width:430px){.passport-open-book{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr)!important}.passport-cover{padding:14px 7px;min-height:190px}.passport-id-page{padding:12px 9px}.passport-photo{flex-basis:68px;width:68px;height:82px}.passport-id-content{gap:7px}}
 
 
-/* Inicio: la tarjeta verde contiene únicamente XP y su barra.
-   Rango, días, racha, misiones y logros permanecen fuera. */
-#inicio .home-rank-heading{
- display:flex;align-items:center;margin:20px 0 10px;
-}
-#inicio .home-rank-heading .rank-information{gap:10px}
-#inicio .home-rank-heading .rank-information>span{
- display:none!important;
-}
-#inicio .home-rank-heading .rank-information div span{
- color:#344638!important;font-size:23px!important;font-weight:800!important;line-height:1.2;
-}
-#inicio .home-rank-heading .rank-information div p{
- color:#75816D!important;font-size:13px!important;margin:5px 0 0;
-}
+/* Tarjeta XP de Inicio: composición recuperada de la antigua app Android. */
 #inicio .home-xp-card{
- position:relative;overflow:hidden;padding:18px 22px 20px!important;
- margin-top:10px!important;border-radius:22px!important;
+ position:relative;overflow:hidden;padding:24px 24px 25px!important;
+ margin-top:20px!important;border-radius:28px!important;
  background:#687F35!important;color:#FFFDF4!important;
  border:1px solid rgba(255,255,255,.18)!important;
  box-shadow:0 10px 24px rgba(65,84,38,.16)!important;
 }
 #inicio .home-xp-card::before{display:none!important;content:none!important}
-#inicio .home-xp-card .progress-info{
- display:flex;justify-content:flex-start;align-items:center;
- margin:0 0 12px!important;
+#inicio .home-xp-eyebrow{
+ margin:0 0 22px;color:rgba(255,255,255,.88);
+ font-size:14px;font-weight:800;letter-spacing:.045em;
 }
-#inicio .home-xp-card .progress-info>strong{
- color:#FFFDF4!important;font-size:20px!important;font-weight:800!important;
+#inicio .home-xp-level{
+ color:#FFFDF4;font-size:23px;font-weight:800;line-height:1.25;
+}
+#inicio .home-xp-level strong{font-weight:800}
+#inicio .home-xp-caption{
+ margin:25px 0 12px;color:rgba(255,255,255,.86);
+ font-size:15px;letter-spacing:.01em;
 }
 #inicio .home-xp-card .progress-bar{
- position:relative;height:9px!important;margin:0!important;
+ position:relative;height:7px!important;margin:0!important;
  overflow:visible!important;border:0!important;border-radius:20px!important;
  background:rgba(226,237,205,.43)!important;
 }
@@ -280,17 +271,24 @@ button[data-action]::after,button[data-a0-action]::after{
  box-shadow:0 0 8px rgba(242,138,50,.24),inset 0 1px 1px rgba(255,255,255,.45)!important;
 }
 #inicio .home-xp-card .progress-bar::after{
- content:"";position:absolute;right:-1px;top:50%;width:8px;height:8px;
+ content:"";position:absolute;right:-1px;top:50%;width:7px;height:7px;
  transform:translate(0,-50%);border-radius:50%;
  background:#F28A32;box-shadow:0 0 0 2px rgba(242,138,50,.16);
 }
+#inicio .home-xp-total{
+ display:flex;align-items:baseline;gap:7px;margin-top:18px;
+ color:#FFFDF4;font-size:16px;
+}
+#inicio .home-xp-total strong{font-size:19px;font-weight:500}
+#inicio .home-xp-total span{color:rgba(255,255,255,.9)}
 #inicio .home-rank-details{
- margin:12px 0 0!important;color:#68745F!important;font-size:14px!important;
+ margin:14px 0 0!important;color:#68745F!important;font-size:14px!important;
 }
 #inicio .stats-grid{margin-top:20px}
 @media(max-width:600px){
- #inicio .home-xp-card{padding:18px 18px 19px!important;border-radius:22px!important}
- #inicio .home-rank-heading .rank-information div span{font-size:22px!important}
+ #inicio .home-xp-card{padding:24px 22px 25px!important;border-radius:28px!important}
+ #inicio .home-xp-level{font-size:22px}
+ #inicio .home-xp-caption{font-size:14px}
 }
  
 /* Álex en la portada: un poco más grande y con reacción al tocarlo. */
