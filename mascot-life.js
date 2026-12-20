@@ -38,16 +38,12 @@
   idleTimer=setTimeout(()=>{if(bubble?.hidden)mood("idle");},90000);
  }
  function speak(text){
-  if(!("speechSynthesis" in window)||!("SpeechSynthesisUtterance" in window)){
-   say("Este navegador no tiene voz disponible. Puedes leer la pronunciación en pantalla.","thinking");return;
-  }
-  const voice=window.speechSynthesis.getVoices().find(v=>/^pl([-_]|$)/i.test(v.lang));
-  if(!voice){say("No encuentro una voz polaca instalada. Puedes activar una voz polaca en los ajustes de lectura del teléfono.","thinking");return;}
-  window.speechSynthesis.cancel();
-  const utterance=new SpeechSynthesisUtterance(text);
-  utterance.lang="pl-PL";utterance.voice=voice;utterance.rate=.88;utterance.pitch=1.08;
-  utterance.onstart=()=>mood("excited");utterance.onend=()=>mood("proud");
-  window.speechSynthesis.speak(utterance);
+  if(window.CzeAmigoAudio?.playText){window.CzeAmigoAudio.playText(text);mood("excited");return true;}
+  if(!("speechSynthesis" in window)||!("SpeechSynthesisUtterance" in window)){say("Este navegador no permite reproducir audio. Puedes leer la pronunciación en pantalla.","thinking");return false;}
+  const synth=window.speechSynthesis,voice=synth.getVoices().find(v=>/^pl([-_]|$)/i.test(v.lang));
+  if(!voice){say("No hay una grabación ni una voz polaca disponible para esta expresión.","thinking");return false;}
+  synth.cancel();const utterance=new SpeechSynthesisUtterance(text);utterance.lang="pl-PL";utterance.voice=voice;utterance.rate=.88;utterance.pitch=1.08;
+  utterance.onstart=()=>mood("excited");utterance.onend=()=>mood("proud");synth.speak(utterance);return true;
  }
  function renderQuiz(){
   currentQuiz=phrases[quizIndex++%phrases.length];
