@@ -32,5 +32,5 @@ assert.ok(source.includes("window.CzeAmigoAudio.playText(s.polish,button)"),"Los
 assert.ok(experience.includes("CzeAmigoAudio?.playText"),"Los botones de Álex y del reto diario deben usar el motor compartido.");
 assert.ok(mascot.includes("CzeAmigoAudio?.playText"),"Las reacciones de la mascota deben usar el motor compartido.");
 assert.ok(expansion.includes("CzeAmigoAudio?.playText"),"Los consejos de Álex deben usar el motor compartido.");
-assert.ok(communication.includes("CzeAmigoAudio?.playText(phrase,button)"),"El laboratorio de comunicación debe usar el motor compartido.");
+assert.ok(communication.includes("window.CzeAmigoAudio?.playText(phrase,button)"),"El laboratorio de comunicación debe usar el motor compartido.");
 console.log("Audio: 32/32 ejemplos del alfabeto con archivos Piper existentes; Chleb, Álex, misiones, laboratorio y motor compartido verificados.");
