@@ -23,7 +23,8 @@ assert.ok(!alphabet.some(([,word])=>word==="auto"),"El ejemplo auto debe sustitu
 assert.ok(alphabet.some(([letter,word])=>letter==="A"&&word==="autobus"),"La A debe utilizar autobus, con audio Piper.");
 assert.ok(vocab["vocab|chleb"],"Chleb debe tener una grabación Piper.");
 assert.ok(dialogues["clinic|Dobrze, dziękuję."],"La frase de Álex debe tener audio Piper en el catálogo de diálogos.");
-assert.ok(source.includes("getPiperAudioSource(text)"),"El motor debe resolver audio de vocabulario y diálogos.");
+assert.ok(source.includes('getPiperAudioSource(text, button.dataset.polishAudioRole || "")'),"El motor debe resolver audio de vocabulario y diálogos respetando la voz del personaje.");
+assert.ok(dialogues["cafe|Dzień dobry!"],"La camarera de la misión de cafetería debe tener su grabación femenina propia.");
 assert.ok(source.includes('window.CzeAmigoAudio.playText'),"Los demás módulos deben poder reutilizar el motor de audio.");
 assert.ok(source.includes("getVocabularyPiperManifest().catch(() => {})"),"El catálogo debe precargarse antes de la primera pulsación.");
 assert.ok(source.includes("getDialoguePiperManifest().catch(() => {})"),"El catálogo de diálogos debe precargarse antes de la primera pulsación.");
