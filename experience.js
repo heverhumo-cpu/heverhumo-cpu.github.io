@@ -371,14 +371,14 @@
     companionBubble.hidden=!open;
     companionToggle.setAttribute("aria-expanded",String(open));
     alexReact(open?"excited":"idle");
-    if(open){alexSay("¡Hola! Soy Álex. Puedo darte pistas, animarte y practicar expresiones contigo.");speak("Cześć! Zaczynamy?");}
+    if(open){alexSay("¡Hola! Soy Álex. Puedo darte pistas, animarte y practicar expresiones contigo.");speak("Cześć! Czy rozumiesz zadanie?");}
   });
   companion.addEventListener("click",event=>{
     const action=event.target.closest("[data-alex-action]")?.dataset.alexAction;
     if(action==="close"){companionBubble.hidden=true;companionToggle.setAttribute("aria-expanded","false");return;}
     if(action==="hint"){alexQuiz.hidden=true;alexSay(alexHint());alexReact("thinking");return;}
     if(action==="cheer"){alexQuiz.hidden=true;alexSay("¡Tú puedes! No necesitas hablar perfecto hoy. Una frase nueva cada día ya es un avance.");alexReact("proud");return;}
-    if(action==="phrase"){alexQuiz.hidden=true;alexSay("«Powoli, ale do przodu» significa «Despacio, pero hacia delante». ¡Vamos paso a paso!");speak("Powoli, ale do przodu.");alexReact("excited");return;}
+    if(action==="phrase"){alexQuiz.hidden=true;alexSay("«Dobrze, dziękuję» significa «Bien, gracias». ¡Una expresión útil para cada día!");speak("Dobrze, dziękuję.");alexReact("excited");return;}
     if(action==="quiz"){alexQuiz.hidden=false;alexSay("¡Vamos con un mini reto! Elige el significado correcto.");renderAlexQuiz();return;}
     const choice=event.target.closest("[data-alex-choice]");
     if(choice){const item=alexQuizData[alexQuizIndex%alexQuizData.length];const good=choice.dataset.alexChoice===item.es;$(".alex-quiz-feedback",companion).textContent=good?"¡Muy bien! «"+item.pl+"» significa «"+item.es+"».":"Casi. La respuesta correcta es «"+item.es+"». ¡Inténtalo otra vez!";alexSay(good?"¡Eso es! ¡Estoy orgulloso de ti!":"No pasa nada, aprender es practicar. ¡Vamos otra vez!");alexReact(good?"proud":"thinking");if(good){speak(item.pl);alexQuizIndex++;setTimeout(()=>{if(!alexQuiz.hidden)renderAlexQuiz();},1100);}return;}
