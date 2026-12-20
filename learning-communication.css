@@ -7,6 +7,10 @@
 .comm-tab{flex:0 0 auto;min-height:42px;padding:9px 13px;border:1px solid #DDE5C8;border-radius:12px;background:#F4F7E9;color:#52633C;font:inherit;font-weight:700;cursor:pointer}
 .comm-tab.is-active{background:#B5C94A;border-color:#94AC37;color:#354018;box-shadow:0 2px 0 rgba(78,95,34,.12)}
 .comm-task{padding:clamp(15px,3vw,22px);border:1px solid #E5E8D8;border-radius:18px;background:#fff}
+.comm-task{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:8px 14px}
+.comm-task>.comm-eyebrow,.comm-task>h3,.comm-task>p,.comm-task>.comm-options,.comm-task>.comm-feedback,.comm-task>.comm-task-actions,.comm-task>.comm-label,.comm-task>.comm-textarea,.comm-task>.comm-word-bank,.comm-task>.comm-built,.comm-task>.comm-speech-block,.comm-task>.comm-model,.comm-task>.comm-small,.comm-task>.comm-counter,.comm-task>.comm-mic-actions,.comm-task>.comm-speech-feedback{grid-column:1/-1}
+.comm-task>.comm-audio{grid-column:1/-1;justify-self:start;margin:2px 0 8px}
+.comm-task>*{min-width:0}
 .comm-eyebrow{font-size:.72rem;font-weight:800;letter-spacing:.08em;color:#687A24}
 .comm-task h3{margin:8px 0;color:#354438;font-size:1.25rem}
 .comm-audio{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;margin:12px 0;padding:10px 18px;border:1px solid #D8E4BC;border-radius:13px;background:#F0F6DF;color:#40532C;font:inherit;font-weight:750;cursor:pointer}
