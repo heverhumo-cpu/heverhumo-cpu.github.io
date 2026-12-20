@@ -111,6 +111,27 @@
   });
   resetIdle();
  }
+ function bindHeroAlex(){
+  const hero=$(".welcome-mascot");
+  if(!hero||hero.dataset.alexTapBound)return;
+  hero.dataset.alexTapBound="true";
+  const animate=()=>{
+   hero.classList.remove("alex-tapped");
+   void hero.offsetWidth;
+   hero.classList.add("alex-tapped");
+   hero.setAttribute("aria-pressed","true");
+   clearTimeout(hero._alexTapTimer);
+   hero._alexTapTimer=setTimeout(()=>{
+    hero.classList.remove("alex-tapped");
+    hero.setAttribute("aria-pressed","false");
+   },900);
+   say("¡Je, je! ¡Vamos a aprender polaco juntos!","excited");
+  };
+  hero.addEventListener("click",animate);
+  hero.addEventListener("keydown",event=>{
+   if(event.key==="Enter"||event.key===" "){event.preventDefault();animate();}
+  });
+ }
  function activeView(){return document.querySelector(".app-screen:not([hidden])")?.dataset.screen||"inicio";}
  function bindReactions(){
   document.addEventListener("click",event=>{
@@ -152,6 +173,6 @@
    else img.addEventListener("load",()=>setTimeout(freeze,1900),{once:true});
   });
  }
- if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>{build();bindReactions();freezeAlexAfterGreeting();});
- else{build();bindReactions();freezeAlexAfterGreeting();}
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>{build();bindReactions();bindHeroAlex();freezeAlexAfterGreeting();});
+ else{build();bindReactions();bindHeroAlex();freezeAlexAfterGreeting();}
 })();
