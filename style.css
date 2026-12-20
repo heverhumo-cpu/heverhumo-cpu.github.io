@@ -6149,3 +6149,40 @@ textarea:focus-visible {
   .level-card span{font-size:11px!important;line-height:1.25!important}
   .level-card small{font-size:9px!important;line-height:1.3!important}
 }
+
+
+/* Navegación móvil estilo Android: icono lineal + etiqueta y destino activo en píldora. */
+.main-navigation .nav-link{display:flex;align-items:center;justify-content:center;gap:6px}
+.main-navigation .nav-icon{width:20px;height:20px;flex:0 0 20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:600px){
+ .main-navigation{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;align-items:center;gap:3px!important;padding:7px 8px calc(7px + env(safe-area-inset-bottom))!important;background:rgba(255,255,255,.97)!important;border-top:1px solid rgba(58,75,54,.10)!important;box-shadow:0 -5px 22px rgba(37,54,38,.10)!important;backdrop-filter:blur(16px)}
+ .main-navigation .nav-link{min-height:54px!important;padding:6px 2px!important;border:0!important;border-radius:16px!important;background:transparent!important;color:#66715F!important;box-shadow:none!important;display:flex!important;flex-direction:column!important;gap:3px!important;font-size:10px!important;font-weight:650!important;line-height:1.1!important;letter-spacing:0!important;white-space:nowrap;overflow:visible}
+ .main-navigation .nav-link .nav-icon{width:21px;height:21px;flex-basis:21px;stroke-width:1.85}
+ .main-navigation .nav-link.active{color:#344B35!important;background:#EAF1DC!important;border:1px solid #D9E5C5!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.9)!important;font-weight:800!important}
+ .main-navigation .nav-link:active{transform:scale(.96)}
+}
+@media(max-width:360px){.main-navigation{padding-left:5px!important;padding-right:5px!important}.main-navigation .nav-link{font-size:9px!important;min-height:51px!important}.main-navigation .nav-link .nav-icon{width:19px;height:19px;flex-basis:19px}}
+/* Alex en portada: personaje sin caja ni marco; el modo multiply integra el fondo claro de la ilustración con el fondo de la página. */
+#inicio .welcome-mascot{background:transparent!important;border:0!important;box-shadow:none!important;overflow:visible!important}
+#inicio .welcome-mascot img{background:transparent!important;mix-blend-mode:multiply;object-fit:contain;filter:drop-shadow(0 8px 10px rgba(42,57,38,.12))}
+/* Pasaporte abierto con cubierta verde y página de identidad de Alex. */
+#pasaporte .passport-open-book{display:grid!important;grid-template-columns:minmax(105px,.72fr) minmax(0,1.55fr)!important;align-items:stretch!important;gap:0!important;padding:0!important;overflow:hidden!important;min-height:210px;border-radius:22px!important;background:#D9E8D8!important;border:1px solid rgba(34,93,76,.22)!important;box-shadow:0 12px 26px rgba(36,75,54,.12)!important;color:#254C40!important;text-align:left!important}
+#pasaporte .passport-cover{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:14px 9px;background:linear-gradient(145deg,#176B58,#0D5147 72%,#0A433C);color:#F7EAC2;text-align:center;border-right:2px solid rgba(230,205,139,.65)}
+#pasaporte .passport-cover-eagle{font-size:30px;line-height:1;color:#E9D49A}
+#pasaporte .passport-cover-country{font-size:7px;letter-spacing:.12em;font-weight:800;line-height:1.35}
+#pasaporte .passport-cover strong{font-size:19px;letter-spacing:.16em}
+#pasaporte .passport-cover-brand{font-size:8px;letter-spacing:.12em;font-weight:800}
+#pasaporte .passport-cover-mark{font-size:22px;opacity:.8}
+#pasaporte .passport-id-page{display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:15px 13px;background:linear-gradient(135deg,#F9F8E9,#EAF0DC);min-width:0}
+#pasaporte .passport-id-heading{display:flex;flex-direction:column;gap:4px;color:#52735D}
+#pasaporte .passport-id-heading span{font-size:7px;letter-spacing:.12em;font-weight:850}
+#pasaporte .passport-id-heading strong{font-size:10px;letter-spacing:.08em;color:#304D3C}
+#pasaporte .passport-id-content{display:flex;align-items:center;gap:11px;min-width:0}
+#pasaporte .passport-photo{width:76px;height:86px;flex:0 0 76px;overflow:hidden;border:3px solid #fff;border-radius:9px;background:#DDE8D2;box-shadow:0 2px 8px rgba(42,67,48,.15)}
+#pasaporte .passport-photo img{width:100%;height:100%;object-fit:cover;display:block}
+#pasaporte .passport-id-data{display:flex;flex-direction:column;gap:3px;min-width:0;color:#52675A}
+#pasaporte .passport-id-data small{font-size:7px;letter-spacing:.1em;color:#819083;font-weight:800}
+#pasaporte .passport-id-data strong{font-size:15px;color:#264B3C;letter-spacing:.08em}
+#pasaporte .passport-id-data b{font-size:8px;color:#425E4D;overflow-wrap:anywhere}
+#pasaporte .passport-id-footer{display:flex;justify-content:space-between;gap:5px;align-items:center;color:#718674;font-size:6px;font-weight:800;letter-spacing:.06em}
+@media(max-width:390px){#pasaporte .passport-open-book{grid-template-columns:100px minmax(0,1fr)!important;min-height:190px}#pasaporte .passport-id-page{padding:11px 9px;gap:8px}#pasaporte .passport-photo{width:64px;height:76px;flex-basis:64px}#pasaporte .passport-id-footer{font-size:5px}}
