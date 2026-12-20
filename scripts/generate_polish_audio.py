@@ -27,7 +27,7 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     # Añade también todas las intervenciones habladas en las misiones
     # para que ningún paso dependa de una voz del sistema o de un audio ausente.
-    mission_match = re.search(r'const MISSION_DATA = \{([\\s\\S]*?)\\n\};', source)
+    mission_match = re.search(r'const MISSION_DATA = \{([\s\S]*?)\n\};', source)
     mission_texts = {"cafe": set(), "office": set(), "station": set(), "work": set()}
     if mission_match:
         mission_source = mission_match.group(1)
