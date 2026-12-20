@@ -45,6 +45,8 @@ jobs:
         run: node scripts/validate_curriculum.mjs
       - name: Validate dialogue audio coverage
         run: node scripts/validate_world_dialogues.mjs
+      - name: Test every mission and shared audio route
+        run: node scripts/test_audio_routing.mjs
       - name: Commit generated audio when changed
         run: |
           if [[ -n "$(git status --porcelain assets/audio)" ]]; then
