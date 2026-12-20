@@ -116,7 +116,7 @@ fun NativeCoursesScreen(
     ) {
         if (lesson == null && unit == null) {
             item { Text("Cursos", fontSize = 28.sp, fontWeight = FontWeight.Bold, color = CourseInk) }
-            item { Text("Contenido original de Cześć Amigo · seis unidades por nivel.", color = CourseInk.copy(alpha = .7f)) }
+            item { Text("Completa las lecciones y después supera la evaluación de cada unidad.", color = CourseInk.copy(alpha = .68f), fontSize = 15.sp, lineHeight = 23.sp) }
             item {
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     listOf("A0", "A1", "A2", "B1", "B2").forEach { value ->
@@ -142,7 +142,7 @@ fun NativeCoursesScreen(
             }
             item {
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
-                    Text(course?.let { "${it.units.size} unidades" } ?: "Cargando nivel…", color = CourseOlive, fontWeight = FontWeight.Bold, fontSize = 16.sp)
+                    Text("Unidades del curso", color = Color(0xFF9BB4DD), fontWeight = FontWeight.Bold, fontSize = 25.sp)
                     Text("${course?.units?.sumOf { it.lessons.size } ?: 0} lecciones", color = CourseInk.copy(alpha = .58f), fontSize = 12.sp)
                 }
             }
@@ -151,31 +151,93 @@ fun NativeCoursesScreen(
                     val doneCount = currentUnit.lessons.count { it.id in completedLessons }
                     val total = currentUnit.lessons.size.coerceAtLeast(1)
                     val cardElevation by animateDpAsState(if (unit?.id == currentUnit.id) 6.dp else 2.dp, label = "unit-card-elevation")
+                    val percentage = (doneCount * 100) / total
+                    val badgeColors = listOf(
+                        Color(0xFFFFF3E2), Color(0xFFFF922E), Color(0xFF9BCFC1),
+                        Color(0xFF9DB7E3), Color(0xFFB7A2D8), Color(0xFFD8B57A)
+                    )
                     Card(
-                        modifier = Modifier.fillMaxWidth().clickable { unit = currentUnit },
-                        shape = RoundedCornerShape(22.dp),
-                        border = BorderStroke(1.dp, CourseOlive.copy(alpha = .12f)),
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(26.dp),
+                        border = BorderStroke(1.dp, CourseOlive.copy(alpha = .10f)),
                         elevation = CardDefaults.cardElevation(defaultElevation = cardElevation),
-                        colors = CardDefaults.cardColors(containerColor = Color.White)
+                        colors = CardDefaults.cardColors(containerColor = Color(0xFFFFFEFA))
                     ) {
-                        Column(Modifier.fillMaxWidth().padding(17.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                            Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
-                                Box(Modifier.size(42.dp).background(Color(0xFFEAF0DC), RoundedCornerShape(13.dp)), contentAlignment = androidx.compose.ui.Alignment.Center) {
-                                    Text("${(unitIndex + 1).toString().padStart(2, '0')}", color = CourseOlive, fontWeight = FontWeight.Black)
+                        Column(
+                            Modifier.fillMaxWidth().padding(horizontal = 19.dp, vertical = 19.dp),
+                            verticalArrangement = Arrangement.spacedBy(15.dp)
+                        ) {
+                            Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                                Box(
+                                    Modifier.size(58.dp).background(badgeColors[unitIndex % badgeColors.size], RoundedCornerShape(19.dp)),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Text(
+                                        (unitIndex + 1).toString().padStart(2, '0'),
+                                        color = Color(0xFF594936),
+                                        fontWeight = FontWeight.Black,
+                                        fontSize = 23.sp
+                                    )
                                 }
-                                Spacer(Modifier.width(12.dp))
-                                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                                    Text(currentUnit.title, fontWeight = FontWeight.Bold, color = CourseInk, fontSize = 17.sp)
-                                    Text(currentUnit.description, color = CourseInk.copy(alpha = .72f), fontSize = 13.sp, lineHeight = 18.sp)
+                                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                    Text(
+                                        "UNIDAD ${(unitIndex + 1).toString().padStart(2, '0')}",
+                                        color = CourseInk,
+                                        fontWeight = FontWeight.Bold,
+                                        fontSize = 12.sp,
+                                        letterSpacing = 1.1.sp
+                                    )
+                                    Text(
+                                        currentUnit.title,
+                                        color = Color(0xFF9BB4DD),
+                                        fontWeight = FontWeight.Bold,
+                                        fontSize = 20.sp,
+                                        lineHeight = 25.sp
+                                    )
+                                    Text(
+                                        currentUnit.description,
+                                        color = CourseInk.copy(alpha = .64f),
+                                        fontSize = 14.sp,
+                                        lineHeight = 22.sp
+                                    )
                                 }
-                                Icon(Icons.Default.School, contentDescription = null, tint = CourseOlive)
                             }
-                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                                Text("${currentUnit.lessons.size} lecciones", color = CourseOlive, fontWeight = FontWeight.SemiBold, fontSize = 12.sp)
-                                Text("$doneCount completadas", color = CourseInk.copy(alpha = .6f), fontSize = 12.sp)
+                            Spacer(Modifier.height(2.dp))
+                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                                Text("$doneCount/${currentUnit.lessons.size} lecciones", color = CourseInk, fontWeight = FontWeight.Bold, fontSize = 16.sp)
+                                Text("$percentage%", color = CourseInk, fontWeight = FontWeight.Bold, fontSize = 16.sp)
                             }
-                            LinearProgressIndicator(progress = { doneCount.toFloat() / total }, modifier = Modifier.fillMaxWidth().height(6.dp), color = CourseOlive, trackColor = Color(0xFFE9EDDF))
-                            Text("Explorar unidad  →", color = CourseOlive, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                            LinearProgressIndicator(
+                                progress = { doneCount.toFloat() / total },
+                                modifier = Modifier.fillMaxWidth().height(9.dp),
+                                color = Color(0xFF9BCB78),
+                                trackColor = Color(0xFFE9EBF4),
+                                strokeCap = androidx.compose.ui.graphics.StrokeCap.Round
+                            )
+                            Row(
+                                Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.End,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Surface(
+                                    color = Color(0xFFEAF3E6),
+                                    shape = RoundedCornerShape(12.dp)
+                                ) {
+                                    Text(
+                                        if (doneCount == total) "Completada" else "Disponible",
+                                        Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                                        color = Color(0xFF55765A),
+                                        fontWeight = FontWeight.SemiBold,
+                                        fontSize = 12.sp
+                                    )
+                                }
+                                Spacer(Modifier.width(8.dp))
+                                GlossyActionButton(
+                                    text = "Entrar en la unidad  →",
+                                    onClick = { unit = currentUnit },
+                                    modifier = Modifier.weight(1f)
+                                )
+                            }
                         }
                     }
                 }
