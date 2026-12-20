@@ -3939,6 +3939,7 @@ function beginMission(id){
 function getMissionExpectedReply(step){return step&&Array.isArray(step.options)&&Number.isInteger(step.correct)?String(step.options[step.correct]||""):"";}
 
 function renderMissionStage(){
+ stopActivePiperAudio();
  const stage=document.getElementById("mission-stage"),m=MISSION_DATA[activeMissionId];
  if(!stage||!m)return;
  const s=m.steps[activeMissionStep];if(!s)return;
