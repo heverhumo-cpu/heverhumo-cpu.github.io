@@ -59,3 +59,17 @@
 @media(max-width:360px){.ip-region-picker-grid button{padding:8px}.ip-region-picker-grid button span{font-size:.75rem}}
 
 .ip-image-unavailable{min-height:110px;display:grid;place-items:center;background:linear-gradient(135deg,#edf2e6,#dce8d4);border-radius:16px}.ip-image-fallback{display:block;padding:18px;text-align:center;color:#536b58;font-size:.88rem;line-height:1.5}.ip-image-unavailable figcaption{font-size:.76rem}
+
+
+/* Android: Alex acompaña la bienvenida sin dominar la pantalla. La web conserva su tamaño original. */
+html.native-app .welcome-mascot{min-width:0!important;min-height:0!important;width:clamp(104px,27vw,148px)!important;max-width:148px!important;flex:0 0 auto!important;align-self:center!important;}
+html.native-app .welcome-mascot img{width:100%!important;max-width:148px!important;height:auto!important;object-fit:contain!important;}
+@media(max-width:600px){
+  html.native-app .welcome{gap:10px!important;}
+  html.native-app .welcome-mascot{width:clamp(88px,25vw,116px)!important;max-width:116px!important;}
+  html.native-app .welcome-mascot img{max-width:116px!important;}
+}
+@media(max-width:360px){
+  html.native-app .welcome-mascot{width:88px!important;max-width:88px!important;}
+  html.native-app .welcome-mascot img{max-width:88px!important;}
+}
