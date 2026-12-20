@@ -11,10 +11,9 @@
   const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state));}catch{}};
   const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");};
   let piperAudio={};fetch("./assets/audio/manifest.json").then(r=>r.ok?r.json():{}).then(data=>{piperAudio=data||{};}).catch(()=>{});
-  let activeCharacterAudio=null;
-  const stopCharacterAudio=()=>{if(activeCharacterAudio){activeCharacterAudio.pause();activeCharacterAudio.currentTime=0;activeCharacterAudio=null;}window.speechSynthesis?.cancel?.();};
+  const stopCharacterAudio=()=>{window.CzeAmigoAudio?.stop?.();window.speechSynthesis?.cancel?.();};
   const say=(text,rate=.86)=>{stopCharacterAudio();if(!("speechSynthesis"in window)||typeof SpeechSynthesisUtterance==="undefined")return;const voices=window.speechSynthesis.getVoices();const voice=voices.find(v=>/^pl([_-]|$)/i.test(v.lang));if(!voice)return;const u=new SpeechSynthesisUtterance(text);u.lang="pl-PL";u.voice=voice;u.rate=rate;window.speechSynthesis.speak(u);};
-  const sayCharacter=(text,character,rate=.9)=>{stopCharacterAudio();const src=piperAudio[character+"|"+text];if(src){const audio=new Audio(src);activeCharacterAudio=audio;audio.playbackRate=rate;audio.addEventListener("ended",()=>{if(activeCharacterAudio===audio)activeCharacterAudio=null;},{once:true});audio.addEventListener("error",()=>{if(activeCharacterAudio===audio)activeCharacterAudio=null;},{once:true});audio.play().catch(()=>{if(activeCharacterAudio===audio)activeCharacterAudio=null;say(text,rate);});return;}say(text,rate);};
+  const sayCharacter=(text,character,rate=.9)=>{stopCharacterAudio();if(window.CzeAmigoAudio?.playText){window.CzeAmigoAudio.playText(text,null,character);return;}say(text,rate);};
   const places=[
     {id:"market",icon:"🛒",name:"Supermercado",pl:"Sklep spożywczy",goal:"Comprar alimentos, preguntar precios y cantidades.",line:"Ile kosztuje chleb?",es:"¿Cuánto cuesta el pan?",pron:"Í-le kosh-TÚ-ye JLEP",tag:"Compras"},
     {id:"cafe",icon:"☕",name:"Cafetería",pl:"Kawiarnia",goal:"Pedir una bebida y entender una pregunta sencilla.",line:"Poproszę kawę.",es:"Un café, por favor.",pron:"po-PRÓ-she KÁ-ve",tag:"Comida"},
