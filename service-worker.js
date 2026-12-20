@@ -1,15 +1,100 @@
-const CACHE="cze-amigo-shell-v139";
+const CACHE="cze-amigo-shell-v140";
 const ASSETS=["./","./index.html","./style.css","./theme-refresh.css","./experience.css","./script.js","./a2-course.js","./a2-course.js?v=20261218-01","./b1-b2-courses.js","./academic-levels.js","./experience.js","./learning-expansion.js","./learning-expansion.css","./poland-world.js","./poland-world.css","./integrate-poland.js?v=20261219-05","./integrate-poland-regions.js?v=20261219-01","./integrate-poland.css?v=20261220-01","./assets/cultura/polonia-portada.svg","./assets/cultura/wawel-ilustracion.svg","./assets/cultura/tradiciones-folk.svg","./assets/cultura/gastronomia.svg","./assets/cultura/polonia-regiones.svg","./assets/cultura/musica-folk.svg","./assets/cultura/aguila-ilustrada.svg","./assets/cultura/voivodships-interactive.svg","./assets/alex-full-body.webp?v=20261218-09","./assets/alex-icon.svg?v=20261219-03","./manifest.webmanifest","./style.css?v=20261220-07","./experience.css?v=20261218-09","./learning-expansion.css?v=20261217-02","./poland-world.css?v=20261217-05","./theme-refresh.css?v=20261220-09","./script.js?v=20261219-06","./a2-course.js?v=20261217-07","./b1-b2-courses.js?v=20261217-04","./experience.js?v=20261218-09","./academic-levels.js?v=20261217-04","./learning-expansion.js?v=20261219-05","./poland-world.js?v=20261219-05","./assets/audio/manifest.json","./assets/audio/vocabulary-manifest.json","./vocabulary-practice.js?v=20261218-03","./vocabulary-practice.css?v=20261220-05","./assets/characters/portraits.webp","./learning-communication.js?v=20261218-08","./learning-communication.css?v=20261218-05","./story-library.js?v=20261218-05","./story-library.css?v=20261218-05","./account-system.css?v=20261219-privacy-02","./course-experience.css?v=20261220-02","./account-system.js?v=20261219-03","./age-gate.css?v=20261219-01","./age-gate.js?v=20261219-02","./verbs-reference.js?v=20261218-01","./verbs-reference.css?v=20261218-01","./grammar-course.js?v=20261218-03","./grammar-course.css?v=20261218-02","./supabase-config.js?v=20261218-06","./mascot-life.js?v=20261218-10","./ads.css?v=20261219-ads-01","./ads.js?v=20261219-ads-02","./ads-config.js?v=20261219-ads-01"];
-self.addEventListener("install",event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll(ASSETS);await self.skipWaiting();})()));
-self.addEventListener("activate",event=>event.waitUntil((async()=>{const keys=await caches.keys();await Promise.all(keys.filter(key=>key.startsWith("cze-amigo-")&&key!==CACHE).map(key=>caches.delete(key)));await self.clients.claim();})()));
+const OFFLINE_IMAGES=[
+ "https://commons.wikimedia.org/wiki/Special:FilePath/View_of_Gda%C5%84sk%2C_towards_Old_Town.jpg?width=1600",
+ "https://commons.wikimedia.org/wiki/Special:FilePath/Wawel_Castle_Krakow.jpg?width=1600",
+ "https://commons.wikimedia.org/wiki/Special:FilePath/J%C3%B3zef_Pi%C5%82sudski_in_Warsaw_%281918-11-11%29.jpg?width=1400",
+ "https://upload.wikimedia.org/wikipedia/commons/6/65/Poland.gov.pl_edit.png?v=20261219-04",
+ "https://commons.wikimedia.org/wiki/Special:FilePath/Polish_Folk_Dancer.jpg?width=1200",
+ "https://commons.wikimedia.org/wiki/Special:FilePath/Polish_pierogi_-_meat_and_potato.jpg?width=1400",
+ "https://commons.wikimedia.org/wiki/Special:FilePath/The_Chopin_Monument_in_Warsaw.jpg?width=1200",
+ "https://commons.wikimedia.org/wiki/Special:FilePath/Wojewodztwa.svg",
+ "https://commons.wikimedia.org/wiki/Special:FilePath/Tatra_Mountains%2C_Poland.jpg?width=1400",
+ "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Wawel_Castle_Krakow.jpg/1280px-Wawel_Castle_Krakow.jpg"
+];
+const AUDIO_MANIFESTS=["./assets/audio/manifest.json","./assets/audio/vocabulary-manifest.json"];
+
+async function cacheLocalAudio(cache){
+ const paths=new Set();
+ for(const manifestPath of AUDIO_MANIFESTS){
+  try{
+   const response=await fetch(manifestPath,{cache:"no-store"});
+   if(!response.ok)continue;
+   const manifest=await response.json();
+   Object.values(manifest).forEach(path=>{if(typeof path==="string"&&path.startsWith("./assets/audio/"))paths.add(path);});
+   await cache.put(manifestPath,response.clone());
+  }catch(error){console.warn("No se pudo leer el manifiesto offline",manifestPath,error);}
+ }
+ const queue=[...paths];let cursor=0;
+ const workers=Array.from({length:6},async()=>{
+  while(cursor<queue.length){
+   const path=queue[cursor++];
+   try{
+    const url=new URL(path,self.registration.scope).href;
+    if(await cache.match(url))continue;
+    const response=await fetch(url);
+    if(response.ok)await cache.put(url,response);
+   }catch(error){console.warn("Audio pendiente de caché offline:",path);}
+  }
+ });
+ await Promise.all(workers);
+}
+
+async function cacheRemoteImages(cache){
+ await Promise.allSettled(OFFLINE_IMAGES.map(async url=>{
+  if(await cache.match(url))return;
+  const response=await fetch(url,{mode:"no-cors",cache:"force-cache"});
+  if(response&&(response.ok||response.type==="opaque"))await cache.put(url,response);
+ }));
+}
+
+self.addEventListener("install",event=>event.waitUntil((async()=>{
+ const cache=await caches.open(CACHE);
+ await cache.addAll(ASSETS);
+ await Promise.allSettled([cacheLocalAudio(cache),cacheRemoteImages(cache)]);
+ await self.skipWaiting();
+})()));
+
+self.addEventListener("activate",event=>event.waitUntil((async()=>{
+ const keys=await caches.keys();
+ await Promise.all(keys.filter(key=>key.startsWith("cze-amigo-")&&key!==CACHE).map(key=>caches.delete(key)));
+ await self.clients.claim();
+})()));
+
 self.addEventListener("fetch",event=>{
  const request=event.request,url=new URL(request.url);
- if(request.method!=="GET"||url.origin!==self.location.origin)return;
- if(url.pathname.endsWith("/assets/audio/vocabulary-manifest.json")){
-  event.respondWith((async()=>{try{const response=await fetch(request,{cache:"no-store"});if(response.ok){const cache=await caches.open(CACHE);cache.put(request,response.clone());}return response;}catch{return(await caches.match(request))||Response.error();}})());return;
+ if(request.method!=="GET")return;
+ if(url.origin!==self.location.origin){
+  if(request.destination==="image"||/Special:FilePath|upload\.wikimedia\.org|thumb\.wikimedia\.org/.test(url.href)){
+   event.respondWith((async()=>{
+    const cached=await caches.match(request);
+    if(cached)return cached;
+    try{
+     const response=await fetch(request);
+     if(response&&(response.ok||response.type==="opaque")){
+      const cache=await caches.open(CACHE);await cache.put(request,response.clone());
+     }
+     return response;
+    }catch{return(await caches.match(request))||Response.error();}
+   })());
+  }
+  return;
+ }
+ if(url.pathname.endsWith("/assets/audio/vocabulary-manifest.json")||url.pathname.endsWith("/assets/audio/manifest.json")){
+  event.respondWith((async()=>{
+   try{const response=await fetch(request,{cache:"no-store"});if(response.ok){const cache=await caches.open(CACHE);await cache.put(request,response.clone());}return response;}
+   catch{return(await caches.match(request))||Response.error();}
+  })());return;
  }
  if(request.mode==="navigate"){
-  event.respondWith((async()=>{try{const response=await fetch(request);const cache=await caches.open(CACHE);cache.put("./index.html",response.clone());return response;}catch{return(await caches.match("./index.html"))||Response.error();}})());return;
+  event.respondWith((async()=>{
+   try{const response=await fetch(request);const cache=await caches.open(CACHE);await cache.put("./index.html",response.clone());return response;}
+   catch{return(await caches.match("./index.html"))||Response.error();}
+  })());return;
  }
- event.respondWith((async()=>{const cached=await caches.match(request);if(cached)return cached;try{const response=await fetch(request);if(response.ok){const cache=await caches.open(CACHE);cache.put(request,response.clone());}return response;}catch{return Response.error();}})());
+ event.respondWith((async()=>{
+  const cached=await caches.match(request);if(cached)return cached;
+  try{const response=await fetch(request);if(response.ok){const cache=await caches.open(CACHE);await cache.put(request,response.clone());}return response;}
+  catch{return Response.error();}
+ })());
 });
