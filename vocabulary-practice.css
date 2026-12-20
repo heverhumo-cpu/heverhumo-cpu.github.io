@@ -76,6 +76,7 @@
   grid-template-areas:
     "word controls"
     "pl-label controls"
+    "feedback feedback"
     "es-label es-label"
     "meaning meaning"
     "pron pron"
