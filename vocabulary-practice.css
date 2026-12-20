@@ -50,3 +50,8 @@
   max-width:40px!important;max-height:40px!important;border-radius:12px!important
  }
 }
+
+/* Feedback de voz: se crea también en tarjetas antiguas que no lo incluían. */
+.pronunciation-feedback{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:#eef3e4;color:#40543e;font-size:.9rem;line-height:1.45;min-height:1.2em}
+.pronunciation-feedback.is-correct{background:#e5f4e8;color:#176b3a;font-weight:750}
+.pronunciation-feedback.is-incorrect{background:#fff0e8;color:#9a4a24}
