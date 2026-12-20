@@ -29,7 +29,7 @@ assert.ok(dialogues["cafe|Dzień dobry!"],"La camarera de la misión de cafeter�
 assert.ok(source.includes('window.CzeAmigoAudio.playText'),"Los demás módulos deben poder reutilizar el motor de audio.");
 assert.ok(source.includes("getVocabularyPiperManifest().catch(() => {})"),"El catálogo debe precargarse antes de la primera pulsación.");
 assert.ok(source.includes("getDialoguePiperManifest().catch(() => {})"),"El catálogo de diálogos debe precargarse antes de la primera pulsación.");
-assert.ok(source.includes("window.CzeAmigoAudio.playText = function(text, control)"),"El motor compartido debe admitir botones visibles y controles internos.");
+assert.ok(source.includes('window.CzeAmigoAudio.playText = function(text, control, role = "")'),"El motor compartido debe admitir botones visibles, controles internos y selección de voz.");
 assert.ok(source.includes("window.CzeAmigoAudio.playText(s.polish,button)"),"Los diálogos de las misiones deben utilizar el motor Piper compartido.");
 assert.ok(experience.includes("CzeAmigoAudio?.playText"),"Los botones de Álex y del reto diario deben usar el motor compartido.");
 assert.ok(mascot.includes("CzeAmigoAudio?.playText"),"Las reacciones de la mascota deben usar el motor compartido.");
