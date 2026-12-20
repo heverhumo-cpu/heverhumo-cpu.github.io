@@ -93,7 +93,7 @@
     }else if(action.dataset.alexAction==="quiz"){
      quizArea.hidden=false;renderQuiz();say("¡Vamos con un reto! ¿Qué significa esta expresión?","thinking");
     }else if(action.dataset.alexAction==="voice"){
-     say("¡Escucha cómo suena mi saludo!","excited");speak("Cześć! Gotowy na polską przygodę?");
+     say("¡Escucha cómo suena mi saludo!","excited");speak("Cześć! Czy rozumiesz zadanie?");
     }else if(action.dataset.alexAction==="cheer"){
      say("¡Tú puedes! No necesitas hacerlo perfecto. Un pequeño paso cada día te acerca a hablar polaco.","proud");
     }
