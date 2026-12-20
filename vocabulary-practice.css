@@ -57,6 +57,12 @@
 .pronunciation-feedback.is-incorrect{background:#fff0e8;color:#9a4a24}
 
 
+
+/* Prioridad sobre las reglas históricas del contenedor A0. */
+#curso-a0 #a0-course-lessons .lesson-card:has(.word-practice-controls){
+  min-height:0!important;height:auto!important;padding:10px 12px!important;
+  align-self:start!important;
+}
 /* Fichas de vocabulario A0/A1: diseño compacto para móvil.
    Se aprovecha el espacio horizontal y se elimina la altura artificial. */
 .course-lessons{align-items:start!important;gap:10px!important}
