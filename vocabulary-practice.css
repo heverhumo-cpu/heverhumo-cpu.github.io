@@ -180,3 +180,30 @@
  .lesson-card:has(.word-practice-controls),
  .a1-word-card:has(.word-practice-controls){padding:10px 12px!important}
 }
+
+
+/* CZEŚĆ AMIGO · ESTILO ÚNICO DE AUDIO (última capa, prevalece sobre estilos antiguos) */
+.audio-play-button,.polish-audio-button,.mission-audio-button,.story-audio-button,.comm-audio,.phoneme-isolated-button,
+.vocab-card .polish-audio-button,.a0-alphabet-card .polish-audio-button,
+.word-practice-controls .polish-audio-button{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ box-sizing:border-box!important;width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;max-width:40px!important;max-height:40px!important;
+ padding:0!important;margin:4px 0!important;border:0!important;border-radius:50%!important;
+ background:#EAF0D9!important;background-image:none!important;color:#536B35!important;
+ box-shadow:none!important;font-family:inherit!important;font-size:18px!important;font-weight:700!important;line-height:1!important;text-shadow:none!important;
+}
+.audio-play-button:hover,.polish-audio-button:hover,.mission-audio-button:hover,.story-audio-button:hover,.comm-audio:hover,.phoneme-isolated-button:hover,
+.vocab-card .polish-audio-button:hover,.a0-alphabet-card .polish-audio-button:hover,.word-practice-controls .polish-audio-button:hover{
+ background:#DDE8C5!important;color:#40572A!important;box-shadow:none!important;transform:none!important;
+}
+.word-practice-controls .word-mic-button,.word-mic-button{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;
+ width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;max-width:40px!important;max-height:40px!important;
+ padding:0!important;border:0!important;border-radius:50%!important;background:#DDF2EB!important;background-image:none!important;
+ color:#286B5D!important;box-shadow:none!important;font-size:0!important;line-height:0!important;text-align:center!important;
+}
+.word-mic-button::before{content:none!important;display:none!important}
+.word-mic-button svg{display:block!important;width:21px!important;height:21px!important;min-width:21px!important;min-height:21px!important;flex:0 0 21px!important;margin:auto!important}
+.word-practice-controls .word-mic-button:hover,.word-mic-button:hover{background:#CDE9DF!important;color:#205B50!important;box-shadow:none!important;transform:none!important}
+.word-mic-button.is-listening{background:#F9E2DE!important;color:#B44F45!important}
+.word-practice-controls{align-items:center!important;gap:10px!important}
