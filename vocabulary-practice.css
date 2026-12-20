@@ -34,3 +34,19 @@
 .word-practice-controls .word-mic-button.is-listening{background:linear-gradient(145deg,#FFE9E6,#F5C7C0 58%,#E9A9A1)!important;color:#963E35!important;animation:wordMicPulse 1s ease-in-out infinite}
 .word-practice-controls .polish-audio-button:active,.word-practice-controls .word-mic-button:active{transform:scale(.96)!important}
 @media(max-width:520px){.word-practice-controls .polish-audio-button,.word-practice-controls .word-mic-button{width:50px!important;height:50px!important;min-width:50px!important;min-height:50px!important;max-width:50px!important;max-height:50px!important}}
+
+
+/* Compactar los controles dentro de las fichas grandes: mantener el mismo diseño, reducir escala. */
+.word-practice-controls .polish-audio-button,
+.word-practice-controls .word-mic-button{
+  width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;
+  max-width:42px!important;max-height:42px!important;border-radius:13px!important;
+}
+.word-practice-controls .polish-audio-button{font-size:18px!important}
+.word-practice-controls .word-mic-button::before{width:21px!important;height:21px!important}
+@media(max-width:520px){
+ .word-practice-controls .polish-audio-button,.word-practice-controls .word-mic-button{
+  width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;
+  max-width:40px!important;max-height:40px!important;border-radius:12px!important
+ }
+}
