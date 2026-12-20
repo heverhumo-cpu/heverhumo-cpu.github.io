@@ -2554,6 +2554,7 @@ function resetPolishAudioButton(button, text) {
 }
 
 let vocabularyPiperManifestPromise = null;
+let vocabularyPiperManifestData = null;
 function getVocabularyPiperManifest() {
   if (!vocabularyPiperManifestPromise) {
     vocabularyPiperManifestPromise = fetch("./assets/audio/vocabulary-manifest.json")
@@ -2561,19 +2562,27 @@ function getVocabularyPiperManifest() {
         if (!response.ok) throw new Error("No se pudo cargar el catálogo Piper.");
         return response.json();
       })
+      .then(data => (vocabularyPiperManifestData = data))
       .catch(error => {
         vocabularyPiperManifestPromise = null;
+        vocabularyPiperManifestData = null;
         throw error;
       });
   }
   return vocabularyPiperManifestPromise;
 }
 let dialoguePiperManifestPromise = null;
+let dialoguePiperManifestData = null;
 function getDialoguePiperManifest() {
   if (!dialoguePiperManifestPromise) {
     dialoguePiperManifestPromise = fetch("./assets/audio/manifest.json")
       .then(response => { if (!response.ok) throw new Error("No se pudo cargar el catálogo de diálogos Piper."); return response.json(); })
-      .catch(error => { dialoguePiperManifestPromise = null; throw error; });
+      .then(data => (dialoguePiperManifestData = data))
+      .catch(error => {
+        dialoguePiperManifestPromise = null;
+        dialoguePiperManifestData = null;
+        throw error;
+      });
   }
   return dialoguePiperManifestPromise;
 }
@@ -2582,6 +2591,14 @@ function getDialoguePiperManifest() {
 getVocabularyPiperManifest().catch(() => {});
 getDialoguePiperManifest().catch(() => {});
 
+function getPiperAudioSourceSync(text, role = "") {
+  const value = String(text || "").trim();
+  if (vocabularyPiperManifestData?.["vocab|" + value]) return vocabularyPiperManifestData["vocab|" + value];
+  const dialogues = dialoguePiperManifestData;
+  if (!dialogues) return null;
+  if (role && dialogues[role + "|" + value]) return dialogues[role + "|" + value];
+  return Object.entries(dialogues).find(([key]) => key.endsWith("|" + value))?.[1] || null;
+}
 async function getPiperAudioSource(text, role = "") {
   const vocab = await getVocabularyPiperManifest();
   if (vocab["vocab|" + text]) return vocab["vocab|" + text];
@@ -2603,8 +2620,9 @@ function stopActivePiperAudio() {
   resetPolishAudioButton(button, button?.dataset.polishAudio || "");
 }
 
-function playPiperVocabularyAudio(text, button) {
-  if (!button || button.dataset.audioRoutePending === "true") return;
+function playPiperVocabularyAudio(text, button, knownSource = null) {
+  if (!button) return;
+  if (button.dataset.audioRoutePending === "true" && !knownSource) return;
   if (activePolishAudioButton === button && activePolishAudio) {
     if (activePolishAudio.paused) {
       activePolishAudio.play().then(() => {
@@ -2629,13 +2647,10 @@ function playPiperVocabularyAudio(text, button) {
   }
   if ("speechSynthesis" in window) window.speechSynthesis.cancel();
 
-  button.dataset.audioRoutePending = "true";
-  button.disabled = true;
-  button.textContent = "…";
-  button.setAttribute("aria-label", "Cargando audio en polaco: " + text);
-
-  getPiperAudioSource(text, button.dataset.polishAudioRole || "").then(src => {
+  const startPlayback = src => {
     if (!src) throw new Error("Todavía no hay una grabación Piper para esta expresión.");
+    delete button.dataset.audioRoutePending;
+    button.disabled = false;
     const audio = new Audio();
     audio.preload = "auto";
     audio.src = src;
@@ -2689,7 +2704,17 @@ function playPiperVocabularyAudio(text, button) {
     }).catch(() => {
       clear("El navegador bloqueó la reproducción o no pudo cargar el audio. Toca para volver a intentarlo.");
     });
-  }).catch(error => {
+  };
+  if (knownSource) {
+    try { startPlayback(knownSource); }
+    catch (error) { resetPolishAudioButton(button, text); button.title = error.message || "Audio Piper no disponible."; }
+    return;
+  }
+  button.dataset.audioRoutePending = "true";
+  button.disabled = true;
+  button.textContent = "…";
+  button.setAttribute("aria-label", "Cargando audio en polaco: " + text);
+  getPiperAudioSource(text, button.dataset.polishAudioRole || "").then(startPlayback).catch(error => {
     delete button.dataset.audioRoutePending;
     resetPolishAudioButton(button, text);
     button.title = error.message || "Audio Piper no disponible.";
@@ -2786,31 +2811,38 @@ function playPolishAudio(text, button) {
     playPiperVocabularyAudio(text, button);
     return;
   }
+  // Si el catálogo ya está cargado, iniciar Audio.play() dentro del mismo
+  // gesto del usuario evita que Android/Chrome pierda la autorización temporal.
+  const source = getPiperAudioSourceSync(text, button.dataset.polishAudioRole || "");
+  if (source) {
+    playPiperVocabularyAudio(text, button, source);
+    return;
+  }
+  if (vocabularyPiperManifestData && dialoguePiperManifestData) {
+    if (requirePiper) {
+      button.title = "Esta expresión no tiene una grabación Piper en el catálogo.";
+      return;
+    }
+    playPolishAudioLegacy(text, button);
+    return;
+  }
   button.dataset.audioRoutePending = "true";
   button.disabled = true;
   button.textContent = "…";
   getPiperAudioSource(text, button.dataset.polishAudioRole || "").then(src => {
     delete button.dataset.audioRoutePending;
-    if (src) {
-      playPiperVocabularyAudio(text, button);
-      return;
+    if (src) playPiperVocabularyAudio(text, button, src);
+    else if (requirePiper) {
+      resetPolishAudioButton(button, text);
+      button.title = "Esta expresión no tiene una grabación Piper en el catálogo.";
+    } else {
+      playPolishAudioLegacy(text, button);
     }
-    button.disabled = false;
-    button.textContent = "▶";
-    if (requirePiper) {
-      button.title = "Esta palabra todavía no tiene una grabación Piper. No se usará la voz del teléfono.";
-      return;
-    }
-    playPolishAudioLegacy(text, button);
   }).catch(() => {
     delete button.dataset.audioRoutePending;
-    button.disabled = false;
-    button.textContent = "▶";
-    if (requirePiper) {
-      button.title = "No se pudo cargar el audio Piper. Comprueba la conexión e inténtalo de nuevo.";
-      return;
-    }
-    playPolishAudioLegacy(text, button);
+    resetPolishAudioButton(button, text);
+    button.title = "No se pudo cargar el catálogo de audio. Comprueba la conexión e inténtalo de nuevo.";
+    if (!requirePiper) playPolishAudioLegacy(text, button);
   });
 }
 
