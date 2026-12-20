@@ -24,6 +24,7 @@
   let memorySession=null;
   let cultureSession=null;
   let recognition=null;
+  let mascotTipIndex=-1;
 
   /* 1. MASCOTA: expresiones y ayuda contextual sin interrumpir al alumno. */
   const mascotMessages={
@@ -82,8 +83,9 @@
     if(action){
       if(action.dataset.growthAction==="mascot-tip"){
         const tips=["La sílaba en MAYÚSCULAS marca el acento aproximado.","Ł suena como una U breve, no como la W inglesa.","Aprende «Poproszę…» como una fórmula completa para pedir algo.","No traduzcas palabra por palabra: observa la frase entera."];
+        mascotTipIndex=(mascotTipIndex+1)%tips.length;
         const tip=$(".eagle-companion-tip");
-        if(tip)tip.textContent=tips[Math.floor(Math.random()*tips.length)];
+        if(tip){tip.textContent=tips[mascotTipIndex];tip.setAttribute("aria-live","polite");}
         setMascotMood("thinking");
       }
       if(action.dataset.growthAction==="mascot-say"){
@@ -446,7 +448,8 @@
     main.appendChild(screen);
   }
   document.addEventListener("click",event=>{
-    const action=event.target.closest("[data-growth-action]");
+    const target=event.target instanceof Element?event.target:null;
+    const action=target?.closest("[data-growth-action]");
     if(action){
       const name=action.dataset.growthAction;
       if(name==="oral-listen"){const item=oralItems[oralIndex%oralItems.length];if(!speakPolish(item.pl)){const f=$("#oral-feedback");if(f)f.textContent="No hay una voz polaca instalada en este dispositivo.";}return;}
