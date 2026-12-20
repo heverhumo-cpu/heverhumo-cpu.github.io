@@ -21,6 +21,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.layout.ContentScale
 import com.heverhumo.cesciamigo.learning.StarterLessons
@@ -107,6 +109,8 @@ private fun ProfileScreen(modifier: Modifier = Modifier, xp: Int, completed: Int
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var nickname by remember { mutableStateOf("") }
+    var acceptedTerms by remember { mutableStateOf(false) }
+    val uriHandler = LocalUriHandler.current
     var isSignUp by remember { mutableStateOf(false) }
     var busy by remember { mutableStateOf(true) }
     var accountMessage by remember { mutableStateOf("Cargando tu cuenta…") }
@@ -190,6 +194,18 @@ private fun ProfileScreen(modifier: Modifier = Modifier, xp: Int, completed: Int
                         Text("Sesión iniciada", color = Olive, fontWeight = FontWeight.Bold)
                         Text(session!!.email, color = Ink.copy(alpha = .75f))
                         Text("Tu progreso se guarda en este dispositivo y se sincroniza con tu cuenta.", color = Ink.copy(alpha = .75f))
+                        if (isSignUp) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Checkbox(checked = acceptedTerms, onCheckedChange = { acceptedTerms = it }, colors = CheckboxDefaults.colors(checkedColor = Olive))
+                                Column {
+                                    Text("Acepto los términos de uso y la política de privacidad.", color = Ink, fontSize = 12.sp)
+                                    Row {
+                                        TextButton(onClick = { uriHandler.openUri("https://heverhumo-cpu.github.io/terminos.html") }) { Text("Términos", color = Olive, fontSize = 12.sp) }
+                                        TextButton(onClick = { uriHandler.openUri("https://heverhumo-cpu.github.io/privacidad.html") }) { Text("Privacidad", color = Olive, fontSize = 12.sp) }
+                                    }
+                                }
+                            }
+                        }
                         Button(onClick = {
                             scope.launch {
                                 busy = true
@@ -216,7 +232,7 @@ private fun ProfileScreen(modifier: Modifier = Modifier, xp: Int, completed: Int
                         }
                         if (isSignUp) OutlinedTextField(value = nickname, onValueChange = { nickname = it }, label = { Text("Nombre o apodo") }, singleLine = true, modifier = Modifier.fillMaxWidth())
                         OutlinedTextField(value = email, onValueChange = { email = it }, label = { Text("Correo electrónico") }, singleLine = true, modifier = Modifier.fillMaxWidth())
-                        OutlinedTextField(value = password, onValueChange = { password = it }, label = { Text("Contraseña · mínimo 8 caracteres") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+                        OutlinedTextField(value = password, onValueChange = { password = it }, label = { Text("Contraseña · mínimo 8 caracteres") }, singleLine = true, visualTransformation = PasswordVisualTransformation(), modifier = Modifier.fillMaxWidth())
                         Button(onClick = {
                             scope.launch {
                                 busy = true
@@ -234,7 +250,7 @@ private fun ProfileScreen(modifier: Modifier = Modifier, xp: Int, completed: Int
                                     accountError = true
                                 } finally { busy = false }
                             }
-                        }, enabled = !busy && email.contains("@") && password.length >= 8 && (!isSignUp || nickname.isNotBlank()), modifier = Modifier.fillMaxWidth(), colors = ButtonDefaults.buttonColors(containerColor = Orange)) {
+                        }, enabled = !busy && email.contains("@") && password.length >= 8 && (!isSignUp || (nickname.isNotBlank() && acceptedTerms)), modifier = Modifier.fillMaxWidth(), colors = ButtonDefaults.buttonColors(containerColor = Orange)) {
                             Text(if (isSignUp) "Crear mi cuenta" else "Iniciar sesión", color = Color.White)
                         }
                         if (!isSignUp) TextButton(onClick = {
