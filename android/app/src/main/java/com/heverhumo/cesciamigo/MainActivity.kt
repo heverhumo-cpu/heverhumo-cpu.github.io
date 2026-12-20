@@ -9,7 +9,6 @@ import android.view.View
 import android.view.ViewGroup
 import android.webkit.CookieManager
 import android.webkit.JavascriptInterface
-import android.webkit.SafeBrowsingResponse
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceError
 import android.webkit.WebResourceRequest
@@ -22,9 +21,8 @@ import android.widget.TextView
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.appcompat.app.AppCompatActivity
+import androidx.activity.ComponentActivity
 import org.json.JSONObject
-import java.net.URISyntaxException
 
 /**
  * Android shell for the canonical Cześć Amigo web experience.
@@ -33,7 +31,7 @@ import java.net.URISyntaxException
  * passport, missions, styling and account UI. Android supplies only platform
  * integration such as system speech recognition and navigation.
  */
-class MainActivity : AppCompatActivity() {
+class MainActivity : ComponentActivity() {
     private lateinit var webView: WebView
     private lateinit var progressBar: ProgressBar
     private lateinit var speechLauncher: ActivityResultLauncher<Intent>
