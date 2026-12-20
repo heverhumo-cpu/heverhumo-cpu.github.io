@@ -121,6 +121,19 @@ private fun ProfileScreen(modifier: Modifier = Modifier, xp: Int, completed: Int
             accountMessage = error.message ?: "No se pudo comprobar la cuenta."
         } finally { busy = false }
     }
+
+    LaunchedEffect(session?.userId, xp, completed, activities, missions, stamps) {
+        val active = session
+        if (active != null && !busy) {
+            try {
+                accountMessage = accountRepository.sync(active)
+                accountError = false
+            } catch (error: Exception) {
+                accountMessage = error.message ?: "No se pudo sincronizar el progreso."
+                accountError = true
+            }
+        }
+    }
     LazyColumn(
         modifier.fillMaxSize(),
         contentPadding = PaddingValues(20.dp),
