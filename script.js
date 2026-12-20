@@ -8429,12 +8429,12 @@ document.addEventListener("click", event => {
   const status = document.getElementById("progress-backup-status");
   if (!exportButton || !copyButton || !restoreButton || !dataField || !status) return;
 
-  const prefix = "cze-amigo-";
+  const isProgressKey = key => typeof key === "string" && (key.startsWith("cze-amigo") || /^cze[A-Z]/.test(key)) && !key.startsWith("sb-");
   exportButton.addEventListener("click", () => {
     const data = {};
     for (let index = 0; index < localStorage.length; index += 1) {
       const key = localStorage.key(index);
-      if (key && key.startsWith(prefix)) data[key] = localStorage.getItem(key);
+      if (isProgressKey(key)) data[key] = localStorage.getItem(key);
     }
     const backup = {
       format: "czesc-amigo-progress-backup",
@@ -8475,7 +8475,7 @@ document.addEventListener("click", event => {
       return;
     }
     const entries = Object.entries(backup.data).filter(([key, value]) =>
-      key.startsWith(prefix) && (typeof value === "string" || value === null)
+      isProgressKey(key) && (typeof value === "string" || value === null)
     );
     if (!entries.length) {
       status.textContent = "La copia no contiene datos de progreso reconocidos.";
