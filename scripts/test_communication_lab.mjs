@@ -20,8 +20,8 @@ assert.ok(source.includes("rec.interimResults=true"),"El micrófono debe mostrar
 assert.ok(source.includes('data-comm-action="speak-stop"'),"La persona debe poder detener manualmente la escucha.");
 assert.ok(navigation.includes('target.closest("[data-view]")'),"La navegación debe admitir botones data-view creados dinámicamente.");
 assert.ok(!navigation.includes("const navigationLinks = document.querySelectorAll"),"La navegación no debe depender de una lista estática de enlaces.");
-assert.ok(html.includes("learning-communication.js?v=20261218-08"),"La página debe cargar la versión actual del laboratorio oral.");
-assert.ok(serviceWorker.includes("learning-communication.js?v=20261218-08"),"El service worker debe precargar la versión actual del laboratorio oral.");
+assert.ok(html.includes("learning-communication.js?v=20261220-audio-02"),"La página debe cargar la versión actual del laboratorio oral.");
+assert.ok(serviceWorker.includes("learning-communication.js?v=20261220-audio-02"),"El service worker debe precargar la versión actual del laboratorio oral.");
 assert.equal(typeof api.getDailyChallenge,"function","Debe ofrecer retos diarios deterministas.");
 assert.equal(typeof api.countConsecutiveDays,"function","Debe calcular rachas de práctica.");
 const fixedDate=new Date(2026,11,18,12,0,0);
