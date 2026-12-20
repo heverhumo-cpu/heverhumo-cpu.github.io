@@ -2692,6 +2692,24 @@ function playPiperVocabularyAudio(text, button, knownSource = null) {
     activePolishAudioButton = button;
     button.title = "Audio polaco generado con Piper";
 
+    let fallbackStarted = false;
+    const fallbackToAudibleVoice = (message) => {
+      if (fallbackStarted) return;
+      fallbackStarted = true;
+      if (activePolishAudio === audio) {
+        activePolishAudio = null;
+        activePolishAudioButton = null;
+      }
+      audio.pause();
+      audio.removeAttribute("src");
+      try { audio.load(); } catch {}
+      delete button.dataset.audioRoutePending;
+      resetPolishAudioButton(button, text);
+      button.title = message + " Se intentará una voz polaca alternativa.";
+      // No dejar el botón en silencio: intenta una grabación humana de Commons
+      // y, si no existe, la voz del sistema configurada en polaco.
+      playPolishAudioLegacy(text, button);
+    };
     const clear = (message) => {
       if (activePolishAudio === audio) {
         activePolishAudio = null;
@@ -2735,10 +2753,10 @@ function playPiperVocabularyAudio(text, button, knownSource = null) {
         retryUrl.searchParams.set("ca-audio-retry", String(Date.now()));
         audio.src = retryUrl.href;
         audio.load();
-        audio.play().catch(() => clear("No se pudo reproducir desde el origen. Comprueba tu conexión e inténtalo de nuevo."));
+        audio.play().catch(() => fallbackToAudibleVoice("Falló la grabación principal y el reintento desde el origen."));
         return;
       }
-      clear("No se pudo cargar el audio Piper. Comprueba la conexión e inténtalo de nuevo.");
+      fallbackToAudibleVoice("No se pudo cargar la grabación Piper.");
     });
     audio.load();
     audio.play().then(() => {
@@ -2748,7 +2766,7 @@ function playPiperVocabularyAudio(text, button, knownSource = null) {
         button.textContent = "Ⅱ";
       }
     }).catch(() => {
-      clear("El navegador bloqueó la reproducción o no pudo cargar el audio. Toca para volver a intentarlo.");
+      fallbackToAudibleVoice("El navegador no pudo reproducir la grabación principal.");
     });
   };
   if (knownSource) {
