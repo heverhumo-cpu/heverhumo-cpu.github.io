@@ -207,3 +207,15 @@
 .word-practice-controls .word-mic-button:hover,.word-mic-button:hover{background:#CDE9DF!important;color:#205B50!important;box-shadow:none!important;transform:none!important}
 .word-mic-button.is-listening{background:#F9E2DE!important;color:#B44F45!important}
 .word-practice-controls{align-items:center!important;gap:10px!important}
+
+
+/* FIX: los botones de micrófono nacen vacíos en el HTML; mostrar el icono también en reposo. */
+.word-mic-button:not(:has(svg)):not(.is-listening)::before{
+ content:""!important;display:block!important;position:absolute!important;
+ width:21px!important;height:21px!important;margin:0!important;
+ background-color:currentColor!important;
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='2' width='6' height='12' rx='3'/%3E%3Cpath d='M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8'/%3E%3C/svg%3E") center/contain no-repeat!important;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='2' width='6' height='12' rx='3'/%3E%3Cpath d='M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8'/%3E%3C/svg%3E") center/contain no-repeat!important;
+}
+.word-mic-button{position:relative!important}
+.word-mic-button.is-listening::before{display:none!important}
