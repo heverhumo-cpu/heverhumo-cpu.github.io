@@ -53,6 +53,7 @@ jobs:
       - name: Verify in-app Android speech recognition
         run: |
           grep -q 'android.permission.RECORD_AUDIO' android/app/src/main/AndroidManifest.xml
+          grep -q 'android.speech.RecognitionService' android/app/src/main/AndroidManifest.xml
           grep -q 'SpeechRecognizer.createSpeechRecognizer' android/app/src/main/java/com/heverhumo/cesciamigo/MainActivity.kt
           grep -q 'CzescAndroidSpeech' android/app/src/main/java/com/heverhumo/cesciamigo/MainActivity.kt
           if grep -q 'ca-native-speech-panel' android/app/src/main/java/com/heverhumo/cesciamigo/MainActivity.kt; then
