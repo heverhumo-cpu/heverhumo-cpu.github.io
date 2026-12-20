@@ -58,7 +58,16 @@ function stopActive(){
 function practice(button){
  const word=button.dataset.practicePronunciation||"";
  const card=button.closest("article")||button.parentElement;
- const feedback=card?.querySelector(".pronunciation-feedback");
+ let feedback=card?.querySelector(".pronunciation-feedback");
+ if(!feedback&&card){
+  feedback=document.createElement("p");
+  feedback.className="pronunciation-feedback";
+  feedback.setAttribute("aria-live","polite");
+  feedback.setAttribute("role","status");
+  const controls=button.parentElement;
+  if(controls&&controls!==card)controls.insertAdjacentElement("afterend",feedback);
+  else button.insertAdjacentElement("afterend",feedback);
+ }
  if(!word){setFeedback(feedback,"No se pudo identificar la palabra que debes practicar.");return;}
  const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
  if(!Recognition){
