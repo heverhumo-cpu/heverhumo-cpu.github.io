@@ -34,4 +34,15 @@ assert.ok(experience.includes("CzeAmigoAudio?.playText"),"Los botones de Álex y
 assert.ok(mascot.includes("CzeAmigoAudio?.playText"),"Las reacciones de la mascota deben usar el motor compartido.");
 assert.ok(expansion.includes("CzeAmigoAudio?.playText"),"Los consejos de Álex deben usar el motor compartido.");
 assert.ok(communication.includes("window.CzeAmigoAudio.playText(phrase,button)"),"El laboratorio de comunicación debe usar el motor compartido.");
+const missionBlock=source.match(/const MISSION_DATA = (\{[\s\S]*?\n\});\nlet activeMissionId/);
+assert.ok(missionBlock,"Debe existir el catálogo de misiones.");
+const missions=Function("return ("+missionBlock[1]+")")();
+for(const mission of Object.values(missions)){
+  const role=({cafe:"cafe",home:"office",transport:"station",work:"work"})[mission.scene];
+  for(const step of mission.steps){
+    assert.ok(dialogues[role+"|"+step.polish]||Object.keys(dialogues).some(key=>key.endsWith("|"+step.polish)),
+      "Falta audio Piper para la misión "+mission.id+": "+step.polish);
+  }
+}
+
 console.log("Audio: 32/32 ejemplos del alfabeto con archivos Piper existentes; Chleb, Álex, misiones, laboratorio y motor compartido verificados.");
