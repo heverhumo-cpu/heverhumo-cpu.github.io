@@ -8,8 +8,6 @@
   <meta name="description" content="Aprende polaco desde cero con Cześć Amigo. Cursos, misiones y aventuras para desenvolverte en Polonia.">
   <script>window.CZE_AMIGO_NATIVE_APP = new URLSearchParams(location.search).get("app") === "android"; if (window.CZE_AMIGO_NATIVE_APP) document.documentElement.classList.add("native-app");</script>
   <title>Cześć Amigo | Aprende polaco</title>
-  <script>try{if(localStorage.getItem("ca-age-16-v1")!=="accepted")document.documentElement.classList.add("age-gate-pending");}catch(e){document.documentElement.classList.add("age-gate-pending");}</script>
-  <link rel="stylesheet" href="age-gate.css?v=20261219-01">
   <link rel="stylesheet" href="style.css?v=20261220-course-compact-02">
   <link rel="stylesheet" href="experience.css?v=20261218-09">
   <link rel="stylesheet" href="learning-expansion.css?v=20261217-02">
@@ -31,7 +29,6 @@
       display: none !important;
     }
   </style>
-  <script src="age-gate.js?v=20261219-02" defer></script>
   <script src="script.js?v=20261220-course-compact-02" defer></script>
   <script src="vocabulary-practice.js?v=20261220-mic-svg-01" defer></script>
   <script src="a2-course.js?v=20261218-01" defer></script>
@@ -55,20 +52,6 @@
 </head>
 
 <body>
-  <section id="age-gate" class="age-gate" hidden role="dialog" aria-modal="true" aria-labelledby="age-gate-title" aria-describedby="age-gate-description">
-    <div class="age-gate-card">
-      <img src="assets/alex-icon.svg?v=20261219-03" alt="" class="age-gate-alex">
-      <span class="eyebrow">ANTES DE ENTRAR</span>
-      <h1 id="age-gate-title">¿Tienes 16 años o más?</h1>
-      <p id="age-gate-description">Cześć Amigo establece una edad mínima de uso de 16 años. No necesitamos tu fecha de nacimiento ni un documento para esta declaración.</p>
-      <div class="age-gate-actions">
-        <button id="age-gate-yes" type="button" class="age-gate-yes">Sí, tengo 16 años o más</button>
-        <button id="age-gate-no" type="button" class="age-gate-no">No, tengo menos de 16 años</button>
-      </div>
-      <p id="age-gate-message" class="age-gate-message" aria-live="polite">Esta comprobación es una declaración de edad, no una verificación documental.</p>
-    </div>
-  </section>
-
   <!-- =====================================
        CABECERA Y NAVEGACIÓN
   ====================================== -->
@@ -848,7 +831,7 @@
       <a href="cookies.html">Almacenamiento y cookies</a>
       <a href="sobre.html">Sobre Cześć Amigo</a>
     </nav>
-    <small class="footer-age-note">Edad mínima: 16 años · Sin publicidad de Google AdSense</small>
+    <small class="footer-age-note">Aprendizaje de polaco para estudiantes de todas las edades · Publicidad actualmente desactivada</small>
   </footer>
   <script>
     if ("serviceWorker" in navigator && location.protocol === "https:") {
