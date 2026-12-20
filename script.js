@@ -8336,3 +8336,79 @@ document.addEventListener("click", event => {
   audio.addEventListener("error", () => { reset(); window.open("https://polfon.upol.cz/?sound=" + encodeURIComponent(id), "_blank", "noopener"); }, { once: true });
   audio.play().catch(() => { reset(); window.open("https://polfon.upol.cz/?sound=" + encodeURIComponent(id), "_blank", "noopener"); });
 });
+
+
+/* Copia y restauración local del progreso para migraciones entre APK firmadas. */
+(function setupProgressBackup() {
+  const exportButton = document.getElementById("export-progress-backup");
+  const copyButton = document.getElementById("copy-progress-backup");
+  const restoreButton = document.getElementById("restore-progress-backup");
+  const dataField = document.getElementById("progress-backup-data");
+  const status = document.getElementById("progress-backup-status");
+  if (!exportButton || !copyButton || !restoreButton || !dataField || !status) return;
+
+  const prefix = "cze-amigo-";
+  exportButton.addEventListener("click", () => {
+    const data = {};
+    for (let index = 0; index < localStorage.length; index += 1) {
+      const key = localStorage.key(index);
+      if (key && key.startsWith(prefix)) data[key] = localStorage.getItem(key);
+    }
+    const backup = {
+      format: "czesc-amigo-progress-backup",
+      version: 1,
+      createdAt: new Date().toISOString(),
+      data
+    };
+    dataField.value = JSON.stringify(backup);
+    dataField.hidden = false;
+    copyButton.hidden = false;
+    status.textContent = "Copia preparada con " + Object.keys(data).length + " elementos. Pulsa «Copiar copia» y guarda el texto en un lugar seguro.";
+  });
+
+  copyButton.addEventListener("click", async () => {
+    if (!dataField.value) return;
+    try {
+      await navigator.clipboard.writeText(dataField.value);
+      status.textContent = "Copia copiada. Guárdala en tus notas o en un archivo privado.";
+    } catch (_) {
+      dataField.focus();
+      dataField.select();
+      status.textContent = "Seleccionamos el texto. Mantén pulsado y elige «Copiar».";
+    }
+  });
+
+  restoreButton.addEventListener("click", () => {
+    let backup;
+    try {
+      backup = JSON.parse(dataField.value);
+    } catch (_) {
+      status.textContent = "El texto no parece una copia JSON válida.";
+      return;
+    }
+    if (!backup || backup.format !== "czesc-amigo-progress-backup" ||
+        backup.version !== 1 || !backup.data || typeof backup.data !== "object" ||
+        Array.isArray(backup.data)) {
+      status.textContent = "La copia no pertenece a Cześć Amigo o tiene un formato no compatible.";
+      return;
+    }
+    const entries = Object.entries(backup.data).filter(([key, value]) =>
+      key.startsWith(prefix) && (typeof value === "string" || value === null)
+    );
+    if (!entries.length) {
+      status.textContent = "La copia no contiene datos de progreso reconocidos.";
+      return;
+    }
+    if (!window.confirm("Se restaurarán " + entries.length + " elementos de progreso. Los datos actuales con las mismas claves serán reemplazados. ¿Continuar?")) return;
+    try {
+      entries.forEach(([key, value]) => {
+        if (value === null) localStorage.removeItem(key);
+        else localStorage.setItem(key, value);
+      });
+      status.textContent = "Progreso restaurado. La aplicación se actualizará ahora.";
+      window.setTimeout(() => window.location.reload(), 700);
+    } catch (_) {
+      status.textContent = "No se pudo restaurar la copia en este dispositivo.";
+    }
+  });
+})();
