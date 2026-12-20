@@ -1,4 +1,4 @@
-const CACHE="cze-amigo-shell-v169";
+const CACHE="cze-amigo-shell-v170";
 const ASSETS=["./","./index.html","./style.css?v=20261220-audio-controls-01","./theme-refresh.css","./experience.css","./script.js","./a2-course.js","./a2-course.js?v=20261218-01","./b1-b2-courses.js","./academic-levels.js","./experience.js","./learning-expansion.js","./learning-expansion.css","./poland-world.js","./poland-world.css","./integrate-poland.js?v=20261219-05","./integrate-poland-regions.js?v=20261219-01","./integrate-poland.css?v=20261220-01","./assets/cultura/polonia-portada.svg","./assets/cultura/wawel-ilustracion.svg","./assets/cultura/tradiciones-folk.svg","./assets/cultura/gastronomia.svg","./assets/cultura/polonia-regiones.svg","./assets/cultura/musica-folk.svg","./assets/cultura/aguila-ilustrada.svg","./assets/cultura/voivodships-interactive.svg","./assets/alex-full-body.webp?v=20261218-09","./assets/alex-icon.svg?v=20261219-03","./manifest.webmanifest","./style.css?v=20261220-passport-photo-plum-02","./experience.css?v=20261218-09","./learning-expansion.css?v=20261217-02","./poland-world.css?v=20261217-05","./theme-refresh.css?v=20261220-orange-back-01","./script.js?v=20261220-backup-sync-01","./a2-course.js?v=20261217-07","./b1-b2-courses.js?v=20261217-04","./experience.js?v=20261220-audio-01","./academic-levels.js?v=20261217-04","./learning-expansion.js?v=20261220-native-speech-01","./poland-world.js?v=20261220-audio-shared-01","./assets/audio/manifest.json","./assets/audio/vocabulary-manifest.json","./vocabulary-practice.js?v=20261220-mic-svg-01","./vocabulary-practice.css?v=20261220-audio-unified-04","./assets/characters/portraits.webp","./learning-communication.js?v=20261220-audio-02","./learning-communication.css?v=20261220-audio-layout-02","./story-library.js?v=20261218-05","./story-library.css?v=20261218-05","./account-system.css?v=20261219-privacy-02","./course-experience.css?v=20261220-02","./account-system.js?v=20261220-sync-02","./age-gate.css?v=20261219-01","./age-gate.js?v=20261219-02","./verbs-reference.js?v=20261218-01","./verbs-reference.css?v=20261218-01","./grammar-course.js?v=20261218-03","./grammar-course.css?v=20261218-02","./supabase-config.js?v=20261218-06","./mascot-life.js?v=20261220-audio-01","./ads.css?v=20261219-ads-01","./ads.js?v=20261219-ads-02","./ads-config.js?v=20261219-ads-01"];
 const OFFLINE_IMAGES=[
  "https://commons.wikimedia.org/wiki/Special:FilePath/View_of_Gda%C5%84sk%2C_towards_Old_Town.jpg?width=1600",
@@ -74,6 +74,28 @@ self.addEventListener("message",event=>{
 self.addEventListener("fetch",event=>{
  const request=event.request,url=new URL(request.url);
  if(request.method!=="GET")return;
+ // Audio: priorizar siempre el origen para no reproducir una copia antigua o incompleta.
+ // Si no hay conexión, utilizar únicamente una copia local guardada correctamente.
+ if(url.origin===self.location.origin && url.pathname.includes("/assets/audio/") && /\\.wav$/i.test(url.pathname)){
+  event.respondWith((async()=>{
+   const cache=await caches.open(CACHE);
+   try{
+    const response=await fetch(request,{cache:"no-store"});
+    if(response.ok && response.status===200 && !request.headers.has("range")){
+     const type=(response.headers.get("content-type")||"").toLowerCase();
+     if(type.includes("audio")||type.includes("octet-stream")||type.includes("application/")){
+      await cache.put(request,response.clone());
+     }
+    }
+    return response;
+   }catch(error){
+    const cached=await cache.match(request,{ignoreSearch:true});
+    if(cached)return cached;
+    return new Response("Audio no disponible. Comprueba tu conexión e inténtalo de nuevo.",{status:503,headers:{"Content-Type":"text/plain; charset=utf-8"}});
+   }
+  })());
+  return;
+ }
  if(url.origin!==self.location.origin){
   if(request.destination==="image"||/Special:FilePath|upload\.wikimedia\.org|thumb\.wikimedia\.org/.test(url.href)){
    event.respondWith((async()=>{
