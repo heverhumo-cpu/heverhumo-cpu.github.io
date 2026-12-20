@@ -81,6 +81,8 @@ class MainActivity : ComponentActivity() {
                 }
             }
             pendingInstallUri = manager.getUriForDownloadedFile(completedId)
+            getSharedPreferences("czesc_amigo_native", MODE_PRIVATE).edit().remove("update_download_id").apply()
+            updateDownloadId = -1L
             if (pendingInstallUri == null) {
                 Toast.makeText(this@MainActivity, "No se pudo abrir el archivo descargado.", Toast.LENGTH_LONG).show()
             } else {
@@ -163,6 +165,7 @@ class MainActivity : ComponentActivity() {
         webView.addJavascriptInterface(AndroidHapticsBridge(this), "CzescAndroid")
         webView.addJavascriptInterface(AndroidNotificationsBridge(this), "CzescAndroidNotifications")
         webView.loadUrl("$SITE_URL?app=android")
+        updateDownloadId = getSharedPreferences("czesc_amigo_native", MODE_PRIVATE).getLong("update_download_id", -1L)
         registerUpdateDownloadReceiver()
         checkForAppUpdate()
 
