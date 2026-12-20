@@ -3044,8 +3044,8 @@ function renderPassportMap(snapshot) {
       city.icon
     );
     pin.type = "button";
-    pin.style.left = city.x + "%";
-    pin.style.top = city.y + "%";
+    pin.style.left = (5 + city.x * 0.9) + "%";
+    pin.style.top = (5 + city.y * 0.9) + "%";
     pin.dataset.passportAction = "open";
     pin.dataset.destination = city.id;
     pin.dataset.citySearch = (city.name + " " + city.spanish + " " + city.region).toLocaleLowerCase("es");
@@ -3062,7 +3062,7 @@ function renderPassportMap(snapshot) {
     passportElement("span", "", "🟢 Descubierto")
   );
   mapSection.appendChild(legend);
-  const mapCreditLink = passportElement("a", "passport-photo-credit", "Silueta de Polonia: Marcin “dome” Dąbrowski · dominio público · Wikimedia Commons");
+  const mapCreditLink = passportElement("a", "passport-photo-credit passport-map-credit-link", "ⓘ Fuente y licencia del mapa");
   mapCreditLink.href = "https://commons.wikimedia.org/wiki/File:Poland_-_shape.svg";
   mapCreditLink.target = "_blank";
   mapCreditLink.rel = "noopener noreferrer";
