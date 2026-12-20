@@ -38,6 +38,7 @@ assert.ok(communication.includes("window.CzeAmigoAudio.playText(phrase,button)")
 assert.ok(source.includes("Promise.allSettled(["),"Un manifiesto fallido no debe bloquear el otro catálogo de audio.");
 assert.ok(source.includes("polishAudioRequestVersion"),"Las peticiones tardías deben invalidarse al cambiar o detener el audio.");
 assert.ok(source.includes("pendingPolishAudioButton"),"El usuario debe poder cancelar una carga de audio pendiente.");
+assert.ok(source.includes("button.disabled = false;\n  button.textContent = \"…\""),"El botón debe seguir activo mientras se resuelve una petición de audio.");
 assert.ok(source.includes("window.CzeAmigoAudio.stop = function()"),"Los módulos deben poder detener el audio compartido.");
 assert.ok(source.includes("playText = function(text, control, role = \"\" )") || source.includes('playText = function(text, control, role = "")'),"El motor compartido debe admitir selección de voz por personaje.");
 assert.ok(world.includes('window.CzeAmigoAudio.playText(text,null,character)'),"Los diálogos de Polonia deben usar el motor único y respetar el personaje.");
