@@ -10,11 +10,11 @@
   <title>Cześć Amigo | Aprende polaco</title>
   <script>try{if(localStorage.getItem("ca-age-16-v1")!=="accepted")document.documentElement.classList.add("age-gate-pending");}catch(e){document.documentElement.classList.add("age-gate-pending");}</script>
   <link rel="stylesheet" href="age-gate.css?v=20261219-01">
-  <link rel="stylesheet" href="style.css?v=20261220-rank-orange-01">
+  <link rel="stylesheet" href="style.css?v=20261220-xp-card-only-01">
   <link rel="stylesheet" href="experience.css?v=20261218-09">
   <link rel="stylesheet" href="learning-expansion.css?v=20261217-02">
   <link rel="stylesheet" href="poland-world.css?v=20261217-05">
-  <link rel="stylesheet" href="theme-refresh.css?v=20261220-10">
+  <link rel="stylesheet" href="theme-refresh.css?v=20261220-xp-card-only-01">
   <link rel="stylesheet" href="integrate-poland.css?v=20261220-01">
   <link rel="stylesheet" href="vocabulary-practice.css?v=20261220-voice-feedback-01">
   <link rel="stylesheet" href="learning-communication.css?v=20261218-05">
@@ -163,29 +163,30 @@
           </div>
         </div>
 
-        <div class="progress">
-
-          <div class="progress-info">
-            <div class="rank-information">
-              <span id="home-rank-icon">🌱</span>
-              <div>
-                <span id="home-rank-name">Principiante</span>
-                <p id="home-rank">Rango 1</p>
-              </div>
+        <div class="home-rank-heading">
+          <div class="rank-information">
+            <span id="home-rank-icon">🌱</span>
+            <div>
+              <span id="home-rank-name">Principiante</span>
+              <p id="home-rank">Rango 1</p>
             </div>
+          </div>
+        </div>
 
+        <div class="progress home-xp-card">
+          <div class="progress-info">
             <strong id="home-xp">0 XP</strong>
           </div>
-
           <div id="home-rank-bar" class="progress-bar">
             <div id="home-rank-fill" class="progress-fill"></div>
           </div>
+        </div>
 
-          <div class="progress-details">
-            <span id="home-rank-next">Tu próxima aventura te espera</span>
-          </div>
+        <div class="progress-details home-rank-details">
+          <span id="home-rank-next">Tu próxima aventura te espera</span>
+        </div>
 
-          <div class="stats-grid">
+        <div class="stats-grid">
             <div class="stat-card">
               <span class="stat-icon">🎯</span>
               <strong id="home-missions">0</strong>
