@@ -210,3 +210,30 @@ button[data-action]::after,button[data-a0-action]::after{
 .explanation-nav-button::after,.secondary-button::after{
  content:none!important;display:none!important;animation:none!important;
 }
+
+
+/* Android-style bottom navigation: Material-like, compact and easy to tap. */
+@media(max-width:700px){
+ .main-navigation{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;align-items:stretch!important;gap:2px!important;padding:7px 8px calc(7px + env(safe-area-inset-bottom))!important;background:#FBFCF8!important;border-top:1px solid rgba(75,95,66,.14)!important;box-shadow:0 -5px 18px rgba(48,65,43,.08)!important}
+ .main-navigation .nav-link{display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;gap:4px!important;min-height:54px!important;padding:5px 2px!important;border:0!important;border-radius:14px!important;background:transparent!important;box-shadow:none!important;color:#65735D!important;text-shadow:none!important;font-size:10px!important;font-weight:600!important;line-height:1.15!important;overflow:visible!important}
+ .main-navigation .nav-link .nav-icon{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+ .main-navigation .nav-link span{display:block;white-space:nowrap;overflow-wrap:normal}
+ .main-navigation .nav-link.active{background:#E7F0D8!important;color:#405D35!important;border:0!important;box-shadow:none!important;font-weight:800!important}
+ .main-navigation .nav-link.active .nav-icon{stroke-width:2.2}
+ .main-navigation .nav-link::after{display:none!important;content:none!important}
+}
+@media(min-width:701px){.main-navigation .nav-link{display:inline-flex;align-items:center;gap:7px}.main-navigation .nav-link .nav-icon{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}}
+.welcome-mascot{background:transparent!important;border-radius:0!important;overflow:visible!important}
+.welcome-mascot img{background:transparent!important;mix-blend-mode:multiply;object-fit:contain;filter:drop-shadow(0 9px 10px rgba(45,63,42,.14))}
+@media(max-width:700px){.welcome-mascot{min-width:0!important;min-height:0!important}.welcome-mascot img{width:min(100%,165px)!important;max-width:165px!important}}
+.passport-open-book{display:grid!important;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)!important;align-items:stretch;gap:0!important;overflow:hidden!important;padding:0!important;border-radius:22px!important;background:#F7F2DF!important;border:1px solid rgba(82,104,75,.22)!important;box-shadow:0 12px 28px rgba(53,78,59,.16)!important}
+.passport-cover{min-height:205px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px 12px;background:linear-gradient(150deg,#1F665B,#164D49 65%,#103E3D);color:#F3E5B8;text-align:center;border-right:3px double rgba(228,211,164,.6)}
+.passport-cover-eagle{font-size:27px;color:#EAD9A7}.passport-cover-country{font-size:9px;font-weight:800;letter-spacing:.13em;line-height:1.4}.passport-cover>strong{font-size:clamp(20px,4vw,30px);letter-spacing:.12em;color:#FFF5D9}.passport-cover-brand{font-size:10px;font-weight:800;letter-spacing:.18em}.passport-cover-mark{font-size:27px;color:#EAD9A7}
+.passport-id-page{min-width:0;padding:15px 13px;background:linear-gradient(145deg,#FFFDF5,#F3F0E2);color:#435044}
+.passport-id-heading{display:flex;flex-direction:column;gap:4px;padding-bottom:9px;border-bottom:1px solid #D9D5C4}.passport-id-heading span{font-size:8px;letter-spacing:.12em;font-weight:800;color:#6D8066}.passport-id-heading strong{font-size:10px;letter-spacing:.07em;color:#315E52}
+.passport-id-content{display:flex;align-items:center;gap:10px;padding:12px 0}
+.passport-photo{flex:0 0 78px;width:78px;height:92px;display:grid;place-items:center;overflow:hidden;border:2px solid #D7D1B8;border-radius:7px;background:#E7EEDC}
+.passport-photo img{width:100%;height:100%;object-fit:cover;object-position:center 35%;mix-blend-mode:multiply}
+.passport-id-data{min-width:0;display:flex;flex-direction:column;gap:3px}.passport-id-data small{margin-top:3px;font-size:7px;letter-spacing:.12em;color:#819079;font-weight:800}.passport-id-data strong{font-size:15px;letter-spacing:.13em;color:#304C3D}.passport-id-data b{font-size:9px;line-height:1.25;color:#526451;overflow-wrap:anywhere}
+.passport-id-footer{display:flex;flex-direction:column;gap:4px;padding-top:8px;border-top:1px solid #D9D5C4;color:#75816D;font-size:7px;font-weight:800;letter-spacing:.08em}
+@media(max-width:430px){.passport-open-book{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr)!important}.passport-cover{padding:14px 7px;min-height:190px}.passport-id-page{padding:12px 9px}.passport-photo{flex-basis:68px;width:68px;height:82px}.passport-id-content{gap:7px}}
