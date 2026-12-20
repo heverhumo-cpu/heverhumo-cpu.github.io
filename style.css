@@ -6104,6 +6104,23 @@ textarea:focus-visible {
   border-radius:18px!important;
 }
 .lesson-card:has(.word-practice-controls) .unit-content{width:100%;min-width:0}
+.lesson-card:has(.word-practice-controls) .unit-content,
+.a1-word-card:has(.word-practice-controls){display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:start}
+.lesson-card:has(.word-practice-controls) .unit-content>h3,
+.a1-word-card:has(.word-practice-controls)>h3{grid-column:1;grid-row:1}
+.lesson-card:has(.word-practice-controls) .unit-content>.language-label:first-of-type,
+.a1-word-card:has(.word-practice-controls)>.language-label:first-of-type{grid-column:1;grid-row:2}
+.lesson-card:has(.word-practice-controls) .unit-content>.word-practice-controls,
+.a1-word-card:has(.word-practice-controls)>.word-practice-controls{grid-column:2;grid-row:1 / span 2;justify-self:end;align-self:center}
+.lesson-card:has(.word-practice-controls) .unit-content>.pronunciation-feedback,
+.a1-word-card:has(.word-practice-controls)>.pronunciation-feedback{grid-column:1/-1}
+.lesson-card:has(.word-practice-controls) .unit-content>.spanish-language,
+.a1-word-card:has(.word-practice-controls)>.spanish-language{grid-column:1/-1}
+.lesson-card:has(.word-practice-controls) .unit-content>.pronunciation,
+.a1-word-card:has(.word-practice-controls)>.pronunciation{grid-column:1/-1}
+.lesson-card:has(.word-practice-controls) .unit-content>.text-button,
+.a1-word-card:has(.word-practice-controls)>.text-button{grid-column:1/-1;justify-self:start}
+
 .lesson-card:has(.word-practice-controls) h3,
 .a1-word-card h3{margin:0 0 5px!important;font-size:19px!important;line-height:1.25!important}
 .lesson-card:has(.word-practice-controls) .language-label,
