@@ -852,7 +852,6 @@ function awardXP(
     target.rewardedActivities.push(rewardId);
     target.xp += amount;
 
-    registerActiveDayIn(target);
 
     addHistoryEntryTo(
       target,
@@ -2837,7 +2836,7 @@ window.CzeAmigoAudio.playText = function(text, control) {
   return true;
 };
 
-document.addEventListener("click", event => { const button = event.target.closest("[data-polish-audio]"); if (!button) return; event.preventDefault(); playPolishAudio(button.dataset.polishAudio || "", button); }, true);
+document.addEventListener("click", event => { const button = event.target.closest("[data-polish-audio]"); if (!button || button.closest('[data-mission-action="listen"]')) return; event.preventDefault(); playPolishAudio(button.dataset.polishAudio || "", button); }, true);
 
 function commonsFileUrl(file, width = 900) {
   return "https://commons.wikimedia.org/wiki/Special:FilePath/" +
