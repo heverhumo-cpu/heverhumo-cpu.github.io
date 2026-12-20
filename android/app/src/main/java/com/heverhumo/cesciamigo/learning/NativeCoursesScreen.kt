@@ -70,6 +70,7 @@ fun NativeCoursesScreen(
     var unit by remember { mutableStateOf<NativeUnit?>(null) }
     var lesson by remember { mutableStateOf<NativeLesson?>(null) }
     var questionIndex by remember { mutableIntStateOf(-1) }
+    var explanationPage by remember { mutableIntStateOf(0) }
     var selectedAnswer by remember { mutableIntStateOf(-1) }
     var correctCount by remember { mutableIntStateOf(0) }
     var finished by remember { mutableStateOf(false) }
@@ -101,6 +102,7 @@ fun NativeCoursesScreen(
 
     fun resetLesson() {
         lesson = null
+        explanationPage = 0
         questionIndex = -1
         selectedAnswer = -1
         correctCount = 0
@@ -190,6 +192,7 @@ fun NativeCoursesScreen(
                     Card(
                         modifier = Modifier.fillMaxWidth().clickable {
                             lesson = currentLesson
+                            explanationPage = 0
                             questionIndex = -1
                             selectedAnswer = -1
                             correctCount = 0
