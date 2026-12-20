@@ -28,13 +28,15 @@ android {
         applicationId = "com.heverhumo.cesciamigo"
         minSdk = 26
         targetSdk = 36
-        versionCode = 2
-        versionName = "1.1.0"
+        versionCode = 3
+        versionName = "1.2.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildTypes {
         release {
+            // Keep the existing internal APK application ID during the migration to signed updates.
+            applicationIdSuffix = ".debug"
             if (!releaseStoreFile.isNullOrBlank()) signingConfig = signingConfigs.getByName("release")
             isMinifyEnabled = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
