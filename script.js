@@ -2591,26 +2591,43 @@ function getDialoguePiperManifest() {
 getVocabularyPiperManifest().catch(() => {});
 getDialoguePiperManifest().catch(() => {});
 
-function getPiperAudioSourceSync(text, role = "") {
-  const value = String(text || "").trim();
-  if (vocabularyPiperManifestData?.["vocab|" + value]) return vocabularyPiperManifestData["vocab|" + value];
-  const dialogues = dialoguePiperManifestData;
+function normalizePiperLookupText(value) {
+  return String(value || "").normalize("NFC").replace(/\\s+/g, " ").trim();
+}
+function resolvePiperSource(vocab, dialogues, text, role = "") {
+  const value = normalizePiperLookupText(text);
+  if (!value) return null;
+  const vocabKey = "vocab|" + value;
+  if (vocab?.[vocabKey]) return vocab[vocabKey];
   if (!dialogues) return null;
-  if (role && dialogues[role + "|" + value]) return dialogues[role + "|" + value];
-  return Object.entries(dialogues).find(([key]) => key.endsWith("|" + value))?.[1] || null;
+  if (role) {
+    const roleKey = role + "|" + value;
+    if (dialogues[roleKey]) return dialogues[roleKey];
+  }
+  const exact = Object.entries(dialogues).find(([key]) => key.endsWith("|" + value));
+  if (exact) return exact[1];
+  // Respaldo para diferencias de Unicode compuesto/descompuesto o espacios.
+  const normalized = value.toLocaleLowerCase("pl-PL");
+  const vocabMatch = Object.entries(vocab || {}).find(([key]) =>
+    key.startsWith("vocab|") && normalizePiperLookupText(key.slice(6)).toLocaleLowerCase("pl-PL") === normalized);
+  if (vocabMatch) return vocabMatch[1];
+  const dialogueMatch = Object.entries(dialogues).find(([key]) =>
+    normalizePiperLookupText(key.slice(key.indexOf("|") + 1)).toLocaleLowerCase("pl-PL") === normalized &&
+    (!role || key.startsWith(role + "|")));
+  return dialogueMatch?.[1] || null;
+}
+function getPiperAudioSourceSync(text, role = "") {
+  return resolvePiperSource(vocabularyPiperManifestData, dialoguePiperManifestData, text, role);
 }
 async function getPiperAudioSource(text, role = "") {
-  // Cada catálogo es independiente: un fallo en uno no debe bloquear el otro.
   const [vocabResult, dialogueResult] = await Promise.allSettled([
-    getVocabularyPiperManifest(),
-    getDialoguePiperManifest()
+    getVocabularyPiperManifest(), getDialoguePiperManifest()
   ]);
-  const vocab = vocabResult.status === "fulfilled" ? vocabResult.value : null;
-  const dialogues = dialogueResult.status === "fulfilled" ? dialogueResult.value : null;
-  if (vocab?.["vocab|" + text]) return vocab["vocab|" + text];
-  if (!dialogues) return null;
-  if (role && dialogues[role + "|" + text]) return dialogues[role + "|" + text];
-  return Object.entries(dialogues).find(([key]) => key.endsWith("|" + text))?.[1] || null;
+  return resolvePiperSource(
+    vocabResult.status === "fulfilled" ? vocabResult.value : null,
+    dialogueResult.status === "fulfilled" ? dialogueResult.value : null,
+    text, role
+  );
 }
 
 let polishAudioRequestVersion = 0;
@@ -2710,7 +2727,19 @@ function playPiperVocabularyAudio(text, button, knownSource = null) {
       }
     });
     audio.addEventListener("ended", () => clear());
-    audio.addEventListener("error", () => clear("No se pudo cargar el audio Piper. Comprueba la conexión e inténtalo de nuevo."));
+    audio.addEventListener("error", () => {
+      // Un único reintento contra el origen, evitando una respuesta obsoleta de caché.
+      if (audio.dataset.originRetry !== "1" && navigator.onLine) {
+        audio.dataset.originRetry = "1";
+        const retryUrl = new URL(src, document.baseURI);
+        retryUrl.searchParams.set("ca-audio-retry", String(Date.now()));
+        audio.src = retryUrl.href;
+        audio.load();
+        audio.play().catch(() => clear("No se pudo reproducir desde el origen. Comprueba tu conexión e inténtalo de nuevo."));
+        return;
+      }
+      clear("No se pudo cargar el audio Piper. Comprueba la conexión e inténtalo de nuevo.");
+    });
     audio.load();
     audio.play().then(() => {
       if (activePolishAudio === audio) {
