@@ -28,6 +28,8 @@ import com.heverhumo.cesciamigo.learning.CourseCatalog
 import com.heverhumo.cesciamigo.learning.NativeCoursesScreen
 import com.heverhumo.cesciamigo.learning.NativeLibraryScreen
 import com.heverhumo.cesciamigo.progress.ProgressStore
+import com.heverhumo.cesciamigo.account.SupabaseAccountRepository
+import com.heverhumo.cesciamigo.account.AccountSession
 import com.heverhumo.cesciamigo.missions.MissionsScreen
 import com.heverhumo.cesciamigo.passport.PassportScreen
 import kotlinx.coroutines.launch
@@ -52,6 +54,7 @@ fun CzescAmigoApp() {
     var showStarterLesson by remember { mutableStateOf(false) }
     val context = LocalContext.current
     val progressStore = remember { ProgressStore(context) }
+    val accountRepository = remember { SupabaseAccountRepository(context, progressStore) }
     val curriculum = remember { CourseCatalog.load(context) }
     val progress by progressStore.progress.collectAsState(initial = com.heverhumo.cesciamigo.progress.LearningProgress(0, emptySet()))
 
@@ -91,14 +94,33 @@ fun CzescAmigoApp() {
                 "Biblioteca" -> NativeLibraryScreen(Modifier.padding(padding), progressStore)
                 "Misiones" -> MissionsScreen(Modifier.padding(padding))
                 "Pasaporte" -> PassportScreen(Modifier.padding(padding))
-                else -> ProfileScreen(Modifier.padding(padding), progress.xp, progress.completedLessons.count { !it.startsWith("mission-") }, progress.completedActivities.size, progress.completedLessons.count { it.startsWith("mission-") }, progress.passportStamps.size)
+                else -> ProfileScreen(Modifier.padding(padding), progress.xp, progress.completedLessons.count { !it.startsWith("mission-") }, progress.completedActivities.size, progress.completedLessons.count { it.startsWith("mission-") }, progress.passportStamps.size, accountRepository)
             }
         }
     }
 }
 
 @Composable
-private fun ProfileScreen(modifier: Modifier = Modifier, xp: Int, completed: Int, activities: Int, missions: Int, stamps: Int) {
+private fun ProfileScreen(modifier: Modifier = Modifier, xp: Int, completed: Int, activities: Int, missions: Int, stamps: Int, accountRepository: SupabaseAccountRepository) {
+    val scope = rememberCoroutineScope()
+    var session by remember { mutableStateOf<AccountSession?>(null) }
+    var email by remember { mutableStateOf("") }
+    var password by remember { mutableStateOf("") }
+    var nickname by remember { mutableStateOf("") }
+    var isSignUp by remember { mutableStateOf(false) }
+    var busy by remember { mutableStateOf(true) }
+    var accountMessage by remember { mutableStateOf("Cargando tu cuenta…") }
+    var accountError by remember { mutableStateOf(false) }
+    LaunchedEffect(accountRepository) {
+        try {
+            session = accountRepository.currentSession()
+            if (session != null) accountMessage = accountRepository.sync(session!!)
+            else accountMessage = "Inicia sesión o crea una cuenta para guardar tu progreso en la nube."
+        } catch (error: Exception) {
+            accountError = true
+            accountMessage = error.message ?: "No se pudo comprobar la cuenta."
+        } finally { busy = false }
+    }
     LazyColumn(
         modifier.fillMaxSize(),
         contentPadding = PaddingValues(20.dp),
@@ -146,10 +168,78 @@ private fun ProfileScreen(modifier: Modifier = Modifier, xp: Int, completed: Int
                 shape = RoundedCornerShape(20.dp),
                 colors = CardDefaults.cardColors(containerColor = Color.White)
             ) {
-                Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("Tus datos", color = Ink, fontWeight = FontWeight.Bold, fontSize = 17.sp)
-                    Text("El progreso de esta versión se guarda en este dispositivo.", color = Ink.copy(alpha = .75f))
-                    Text("La sincronización de cuenta todavía no está activada en Android.", color = Olive, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
+                Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text("Tu cuenta Cześć Amigo", color = Ink, fontWeight = FontWeight.Bold, fontSize = 19.sp)
+                    if (busy) {
+                        CircularProgressIndicator(color = Olive, modifier = Modifier.size(24.dp))
+                        Text(accountMessage, color = Ink.copy(alpha = .72f))
+                    } else if (session != null) {
+                        Text("Sesión iniciada", color = Olive, fontWeight = FontWeight.Bold)
+                        Text(session!!.email, color = Ink.copy(alpha = .75f))
+                        Text("Tu progreso se guarda en este dispositivo y se sincroniza con tu cuenta.", color = Ink.copy(alpha = .75f))
+                        Button(onClick = {
+                            scope.launch {
+                                busy = true
+                                try { accountMessage = accountRepository.sync(session!!); accountError = false }
+                                catch (error: Exception) { accountMessage = error.message ?: "No se pudo sincronizar."; accountError = true }
+                                finally { busy = false }
+                            }
+                        }, modifier = Modifier.fillMaxWidth(), colors = ButtonDefaults.buttonColors(containerColor = Olive)) {
+                            Text("Sincronizar ahora", color = Color.White)
+                        }
+                        OutlinedButton(onClick = {
+                            scope.launch {
+                                accountRepository.signOut()
+                                session = null
+                                password = ""
+                                accountMessage = "Has cerrado sesión. Tu progreso local permanece en este teléfono."
+                            }
+                        }, modifier = Modifier.fillMaxWidth()) { Text("Cerrar sesión", color = Olive) }
+                    } else {
+                        Text("Usa la misma cuenta en la web y en Android para conservar tu progreso.", color = Ink.copy(alpha = .75f))
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            TextButton(onClick = { isSignUp = false }) { Text("Iniciar sesión", color = if (!isSignUp) Olive else Ink.copy(alpha = .55f)) }
+                            TextButton(onClick = { isSignUp = true }) { Text("Crear cuenta", color = if (isSignUp) Olive else Ink.copy(alpha = .55f)) }
+                        }
+                        if (isSignUp) OutlinedTextField(value = nickname, onValueChange = { nickname = it }, label = { Text("Nombre o apodo") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+                        OutlinedTextField(value = email, onValueChange = { email = it }, label = { Text("Correo electrónico") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+                        OutlinedTextField(value = password, onValueChange = { password = it }, label = { Text("Contraseña · mínimo 8 caracteres") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+                        Button(onClick = {
+                            scope.launch {
+                                busy = true
+                                accountError = false
+                                try {
+                                    val result = if (isSignUp) accountRepository.signUp(email, password, nickname) else accountRepository.signIn(email, password)
+                                    if (result == null) accountMessage = "Cuenta creada. Revisa tu correo para confirmar el registro y después inicia sesión."
+                                    else {
+                                        session = result
+                                        accountMessage = accountRepository.sync(result)
+                                        password = ""
+                                    }
+                                } catch (error: Exception) {
+                                    accountMessage = error.message ?: "No se pudo completar la operación."
+                                    accountError = true
+                                } finally { busy = false }
+                            }
+                        }, enabled = !busy && email.contains("@") && password.length >= 8 && (!isSignUp || nickname.isNotBlank()), modifier = Modifier.fillMaxWidth(), colors = ButtonDefaults.buttonColors(containerColor = Orange)) {
+                            Text(if (isSignUp) "Crear mi cuenta" else "Iniciar sesión", color = Color.White)
+                        }
+                        if (!isSignUp) TextButton(onClick = {
+                            scope.launch {
+                                busy = true
+                                try {
+                                    accountRepository.sendPasswordReset(email)
+                                    accountMessage = "Si el correo está registrado, recibirás un enlace para restablecer la contraseña."
+                                    accountError = false
+                                } catch (error: Exception) {
+                                    accountMessage = error.message ?: "No se pudo enviar el enlace."
+                                    accountError = true
+                                } finally { busy = false }
+                            }
+                        }, enabled = !busy && email.contains("@")) { Text("He olvidado mi contraseña", color = Olive) }
+                    }
+                    if (accountMessage.isNotBlank() && !busy) Text(accountMessage, color = if (accountError) Color(0xFFB34B35) else Olive, fontSize = 13.sp)
+                    Text("Tu progreso también permanece disponible sin conexión en este dispositivo.", color = Ink.copy(alpha = .65f), fontSize = 12.sp)
                 }
             }
         }
