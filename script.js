@@ -2592,7 +2592,7 @@ getVocabularyPiperManifest().catch(() => {});
 getDialoguePiperManifest().catch(() => {});
 
 function normalizePiperLookupText(value) {
-  return String(value || "").normalize("NFC").replace(/\\s+/g, " ").trim();
+  return String(value || "").normalize("NFC").replace(/\s+/g, " ").trim();
 }
 function resolvePiperSource(vocab, dialogues, text, role = "") {
   const value = normalizePiperLookupText(text);
