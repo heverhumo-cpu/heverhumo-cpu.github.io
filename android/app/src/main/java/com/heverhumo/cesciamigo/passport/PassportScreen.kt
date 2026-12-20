@@ -138,19 +138,7 @@ private val culture = listOf(
     CultureTopic("Muzyka ludowa","Música","🎻","La música y los bailes regionales conservan tradiciones locales. El estilo góral de la región de Podhale es uno de los más reconocibles.","Lubię tę muzykę. · Me gusta esta música.")
 )
 
-private fun cityPhoto(id: String): Int = when (id) {
-    "warszawa" -> R.drawable.passport_warszawa
-    "gdansk" -> R.drawable.passport_gdansk
-    "krakow" -> R.drawable.passport_krakow
-    "wroclaw" -> R.drawable.passport_wroclaw
-    "poznan" -> R.drawable.passport_poznan
-    "torun" -> R.drawable.passport_torun
-    "lublin" -> R.drawable.passport_lublin
-    "zakopane" -> R.drawable.passport_zakopane
-    "lodz" -> R.drawable.passport_lodz
-    "szczecin" -> R.drawable.passport_szczecin
-    else -> R.drawable.poland_warsaw
-}
+private fun cityPhoto(@Suppress("UNUSED_PARAMETER") id: String): Int = R.drawable.poland_warsaw
 
 private val olive = Color(0xFF687B35)
 private val ink = Color(0xFF243126)
