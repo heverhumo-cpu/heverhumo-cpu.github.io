@@ -237,3 +237,60 @@ button[data-action]::after,button[data-a0-action]::after{
 .passport-id-data{min-width:0;display:flex;flex-direction:column;gap:3px}.passport-id-data small{margin-top:3px;font-size:7px;letter-spacing:.12em;color:#819079;font-weight:800}.passport-id-data strong{font-size:15px;letter-spacing:.13em;color:#304C3D}.passport-id-data b{font-size:9px;line-height:1.25;color:#526451;overflow-wrap:anywhere}
 .passport-id-footer{display:flex;flex-direction:column;gap:4px;padding-top:8px;border-top:1px solid #D9D5C4;color:#75816D;font-size:7px;font-weight:800;letter-spacing:.08em}
 @media(max-width:430px){.passport-open-book{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr)!important}.passport-cover{padding:14px 7px;min-height:190px}.passport-id-page{padding:12px 9px}.passport-photo{flex-basis:68px;width:68px;height:82px}.passport-id-content{gap:7px}}
+
+
+/* Tarjeta de progreso principal: recuperar el oliva profundo y el marcador naranja. */
+#inicio .progress{
+ position:relative;overflow:hidden;
+ padding:25px 24px 23px!important;
+ border-radius:28px!important;
+ background:#687F35!important;
+ color:#FFFDF4!important;
+ border:1px solid rgba(255,255,255,.18)!important;
+ box-shadow:0 10px 24px rgba(65,84,38,.16)!important;
+}
+#inicio .progress::before{
+ content:"TU PROGRESO";display:block;
+ margin:0 0 18px;color:rgba(255,255,255,.88);
+ font-size:14px;font-weight:800;letter-spacing:.045em;
+}
+#inicio .progress .progress-info{
+ display:flex;align-items:flex-end;justify-content:space-between;gap:12px;
+ margin:0 0 15px;
+}
+#inicio .progress .rank-information{gap:0;min-width:0}
+#inicio .progress .rank-information>span{display:none!important}
+#inicio .progress .rank-information div span{
+ color:#FFFDF4!important;font-size:23px!important;font-weight:800!important;line-height:1.2;
+}
+#inicio .progress .rank-information div p{color:rgba(255,255,255,.78)!important;font-size:13px!important;margin:5px 0 0}
+#inicio .progress .progress-info>strong{
+ color:#FFFDF4!important;font-size:17px!important;font-weight:700;white-space:nowrap;
+}
+#inicio .progress .progress-bar{
+ position:relative;height:7px!important;margin-top:0!important;
+ overflow:visible!important;border:0!important;border-radius:20px!important;
+ background:rgba(226,237,205,.43)!important;
+}
+#inicio .progress .progress-fill{
+ position:relative;height:100%;border-radius:20px!important;
+ background:linear-gradient(90deg,#B7C99A,#D2DDB7)!important;
+}
+#inicio .progress .progress-bar::after{
+ content:"";position:absolute;right:-1px;top:50%;width:8px;height:8px;
+ transform:translate(0,-50%);border-radius:50%;
+ background:#F28A32;box-shadow:0 0 0 2px rgba(242,138,50,.16);
+}
+#inicio .progress .progress-details{
+ margin-top:14px!important;color:rgba(255,255,255,.88)!important;
+ font-size:15px!important;
+}
+#inicio .progress .progress-details span{color:inherit!important}
+#inicio .progress .stats-grid{margin-top:20px}
+#inicio .progress .stat-card{background:rgba(255,255,255,.12)!important;color:#FFFDF4!important;border-color:rgba(255,255,255,.14)!important}
+#inicio .progress .stat-card strong,#inicio .progress .stat-card span{color:#FFFDF4!important}
+@media(max-width:600px){
+ #inicio .progress{padding:24px 22px 22px!important;border-radius:28px!important}
+ #inicio .progress .rank-information div span{font-size:22px!important}
+ #inicio .progress .progress-details{font-size:14px!important}
+}
