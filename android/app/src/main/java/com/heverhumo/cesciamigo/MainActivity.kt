@@ -1,6 +1,13 @@
 package com.heverhumo.cesciamigo
 
 import android.content.Intent
+import android.app.AlarmManager
+import android.app.PendingIntent
+import android.app.TimePickerDialog
+import android.Manifest
+import android.content.pm.PackageManager
+import java.util.Calendar
+import android.widget.Toast
 import android.os.VibrationEffect
 import android.os.Vibrator
 import android.os.VibratorManager
@@ -125,6 +132,7 @@ class MainActivity : ComponentActivity() {
             "CzescAndroidSpeech"
         )
         webView.addJavascriptInterface(AndroidHapticsBridge(this), "CzescAndroid")
+        webView.addJavascriptInterface(AndroidNotificationsBridge(this), "CzescAndroidNotifications")
         webView.loadUrl("$SITE_URL?app=android")
 
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
@@ -203,6 +211,7 @@ class MainActivity : ComponentActivity() {
                     pageLoaded = true
                     errorView.visibility = View.GONE
                     installAndroidSpeechFallback()
+                    installAndroidNativeControls()
                     normalizeLinksForSingleWindow()
                 }
 
@@ -293,6 +302,10 @@ class MainActivity : ComponentActivity() {
         webView.evaluateJavascript(bridge, null)
     }
 
+    private fun installAndroidNativeControls() {
+        webView.evaluateJavascript("(function(){if(!window.CzescAndroidNotifications||document.getElementById('ca-android-reminder'))return;var home=document.querySelector('[data-screen=\\\"inicio\\\"]');var p=home&&home.querySelector('.progress');if(!p)return;var b=document.createElement('button');b.id='ca-android-reminder';b.type='button';b.textContent='Configurar recordatorio diario';b.style.cssText='display:block;width:100%;margin:14px 0;padding:13px;border:1px solid #d5dfcc;border-radius:15px;background:#fff;color:#40543e;font-weight:700';b.onclick=function(){window.CzescAndroidNotifications.chooseDailyReminder()};p.insertAdjacentElement('afterend',b);})();", null)
+    }
+
     private fun normalizeLinksForSingleWindow() {
         webView.evaluateJavascript(
             "document.querySelectorAll('a[target=_blank]').forEach(function(a){a.removeAttribute('target');});",
@@ -352,6 +365,7 @@ class MainActivity : ComponentActivity() {
         if (::webView.isInitialized) {
             webView.removeJavascriptInterface("CzescAndroidSpeech")
             webView.removeJavascriptInterface("CzescAndroid")
+            webView.removeJavascriptInterface("CzescAndroidNotifications")
             webView.stopLoading()
             webView.loadUrl("about:blank")
             webView.clearHistory()
@@ -359,6 +373,49 @@ class MainActivity : ComponentActivity() {
             webView.destroy()
         }
         super.onDestroy()
+    }
+
+    private class AndroidNotificationsBridge(private val activity: MainActivity) {
+        @JavascriptInterface fun chooseDailyReminder() { activity.runOnUiThread { activity.chooseDailyReminder() } }
+        @JavascriptInterface fun disableDailyReminder() { activity.disableDailyReminder() }
+    }
+
+    private fun chooseDailyReminder() {
+        if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 6201)
+            return
+        }
+        showReminderTimePicker()
+    }
+
+    private fun showReminderTimePicker() {
+        TimePickerDialog(this, { _, hour, minute ->
+            val intent = Intent(this, DailyReminderReceiver::class.java).apply {
+                putExtra(DailyReminderReceiver.EXTRA_TITLE, "¡Alex te espera!")
+                putExtra(DailyReminderReceiver.EXTRA_BODY, "Es hora de practicar un poco de polaco en Cześć Amigo.")
+            }
+            val pending = PendingIntent.getBroadcast(this, 6202, intent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+            val next = Calendar.getInstance().apply {
+                set(Calendar.HOUR_OF_DAY, hour); set(Calendar.MINUTE, minute); set(Calendar.SECOND, 0); set(Calendar.MILLISECOND, 0)
+                if (timeInMillis <= System.currentTimeMillis()) add(Calendar.DAY_OF_YEAR, 1)
+            }
+            (getSystemService(Context.ALARM_SERVICE) as AlarmManager).setInexactRepeating(AlarmManager.RTC_WAKEUP, next.timeInMillis, AlarmManager.INTERVAL_DAY, pending)
+            getSharedPreferences("czesc_amigo_native", MODE_PRIVATE).edit().putBoolean("reminder_enabled", true).apply()
+            Toast.makeText(this, "Recordatorio diario activado", Toast.LENGTH_SHORT).show()
+        }, 19, 0, true).apply { setTitle("¿A qué hora quieres practicar?"); show() }
+    }
+
+    private fun disableDailyReminder() {
+        val intent = Intent(this, DailyReminderReceiver::class.java)
+        val pending = PendingIntent.getBroadcast(this, 6202, intent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+        (getSystemService(Context.ALARM_SERVICE) as AlarmManager).cancel(pending)
+        getSharedPreferences("czesc_amigo_native", MODE_PRIVATE).edit().putBoolean("reminder_enabled", false).apply()
+        runOnUiThread { Toast.makeText(this, "Recordatorio desactivado", Toast.LENGTH_SHORT).show() }
+    }
+
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == 6201 && grantResults.firstOrNull() == PackageManager.PERMISSION_GRANTED) showReminderTimePicker()
     }
 
     private class AndroidHapticsBridge(private val activity: MainActivity) {
