@@ -41,14 +41,11 @@
     });
   }
   function speakPolish(text){
+    if(window.CzeAmigoAudio?.playText)return window.CzeAmigoAudio.playText(text);
     if(!("speechSynthesis" in window)||typeof SpeechSynthesisUtterance==="undefined")return false;
-    const voices=window.speechSynthesis.getVoices();
-    const voice=voices.find(v=>/^pl([_-]|$)/i.test(v.lang));
+    const synth=window.speechSynthesis,voice=synth.getVoices().find(v=>/^pl([_-]|$)/i.test(v.lang));
     if(!voice)return false;
-    window.speechSynthesis.cancel();
-    const utterance=new SpeechSynthesisUtterance(text);
-    utterance.lang="pl-PL";utterance.voice=voice;utterance.rate=.86;
-    window.speechSynthesis.speak(utterance);return true;
+    synth.cancel();const utterance=new SpeechSynthesisUtterance(text);utterance.lang="pl-PL";utterance.voice=voice;utterance.rate=.86;synth.speak(utterance);return true;
   }
   function refreshMascot(){
     const companion=$(".eagle-companion");
