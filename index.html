@@ -88,12 +88,12 @@
       <span>Cześć Amigo</span>
     </a>
 
-    <nav class="main-navigation">
-      <button class="nav-link active" data-view="inicio">Inicio</button>
-      <button class="nav-link" data-view="misiones">Misiones</button>
-      <button class="nav-link" data-view="cursos">Cursos</button>
-      <button class="nav-link" data-view="pasaporte">Pasaporte</button>
-      <button class="nav-link" data-view="perfil">Mi perfil</button>
+    <nav class="main-navigation" aria-label="Navegación principal">
+      <button class="nav-link active" data-view="inicio" aria-label="Inicio" aria-current="page"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Inicio</span></button>
+      <button class="nav-link" data-view="misiones" aria-label="Misiones"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/><path d="m14 10 6-6"/></svg><span>Misiones</span></button>
+      <button class="nav-link" data-view="cursos" aria-label="Cursos"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7 9-4 9 4-9 4z"/><path d="M5 9v7c4 3 10 3 14 0V9M21 7v8"/></svg><span>Cursos</span></button>
+      <button class="nav-link" data-view="pasaporte" aria-label="Pasaporte"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2.5"/><circle cx="12" cy="11" r="4"/><path d="M8 11h8M12 7c1.4 1.2 1.4 6.8 0 8M7.5 18h9"/></svg><span>Pasaporte</span></button>
+      <button class="nav-link" data-view="perfil" aria-label="Mi perfil"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Perfil</span></button>
     </nav>
   </header>
 
@@ -501,11 +501,22 @@
   </section>
 
   <section class="passport-overview">
-    <div class="passport-visual">
-      <img class="passport-mascot" src="assets/alex-full-body.webp?v=20261218-09" alt="Álex, mascota de Cześć Amigo">
-      <h2>Cześć Amigo</h2>
-      <p>Twoja polska przygoda</p>
-      <small>MI PASAPORTE DE EXPLORADOR</small>
+    <div class="passport-visual passport-open-book" aria-label="Pasaporte de explorador Cześć Amigo con el retrato de Alex">
+      <div class="passport-cover">
+        <span class="passport-cover-eagle" aria-hidden="true">✦</span>
+        <span class="passport-cover-country">RZECZPOSPOLITA POLSKA</span>
+        <strong>PASZPORT</strong>
+        <span class="passport-cover-brand">CZEŚĆ AMIGO</span>
+        <span class="passport-cover-mark" aria-hidden="true">◎</span>
+      </div>
+      <div class="passport-id-page">
+        <div class="passport-id-heading"><span>RZECZPOSPOLITA POLSKA</span><strong>PASAPORTE DE EXPLORADOR</strong></div>
+        <div class="passport-id-content">
+          <div class="passport-photo"><img src="assets/alex-icon.svg?v=20261219-03" alt="Retrato de Alex"/></div>
+          <div class="passport-id-data"><small>PORTADOR</small><strong>ALEX</strong><small>NACIONALIDAD</small><b>AMIGO DEL POLACO</b><small>DESTINO</small><b>POLONIA 🇵🇱</b></div>
+        </div>
+        <div class="passport-id-footer"><span>TWÓJ POLSKI ZACZYNA SIĘ TUTAJ</span><span>✦ CA-2026 ✦</span></div>
+      </div>
     </div>
 
     <div class="passport-stats">
