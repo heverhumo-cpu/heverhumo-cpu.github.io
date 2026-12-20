@@ -194,18 +194,6 @@ private fun ProfileScreen(modifier: Modifier = Modifier, xp: Int, completed: Int
                         Text("Sesión iniciada", color = Olive, fontWeight = FontWeight.Bold)
                         Text(session!!.email, color = Ink.copy(alpha = .75f))
                         Text("Tu progreso se guarda en este dispositivo y se sincroniza con tu cuenta.", color = Ink.copy(alpha = .75f))
-                        if (isSignUp) {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Checkbox(checked = acceptedTerms, onCheckedChange = { acceptedTerms = it }, colors = CheckboxDefaults.colors(checkedColor = Olive))
-                                Column {
-                                    Text("Acepto los términos de uso y la política de privacidad.", color = Ink, fontSize = 12.sp)
-                                    Row {
-                                        TextButton(onClick = { uriHandler.openUri("https://heverhumo-cpu.github.io/terminos.html") }) { Text("Términos", color = Olive, fontSize = 12.sp) }
-                                        TextButton(onClick = { uriHandler.openUri("https://heverhumo-cpu.github.io/privacidad.html") }) { Text("Privacidad", color = Olive, fontSize = 12.sp) }
-                                    }
-                                }
-                            }
-                        }
                         Button(onClick = {
                             scope.launch {
                                 busy = true
@@ -233,6 +221,18 @@ private fun ProfileScreen(modifier: Modifier = Modifier, xp: Int, completed: Int
                         if (isSignUp) OutlinedTextField(value = nickname, onValueChange = { nickname = it }, label = { Text("Nombre o apodo") }, singleLine = true, modifier = Modifier.fillMaxWidth())
                         OutlinedTextField(value = email, onValueChange = { email = it }, label = { Text("Correo electrónico") }, singleLine = true, modifier = Modifier.fillMaxWidth())
                         OutlinedTextField(value = password, onValueChange = { password = it }, label = { Text("Contraseña · mínimo 8 caracteres") }, singleLine = true, visualTransformation = PasswordVisualTransformation(), modifier = Modifier.fillMaxWidth())
+                        if (isSignUp) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Checkbox(checked = acceptedTerms, onCheckedChange = { acceptedTerms = it }, colors = CheckboxDefaults.colors(checkedColor = Olive))
+                                Column {
+                                    Text("Acepto los términos de uso y la política de privacidad.", color = Ink, fontSize = 12.sp)
+                                    Row {
+                                        TextButton(onClick = { uriHandler.openUri("https://heverhumo-cpu.github.io/terminos.html") }) { Text("Términos", color = Olive, fontSize = 12.sp) }
+                                        TextButton(onClick = { uriHandler.openUri("https://heverhumo-cpu.github.io/privacidad.html") }) { Text("Privacidad", color = Olive, fontSize = 12.sp) }
+                                    }
+                                }
+                            }
+                        }
                         Button(onClick = {
                             scope.launch {
                                 busy = true
