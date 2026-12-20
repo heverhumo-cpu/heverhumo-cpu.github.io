@@ -5097,6 +5097,9 @@ textarea:focus-visible {
   gap: 12px;
 }
 
+.a1-word-grid,.a1-example-grid{align-items:start;grid-auto-rows:min-content}
+.a1-word-card,.a1-example-card{align-self:start;height:fit-content}
+
 .a1-word-card,
 .a1-example-card {
   min-width: 0;
