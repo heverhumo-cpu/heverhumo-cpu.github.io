@@ -10,7 +10,6 @@
   state.visited=Array.isArray(state.visited)?state.visited:[];state.done=Array.isArray(state.done)?state.done:[];state.wordsViewed=Array.isArray(state.wordsViewed)?state.wordsViewed:[];state.daily=state.daily&&typeof state.daily==="object"?state.daily:{};state.answers=Number(state.answers)||0;state.correct=Number(state.correct)||0;
   const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state));}catch{}};
   const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");};
-  let piperAudio={};fetch("./assets/audio/manifest.json").then(r=>r.ok?r.json():{}).then(data=>{piperAudio=data||{};}).catch(()=>{});
   const stopCharacterAudio=()=>{window.CzeAmigoAudio?.stop?.();window.speechSynthesis?.cancel?.();};
   const say=(text,rate=.86)=>{stopCharacterAudio();if(!("speechSynthesis"in window)||typeof SpeechSynthesisUtterance==="undefined")return;const voices=window.speechSynthesis.getVoices();const voice=voices.find(v=>/^pl([_-]|$)/i.test(v.lang));if(!voice)return;const u=new SpeechSynthesisUtterance(text);u.lang="pl-PL";u.voice=voice;u.rate=rate;window.speechSynthesis.speak(u);};
   const sayCharacter=(text,character,rate=.9)=>{stopCharacterAudio();if(window.CzeAmigoAudio?.playText){window.CzeAmigoAudio.playText(text,null,character);return;}say(text,rate);};
