@@ -6,6 +6,7 @@ from piper_tts import PiperVoice
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "poland-world.js"
+MISSION_SOURCE = ROOT / "script.js"
 OUT = ROOT / "assets" / "audio"
 VOICES = {
     "cafe": "pl_PL-gosia-medium", "neighbor": "pl_PL-gosia-medium",
@@ -23,12 +24,13 @@ def unescape(value):
     return json.loads('"' + value + '"')
 def main():
     source = SOURCE.read_text(encoding="utf-8")
+    mission_source_text = MISSION_SOURCE.read_text(encoding="utf-8")
     voices = {}
     manifest = {}
     OUT.mkdir(parents=True, exist_ok=True)
     # Añade también todas las intervenciones habladas en las misiones
     # para que ningún paso dependa de una voz del sistema o de un audio ausente.
-    mission_match = re.search(r'const MISSION_DATA = \{([\s\S]*?)\n\};', source)
+    mission_match = re.search(r'const MISSION_DATA = \{([\s\S]*?)\n\};', mission_source_text)
     mission_texts = {"cafe": set(), "office": set(), "station": set(), "work": set()}
     if mission_match:
         mission_source = mission_match.group(1)
