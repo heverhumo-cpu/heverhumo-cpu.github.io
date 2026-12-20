@@ -34,6 +34,7 @@ assert.ok(deletion.includes("SUPABASE_ANON_KEY")); // backward compatibility onl
 assert.ok(deletion.includes("503"));
 assert.doesNotMatch(account, /SUPABASE_SECRET_KEYS|SUPABASE_SERVICE_ROLE_KEY|service_role/i);
 assert.ok(runbook.includes("versión 2"));
+assert.ok(runbook.includes("Prueba E2E completada"), "El runbook debe reflejar la prueba E2E documentada");
 assert.ok(runbook.includes("SUPABASE_SECRET_KEYS"));
 
 // No removed AI backend should silently return to the client.
@@ -47,4 +48,4 @@ assert.match(terms, /PENDIENTE DE REVISIÓN JURÍDICA/);
 assert.match(audit, /No marcar el lanzamiento comercial como listo/);
 
 console.log("OK: age gate, authenticated account deletion, current server-side Supabase keys, removed AI backend and legal-draft publication guardrails.");
-console.log("RELEASE BLOCKED: legal notices and account-deletion E2E are not yet verified.");
+console.log("RELEASE BLOCKED: revisión jurídica, datos de contacto y pruebas negativas de eliminación siguen pendientes.");
