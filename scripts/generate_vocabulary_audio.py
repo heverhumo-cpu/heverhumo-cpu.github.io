@@ -24,6 +24,8 @@ def main():
     polish_pattern=r'\bpolish:"((?:\\.|[^"\\])*)"'
     for raw in re.findall(polish_pattern,SCRIPT):
         words.add(unescape(raw))
+    for raw in re.findall(r'A0E\\(\\s*"((?:\\\\.|[^"\\\\])*)"',SCRIPT):
+        words.add(unescape(raw))
     communication=(ROOT/"learning-communication.js").read_text(encoding="utf-8")
     for raw in re.findall(r'\bpl:"((?:\\.|[^"\\])*)"',communication):
         words.add(unescape(raw))
