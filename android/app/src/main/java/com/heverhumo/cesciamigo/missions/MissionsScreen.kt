@@ -85,6 +85,12 @@ fun MissionsScreen(modifier: Modifier = Modifier) {
         recognitionError = if (spoken == null) "No se reconoció ninguna respuesta. Inténtalo otra vez." else null
     }
     val scope = rememberCoroutineScope()
+
+    LaunchedEffect(active?.id, step) {
+        val mission = active ?: return@LaunchedEffect
+        val phrase = mission.lines.getOrNull(step)?.first ?: return@LaunchedEffect
+        PolishDialogueAudio.play(context, phrase)
+    }
     var speech by remember { mutableStateOf<TextToSpeech?>(null) }
     DisposableEffect(context) {
         var engine: TextToSpeech? = null
@@ -154,7 +160,10 @@ fun MissionsScreen(modifier: Modifier = Modifier) {
                         Text(mission.lines[step].first, fontSize = 25.sp, fontWeight = FontWeight.Bold)
                         Text(mission.lines[step].second, fontSize = 17.sp, color = Color.DarkGray)
                         OutlinedButton(
-                            onClick = { val phrase = mission.lines[step].first; if (!PolishDialogueAudio.play(context, phrase)) speech?.speak(phrase, TextToSpeech.QUEUE_FLUSH, null, "mission-${mission.id}-${step}") },
+                            onClick = {
+                                val phrase = mission.lines[step].first
+                                if (!PolishDialogueAudio.play(context, phrase)) recognitionError = "La grabación de esta frase todavía no está disponible."
+                            },
                             shape = RoundedCornerShape(14.dp)
                         ) {
                             Icon(Icons.Default.VolumeUp, contentDescription = null)
