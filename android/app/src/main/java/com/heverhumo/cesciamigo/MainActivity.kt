@@ -256,32 +256,10 @@ class MainActivity : ComponentActivity() {
               if(!window.CzescAndroidSpeech) return;
               const instances = new Map();
               let nextId = 0;
-              let speechPanel = null;
-              function showSpeechPanel(){
-                if(speechPanel)return;
-                speechPanel=document.createElement('div');
-                speechPanel.id='ca-native-speech-panel';
-                speechPanel.setAttribute('role','dialog');
-                speechPanel.setAttribute('aria-modal','true');
-                speechPanel.setAttribute('aria-label','Práctica de pronunciación');
-                speechPanel.style.cssText='position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:22px;background:rgba(25,34,27,.68);font-family:inherit';
-                speechPanel.innerHTML='<section style="width:min(100%,420px);padding:28px 22px 22px;border-radius:26px;background:#fffdf6;color:#354638;text-align:center;box-shadow:0 18px 60px rgba(0,0,0,.24)"><div style="font-size:12px;letter-spacing:.12em;font-weight:800;color:#71804c">CZEŚĆ AMIGO · VOZ</div><h2 style="margin:12px 0 8px;font-size:25px">Di la frase en polaco</h2><div class="ca-speech-pulse" style="width:92px;height:92px;margin:22px auto;border-radius:50%;display:grid;place-items:center;background:#e8f3d9;color:#3d7049;font-size:38px">🎙️</div><p data-ca-speech-status style="min-height:44px;margin:8px 0 20px;color:#66715f">Preparando el micrófono…</p><button type="button" data-ca-speech-cancel style="border:0;border-radius:14px;padding:13px 22px;background:#edf1df;color:#354638;font:inherit;font-weight:750">Cancelar</button></section>';
-                const style=document.createElement('style');style.textContent='@keyframes caSpeechPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(87,151,87,.18)}50%{transform:scale(1.06);box-shadow:0 0 0 13px rgba(87,151,87,0)}}#ca-native-speech-panel .ca-speech-pulse{animation:caSpeechPulse 1.4s ease-in-out infinite}';
-                speechPanel.appendChild(style);
-                speechPanel.querySelector('[data-ca-speech-cancel]').addEventListener('click',function(){
-                  const instance=Array.from(instances.values()).find(item=>item.__id);
-                  if(instance)instance.abort();
-                });
-                document.body.appendChild(speechPanel);
-              }
-              function updateSpeechPanel(status){
-                if(!speechPanel)return;
-                const label=speechPanel.querySelector('[data-ca-speech-status]');
-                if(label)label.textContent=status==='listening'?'Escuchando… habla con naturalidad.':status==='hearing'?'Te estoy escuchando…':status==='processing'?'Comprobando lo que has dicho…':'Preparando el micrófono…';
-              }
-              function hideSpeechPanel(){
-                if(speechPanel){speechPanel.remove();speechPanel=null;}
-              }
+              // La escucha se muestra en la propia tarjeta de vocabulario.
+              // No crear diálogos, capas ni ventanas superpuestas.
+              function updateSpeechPanel(status){}
+              function hideSpeechPanel(){}
               class CzescRecognition {
                 constructor(){
                   this.lang='pl-PL'; this.continuous=false; this.interimResults=false;
@@ -291,17 +269,17 @@ class MainActivity : ComponentActivity() {
                 start(){
                   if(this.__id) return;
                   const id='ca-speech-'+(++nextId);
-                  this.__id=id; instances.set(id,this); showSpeechPanel();
+                  this.__id=id; instances.set(id,this);
                   if(this.onstart)this.onstart();
                   try { window.CzescAndroidSpeech.start(this.lang||'pl-PL',id); }
-                  catch(e){ this.__id=null; instances.delete(id); hideSpeechPanel(); if(this.onerror)this.onerror({error:'not-allowed',message:String(e)}); if(this.onend)this.onend(); }
+                  catch(e){ this.__id=null; instances.delete(id); if(this.onerror)this.onerror({error:'not-allowed',message:String(e)}); if(this.onend)this.onend(); }
                 }
                 stop(){ if(this.__id && window.CzescAndroidSpeech) window.CzescAndroidSpeech.stop(this.__id); }
                 abort(){
                   if(this.__id){
                     const id=this.__id;
                     if(window.CzescAndroidSpeech)window.CzescAndroidSpeech.abort(id);
-                    instances.delete(id);this.__id=null;hideSpeechPanel();if(this.onend)this.onend();
+                    instances.delete(id);this.__id=null;if(this.onend)this.onend();
                   }
                 }
               }
@@ -312,7 +290,7 @@ class MainActivity : ComponentActivity() {
               };
               window.__caNativeSpeechResult=function(id,transcript,confidence){
                 const instance=instances.get(id); if(!instance)return;
-                instances.delete(id); instance.__id=null; hideSpeechPanel();
+                instances.delete(id); instance.__id=null;
                 const alternative={transcript:transcript,confidence:confidence||0};
                 const result=[alternative]; result.isFinal=true; result.length=1;
                 const results=[result]; results.length=1;
@@ -321,7 +299,7 @@ class MainActivity : ComponentActivity() {
               };
               window.__caNativeSpeechError=function(id,code){
                 const instance=instances.get(id); if(!instance)return;
-                instances.delete(id); instance.__id=null; hideSpeechPanel();
+                instances.delete(id); instance.__id=null;
                 if(instance.onerror)instance.onerror({error:code||'network'});
                 if(instance.onend)instance.onend();
               };
