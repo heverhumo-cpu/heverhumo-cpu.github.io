@@ -7,6 +7,7 @@ from piper_tts import PiperVoice
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "poland-world.js"
 MISSION_SOURCE = ROOT / "script.js"
+MISSION_SOURCE = ROOT / "script.js"
 OUT = ROOT / "assets" / "audio"
 VOICES = {
     "cafe": "pl_PL-gosia-medium", "neighbor": "pl_PL-gosia-medium",
@@ -17,6 +18,7 @@ VOICES = {
 }
 ROLE_RE = re.compile(r'(?m)^\s{4}([a-z]+):\{name:"[^"]*",icon:"[^"]*",turns:\[(.*?)\]\},?', re.S)
 PL_RE = re.compile(r'\bpl:"((?:\\.|[^"\\])*)"')
+POLISH_RE = re.compile(r'\bpolish:"((?:\\.|[^"\\])*)"')
 MISSION_PL_RE = re.compile(r'\bpolish:"((?:\\.|[^"\\])*)"')
 OPT_RE = re.compile(r'opts:\[(.*?)\]\s*,reply:', re.S)
 STRING_RE = re.compile(r'\["((?:\\.|[^"\\])*)","')
@@ -24,22 +26,25 @@ def unescape(value):
     return json.loads('"' + value + '"')
 def main():
     source = SOURCE.read_text(encoding="utf-8")
+    mission_source = MISSION_SOURCE.read_text(encoding="utf-8")
     mission_source_text = MISSION_SOURCE.read_text(encoding="utf-8")
     voices = {}
     manifest = {}
     OUT.mkdir(parents=True, exist_ok=True)
-    # Añade también todas las intervenciones habladas en las misiones
-    # para que ningún paso dependa de una voz del sistema o de un audio ausente.
-    mission_match = re.search(r'const MISSION_DATA = \{([\s\S]*?)\n\};', mission_source_text)
+    # Añade todas las intervenciones de las cuatro misiones desde el catálogo real.
+    mission_match = re.search(r'const MISSION_DATA = \{([\s\S]*?)\n\};', mission_source)
     mission_texts = {"cafe": set(), "office": set(), "station": set(), "work": set()}
     if mission_match:
-        mission_source = mission_match.group(1)
-        mission_blocks = re.split(r'(?m)^\s*"[^"]+":\s*\{', mission_source)
+        mission_blocks = re.split(r'(?m)^\s*"[^"]+":\s*\{', mission_match.group(1))
         for block in mission_blocks[1:]:
             scene_match = re.search(r'scene:"([^"]+)"', block)
             role = {"cafe":"cafe", "home":"office", "transport":"station", "work":"work"}.get(scene_match.group(1) if scene_match else "")
             if role:
-                mission_texts[role].update(unescape(x) for x in MISSION_PL_RE.findall(block))
+                mission_texts[role].update(unescape(x) for x in POLISH_RE.findall(block))
+    # Incluye además frases completas de las unidades A0/A1 y del laboratorio.
+    shared_phrases = set(unescape(x) for x in POLISH_RE.findall(mission_source))
+    communication_source = (ROOT / "learning-communication.js").read_text(encoding="utf-8")
+    shared_phrases.update(unescape(x) for x in PL_RE.findall(communication_source))
     for role, block in ROLE_RE.findall(source):
         voice_name = VOICES.get(role, "pl_PL-gosia-medium")
         if voice_name not in voices:
@@ -58,6 +63,7 @@ def main():
                 "Płatność kartą czy gotówką?",
             ])
         texts.update(mission_texts.get(role, set()))
+        texts.update(shared_phrases)
         for option_block in OPT_RE.findall(block):
             texts.update(unescape(x) for x in STRING_RE.findall(option_block))
         role_dir = OUT / role
