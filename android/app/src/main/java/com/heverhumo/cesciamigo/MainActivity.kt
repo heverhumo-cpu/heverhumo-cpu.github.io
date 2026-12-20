@@ -259,6 +259,7 @@ class MainActivity : ComponentActivity() {
                   if(this.__id) return;
                   const id='ca-speech-'+(++nextId);
                   this.__id=id; instances.set(id,this);
+                  if(this.onstart)this.onstart();
                   try { window.CzescAndroidSpeech.start(this.lang||'pl-PL',id); }
                   catch(e){ this.__id=null; instances.delete(id); if(this.onerror)this.onerror({error:'not-allowed',message:String(e)}); if(this.onend)this.onend(); }
                 }
