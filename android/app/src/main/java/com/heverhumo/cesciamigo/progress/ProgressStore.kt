@@ -6,7 +6,7 @@ import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.map\nimport kotlinx.coroutines.flow.first
 
 private val Context.progressDataStore by preferencesDataStore(name = "learning_progress")
 
@@ -25,6 +25,21 @@ class ProgressStore(private val context: Context) {
             passportStamps = preferences[passportKey] ?: emptySet(),
             completedActivities = preferences[activitiesKey] ?: emptySet()
         )
+    }
+
+    suspend fun mergeWithRemote(
+        remoteXp: Int,
+        remoteLessons: Set<String>,
+        remoteActivities: Set<String>,
+        remoteStamps: Set<String>
+    ): LearningProgress {
+        context.progressDataStore.edit { preferences ->
+            preferences[xpKey] = maxOf(preferences[xpKey] ?: 0, remoteXp)
+            preferences[completedKey] = (preferences[completedKey] ?: emptySet()) + remoteLessons
+            preferences[activitiesKey] = (preferences[activitiesKey] ?: emptySet()) + remoteActivities
+            preferences[passportKey] = (preferences[passportKey] ?: emptySet()) + remoteStamps
+        }
+        return progress.map { it }.first()
     }
 
     suspend fun completeLesson(lessonId: String, rewardXp: Int = 20) {
