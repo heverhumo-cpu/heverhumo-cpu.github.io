@@ -2860,7 +2860,8 @@ function playPolishAudio(text, button) {
 
   pendingPolishAudioButton = button;
   button.dataset.audioRoutePending = "true";
-  button.disabled = true;
+  // Mantenerlo habilitado permite cancelar una carga lenta con otro toque.
+  button.disabled = false;
   button.textContent = "…";
   button.setAttribute("aria-label", "Cargando audio en polaco: " + text);
   getPiperAudioSource(text, button.dataset.polishAudioRole || "").then(src => {
