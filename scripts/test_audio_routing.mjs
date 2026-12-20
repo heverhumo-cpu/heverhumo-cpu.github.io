@@ -36,6 +36,8 @@ assert.ok(expansion.includes("CzeAmigoAudio?.playText"),"Los consejos de Álex d
 assert.ok(communication.includes("window.CzeAmigoAudio.playText(phrase,button)"),"El laboratorio de comunicación debe usar el motor compartido.");
 assert.ok(source.includes('"y": { ipa: "ɨ", id: "4"'),"La vocal Y debe usar el audio fonético real de PolFon.");
 assert.ok(source.includes('button.hasAttribute("data-comm-audio")'),"El motor compartido no debe interceptar dos veces los botones del laboratorio.");
+const vocabularyManifest=JSON.parse(fs.readFileSync(new URL("../assets/audio/vocabulary-manifest.json",import.meta.url),"utf8"));
+assert.ok(vocabularyManifest["vocab|Mieszkam w Polsce i mówię po hiszpańsku."],"Falta el audio Piper de un ejemplo completo del curso A1.");
 const missionBlock=source.match(/const MISSION_DATA = (\{[\s\S]*?\n\});\nlet activeMissionId/);
 assert.ok(missionBlock,"Debe existir el catálogo de misiones.");
 const missions=Function("return ("+missionBlock[1]+")")();
