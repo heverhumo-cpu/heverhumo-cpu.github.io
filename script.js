@@ -2794,6 +2794,18 @@ function playPolishAudio(text, button) {
   });
 }
 
+// API única para que los módulos de aprendizaje y Álex utilicen las mismas grabaciones Piper.
+window.CzeAmigoAudio = window.CzeAmigoAudio || {};
+window.CzeAmigoAudio.playText = function(text) {
+  const value = String(text || "").trim();
+  if (!value) return false;
+  const control = document.createElement("button");
+  control.type = "button";
+  control.dataset.polishAudio = value;
+  playPolishAudio(value, control);
+  return true;
+};
+
 document.addEventListener("click", event => { const button = event.target.closest("[data-polish-audio]"); if (!button) return; event.preventDefault(); playPolishAudio(button.dataset.polishAudio || "", button); }, true);
 
 function commonsFileUrl(file, width = 900) {
@@ -4244,7 +4256,7 @@ document.addEventListener("click",event=>{
   };
 
   const A0_ALPHABET = [
-    ["A","auto","coche"],["Ą","są","son / están"],["B","brat","hermano"],["C","co","qué"],
+    ["A","autobus","autobús"],["Ą","są","son / están"],["B","brat","hermano"],["C","co","qué"],
     ["Ć","pięć","cinco"],["D","dom","casa"],["E","ekran","pantalla"],["Ę","ręka","mano"],
     ["F","film","película"],["G","góra","montaña"],["H","herbata","té"],["I","imię","nombre"],
     ["J","jabłko","manzana"],["K","kot","gato"],["L","lato","verano"],["Ł","łóżko","cama"],
