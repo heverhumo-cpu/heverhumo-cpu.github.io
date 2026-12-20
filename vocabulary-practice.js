@@ -44,7 +44,7 @@ function restoreButton(button,word){
  if(!button)return;
  button.disabled=false;
  button.classList.remove("is-listening");
- button.textContent="🎙️";
+ button.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="12" rx="3"></rect><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5M8.5 21.5h7"></path></svg>';
  button.setAttribute("aria-label","Practicar pronunciación de "+word);
  button.title="Practicar pronunciación: comprobación aproximada mediante reconocimiento de voz.";
 }
@@ -84,7 +84,7 @@ function practice(button){
  recognition.continuous=false;
  button.disabled=true;
  button.classList.add("is-listening");
- button.textContent="●";
+ button.innerHTML='<span class="mic-listening-dot" aria-hidden="true">●</span>';
  button.setAttribute("aria-label","Escuchando tu pronunciación");
  button.title="Escuchando en polaco";
  setFeedback(feedback,"Escuchando… Pronuncia la palabra.");
