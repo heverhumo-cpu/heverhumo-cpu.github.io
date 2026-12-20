@@ -1,6 +1,11 @@
 package com.heverhumo.cesciamigo
 
 import android.content.Intent
+import android.os.VibrationEffect
+import android.os.Vibrator
+import android.os.VibratorManager
+import android.os.Build
+import android.content.Context
 import android.graphics.Color as AndroidColor
 import android.net.Uri
 import android.os.Bundle
@@ -119,6 +124,7 @@ class MainActivity : ComponentActivity() {
             NativeSpeechBridge { language, requestId -> launchSystemSpeech(language, requestId) },
             "CzescAndroidSpeech"
         )
+        webView.addJavascriptInterface(AndroidHapticsBridge(this), "CzescAndroid")
         webView.loadUrl("$SITE_URL?app=android")
 
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
@@ -345,6 +351,7 @@ class MainActivity : ComponentActivity() {
     override fun onDestroy() {
         if (::webView.isInitialized) {
             webView.removeJavascriptInterface("CzescAndroidSpeech")
+            webView.removeJavascriptInterface("CzescAndroid")
             webView.stopLoading()
             webView.loadUrl("about:blank")
             webView.clearHistory()
@@ -352,6 +359,21 @@ class MainActivity : ComponentActivity() {
             webView.destroy()
         }
         super.onDestroy()
+    }
+
+    private class AndroidHapticsBridge(private val activity: MainActivity) {
+        @JavascriptInterface fun vibrate(kind: String) {
+            val pattern = if (kind == "success") longArrayOf(0, 35, 45, 70) else longArrayOf(0, 18)
+            try {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                    val manager = activity.getSystemService(Context.VIBRATOR_MANAGER_SERVICE) as VibratorManager
+                    manager.defaultVibrator.vibrate(VibrationEffect.createWaveform(pattern, -1))
+                } else {
+                    @Suppress("DEPRECATION")
+                    (activity.getSystemService(Context.VIBRATOR_SERVICE) as Vibrator).vibrate(VibrationEffect.createWaveform(pattern, -1))
+                }
+            } catch (_: Exception) { }
+        }
     }
 
     private class NativeSpeechBridge(
