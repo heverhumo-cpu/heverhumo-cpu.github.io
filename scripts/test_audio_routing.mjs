@@ -4,6 +4,10 @@ import path from "node:path";
 
 const root=process.cwd();
 const source=fs.readFileSync(path.join(root,"script.js"),"utf8");
+const experience=fs.readFileSync(path.join(root,"experience.js"),"utf8");
+const mascot=fs.readFileSync(path.join(root,"mascot-life.js"),"utf8");
+const expansion=fs.readFileSync(path.join(root,"learning-expansion.js"),"utf8");
+const communication=fs.readFileSync(path.join(root,"learning-communication.js"),"utf8");
 const vocab=JSON.parse(fs.readFileSync(path.join(root,"assets/audio/vocabulary-manifest.json"),"utf8"));
 const dialogues=JSON.parse(fs.readFileSync(path.join(root,"assets/audio/manifest.json"),"utf8"));
 const match=source.match(/const A0_ALPHABET = \[([\s\S]*?)\n  \];/);
@@ -22,4 +26,11 @@ assert.ok(dialogues["clinic|Dobrze, dziękuję."],"La frase de Álex debe tener 
 assert.ok(source.includes("getPiperAudioSource(text)"),"El motor debe resolver audio de vocabulario y diálogos.");
 assert.ok(source.includes('window.CzeAmigoAudio.playText'),"Los demás módulos deben poder reutilizar el motor de audio.");
 assert.ok(source.includes("getVocabularyPiperManifest().catch(() => {})"),"El catálogo debe precargarse antes de la primera pulsación.");
-console.log("Audio: 32/32 ejemplos del alfabeto con archivos Piper existentes; Chleb, frases de Álex y motor compartido verificados.");
+assert.ok(source.includes("getDialoguePiperManifest().catch(() => {})"),"El catálogo de diálogos debe precargarse antes de la primera pulsación.");
+assert.ok(source.includes("window.CzeAmigoAudio.playText = function(text, control)"),"El motor compartido debe admitir botones visibles y controles internos.");
+assert.ok(source.includes("window.CzeAmigoAudio.playText(s.polish,button)"),"Los diálogos de las misiones deben utilizar el motor Piper compartido.");
+assert.ok(experience.includes("CzeAmigoAudio?.playText"),"Los botones de Álex y del reto diario deben usar el motor compartido.");
+assert.ok(mascot.includes("CzeAmigoAudio?.playText"),"Las reacciones de la mascota deben usar el motor compartido.");
+assert.ok(expansion.includes("CzeAmigoAudio?.playText"),"Los consejos de Álex deben usar el motor compartido.");
+assert.ok(communication.includes("CzeAmigoAudio?.playText(phrase,button)"),"El laboratorio de comunicación debe usar el motor compartido.");
+console.log("Audio: 32/32 ejemplos del alfabeto con archivos Piper existentes; Chleb, Álex, misiones, laboratorio y motor compartido verificados.");
