@@ -6351,3 +6351,81 @@ textarea:focus-visible {
   opacity:.94!important;
 }
 #pasaporte .passport-map-country-label{color:rgba(78,55,96,.34)!important}
+
+
+/* PASAPORTE · fotografía recortada dentro de la silueta de Polonia */
+#pasaporte .passport-map-surface{
+  background:linear-gradient(145deg,#E9F0E7,#DCE9E1)!important;
+  border:1px solid rgba(103,132,112,.3)!important;
+}
+#pasaporte .passport-map-photo{
+  position:absolute;
+  z-index:0;
+  inset:2% 3%;
+  pointer-events:none;
+  background:
+    linear-gradient(180deg,rgba(239,243,226,.12),rgba(50,76,57,.16)),
+    url("https://commons.wikimedia.org/wiki/Special:FilePath/View_of_Gda%C5%84sk%2C_towards_Old_Town.jpg?width=1600") center 48%/cover no-repeat;
+  clip-path:polygon(
+    47% 1%,50% 4%,50% 10%,54% 13%,60% 13%,62% 11%,65% 13%,70% 14%,
+    77% 16%,84% 15%,88% 18%,91% 24%,94% 31%,95% 40%,98% 46%,95% 53%,
+    92% 58%,94% 66%,98% 72%,95% 79%,89% 84%,84% 90%,82% 94%,84% 99%,
+    77% 97%,72% 94%,66% 92%,62% 89%,56% 91%,52% 94%,49% 91%,48% 85%,
+    45% 83%,41% 86%,38% 85%,36% 80%,33% 77%,30% 74%,27% 71%,24% 73%,
+    21% 69%,19% 63%,15% 61%,11% 61%,8% 57%,7% 51%,5% 46%,7% 41%,
+    6% 35%,4% 31%,7% 27%,8% 22%,12% 21%,15% 23%,19% 22%,23% 20%,
+    27% 18%,30% 14%,36% 13%,40% 10%,43% 5%
+  );
+  opacity:.96;
+}
+#pasaporte .passport-poland-shape{
+  z-index:1!important;
+  opacity:.9!important;
+  mix-blend-mode:multiply;
+  filter:drop-shadow(0 5px 8px rgba(49,67,55,.2));
+}
+#pasaporte .passport-map-country-label{
+  z-index:1!important;
+  color:rgba(78,55,96,.3)!important;
+  letter-spacing:8px;
+  pointer-events:none;
+}
+#pasaporte .passport-tabs button{
+  background:linear-gradient(145deg,#F7F1F8 0%,#EAE0EF 100%)!important;
+  color:#634C6B!important;
+  border:1px solid rgba(115,82,125,.22)!important;
+  border-radius:16px!important;
+  box-shadow:0 3px 9px rgba(78,55,83,.08),inset 0 1px 0 rgba(255,255,255,.96)!important;
+}
+#pasaporte .passport-tabs button.active{
+  background:linear-gradient(135deg,#806188 0%,#60456D 100%)!important;
+  border-color:#795B80!important;
+  color:#FFFDF7!important;
+  box-shadow:0 5px 13px rgba(75,48,82,.2),inset 0 1px 0 rgba(255,255,255,.28)!important;
+}
+#curso-a0 .back-button,
+#curso-a0 .section-block > .back-button,
+#curso-a0 [data-course-back],
+#curso-a0 [data-a0-action="dashboard"]{
+  display:inline-flex!important;
+  width:fit-content!important;
+  min-height:42px!important;
+  margin:0 0 16px!important;
+  padding:10px 17px!important;
+  border:1px solid rgba(115,82,125,.28)!important;
+  border-radius:999px!important;
+  background:linear-gradient(135deg,#F7F0F8 0%,#E8DDEC 100%)!important;
+  color:#65496E!important;
+  font-size:14px!important;
+  font-weight:800!important;
+  line-height:1.15!important;
+  text-decoration:none!important;
+  box-shadow:0 4px 12px rgba(77,57,85,.1),inset 0 1px 0 rgba(255,255,255,.96)!important;
+}
+#curso-a0 .back-button:hover,
+#curso-a0 .section-block > .back-button:hover,
+#curso-a0 [data-course-back]:hover,
+#curso-a0 [data-a0-action="dashboard"]:hover{
+  background:linear-gradient(135deg,#EADDEC,#DCCBE3)!important;
+  color:#503858!important;
+}
