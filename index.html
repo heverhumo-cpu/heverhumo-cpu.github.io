@@ -851,7 +851,13 @@
   <script>
     if ("serviceWorker" in navigator && location.protocol === "https:") {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./service-worker.js").catch(error => {
+        navigator.serviceWorker.register("./service-worker.js").then(() => {
+          if (navigator.onLine) {
+            navigator.serviceWorker.ready.then(registration => {
+              registration.active?.postMessage({ type: "CACHE_OFFLINE_MEDIA" });
+            });
+          }
+        }).catch(error => {
           console.warn("No se pudo activar el modo sin conexión.", error);
         });
       }, { once: true });
