@@ -6241,7 +6241,7 @@ textarea:focus-visible {
   pointer-events:none;
   background-image:
     linear-gradient(180deg,rgba(239,245,233,.28),rgba(229,240,226,.42)),
-    url("https://commons.wikimedia.org/wiki/Special:FilePath/Gdansk%20stare%20miasto.jpg");
+    url("https://commons.wikimedia.org/wiki/Special:FilePath/View_of_Gda%C5%84sk%2C_towards_Old_Town.jpg?width=1600");
   background-position:center,center 48%;
   background-size:cover;
   opacity:.72;
