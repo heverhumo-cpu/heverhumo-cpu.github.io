@@ -245,7 +245,6 @@ class MainActivity : ComponentActivity() {
     private fun installAndroidSpeechFallback() {
         val bridge = """
             (function(){
-              if(window.SpeechRecognition || window.webkitSpeechRecognition) return;
               if(!window.CzescAndroidSpeech) return;
               const instances = new Map();
               let nextId = 0;
