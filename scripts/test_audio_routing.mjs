@@ -48,6 +48,19 @@ for(const [key,audioPath] of Object.entries({...dialogues,...vocab})){
 }
 
 assert.ok(source.includes('"y": { ipa: "ɨ", id: "4"'),"La vocal Y debe usar el audio fonético real de PolFon.");
+for (const [sound, expected] of [
+  ['"rz": { ipa: "ʐ", id: "4301"', "RZ"],
+  ['"ż": { ipa: "ʐ", id: "4301"', "Ż"],
+  ['"ch": { ipa: "x", id: "6300"', "CH"],
+  ['"h": { ipa: "x", id: "6300"', "H"],
+  ['"cz": { ipa: "t͡ʂ", id: "4400"', "CZ"],
+  ['"sz": { ipa: "ʂ", id: "4300"', "SZ"]
+]) {
+  assert.ok(source.includes(sound), expected + " debe tener su identificador de sonido aislado PolFon.");
+}
+assert.ok(source.includes('https://polfon.upol.cz/sounds/'), "Los sonidos aislados deben reproducirse desde el origen PolFon.");
+assert.ok(source.includes('https://polfon.upol.cz/?sound='), "Si falla el MP3 directo, debe abrirse la ficha original PolFon.");
+assert.ok(source.includes('data-phoneme-page'), "Los controles de sonidos aislados deben usar la ruta PolFon y no el motor TTS general.");
 assert.ok(source.includes('button.hasAttribute("data-comm-audio")'),"El motor compartido no debe interceptar dos veces los botones del laboratorio.");
 const vocabularyManifest=JSON.parse(fs.readFileSync(new URL("../assets/audio/vocabulary-manifest.json",import.meta.url),"utf8"));
 assert.ok(vocabularyManifest["vocab|Mieszkam w Polsce i mówię po hiszpańsku."],"Falta el audio Piper de un ejemplo completo del curso A1.");
