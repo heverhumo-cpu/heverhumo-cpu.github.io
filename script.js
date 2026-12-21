@@ -3352,6 +3352,10 @@ const PASSPORT_CITY_EXTRAS = {
 };
 
 function renderPassportDestination(snapshot, id) {
+  if (passportMapResizeObserver) {
+    passportMapResizeObserver.disconnect();
+    passportMapResizeObserver = null;
+  }
   const city = PASSPORT_DESTINATIONS.find(item => item.id === id);
   const extra = PASSPORT_CITY_EXTRAS[id];
   const content = document.getElementById("passport-content");
