@@ -6710,3 +6710,54 @@ textarea:focus-visible {
   background:linear-gradient(145deg,#D8E9C9,#9DBD83)!important;
   color:#315B3B!important;font-size:27px!important;
 }
+
+
+/* PASAPORTE · silueta clásica de Polonia sobre el fondo oliva elegido */
+#pasaporte .passport-map-surface{
+  position:relative!important;
+  display:grid!important;
+  place-items:center!important;
+  width:min(100%,700px)!important;
+  aspect-ratio:1/1!important;
+  min-height:0!important;
+  margin-inline:auto!important;
+  overflow:hidden!important;
+  isolation:isolate!important;
+  border:1px solid rgba(91,119,63,.24)!important;
+  border-radius:26px!important;
+  background:
+    radial-gradient(ellipse at 50% 42%,rgba(255,255,255,.52),transparent 68%),
+    linear-gradient(145deg,#DCE8C4 0%,#C9D9A7 52%,#B8CC91 100%)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 8px 22px rgba(67,91,45,.10)!important;
+}
+#pasaporte .passport-poland-shape{
+  display:block!important;
+  position:absolute!important;
+  z-index:1!important;
+  inset:5%!important;
+  width:90%!important;
+  height:90%!important;
+  max-width:none!important;
+  max-height:none!important;
+  object-fit:contain!important;
+  opacity:.96!important;
+  mix-blend-mode:multiply!important;
+  filter:drop-shadow(0 5px 8px rgba(49,67,55,.18))!important;
+  pointer-events:none!important;
+}
+#pasaporte .passport-map-country-label{
+  display:block!important;
+  position:absolute!important;
+  z-index:2!important;
+  left:50%!important;
+  top:50%!important;
+  transform:translate(-50%,-50%)!important;
+  color:rgba(78,55,96,.28)!important;
+  font-size:clamp(24px,6vw,48px)!important;
+  font-weight:900!important;
+  letter-spacing:8px!important;
+  pointer-events:none!important;
+}
+#pasaporte .passport-map-pin{
+  z-index:3!important;
+}
