@@ -5,9 +5,9 @@ La aplicación usa el identificador permanente `com.heverhumo.cesciamigo`. No lo
 ## Estado técnico verificado — 21 de diciembre de 2026
 
 - El workflow de publicación restaura la clave JKS de carga desde GitHub Actions Secrets. No se necesita generar otra clave ni compartir contraseñas.
-- Ejecución más reciente correcta: [Android release bundle #50778367432](https://github.com/heverhumo-cpu/heverhumo-cpu.github.io/actions/runs/50780309870).
-- Commit empaquetado: `4da96c4a6b6461a397712c3aea31c766ae89a426`.
-- Artefacto: `czesc-amigo-signed-android`, disponible hasta el 21 de marzo de 2027.
+- Ejecución más reciente correcta: [Android release bundle #50780560360](https://github.com/heverhumo-cpu/heverhumo-cpu.github.io/actions/runs/50780560360).
+- Commit empaquetado: `cdd0bcce11f3fb64113655e28719e3c4bd1f854e`.
+- Artefacto: `czesc-amigo-signed-android` (Artifact ID `17429220956`), disponible hasta el 21 de marzo de 2027.
 - Contiene `app-play-release.aab`, `app-play-release.apk` y `app-direct-release.apk`.
 - El workflow validó el application ID Play `com.heverhumo.cesciamigo`, el ID direct `com.heverhumo.cesciamigo.direct`, el SDK objetivo 36, la firma APK/AAB y que la variante Play no declare `REQUEST_INSTALL_PACKAGES`.
 - SHA-256 del certificado de carga observado: `50ae0fdfd921629fa6e5d92b6f723c03751725d99dba174bf06f14b9d133a844`. Comparar con el certificado de carga registrado en Play Console.
@@ -63,4 +63,4 @@ Se solicita una reconstrucción firmada desde el commit más reciente para que e
 El inventario interno para preparar Data safety está en `docs/PLAY_DATA_SAFETY_WORKSHEET.md`. No es una respuesta aprobada para Play Console; deben verificarse los SDK y los proveedores de voz antes de completar el formulario.
 
 
-Último artefacto firmado: SHA-256 del ZIP `fc310f45f0cf252c453196078c1356f103531c7aa759fd830fff27efbba9f768`. Tamaño del artefacto ZIP: 8.725.187 bytes. La suma corresponde al ZIP de GitHub Actions, no al hash individual del AAB.
+Último artefacto firmado: SHA-256 del ZIP `c7027b432ec98255617a28d2ea09375afc56ab98d1048918155088748fb2acc8`. Tamaño del artefacto ZIP: 8.725.196 bytes. Artifact ID `17429220956`; disponible hasta el 21 de marzo de 2027. La suma corresponde al ZIP de GitHub Actions, no al hash individual del AAB.
