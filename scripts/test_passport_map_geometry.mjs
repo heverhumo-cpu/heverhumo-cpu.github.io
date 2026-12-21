@@ -15,6 +15,12 @@ assert.ok(app.includes("https://www.geoportal.gov.pl/en/data/national-register-o
 assert.ok(app.includes("Fuente: PRG · Geoportal.gov.pl"));
 assert.equal([...svg.matchAll(/<path\b/g)].length, 16, "El mapa debe conservar los 16 voivodatos.");
 assert.ok(css.includes('background-image: url("assets/cultura/voivodships-interactive.svg")'));
+const finalMapBlock = css.slice(css.lastIndexOf("/* Pasaporte: mapa verde oliva"));
+assert.ok(finalMapBlock.includes('content:""!important'));
+assert.ok(finalMapBlock.includes('display:block!important'));
+assert.ok(finalMapBlock.includes('background-image:url("assets/cultura/voivodships-interactive.svg")!important'));
+assert.doesNotMatch(finalMapBlock, /passport-map-surface::before[^}]*display:none/);
+
 assert.ok(app.includes("const positionPassportPins = () =>"));
 assert.ok(app.includes("const imageBoxWidth = width * 0.86"));
 assert.ok(app.includes("const imageBoxHeight = height * 0.94"));
