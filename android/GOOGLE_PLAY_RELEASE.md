@@ -51,3 +51,10 @@ La aplicación usa el identificador permanente `com.heverhumo.cesciamigo`. No lo
 ## Regla de salida
 
 Un AAB firmado significa que el paquete superó las verificaciones técnicas automatizadas. No significa que se haya probado en un teléfono, que el certificado esté aceptado por Play Console, que la ficha esté aprobada o que los documentos legales cumplan la normativa. No enviar a producción hasta cerrar todos los puntos bloqueantes.
+
+
+## Reconstrucción final de candidato — 21 de diciembre de 2026
+
+Se ha actualizado el formulario de registro para exigir una declaración expresa de edad mínima de 16 años y aceptación separada de los términos. La declaración es personal y no constituye verificación documental. El sitio web publica esta aclaración en privacidad y términos. Se ha vuelto a ejecutar la suite de privacidad y currículo/audio en el commit `c952f2880c759182e677e07fc9c0035215324a81`, ambas con resultado correcto. GitHub Pages está terminando la publicación de ese commit.
+
+Se solicita una reconstrucción firmada desde el commit más reciente para que el artefacto de prueba quede alineado con el estado de publicación actual. Esta reconstrucción no reemplaza la prueba manual en un dispositivo.
