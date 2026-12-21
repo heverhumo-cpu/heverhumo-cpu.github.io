@@ -33,6 +33,20 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+
+    flavorDimensions += "distribution"
+    productFlavors {
+        create("play") {
+            dimension = "distribution"
+            buildConfigField("boolean", "ENABLE_GITHUB_UPDATER", "false")
+        }
+        create("direct") {
+            dimension = "distribution"
+            applicationIdSuffix = ".direct"
+            buildConfigField("boolean", "ENABLE_GITHUB_UPDATER", "true")
+        }
+    }
+
     buildTypes {
         release {
             // Public release uses the permanent package ID: com.heverhumo.cesciamigo.
