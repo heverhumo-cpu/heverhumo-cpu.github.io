@@ -66,8 +66,18 @@ jobs:
           test -s "$PLAY_APK"
           test -s "$PLAY_AAB"
           test -s "$DIRECT_APK"
-          PACKAGE_NAME="$("$BUILD_TOOLS/aapt" dump badging "$PLAY_APK" | sed -n "s/^package: name='\\([^']*\\)'.*/\\1/p")"
+          PLAY_BADGING="$("$BUILD_TOOLS/aapt" dump badging "$PLAY_APK")"
+          DIRECT_BADGING="$("$BUILD_TOOLS/aapt" dump badging "$DIRECT_APK")"
+          PACKAGE_NAME="$(printf '%s\\n' "$PLAY_BADGING" | sed -n "s/^package: name='\\([^']*\\)'.*/\\1/p")"
+          DIRECT_PACKAGE="$(printf '%s\\n' "$DIRECT_BADGING" | sed -n "s/^package: name='\\([^']*\\)'.*/\\1/p")"
+          TARGET_SDK="$(printf '%s\\n' "$PLAY_BADGING" | sed -n "s/.*targetSdkVersion:'\\([^']*\\)'.*/\\1/p")"
           test "$PACKAGE_NAME" = "com.heverhumo.cesciamigo"
+          test "$DIRECT_PACKAGE" = "com.heverhumo.cesciamigo.direct"
+          test "$TARGET_SDK" = "36"
+          if "$BUILD_TOOLS/aapt" dump permissions "$PLAY_APK" | grep -q 'android.permission.REQUEST_INSTALL_PACKAGES'; then
+            echo "Google Play APK must not request external package installation."
+            exit 1
+          fi
           PLAY_CERT="$("$BUILD_TOOLS/apksigner" verify --print-certs "$PLAY_APK" | sed -n 's/^Signer #1 certificate SHA-256 digest: //p')"
           DIRECT_CERT="$("$BUILD_TOOLS/apksigner" verify --print-certs "$DIRECT_APK" | sed -n 's/^Signer #1 certificate SHA-256 digest: //p')"
           test -n "$PLAY_CERT"
