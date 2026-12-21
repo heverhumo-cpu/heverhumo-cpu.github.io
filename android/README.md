@@ -19,7 +19,7 @@ Por tanto, el contenido web necesita conexión para cargarse inicialmente y sus 
 - Compile SDK / Target SDK: 36.
 - Java: 17.
 - Hay dos variantes de distribución: play (Google Play) y direct (APK directo). Play usa el identificador permanente com.heverhumo.cesciamigo y no incluye el actualizador externo ni el permiso REQUEST_INSTALL_PACKAGES. Direct usa com.heverhumo.cesciamigo.direct y conserva el actualizador de GitHub Releases. Las variantes debug añaden además el sufijo .debug.
-- La variante release requiere configurar la firma mediante variables de entorno; no se deben guardar keystores ni contraseñas en el repositorio.
+- La variante release requiere configurar la firma mediante variables de entorno; no se deben guardar keystores ni contraseñas en el repositorio. El workflow de publicación verifica la firma y confirma que el paquete Play mantiene `com.heverhumo.cesciamigo`.
 
 ## Permisos y voz
 
