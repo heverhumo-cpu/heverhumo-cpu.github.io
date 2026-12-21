@@ -58,3 +58,6 @@ Un AAB firmado significa que el paquete superó las verificaciones técnicas aut
 Se ha actualizado el formulario de registro para exigir una declaración expresa de edad mínima de 16 años y aceptación separada de los términos. La declaración es personal y no constituye verificación documental. El sitio web publica esta aclaración en privacidad y términos. Se ha vuelto a ejecutar la suite de privacidad y currículo/audio en el commit `c952f2880c759182e677e07fc9c0035215324a81`, ambas con resultado correcto. GitHub Pages está terminando la publicación de ese commit.
 
 Se solicita una reconstrucción firmada desde el commit más reciente para que el artefacto de prueba quede alineado con el estado de publicación actual. Esta reconstrucción no reemplaza la prueba manual en un dispositivo.
+
+
+El inventario interno para preparar Data safety está en `docs/PLAY_DATA_SAFETY_WORKSHEET.md`. No es una respuesta aprobada para Play Console; deben verificarse los SDK y los proveedores de voz antes de completar el formulario.
