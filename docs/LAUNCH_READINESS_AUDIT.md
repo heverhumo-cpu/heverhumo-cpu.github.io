@@ -83,3 +83,13 @@ No marcar el lanzamiento comercial como listo hasta que:
 - `Privacy and account release guardrails` y `Validate curriculum and audio`: correctos en el commit `c952f2880c759182e677e07fc9c0035215324a81`, que contiene los últimos cambios de lógica y pruebas. Los commits posteriores solo añadieron documentación de publicación.
 - Artefacto más reciente: [ejecución Android #50780309870](https://github.com/heverhumo-cpu/heverhumo-cpu.github.io/actions/runs/50780309870), caduca el 21 de marzo de 2027.
 - Sigue sin haberse instalado ni probado en un teléfono físico. La publicación comercial continúa bloqueada por la revisión legal, Data safety, la decisión sobre hosting, Play Console y las capturas reales.
+
+
+## Última reconstrucción firmada — 21 de diciembre de 2026
+
+- Ejecución final: [Android release bundle #50780560360](https://github.com/heverhumo-cpu/heverhumo-cpu.github.io/actions/runs/50780560360), resultado SUCCESS.
+- Commit empaquetado: `cdd0bcce11f3fb64113655e28719e3c4bd1f854e`.
+- Artefacto `czesc-amigo-signed-android`, 8.725.196 bytes, SHA-256 ZIP `c7027b432ec98255617a28d2ea09375afc56ab98d1048918155088748fb2acc8`, disponible hasta el 21 de marzo de 2027.
+- La compilación terminó, la verificación de identidad y firmas terminó y los archivos se subieron correctamente. Application ID verificado: `com.heverhumo.cesciamigo`. Certificado de carga SHA-256: `50ae0fdfd921629fa6e5d92b6f723c03751725d99dba174bf06f14b9d133a844`.
+- El workflow Android web-experience del mismo commit terminó SUCCESS; Pages y privacidad también terminaron SUCCESS en el commit posterior de documentación.
+- El paquete sigue sin prueba física. El AAB está técnicamente firmado, pero no se ha cotejado su certificado con Play Console ni completado Data safety/legales.
