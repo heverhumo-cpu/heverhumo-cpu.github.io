@@ -51,6 +51,8 @@ assert.ok(androidManifest.includes('android.permission.RECORD_AUDIO'));
 assert.ok(privacyPage.includes('RECORD_AUDIO'));
 assert.ok(privacyPage.includes('SpeechRecognizer'));
 assert.doesNotMatch(privacyPage, /no solicita el permiso directo de grabación/i);
+assert.ok(privacyPage.includes("GitHub Releases"));
+assert.ok(privacyPage.includes("instalar aplicaciones procedentes de esa fuente"));
 
 // Prevent accidental publication of unfinished legal drafts.
 assert.match(privacy, /NO PUBLICAR TODAVÍA/);
