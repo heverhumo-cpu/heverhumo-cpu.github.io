@@ -7,7 +7,8 @@ Actualizado: 21 de diciembre de 2026.
 - La aplicación Android actual es un contenedor híbrido con Kotlin y WebView.
 - MainActivity.kt carga la experiencia web publicada mediante SITE_URL?app=android.
 - La web es la fuente principal de pantallas, cursos, misiones, pasaporte, cuenta y progreso.
-- Kotlin aporta puentes para reconocimiento de voz, hápticos, notificaciones, navegación y actualizaciones.
+- Kotlin aporta puentes para reconocimiento de voz, hápticos, notificaciones y navegación.
+- Hay dos variantes: play, sin actualizador externo y sin REQUEST_INSTALL_PACKAGES; direct, con actualizador de GitHub Releases y permiso de instalación externa.
 - No es correcto describir el proyecto actual como una aplicación enteramente nativa Jetpack Compose. Las dependencias Compose, DataStore y Room presentes en Gradle no demuestran que las pantallas principales estén implementadas con esas tecnologías.
 
 ## Permisos y reconocimiento de voz
@@ -39,7 +40,7 @@ Los manifiestos de audio web contienen 163 entradas de diálogos y 719 de vocabu
 
 ## Bloqueos antes de producción
 
-1. Verificar en el manifiesto final que release usa com.heverhumo.cesciamigo y que solo debug añade .debug.
+1. Verificar que playRelease genera com.heverhumo.cesciamigo y que directRelease genera com.heverhumo.cesciamigo.direct.
 2. Configurar firma segura y generar AAB firmado.
 3. Revisar privacidad y declaraciones de Google Play conforme a los permisos reales, especialmente micrófono, notificaciones e instalación de paquetes.
 4. Completar pruebas funcionales en dispositivos físicos: navegación, voz, audios, progreso, cierre/reinicio, modo avión, actualizaciones y accesibilidad.
@@ -53,7 +54,7 @@ Los manifiestos de audio web contienen 163 entradas de diálogos y 719 de vocabu
 - El contenedor depende de la web publicada para cargar la experiencia principal.
 - El progreso web se almacena en el origen del sitio y no se comparte automáticamente con otros navegadores o dispositivos sin iniciar sesión y sincronizar.
 - Los workflows verdes no sustituyen las pruebas en un teléfono real.
-- La variante debug conserva el sufijo .debug; la variante release ya utiliza el identificador permanente com.heverhumo.cesciamigo.
+- La variante playRelease debe usar com.heverhumo.cesciamigo; directRelease usa com.heverhumo.cesciamigo.direct. Ambas variantes debug añaden .debug.
 
 ## Política de entrega
 
