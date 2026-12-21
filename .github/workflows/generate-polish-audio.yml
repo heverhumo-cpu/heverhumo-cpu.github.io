@@ -8,6 +8,7 @@ on:
       - "a2-course.js"
       - "b1-b2-courses.js"
       - "scripts/generate_vocabulary_audio.py"
+      - "verbs-reference.js"
       - "scripts/generate_polish_audio.py"
       - "scripts/validate_world_dialogues.mjs"
       - "scripts/test_audio_routing.mjs"
