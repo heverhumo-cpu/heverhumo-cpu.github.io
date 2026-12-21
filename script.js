@@ -3027,6 +3027,13 @@ function renderPassportMap(snapshot) {
   const map = passportElement("div", "passport-map-surface");
   map.setAttribute("role", "group");
   map.setAttribute("aria-label", "Explorador geográfico de ciudades de Polonia");
+  const mapImage = document.createElement("img");
+  mapImage.className = "passport-poland-map-image";
+  mapImage.src = "./assets/cultura/voivodships-interactive.svg";
+  mapImage.alt = "";
+  mapImage.setAttribute("aria-hidden", "true");
+  mapImage.decoding = "async";
+  map.appendChild(mapImage);
   map.appendChild(passportElement("span", "passport-map-region-label north", "NORTE"));
   map.appendChild(passportElement("span", "passport-map-region-label center", "CENTRO"));
   map.appendChild(passportElement("span", "passport-map-region-label south", "SUR"));
