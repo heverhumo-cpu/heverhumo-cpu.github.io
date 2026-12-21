@@ -34,6 +34,7 @@ on:
       - "scripts/test_offline_audio_policy.mjs"
       - "scripts/test_audio_network_policy.mjs"
       - "scripts/test_android_distribution.mjs"
+      - "scripts/test_passport_map_geometry.mjs"
       - ".github/workflows/validate-curriculum.yml"
   pull_request:
     branches: [main]
@@ -108,6 +109,8 @@ jobs:
         env:
           ALLOW_PENDING_AUDIO: ${{ github.event_name == 'pull_request' || (github.event_name == 'push' && !contains(github.event.head_commit.modified, 'assets/audio/vocabulary-manifest.json')) }}
         run: node scripts/validate_curriculum.mjs
+      - name: Test passport map geometry
+        run: node scripts/test_passport_map_geometry.mjs
       - name: Test Android distribution variants
         run: node scripts/test_android_distribution.mjs
       - name: Test Polish dialogue structure and levels
