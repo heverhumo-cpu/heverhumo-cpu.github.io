@@ -23,6 +23,8 @@ assert.ok(html.includes("ads.js"));
 assert.ok(!html.includes('id="age-gate"'));
 assert.ok(!html.includes("ca-age-16-v1"));
 assert.ok(!html.includes("age-gate.js"));
+assert.ok(account.includes("Los contenidos educativos básicos pueden consultarse sin cuenta."));
+assert.ok(account.includes("debes tener al menos 16 años"));
 
 // Account deletion must call the authenticated server function and fail closed.
 assert.ok(account.includes('functions.invoke("delete-account"'));
