@@ -8,6 +8,7 @@ ROOT=Path(__file__).resolve().parents[1]
 SCRIPT=(ROOT/"script.js").read_text(encoding="utf-8")
 A2=(ROOT/"a2-course.js").read_text(encoding="utf-8")
 B1B2=(ROOT/"b1-b2-courses.js").read_text(encoding="utf-8")
+VERBS=(ROOT/"verbs-reference.js").read_text(encoding="utf-8")
 OUT=ROOT/"assets/audio"
 def unescape(value):
     return json.loads('"'+value+'"')
@@ -29,6 +30,13 @@ def main():
     communication=(ROOT/"learning-communication.js").read_text(encoding="utf-8")
     for raw in re.findall(r'\bpl:"((?:\\.|[^"\\])*)"',communication):
         words.add(unescape(raw))
+    # Include every verb infinitive, conjugated form and full example.
+    verb_pattern = r'\{v:"((?:\\.|[^"\\])*)",m:"(?:\\.|[^"\\])*",p:\[([^\]]*)\],ex:"((?:\\.|[^"\\])*)"'
+    for match in re.finditer(verb_pattern, VERBS):
+        words.add(unescape(match.group(1)))
+        words.add(unescape(match.group(3)))
+        for raw in re.findall(r'"((?:\\.|[^"\\])*)"', match.group(2)):
+            words.add(unescape(raw))
     words={w.strip() for w in words if w.strip()}
     model=ROOT/"voices"/"pl_PL-gosia-medium.onnx"
     if not model.exists():
