@@ -44,13 +44,21 @@ node android/scripts/download-visual-assets.mjs
 
 Estos scripts preparan el currículo y las ilustraciones nativas. La interfaz activa es un WebView y reproduce los audios publicados en la web, donde el Service Worker aplica la política de red y caché. Por eso los WAV del catálogo web no se duplican dentro del APK: la antigua tarea de empaquetarlos generaba unos 68 MB de recursos que el WebView no utilizaba. El script download-dialog-audio.mjs se conserva para una futura integración nativa, pero no forma parte de los builds actuales.
 
-## Antes de publicar
+## Estado de publicación verificado
 
-- Resolver el identificador de paquete definitivo y retirar el sufijo .debug de la variante publicable.
-- Configurar firma segura y generar un AAB firmado.
-- Revisar los permisos y las declaraciones de privacidad según el comportamiento real.
-- Probar navegación, micrófono, audios, progreso, sincronización, actualizaciones, modo avión y accesibilidad en teléfonos físicos.
-- Confirmar que la experiencia web no depende de recursos remotos que deban estar disponibles sin conexión.
-- Completar la revisión legal y de Google Play.
+- El identificador de Google Play está fijado en `com.heverhumo.cesciamigo`; no lleva sufijo `.debug`.
+- El workflow de publicación ha generado correctamente un AAB de Play, un APK de Play y un APK directo, todos firmados con la clave de carga configurada en GitHub Actions.
+- El APK de Play se verificó con `apksigner`; el AAB con `jarsigner`; el workflow comprobó el identificador del paquete y que las variantes Play y direct usan el mismo certificado.
+- La variante Play desactiva el actualizador externo y elimina `REQUEST_INSTALL_PACKAGES`; la variante direct conserva el actualizador de GitHub Releases.
+- La arquitectura sigue siendo híbrida WebView: la experiencia web publicada se carga desde GitHub Pages. La compilación Android correcta no sustituye pruebas de uso real.
 
-Una compilación verde de CI no sustituye las pruebas en dispositivos físicos ni demuestra que el paquete esté listo para publicación.
+## Pendientes antes de producción
+
+1. Instalar el APK de Play en un dispositivo real y probar primer inicio, navegación, audio, micrófono, permisos, sesión, sincronización, restauración y modo avión.
+2. Confirmar en Play Console que el certificado SHA-256 de la clave de carga coincide con el registrado para la aplicación.
+3. Completar las declaraciones de Data safety, acceso a micrófono, reconocimiento de voz, clasificación de contenido, audiencia y anuncios.
+4. Publicar una política de privacidad y condiciones completas y revisadas para los mercados objetivo; los borradores legales internos no son aptos para publicación.
+5. Completar ficha de tienda, iconos, capturas, descripción, correo de soporte y los requisitos de pruebas cerradas que Play Console muestre para esta cuenta.
+6. No enviar a revisión hasta completar la verificación de la cuenta de desarrollador y las comprobaciones anteriores.
+
+Un AAB firmado es un paquete técnicamente preparado para subir; no significa que Google Play haya aceptado el certificado, aprobado la ficha o autorizado la publicación.
