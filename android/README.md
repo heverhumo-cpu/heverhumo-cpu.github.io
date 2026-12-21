@@ -40,10 +40,9 @@ Desde la raíz del repositorio:
 ```bash
 node android/scripts/export-curriculum.mjs
 node android/scripts/download-visual-assets.mjs
-node android/scripts/download-dialog-audio.mjs
 ```
 
-Estos scripts preparan recursos dentro de android/app/src/main/assets/ para el proyecto Android. Su presencia en el APK no demuestra por sí sola que el WebView los esté usando; la ruta efectiva de cada recurso debe comprobarse en la aplicación.
+Estos scripts preparan el currículo y las ilustraciones nativas. La interfaz activa es un WebView y reproduce los audios publicados en la web, donde el Service Worker aplica la política de red y caché. Por eso los WAV del catálogo web no se duplican dentro del APK: la antigua tarea de empaquetarlos generaba unos 68 MB de recursos que el WebView no utilizaba. El script download-dialog-audio.mjs se conserva para una futura integración nativa, pero no forma parte de los builds actuales.
 
 ## Antes de publicar
 
