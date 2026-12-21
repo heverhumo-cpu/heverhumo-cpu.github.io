@@ -2446,6 +2446,7 @@ const PASSPORT_PHRASES = [
 let passportSelectedDestination = null;
 let passportSelectedCulture = null;
 let passportPracticeDestination = null;
+let passportMapResizeObserver = null;
 
 function passportSnapshot() {
   const api = window.CzeAmigoProgress;
@@ -3037,8 +3038,8 @@ function renderPassportMap(snapshot) {
       city.icon
     );
     pin.type = "button";
-    pin.style.left = (6 + city.x * 0.88) + "%";
-    pin.style.top = (7 + city.y * 0.86) + "%";
+    pin.dataset.mapX = String(city.x);
+    pin.dataset.mapY = String(city.y);
     pin.dataset.passportAction = "open";
     pin.dataset.destination = city.id;
     pin.dataset.citySearch = (city.name + " " + city.spanish + " " + city.region).toLocaleLowerCase("es");
@@ -3110,6 +3111,40 @@ function renderPassportMap(snapshot) {
   noResults.textContent = "No encontramos esa ciudad. Prueba con otro nombre o región.";
   mapSection.appendChild(noResults);
   content.replaceChildren(mapSection);
+
+  if (passportMapResizeObserver) {
+    passportMapResizeObserver.disconnect();
+    passportMapResizeObserver = null;
+  }
+  if (!passportSelectedDestination) {
+    const positionPassportPins = () => {
+      const width = map.clientWidth;
+      const height = map.clientHeight;
+      if (!width || !height) return;
+      const imageBoxWidth = width * 0.86;
+      const imageBoxHeight = height * 0.94;
+      const imageAspect = 720 / 620;
+      const imageWidth = Math.min(imageBoxWidth, imageBoxHeight * imageAspect);
+      const imageHeight = imageWidth / imageAspect;
+      const imageLeft = width * 0.07 + (imageBoxWidth - imageWidth) / 2;
+      const imageTop = height * 0.03 + (imageBoxHeight - imageHeight) / 2;
+
+      map.querySelectorAll(".passport-map-pin").forEach(pin => {
+        const cityX = Number(pin.dataset.mapX);
+        const cityY = Number(pin.dataset.mapY);
+        if (!Number.isFinite(cityX) || !Number.isFinite(cityY)) return;
+        const svgX = 12 + (cityX / 100) * 696;
+        const svgY = 202.9 + (cityY / 100) * 405.1;
+        pin.style.left = ((imageLeft + (svgX / 720) * imageWidth) / width * 100) + "%";
+        pin.style.top = ((imageTop + (svgY / 620) * imageHeight) / height * 100) + "%";
+      });
+    };
+    positionPassportPins();
+    if (typeof ResizeObserver === "function") {
+      passportMapResizeObserver = new ResizeObserver(positionPassportPins);
+      passportMapResizeObserver.observe(map);
+    }
+  }
 
   if (passportSelectedDestination) {
     renderPassportDestination(snapshot, passportSelectedDestination);
