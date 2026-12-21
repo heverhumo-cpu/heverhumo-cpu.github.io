@@ -7,7 +7,7 @@
 - Titular legal: **[completar en la versión legal final]**, persona física.
 - Nombre comercial/producto: Cześć Amigo.
 - Dirección postal de contacto: **[utilizar un domicilio profesional o canal postal válido; no publicar domicilio residencial]**.
-- Correo de privacidad: **afuegomedio7@gmail.com**
+- Correo de privacidad: **nexplo.contact@gmail.com**
 - Delegado de protección de datos: **[PENDIENTE: determinar si aplica; no inventar uno]**
 
 NEXPLO es el nombre previsto para una futura empresa matriz, pero no se ha confirmado su constitución ni que sea el responsable. No atribuirle el tratamiento hasta verificarlo.
@@ -67,4 +67,4 @@ Explicar localStorage, service worker/cache y cualquier cookie o almacenamiento 
 
 Fecha de entrada en vigor: **[PENDIENTE]**  
 Versión: borrador interno.  
-Contacto de privacidad: **afuegomedio7@gmail.com**
+Contacto de privacidad: **nexplo.contact@gmail.com**
