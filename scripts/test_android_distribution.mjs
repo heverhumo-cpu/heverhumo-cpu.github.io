@@ -28,6 +28,9 @@ assert.ok(releaseWorkflow.includes("app-direct-release.apk"));
 assert.ok(releaseWorkflow.includes("Verify signed Play package identity and signatures"));
 assert.ok(releaseWorkflow.includes("apksigner") && releaseWorkflow.includes("jarsigner -verify"));
 assert.ok(releaseWorkflow.includes('test "$PACKAGE_NAME" = "com.heverhumo.cesciamigo"'));
+assert.ok(releaseWorkflow.includes('test "$DIRECT_PACKAGE" = "com.heverhumo.cesciamigo.direct"'));
+assert.ok(releaseWorkflow.includes('test "$TARGET_SDK" = "36"'));
+assert.ok(releaseWorkflow.includes("android.permission.REQUEST_INSTALL_PACKAGES"));
 assert.doesNotMatch(buildWorkflow + releaseWorkflow, /download-dialog-audio\.mjs/, "El contenedor WebView no debe empaquetar WAV web que no consume.");
 
 console.log("OK: Play variant uses the permanent app ID and removes external APK installation; direct variant retains its separate package and updater.");
