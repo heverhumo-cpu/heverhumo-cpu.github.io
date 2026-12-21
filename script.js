@@ -3056,8 +3056,9 @@ function renderPassportMap(snapshot) {
     passportElement("span", "", "🟢 Descubierto")
   );
   mapSection.appendChild(legend);
-  const mapCreditLink = passportElement("a", "passport-photo-credit passport-map-credit-link", "ⓘ Fuente y licencia del mapa");
-  mapCreditLink.href = "https://commons.wikimedia.org/wiki/File:Poland_-_shape.svg";
+  const mapCreditLink = passportElement("a", "passport-photo-credit passport-map-credit-link", "ⓘ Fuente: PRG · Geoportal.gov.pl");
+  mapCreditLink.href = "https://www.geoportal.gov.pl/en/data/national-register-of-boundaries/";
+  mapCreditLink.title = "Datos oficiales de límites administrativos de Polonia. Descarga gratuita y uso permitido con cita de la fuente.";
   mapCreditLink.target = "_blank";
   mapCreditLink.rel = "noopener noreferrer";
   mapSection.appendChild(mapCreditLink);
