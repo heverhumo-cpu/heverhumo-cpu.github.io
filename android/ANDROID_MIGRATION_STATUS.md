@@ -6,7 +6,8 @@ Actualizado: 21 de diciembre de 2026.
 
 - La aplicación Android actual es un contenedor híbrido con Kotlin y WebView.
 - MainActivity.kt carga la experiencia web publicada mediante SITE_URL?app=android.
-- La web es la fuente principal de pantallas, cursos, misiones, pasaporte, cuenta y progreso.
+- La web es la fuente principal de pantallas, cursos, misiones, pasaporte, cuenta, progreso y reproducción de audio.
+- Los builds actuales ya no duplican dentro del APK los WAV del sitio: la tarea anterior añadía aproximadamente 68 MB que el WebView no utilizaba. Los audios web siguen bajo la política de red y caché del Service Worker.
 - Kotlin aporta puentes para reconocimiento de voz, hápticos, notificaciones y navegación.
 - Hay dos variantes: play, sin actualizador externo y sin REQUEST_INSTALL_PACKAGES; direct, con actualizador de GitHub Releases y permiso de instalación externa.
 - No es correcto describir el proyecto actual como una aplicación enteramente nativa Jetpack Compose. Las dependencias Compose, DataStore y Room presentes en Gradle no demuestran que las pantallas principales estén implementadas con esas tecnologías.
