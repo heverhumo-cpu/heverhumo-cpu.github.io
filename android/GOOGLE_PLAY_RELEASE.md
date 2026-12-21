@@ -2,65 +2,52 @@
 
 La aplicación usa el identificador permanente `com.heverhumo.cesciamigo`. No lo cambies después de publicar la primera versión.
 
-## Estado verificado el 21 de diciembre de 2026
+## Estado técnico verificado — 21 de diciembre de 2026
 
-- La clave JKS de carga ya está configurada como secretos de GitHub Actions; el workflow restauró el almacén y validó alias y contraseña.
-- Ejecución de publicación correcta: [Android release bundle #3](https://github.com/heverhumo-cpu/heverhumo-cpu.github.io/actions/runs/50775663010).
-- Se generaron el AAB de Play, el APK de Play y el APK directo. Los tres se incluyeron en el artefacto `czesc-amigo-signed-android`.
-- El workflow validó `com.heverhumo.cesciamigo`, la firma APK v2 y la firma del AAB. También confirmó que APK Play y APK directo usan el mismo certificado de carga.
-- SHA-256 del certificado de carga observado en el build: `50ae0fdfd921629fa6e5d92b6f723c03751725d99dba174bf06f14b9d133a844`. Debe compararse con el certificado de carga registrado en Play Console; la firma criptográfica correcta no demuestra por sí sola que Google Play ya lo haya registrado.
-- El artefacto está disponible hasta el 21 de marzo de 2027. La compilación corresponde al commit `0d727cb70c5d651d5941ff6123f7583290e4d92a`; debe generarse otro paquete desde el último commit antes de subirlo a Play.
-- La clave privada y sus contraseñas nunca deben subirse al repositorio.
+- El workflow de publicación restaura la clave JKS de carga desde GitHub Actions Secrets. No se necesita generar otra clave ni compartir contraseñas.
+- Ejecución más reciente correcta: [Android release bundle #50778367432](https://github.com/heverhumo-cpu/heverhumo-cpu.github.io/actions/runs/50778367432).
+- Commit empaquetado: `137f4740488db2bde4bebf08df95ef04a021c9e9`.
+- Artefacto: `czesc-amigo-signed-android`, disponible hasta el 21 de marzo de 2027.
+- Contiene `app-play-release.aab`, `app-play-release.apk` y `app-direct-release.apk`.
+- El workflow validó el application ID Play `com.heverhumo.cesciamigo`, el ID direct `com.heverhumo.cesciamigo.direct`, el SDK objetivo 36, la firma APK/AAB y que la variante Play no declare `REQUEST_INSTALL_PACKAGES`.
+- SHA-256 del certificado de carga observado: `50ae0fdfd921629fa6e5d92b6f723c03751725d99dba174bf06f14b9d133a844`. Comparar con el certificado de carga registrado en Play Console.
+- La clave privada permanece fuera del repositorio y no debe enviarse por chat ni añadirse a Git.
 
-## Configurar la clave de carga
+## Descargar y probar
 
-Crea una clave de carga en un equipo de confianza con Java/Android Studio y conserva dos copias de seguridad cifradas fuera de GitHub. No compartas el archivo ni sus contraseñas en el chat. Ejemplo de generación (ejecutar localmente y guardar las contraseñas en un gestor seguro):
+1. Abrir la ejecución más reciente enlazada arriba.
+2. Descargar el artefacto `czesc-amigo-signed-android`.
+3. Extraer `app-play-release.apk` para instalar y probar en un teléfono físico.
+4. Para Play Console, usar únicamente `app-play-release.aab`. No subir el APK ni el paquete `direct`.
+5. Seguir `android/DEVICE_RELEASE_QA.md` y registrar los resultados.
 
-```bash
-keytool -genkeypair -v -keystore czesc-amigo-upload.jks -alias czesc-amigo-upload -keyalg RSA -keysize 2048 -validity 10000
-```
+## Variantes de distribución
 
-Elige una contraseña fuerte para el almacén y otra para la clave. No pierdas esta clave: futuras actualizaciones deben seguir firmándose con la misma clave de carga registrada en Play Console.
+- `playRelease`: application ID `com.heverhumo.cesciamigo`; no incluye el actualizador externo ni el permiso de instalación de paquetes. Google Play gestiona las actualizaciones.
+- `directRelease`: application ID `com.heverhumo.cesciamigo.direct`; conserva el actualizador de GitHub Releases. No subir este APK a Play Console.
+- La app Android es un contenedor híbrido WebView con integración nativa. La experiencia educativa principal se sirve desde GitHub Pages; no es una app íntegramente nativa Compose.
 
-Añade estos cuatro GitHub Actions Secrets en Settings → Secrets and variables → Actions:
+## Pendientes que requieren acción fuera del repositorio
 
-- `ANDROID_KEYSTORE_BASE64`: contenido Base64 del archivo JKS.
-- `ANDROID_KEYSTORE_PASSWORD`: contraseña del almacén.
-- `ANDROID_KEY_ALIAS`: alias de la clave.
-- `ANDROID_KEY_PASSWORD`: contraseña de la clave.
+### En el teléfono
+- Instalar el APK Play y probar inicio, navegación, cursos, XP, audio, micrófono, permisos, sesión, sincronización, recordatorios y modo avión.
+- Verificar continuidad de datos al actualizar una versión anterior.
+- No declarar una prueba física superada hasta registrar el modelo, Android y resultados.
 
-En Linux/macOS, el valor Base64 se obtiene con:
+### En Google Play Console
+- Confirmar que el SHA-256 del certificado de carga coincide con el registrado.
+- Completar verificación de identidad de la cuenta y cualquier requisito de pruebas cerradas.
+- Completar Data safety, acceso a micrófono, audiencia, clasificación de contenido y anuncios según el comportamiento real.
+- Añadir la ficha, icono 512×512, imagen destacada 1024×500 y capturas reales.
+- Subir el AAB de este commit o uno reconstruido desde un commit posterior; revisar el informe de pre-lanzamiento antes de producción.
 
-```bash
-base64 -w 0 czesc-amigo-upload.jks
-```
+### Privacidad, contratos y operación
+- No publicar los borradores legales como definitivos: faltan bases jurídicas, conservación, inventario contractual de proveedores/transferencias y revisión profesional para Polonia/EEE.
+- Confirmar titular, correo y dirección postal profesional o canal postal válido que el responsable acepte hacer público. No publicar domicilio residencial sin decisión expresa.
+- Verificar DPA, subencargados, ubicaciones y retención para Supabase, GitHub Pages, jsDelivr/unpkg y motores de reconocimiento de voz.
+- Confirmar que GitHub Pages es compatible con el modelo de servicio previsto; migrar hosting si el uso comercial no encaja en sus condiciones.
+- Mantener desactivados anuncios, analítica y pagos hasta cerrar las revisiones legales y de consentimiento.
 
-En macOS, usa `base64 czesc-amigo-upload.jks | tr -d '\\n'`. En Windows PowerShell:
+## Regla de salida
 
-```powershell
-[Convert]::ToBase64String([IO.File]::ReadAllBytes('czesc-amigo-upload.jks'))
-```
-
-Después ejecuta manualmente el workflow **Android release bundle** desde GitHub Actions o crea un tag `android-v1.0.0`. Descarga el artefacto `czesc-amigo-signed-android`. Contiene el AAB de Play firmado, el APK de Play firmado y el APK directo firmado.
-
-## Bloqueos técnicos detectados en el build actual
-
-- La variante `playRelease` utiliza el identificador permanente `com.heverhumo.cesciamigo`; la variante `directRelease` usa `com.heverhumo.cesciamigo.direct`. Antes de publicar, verificar el application ID del AAB final y probar la instalación/actualización.
-- La variante `play` desactiva el actualizador de GitHub y elimina `REQUEST_INSTALL_PACKAGES` del manifiesto combinado. La variante `direct` mantiene el actualizador externo para APK distribuidos directamente.
-- MainActivity contiene el actualizador externo, pero solo se activa en la variante `direct`. La variante `play` lo desactiva y elimina `REQUEST_INSTALL_PACKAGES`; las actualizaciones de la versión Play quedan a cargo de Google Play.
-- El workflow genera un AAB y APK Play para Google Play, y por separado publica el APK `direct` en GitHub Releases para instalaciones directas. Ese APK directo no es el paquete que se debe subir a Play Console.
-
-## Antes de enviar a revisión
-
-No publicar hasta completar y verificar:
-
-1. Pruebas funcionales en dispositivos Android reales, incluida la versión mínima compatible.
-2. Contenido A0–B2, misiones, audios e imágenes con sus licencias y atribuciones.
-3. Inicio de sesión, sincronización, funcionamiento sin conexión y eliminación de cuenta/datos.
-4. Política de privacidad pública y formulario Data safety coherente con el comportamiento real y todos los SDK.
-5. Firma verificada automáticamente: el workflow comprueba el identificador de paquete Play y valida la firma del APK y del AAB antes de publicar los artefactos.
-6. Confirmar que Play Console acepta la clave de carga y que la cuenta ha terminado la verificación de identidad.
-7. Ficha de Play Store, capturas, icono, clasificación de contenido y declaración de anuncios.
-8. Prueba cerrada y demás requisitos que Play Console muestre para esta cuenta.
-
-La generación de un AAB no equivale a aprobación de Google Play ni significa que la aplicación esté lista para producción.
+Un AAB firmado significa que el paquete superó las verificaciones técnicas automatizadas. No significa que se haya probado en un teléfono, que el certificado esté aceptado por Play Console, que la ficha esté aprobada o que los documentos legales cumplan la normativa. No enviar a producción hasta cerrar todos los puntos bloqueantes.
