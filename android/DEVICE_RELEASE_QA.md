@@ -1,10 +1,12 @@
 # Prueba manual de prepublicación — Cześć Amigo Android
 
-**Objetivo:** comprobar el paquete Play firmado en un teléfono físico antes de enviar el AAB a Google Play. Última compilación firmada disponible: ejecución #50782214342 (Artifact ID `17429742617`, generado el 21 de diciembre de 2026). (commit `cecab0690af957a509da859fc80dfc352d4cc879`).
+**Objetivo:** comprobar el paquete Play firmado en un teléfono físico antes de enviar el AAB a Google Play.
+
+**Candidato web/legal vigente:** commit `c1a8d7392ce1c89ee14b4b8e93dfa1346505852d`. En este commit se corrigió el intercambio de contenidos entre `privacidad.html` y `terminos.html`; GitHub Pages y la compilación Android web-experience finalizaron correctamente. La compilación firmada anterior (#50782475156) corresponde a un commit anterior. Se ha solicitado una nueva compilación Android firmada mediante este cambio en la guía; sustituye las referencias de abajo por el nuevo run/artifact cuando termine correctamente. No instalar el paquete anterior como candidato final.
 
 ## Paquete de prueba
 
-- Workflow: https://github.com/heverhumo-cpu/heverhumo-cpu.github.io/actions/runs/50782214342
+- Workflow: Pendiente: enlazar aquí la ejecución de Android release bundle generada desde el commit final.
 - Artefacto: `czesc-amigo-signed-android`
 - Instalar `app-play-release.apk`, no el APK `direct` ni el APK `debug`.
 - Application ID esperado: `com.heverhumo.cesciamigo`.
@@ -12,7 +14,7 @@
 
 ## Preparación
 
-1. Descargar el artefacto `czesc-amigo-signed-android` desde la ejecución #50782214342 y extraer el ZIP.
+1. Descargar el artefacto `czesc-amigo-signed-android` desde la ejecución de Android release bundle enlazada arriba y extraer el ZIP.
 2. En el teléfono, permitir temporalmente la instalación desde el gestor de archivos utilizado, si Android lo solicita.
 3. Instalar `app-play-release.apk`. Si ya existe una versión con el mismo application ID, actualizarla sin borrar los datos para comprobar continuidad.
 4. Abrir la app con conexión Wi-Fi y luego repetir las pruebas principales con datos móviles si es posible.
