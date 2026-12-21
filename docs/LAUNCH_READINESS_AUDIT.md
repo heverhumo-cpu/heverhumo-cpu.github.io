@@ -63,3 +63,12 @@ No marcar el lanzamiento comercial como listo hasta que:
 - El acceso a contenidos educativos básicos sigue disponible sin cuenta.
 - Esta medida es una autodeclaración, no una verificación documental ni un control robusto contra suplantación. No afirmar que la edad queda verificada.
 - Las páginas públicas de privacidad y términos describen esta diferencia. Sigue pendiente la evaluación jurídica de la política de edad y su idoneidad para los mercados elegidos.
+
+
+## Verificación de requisitos de Google Play y hosting — 21 de diciembre de 2026
+
+- Google Play exige para nuevas aplicaciones y actualizaciones desde el 31 de agosto de 2026 target API 36 o superior. Cześć Amigo compila con `targetSdk = 36`; el workflow también comprueba el SDK del APK Play. La exigencia debe volver a verificarse antes de cada envío.
+- Google Play exige una política de privacidad pública, accesible sin inicio de sesión ni restricciones geográficas, y que describa específicamente los datos recopilados, utilizados y compartidos. La página actual existe, pero no está terminada y no debe enviarse como versión legal definitiva.
+- La ficha y App content requieren declaraciones de anuncios, acceso de revisores, audiencia, clasificación de contenido, permisos sensibles y Data safety. El paquete declara RECORD_AUDIO; Data safety debe incluir también el tratamiento que ocurra en el WebView y SDK de terceros.
+- GitHub documenta que Pages no está permitido como hosting gratuito de una web principalmente dirigida a operar un negocio online o un SaaS comercial. Si Cześć Amigo se convierte en un servicio comercial/SaaS, no asumir que Pages es válido: confirmar el encaje o migrar a un hosting adecuado antes de monetizar.
+- Este documento sigue siendo una auditoría interna, no una aprobación de Google ni dictamen legal.
