@@ -87,9 +87,11 @@ No marcar el lanzamiento comercial como listo hasta que:
 
 ## Última reconstrucción firmada — 21 de diciembre de 2026
 
-- Ejecución final: [Android release bundle #50780560360](https://github.com/heverhumo-cpu/heverhumo-cpu.github.io/actions/runs/50780560360), resultado SUCCESS.
-- Commit empaquetado: `cdd0bcce11f3fb64113655e28719e3c4bd1f854e`.
-- Artefacto `czesc-amigo-signed-android`, 8.725.196 bytes, SHA-256 ZIP `c7027b432ec98255617a28d2ea09375afc56ab98d1048918155088748fb2acc8`, disponible hasta el 21 de marzo de 2027.
-- La compilación terminó, la verificación de identidad y firmas terminó y los archivos se subieron correctamente. Application ID verificado: `com.heverhumo.cesciamigo`. Certificado de carga SHA-256: `50ae0fdfd921629fa6e5d92b6f723c03751725d99dba174bf06f14b9d133a844`.
-- El workflow Android web-experience del mismo commit terminó SUCCESS; Pages y privacidad también terminaron SUCCESS en el commit posterior de documentación.
-- El paquete sigue sin prueba física. El AAB está técnicamente firmado, pero no se ha cotejado su certificado con Play Console ni completado Data safety/legales.
+- Ejecución: [Android release bundle #50782214342](https://github.com/heverhumo-cpu/heverhumo-cpu.github.io/actions/runs/50782214342), resultado SUCCESS.
+- Commit empaquetado: `cecab0690af957a509da859fc80dfc352d4cc879`.
+- Artefacto `czesc-amigo-signed-android`, Artifact ID `17429742617`, 8.725.187 bytes, disponible hasta el 21 de marzo de 2027. El hash ZIP de esta reconstrucción no se calculó; no reutilizar el hash de una ejecución anterior.
+- El workflow completó exportación de currículo A0–B2, descarga de ilustraciones, restauración de la clave desde GitHub Secrets, pruebas unitarias, compilación AAB/APKs, verificación de identidad, SDK y firmas.
+- Application ID Play verificado: `com.heverhumo.cesciamigo`; certificado de carga SHA-256: `50ae0fdfd921629fa6e5d92b6f723c03751725d99dba174bf06f14b9d133a844`.
+- El despliegue de GitHub Pages del mismo commit terminó SUCCESS. La compilación Android web-experience seguía en curso al actualizar esta auditoría.
+- Se corrigieron los enlaces de `android/DEVICE_RELEASE_QA.md` y `android/GOOGLE_PLAY_RELEASE.md` para que apunten a este candidato firmado.
+- El paquete sigue sin prueba física. El certificado aún debe cotejarse en Play Console y no se han completado Data safety, revisión legal, decisión de hosting, recursos gráficos ni ficha final.
