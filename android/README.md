@@ -8,7 +8,7 @@ Kotlin aporta integración con Android:
 - Reconocimiento de voz del sistema mediante SpeechRecognizer y un puente JavaScript.
 - Solicitud del permiso RECORD_AUDIO cuando el usuario inicia una práctica oral.
 - Hápticos, notificaciones y navegación del sistema.
-- Descarga y gestión de actualizaciones de la aplicación.
+- Descarga y gestión de actualizaciones de GitHub Releases únicamente en la variante direct. La variante play deja las actualizaciones en manos de Google Play.
 
 Por tanto, el contenido web necesita conexión para cargarse inicialmente y sus capacidades sin conexión dependen del Service Worker, la caché del navegador y los recursos que ya se hayan descargado. No debe describirse como una app totalmente nativa ni atribuirle pantallas Compose que no están implementadas.
 
@@ -18,7 +18,7 @@ Por tanto, el contenido web necesita conexión para cargarse inicialmente y sus 
 - Min SDK: 26.
 - Compile SDK / Target SDK: 36.
 - Java: 17.
-- La variante debug añade el sufijo .debug para poder instalarla junto a la versión publicable. La variante release utiliza el identificador permanente com.heverhumo.cesciamigo.
+- Hay dos variantes de distribución: play (Google Play) y direct (APK directo). Play usa el identificador permanente com.heverhumo.cesciamigo y no incluye el actualizador externo ni el permiso REQUEST_INSTALL_PACKAGES. Direct usa com.heverhumo.cesciamigo.direct y conserva el actualizador de GitHub Releases. Las variantes debug añaden además el sufijo .debug.
 - La variante release requiere configurar la firma mediante variables de entorno; no se deben guardar keystores ni contraseñas en el repositorio.
 
 ## Permisos y voz
