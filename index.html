@@ -8,7 +8,7 @@
   <meta name="description" content="Aprende polaco desde cero con Cześć Amigo. Cursos, misiones y aventuras para desenvolverte en Polonia.">
   <script>window.CZE_AMIGO_NATIVE_APP = new URLSearchParams(location.search).get("app") === "android"; if (window.CZE_AMIGO_NATIVE_APP) document.documentElement.classList.add("native-app");</script>
   <title>Cześć Amigo | Aprende polaco</title>
-  <link rel="stylesheet" href="style.css?v=20261221-passport-clean-01">
+  <link rel="stylesheet" href="style.css?v=20261221-course-compact-03">
   <link rel="stylesheet" href="experience.css?v=20261218-09">
   <link rel="stylesheet" href="learning-expansion.css?v=20261217-02">
   <link rel="stylesheet" href="poland-world.css?v=20261217-05">
@@ -370,7 +370,7 @@
           </button>
         </div>
         <div class="section-block">
-          <button type="button" class="feature-card" data-view="verbos"><span class="feature-icon">🔤</span><span class="feature-content"><strong>Verbos frecuentes</strong><span>Consulta conjugaciones en presente y practica las formas más usadas según tu nivel.</span></span></button>
+          <button type="button" class="feature-card" data-view="verbos"><span class="feature-icon" aria-hidden="true">🔄</span><span class="feature-content"><strong>Verbos frecuentes</strong><span>Consulta conjugaciones en presente y practica las formas más usadas según tu nivel.</span></span></button>
         </div>
       </section>
 
@@ -651,17 +651,17 @@
       <section class="section-block data-backup-section">
         <div class="section-heading">
           <h2>Copia de seguridad</h2>
-          <p>Guarda tu progreso para poder recuperarlo si cambias de teléfono o reinstalas Cześć Amigo.</p>
+          <p>Crea una copia de tus datos de aprendizaje en este dispositivo. Después copia el texto y guárdalo en tus notas o archivos para poder restaurarlo si cambias de teléfono.</p>
         </div>
         <div class="data-backup-actions">
-          <button type="button" class="secondary-button" id="export-progress-backup">Preparar copia de mi progreso</button>
-          <button type="button" class="secondary-button" id="copy-progress-backup" hidden>Copiar copia</button>
+          <button type="button" class="secondary-button" id="export-progress-backup">Generar copia de seguridad</button>
+          <button type="button" class="secondary-button" id="copy-progress-backup" hidden>Copiar texto de la copia</button>
         </div>
-        <textarea id="progress-backup-data" class="data-backup-textarea" rows="5" spellcheck="false" placeholder="Aquí aparecerá la copia. También puedes pegar aquí una copia anterior para restaurarla." aria-label="Datos de copia de seguridad"></textarea>
+        <textarea id="progress-backup-data" class="data-backup-textarea" rows="5" spellcheck="false" placeholder="Aquí aparecerá el texto de tu copia. Para recuperar un progreso anterior, pega aquí su texto y pulsa Restaurar." aria-label="Datos de copia de seguridad"></textarea>
         <div class="data-backup-actions">
           <button type="button" class="secondary-button" id="restore-progress-backup">Restaurar progreso desde esta copia</button>
         </div>
-        <p id="progress-backup-status" class="data-backup-status" role="status" aria-live="polite">La copia incluye el progreso y los datos de aprendizaje guardados en este dispositivo; no incluye contraseñas ni sesiones de cuenta.</p>
+        <p id="progress-backup-status" class="data-backup-status" role="status" aria-live="polite">La copia no se guarda automáticamente. Primero genérala, después pulsa «Copiar texto de la copia» y guárdala fuera de la aplicación. No incluye contraseñas ni sesiones de cuenta.</p>
       </section>
 
     </section>
