@@ -7,7 +7,7 @@
 Titular previsto: **[completar en la versión legal final]**, persona física.  
 Producto: **Cześć Amigo**, servicio educativo independiente.  
 Dirección postal de contacto: **[utilizar un domicilio profesional o canal postal válido; no publicar domicilio residencial]**.  
-Correo de soporte: **afuegomedio7@gmail.com**.
+Correo de soporte: **nexplo.contact@gmail.com**.
 
 NEXPLO es un nombre previsto para una futura empresa matriz; no es actualmente el titular ni una entidad que deba figurar como parte contractual.
 
