@@ -3138,6 +3138,18 @@ function renderPassportMap(snapshot) {
         pin.style.left = ((imageLeft + (svgX / 720) * imageWidth) / width * 100) + "%";
         pin.style.top = ((imageTop + (svgY / 620) * imageHeight) / height * 100) + "%";
       });
+
+      [
+        ["north", 0.03],
+        ["center", 0.5],
+        ["south", 0.97]
+      ].forEach(([region, position]) => {
+        const label = map.querySelector(".passport-map-region-label." + region);
+        if (!label) return;
+        const svgY = 202.9 + position * 405.1;
+        label.style.top = ((imageTop + (svgY / 620) * imageHeight) / height * 100) + "%";
+        if (region === "south") label.style.bottom = "auto";
+      });
     };
     positionPassportPins();
     if (typeof ResizeObserver === "function") {
