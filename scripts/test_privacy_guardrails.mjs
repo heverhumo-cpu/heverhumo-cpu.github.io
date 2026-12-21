@@ -25,6 +25,8 @@ assert.ok(!html.includes("ca-age-16-v1"));
 assert.ok(!html.includes("age-gate.js"));
 assert.ok(account.includes("Los contenidos educativos básicos pueden consultarse sin cuenta."));
 assert.ok(account.includes("debes tener al menos 16 años"));
+assert.ok(account.includes("mailto:nexplo.contact@gmail.com"), "El correo del panel de cuenta debe coincidir con el contacto público legal.");
+assert.doesNotMatch(account, /afuegomedio7@gmail\.com/);
 
 // Account deletion must call the authenticated server function and fail closed.
 assert.ok(account.includes('functions.invoke("delete-account"'));
