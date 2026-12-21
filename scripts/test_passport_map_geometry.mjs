@@ -26,7 +26,10 @@ assert.ok(finalMapBlock.includes("passport-map-country-label"));
 assert.ok(finalMapBlock.includes("#pasaporte .passport-map-surface::before"));
 assert.ok(finalMapBlock.includes("content:none!important"));
 assert.ok(finalMapBlock.includes("#pasaporte .passport-map-photo{display:none!important}"));
-assert.ok(!finalMapBlock.includes("display:none"));
+assert.ok(finalMapBlock.includes("#pasaporte .passport-map-surface::before"));
+assert.ok(finalMapBlock.includes("display:none!important"));
+assert.match(finalMapBlock, /#pasaporte \.passport-poland-shape\{[\s\S]*?display:block!important/);
+assert.doesNotMatch(finalMapBlock, /#pasaporte \.passport-poland-shape\{[^}]*display:none/);
 
 const destinationStart = app.indexOf("const PASSPORT_DESTINATIONS = [");
 const destinationEnd = app.indexOf("const PASSPORT_PHRASES", destinationStart);
