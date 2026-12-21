@@ -9,6 +9,10 @@ const [app, css, svg] = await Promise.all([
 ]);
 
 assert.match(svg, /viewBox="0 0 720 620"/);
+assert.ok(svg.includes("Państwowy Rejestr Granic (PRG)"));
+assert.ok(svg.includes("Geoportal.gov.pl"));
+assert.ok(app.includes("https://www.geoportal.gov.pl/en/data/national-register-of-boundaries/"));
+assert.ok(app.includes("Fuente: PRG · Geoportal.gov.pl"));
 assert.equal([...svg.matchAll(/<path\b/g)].length, 16, "El mapa debe conservar los 16 voivodatos.");
 assert.ok(css.includes('background-image: url("assets/cultura/voivodships-interactive.svg")'));
 assert.ok(app.includes("const positionPassportPins = () =>"));
