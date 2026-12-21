@@ -1,25 +1,41 @@
-# Cześć Amigo — Android nativo
+# Cześć Amigo para Android
 
-Aplicación Android nativa en Kotlin + Jetpack Compose. No utiliza WebView ni envuelve la web existente.
+## Arquitectura actual
 
-## Identidad técnica
-- Application ID: `com.heverhumo.cesciamigo`
-- Namespace: `com.heverhumo.cesciamigo`
-- Min SDK: 26
-- Compile/Target SDK: 36
-- Java: 17
+La aplicación Android actual es un **contenedor Android híbrido basado en WebView**, no una aplicación de pantallas nativas Jetpack Compose. MainActivity.kt crea un WebView y carga la experiencia web publicada en SITE_URL?app=android. La web es la fuente principal de navegación, cursos, misiones, pasaporte, perfil y estilos.
 
-## Funciones implementadas en el código
-- Navegación nativa: Inicio, Misiones, Cursos, Biblioteca, Pasaporte y Perfil.
-- Mascota Álex e ilustraciones de las misiones empaquetadas en los builds de CI.
-- Catálogo nativo de cursos A0, A1, A2, B1 y B2, extraído de las fuentes curriculares originales y validado antes de exportarlo.
-- Seis unidades por nivel, tres lecciones por unidad; vocabulario, explicaciones, ejemplos y preguntas de práctica.
-- Pronunciación mediante grabaciones locales y el motor de voz polaco instalado en Android como alternativa.
-- Misiones guiadas y práctica oral mediante el reconocedor de voz del sistema Android.
-- Persistencia local de XP y lecciones/misiones completadas con DataStore; una recompensa por contenido completado.
+Kotlin aporta integración con Android:
+- Reconocimiento de voz del sistema mediante SpeechRecognizer y un puente JavaScript.
+- Solicitud del permiso RECORD_AUDIO cuando el usuario inicia una práctica oral.
+- Hápticos, notificaciones y navegación del sistema.
+- Descarga y gestión de actualizaciones de la aplicación.
 
-## Generación local
-Antes de abrir o compilar el proyecto, desde la raíz del repositorio ejecuta:
+Por tanto, el contenido web necesita conexión para cargarse inicialmente y sus capacidades sin conexión dependen del Service Worker, la caché del navegador y los recursos que ya se hayan descargado. No debe describirse como una app totalmente nativa ni atribuirle pantallas Compose que no están implementadas.
+
+## Identidad y compilación
+
+- Namespace y application ID base: com.heverhumo.cesciamigo.
+- Min SDK: 26.
+- Compile SDK / Target SDK: 36.
+- Java: 17.
+- El build actual añade el sufijo .debug tanto a debug como a release. En consecuencia, el paquete generado actualmente es com.heverhumo.cesciamigo.debug también para la variante release. **No es todavía el identificador definitivo para Google Play.**
+- La variante release requiere configurar la firma mediante variables de entorno; no se deben guardar keystores ni contraseñas en el repositorio.
+
+## Permisos y voz
+
+El manifiesto declara INTERNET, RECORD_AUDIO, POST_NOTIFICATIONS, VIBRATE y REQUEST_INSTALL_PACKAGES. El permiso de micrófono se solicita al comenzar el reconocimiento oral. La aplicación no debe describirse como una app que no declara RECORD_AUDIO.
+
+El reconocimiento devuelve una transcripción del servicio disponible en el dispositivo; no mide con precisión fonética el acento ni la pronunciación. El tratamiento del audio puede depender del proveedor de reconocimiento y de sus políticas. Hay que mantener esta información alineada con la política de privacidad y las declaraciones de Google Play.
+
+## Progreso y cuentas
+
+El progreso de la experiencia web se guarda en el almacenamiento local del navegador (localStorage). La web incluye una integración de cuentas con Supabase para restaurar y sincronizar progreso cuando el usuario inicia sesión y la configuración del servicio está disponible. Esto no equivale a una base de datos Android nativa con DataStore o Room: esas dependencias están declaradas en Gradle, pero el flujo principal que carga MainActivity es el WebView.
+
+La sincronización y la recuperación de progreso deben probarse tanto en web como dentro del contenedor Android. No asumir que una sesión o progreso local se comparte automáticamente entre navegadores o dispositivos.
+
+## Desarrollo y generación de recursos
+
+Desde la raíz del repositorio:
 
 ```bash
 node android/scripts/export-curriculum.mjs
@@ -27,21 +43,15 @@ node android/scripts/download-visual-assets.mjs
 node android/scripts/download-dialog-audio.mjs
 ```
 
-Esto genera el JSON del currículo en `android/app/src/main/assets/`, descarga las ilustraciones y prepara los audios. GitHub Actions ejecuta estos pasos automáticamente antes de compilar.
+Estos scripts preparan recursos dentro de android/app/src/main/assets/ para el proyecto Android. Su presencia en el APK no demuestra por sí sola que el WebView los esté usando; la ruta efectiva de cada recurso debe comprobarse en la aplicación.
 
-Abre `android/` en Android Studio con Android SDK 36 y JDK 17. Para CI se utiliza Gradle 8.13.
+## Antes de publicar
 
-## Voz y privacidad
-La práctica oral abre el reconocedor de voz disponible en Android mediante `RecognizerIntent`. La app no declara el permiso directo `RECORD_AUDIO` ni graba audio en segundo plano: el servicio de reconocimiento del sistema gestiona la captura y puede procesar el audio según el proveedor, sus ajustes y su política de privacidad. La transcripción es orientativa; no mide fonética, acento ni fluidez. La pronunciación de las frases utiliza audios empaquetados y, cuando falta una grabación, TextToSpeech del sistema. La disponibilidad de una voz polaca depende del dispositivo.
+- Resolver el identificador de paquete definitivo y retirar el sufijo .debug de la variante publicable.
+- Configurar firma segura y generar un AAB firmado.
+- Revisar los permisos y las declaraciones de privacidad según el comportamiento real.
+- Probar navegación, micrófono, audios, progreso, sincronización, actualizaciones, modo avión y accesibilidad en teléfonos físicos.
+- Confirmar que la experiencia web no depende de recursos remotos que deban estar disponibles sin conexión.
+- Completar la revisión legal y de Google Play.
 
-No hay anuncios ni analítica en la aplicación Android actual.
-
-## Aún no declarar listo para producción
-Antes de producción se deben verificar:
-- Compilación y tests verdes en el commit final, APK descargable e instalación en dispositivos físicos.
-- Pruebas completas de navegación, respuestas, XP, reinicio, accesibilidad y modo avión.
-- Sincronización de cuenta y progreso con Supabase (todavía no conectada en la app Android).
-- Revisión legal de privacidad, tratamiento de datos, proveedores y políticas de Google Play.
-- Keystore de carga privado, AAB firmado y pruebas de publicación en Play Console.
-
-La compilación de CI no sustituye las pruebas en teléfonos reales ni la revisión de Google Play.
+Una compilación verde de CI no sustituye las pruebas en dispositivos físicos ni demuestra que el paquete esté listo para publicación.
