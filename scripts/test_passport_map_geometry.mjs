@@ -1,0 +1,33 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+
+const read = path => readFile(new URL("../" + path, import.meta.url), "utf8");
+const [app, css, svg] = await Promise.all([
+  read("script.js"),
+  read("style.css"),
+  read("assets/cultura/voivodships-interactive.svg")
+]);
+
+assert.match(svg, /viewBox="0 0 720 620"/);
+assert.equal([...svg.matchAll(/<path\b/g)].length, 16, "El mapa debe conservar los 16 voivodatos.");
+assert.ok(css.includes('background-image: url("assets/cultura/voivodships-interactive.svg")'));
+assert.ok(app.includes("const positionPassportPins = () =>"));
+assert.ok(app.includes("const imageBoxWidth = width * 0.86"));
+assert.ok(app.includes("const imageBoxHeight = height * 0.94"));
+assert.ok(app.includes("const svgX = 12 + (cityX / 100) * 696"));
+assert.ok(app.includes("const svgY = 202.9 + (cityY / 100) * 405.1"));
+assert.ok(app.includes("new ResizeObserver(positionPassportPins)"));
+assert.ok(app.includes("pin.dataset.mapX = String(city.x)"));
+assert.ok(app.includes("pin.dataset.mapY = String(city.y)"));
+
+const destinationStart = app.indexOf("const PASSPORT_DESTINATIONS = [");
+const destinationEnd = app.indexOf("const PASSPORT_PHRASES", destinationStart);
+assert.ok(destinationStart >= 0 && destinationEnd > destinationStart);
+const destinationBlock = app.slice(destinationStart, destinationEnd);
+const cities = [...destinationBlock.matchAll(/id:\s*"([^"]+)"[\s\S]*?x:\s*(\d+),\s*y:\s*(\d+)/g)];
+assert.equal(cities.length, 13, "Todos los destinos deben conservar coordenadas para situarlos sobre el mapa.");
+for (const city of cities) {
+  const x = Number(city[2]), y = Number(city[3]);
+  assert.ok(x >= 0 && x <= 100 && y >= 0 && y <= 100, "Coordenadas fuera de rango: " + city[1]);
+}
+console.log("OK: silueta real con 16 voivodatos y 13 marcadores alineados al SVG, también al cambiar el tamaño.");
