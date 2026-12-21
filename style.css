@@ -6619,9 +6619,9 @@ textarea:focus-visible {
   font-size:clamp(10px,2.4vw,13px);font-weight:800;letter-spacing:3px;
   pointer-events:none
 }
-#pasaporte .passport-map-region-label.north{top:5%;left:50%;transform:translateX(-50%)}
-#pasaporte .passport-map-region-label.center{top:48%;left:50%;transform:translate(-50%,-50%)}
-#pasaporte .passport-map-region-label.south{bottom:5%;left:50%;transform:translateX(-50%)}
+#pasaporte .passport-map-region-label.north{top:35%;left:50%;transform:translateX(-50%)}
+#pasaporte .passport-map-region-label.center{top:60%;left:50%;transform:translate(-50%,-50%)}
+#pasaporte .passport-map-region-label.south{top:83%;left:50%;transform:translateX(-50%)}
 #pasaporte .passport-map-pin{
   width:clamp(34px,8.5vw,43px)!important;height:clamp(34px,8.5vw,43px)!important;
   font-size:clamp(15px,4vw,19px)!important;
