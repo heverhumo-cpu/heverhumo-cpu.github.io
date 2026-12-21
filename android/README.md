@@ -18,7 +18,7 @@ Por tanto, el contenido web necesita conexión para cargarse inicialmente y sus 
 - Min SDK: 26.
 - Compile SDK / Target SDK: 36.
 - Java: 17.
-- El build actual añade el sufijo .debug tanto a debug como a release. En consecuencia, el paquete generado actualmente es com.heverhumo.cesciamigo.debug también para la variante release. **No es todavía el identificador definitivo para Google Play.**
+- La variante debug añade el sufijo .debug para poder instalarla junto a la versión publicable. La variante release utiliza el identificador permanente com.heverhumo.cesciamigo.
 - La variante release requiere configurar la firma mediante variables de entorno; no se deben guardar keystores ni contraseñas en el repositorio.
 
 ## Permisos y voz
