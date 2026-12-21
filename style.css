@@ -6660,3 +6660,40 @@ textarea:focus-visible {
   #pasaporte .passport-city-card{padding:8px!important}
   #pasaporte .passport-city-card .passport-photo-frame{aspect-ratio:1/1!important}
 }
+
+
+/* Ajuste compacto de Cursos en pantallas pequeñas. */
+@media(max-width:600px){
+  #cursos .level-grid{
+    display:flex!important;gap:10px!important;overflow-x:auto!important;
+    scroll-snap-type:x mandatory!important;padding:3px 2px 10px!important;
+  }
+  #cursos .level-card{
+    flex:0 0 124px!important;width:124px!important;min-width:124px!important;
+    max-width:124px!important;height:132px!important;min-height:132px!important;
+    padding:11px 9px!important;gap:5px!important;border-radius:17px!important;
+    scroll-snap-align:start!important;
+  }
+  #cursos .level-card strong{font-size:25px!important}
+  #cursos .level-card span{font-size:12px!important}
+  #cursos .level-card small{font-size:10px!important;line-height:1.25!important}
+  #cursos .feature-grid{gap:10px!important}
+  #cursos .feature-card{
+    min-height:0!important;height:auto!important;padding:13px!important;
+    border-radius:17px!important;gap:8px!important;box-shadow:0 4px 13px rgba(48,69,51,.06)!important;
+  }
+  #cursos .feature-icon{
+    width:43px!important;height:43px!important;min-width:43px!important;
+    margin:0 0 5px!important;border-radius:13px!important;font-size:25px!important;
+  }
+  #cursos .feature-card h3{font-size:16px!important;margin:0 0 4px!important;line-height:1.2!important}
+  #cursos .feature-card p{font-size:12px!important;line-height:1.4!important;margin:0!important}
+  #cursos .feature-content{gap:3px!important}
+  #cursos .section-heading{margin-bottom:12px!important}
+  #cursos .section-block{margin-top:20px!important;margin-bottom:20px!important}
+  #cursos .data-backup-section{padding:16px!important}
+}
+#cursos [data-view="verbos"] .feature-icon{
+  background:linear-gradient(145deg,#D8E9C9,#9DBD83)!important;
+  color:#315B3B!important;font-size:27px!important;
+}
