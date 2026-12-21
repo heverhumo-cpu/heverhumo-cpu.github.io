@@ -72,3 +72,14 @@ No marcar el lanzamiento comercial como listo hasta que:
 - La ficha y App content requieren declaraciones de anuncios, acceso de revisores, audiencia, clasificación de contenido, permisos sensibles y Data safety. El paquete declara RECORD_AUDIO; Data safety debe incluir también el tratamiento que ocurra en el WebView y SDK de terceros.
 - GitHub documenta que Pages no está permitido como hosting gratuito de una web principalmente dirigida a operar un negocio online o un SaaS comercial. Si Cześć Amigo se convierte en un servicio comercial/SaaS, no asumir que Pages es válido: confirmar el encaje o migrar a un hosting adecuado antes de monetizar.
 - Este documento sigue siendo una auditoría interna, no una aprobación de Google ni dictamen legal.
+
+
+## Última compilación candidata — 21 de diciembre de 2026
+
+- Commit final de candidato: `4da96c4a6b6461a397712c3aea31c766ae89a426`.
+- `Android release bundle`: correcto; se construyeron AAB Play y APKs firmados, se verificó la identidad del paquete y se publicó el artefacto `czesc-amigo-signed-android`.
+- `Android web-experience build`: correcto.
+- `pages build and deployment`: correcto.
+- `Privacy and account release guardrails` y `Validate curriculum and audio`: correctos en el commit `c952f2880c759182e677e07fc9c0035215324a81`, que contiene los últimos cambios de lógica y pruebas. Los commits posteriores solo añadieron documentación de publicación.
+- Artefacto más reciente: [ejecución Android #50780309870](https://github.com/heverhumo-cpu/heverhumo-cpu.github.io/actions/runs/50780309870), caduca el 21 de marzo de 2027.
+- Sigue sin haberse instalado ni probado en un teléfono físico. La publicación comercial continúa bloqueada por la revisión legal, Data safety, la decisión sobre hosting, Play Console y las capturas reales.
