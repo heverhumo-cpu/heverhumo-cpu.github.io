@@ -44,3 +44,13 @@ No marcar el lanzamiento comercial como listo hasta que:
 - los controles de cuenta/datos estén probados, incluidas pruebas negativas;
 - PWA supere pruebas reales de accesibilidad y dispositivos;
 - no haya secretos privados en el frontend ni permisos de base de datos excesivos.
+
+
+## Actualización de Android y audio — 21 de diciembre de 2026
+
+- La generación de audio Piper para el catálogo de verbos frecuentes terminó correctamente; la validación del currículo y audio terminó en verde. El último árbol contiene 877 WAV en `assets/audio`.
+- La compilación Android web-experience del commit `43bfa265e38e` terminó correctamente.
+- La publicación Android #3 terminó correctamente en [GitHub Actions](https://github.com/heverhumo-cpu/heverhumo-cpu.github.io/actions/runs/50775663010), commit `0d727cb70c5d`. Restauró la clave JKS desde GitHub Secrets, construyó AAB Play y ambos APK, verificó la firma y confirmó el ID `com.heverhumo.cesciamigo`.
+- Certificado de carga observado: SHA-256 `50ae0fdfd921629fa6e5d92b6f723c03751725d99dba174bf06f14b9d133a844`. Debe cotejarse con Play Console.
+- El AAB de esa ejecución es técnicamente firmado, pero se construyó antes de los últimos cambios de audio. La publicación se debe reconstruir desde el último commit antes de subirla.
+- No se ha instalado el APK en un dispositivo físico en esta auditoría. Tampoco se ha completado la revisión de privacidad ni la verificación de la cuenta Play Console.
