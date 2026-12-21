@@ -17,10 +17,10 @@ assert.ok(!html.includes("pagead2.googlesyndication.com/pagead/js/adsbygoogle.js
 assert.ok(html.includes("ads-config.js"));
 assert.ok(html.includes("ads.js"));
 
-// Age gate must be present before application content is exposed.
-assert.ok(html.includes('id="age-gate"'));
-assert.ok(html.includes("ca-age-16-v1"));
-assert.ok(html.includes("age-gate.js"));
+// Educational content must not be blocked by the retired blanket 16+ gate.
+assert.ok(!html.includes('id="age-gate"'));
+assert.ok(!html.includes("ca-age-16-v1"));
+assert.ok(!html.includes("age-gate.js"));
 
 // Account deletion must call the authenticated server function and fail closed.
 assert.ok(account.includes('functions.invoke("delete-account"'));
@@ -47,5 +47,5 @@ assert.ok(privacy.includes("[PENDIENTE:"));
 assert.match(terms, /PENDIENTE DE REVISIÓN JURÍDICA/);
 assert.match(audit, /No marcar el lanzamiento comercial como listo/);
 
-console.log("OK: age gate, authenticated account deletion, current server-side Supabase keys, removed AI backend and legal-draft publication guardrails.");
+console.log("OK: open educational access, authenticated account deletion, current server-side Supabase keys, removed AI backend and legal-draft publication guardrails.");
 console.log("RELEASE BLOCKED: revisión jurídica, datos de contacto y pruebas negativas de eliminación siguen pendientes.");
