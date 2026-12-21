@@ -1,41 +1,60 @@
-# Estado de la migración a Android nativo
+# Estado de Android
 
-Actualizado: 19 de diciembre de 2026.
+Actualizado: 21 de diciembre de 2026.
 
-## Implementado en el código
-- Aplicación Android nativa en Kotlin + Jetpack Compose; no utiliza WebView.
-- Navegación: Inicio, Misiones, Cursos, Biblioteca, Pasaporte y Perfil.
-- Currículo A0–B2 exportado desde las fuentes web: cinco niveles, seis unidades por nivel, tres lecciones por unidad y tres preguntas por lección.
-- Biblioteca: gramática, historias, comunicación, verbos, cultura, regiones, vocabulario y práctica de casos.
-- Misiones con reconocimiento de voz del dispositivo y recompensa única por misión.
-- Progreso local con DataStore: XP, lecciones, misiones, actividades y sellos del pasaporte.
-- Pasaporte con diez ciudades, cultura, símbolos nacionales y fichas de los 16 voivodatos.
-- Reproducción de grabaciones polacas incluidas como recursos; TextToSpeech polaco como alternativa cuando no existe audio grabado en las pantallas que lo implementan.
-- Práctica oral basada en transcripción del reconocedor del dispositivo. No equivale a evaluación fonética.
-- Expresión escrita con contador de palabras y ejemplo oculto hasta que el estudiante lo solicite. No corrige gramática ni calidad del texto.
-- Icono adaptativo de Álex y recursos gráficos descargados durante CI.
+## Arquitectura verificada
 
-## Verificación automatizada
-- El workflow Android exporta el currículo, descarga imágenes y audios, ejecuta pruebas unitarias y compila el APK de depuración.
-- La exportación del currículo valida los cinco niveles, las unidades, lecciones y preguntas; también comprueba biblioteca, historias, regiones y verbos.
-- No considerar superada la compilación hasta que el último workflow del commit vigente termine con éxito.
-- No se ha certificado el comportamiento en dispositivos físicos ni en todas las versiones Android compatibles.
+- La aplicación Android actual es un contenedor híbrido con Kotlin y WebView.
+- MainActivity.kt carga la experiencia web publicada mediante SITE_URL?app=android.
+- La web es la fuente principal de pantallas, cursos, misiones, pasaporte, cuenta y progreso.
+- Kotlin aporta puentes para reconocimiento de voz, hápticos, notificaciones, navegación y actualizaciones.
+- No es correcto describir el proyecto actual como una aplicación enteramente nativa Jetpack Compose. Las dependencias Compose, DataStore y Room presentes en Gradle no demuestran que las pantallas principales estén implementadas con esas tecnologías.
 
-## Pendiente antes de considerar la aplicación terminada
-1. Esperar y revisar el resultado de compilación y pruebas del último commit; corregir cualquier fallo.
-2. Ejecutar una revisión funcional completa de cursos, misiones, biblioteca, pasaporte, navegación, audio y persistencia.
-3. Verificar los audios descargados, su cobertura y correspondencia exacta con las frases mostradas.
-4. Revisar accesibilidad, tamaños de pantalla, rotación, estados sin conexión y consumo de memoria/almacenamiento.
-5. Decidir y construir, si se requiere, inicio de sesión y sincronización. Actualmente el progreso se guarda localmente y no se sincroniza entre dispositivos.
-6. Preparar política de privacidad y declaraciones de Google Play conforme a permisos, reconocimiento de voz y SDK realmente utilizados.
-7. Configurar de forma segura la clave de firma, generar un AAB firmado y validar el proceso de publicación.
-8. Realizar pruebas en teléfonos reales y completar la ficha y requisitos de Play Console.
+## Permisos y reconocimiento de voz
+
+El manifiesto declara:
+- INTERNET
+- RECORD_AUDIO
+- POST_NOTIFICATIONS
+- VIBRATE
+- REQUEST_INSTALL_PACKAGES
+
+El permiso de micrófono se solicita al iniciar una práctica oral. El puente Kotlin usa SpeechRecognizer y entrega una transcripción a la capa web. Esa transcripción sirve para comprobar coincidencias de texto; no certifica pronunciación, acento ni fluidez. El reconocimiento puede depender de servicios y políticas del proveedor instalado en Android.
+
+## Progreso y sincronización
+
+- La experiencia web guarda el progreso local en localStorage.
+- La web incluye sincronización con Supabase cuando el usuario inicia sesión y el servicio está configurado.
+- No se ha verificado una base de datos Android nativa DataStore/Room como fuente principal del progreso.
+- La persistencia, restauración, conflictos y sincronización entre dispositivos deben probarse dentro del WebView, no deducirse de las dependencias Gradle.
+
+## Verificaciones automatizadas
+
+En el commit 70955e4a165de94aff8e783b2b1361cad17c99e0 terminaron correctamente:
+- Android web-experience build.
+- Validate curriculum and audio.
+- pages build and deployment.
+
+Los manifiestos de audio web contienen 163 entradas de diálogos y 719 de vocabulario. Se comprobó que las 882 rutas apuntan a archivos existentes en el árbol Git del commit auditado. Esta comprobación valida existencia de archivos, no que cada grabación se haya escuchado y contrastado manualmente con su frase.
+
+## Bloqueos antes de producción
+
+1. Corregir el identificador de paquete: el build actual añade .debug tanto a debug como a release.
+2. Configurar firma segura y generar AAB firmado.
+3. Revisar privacidad y declaraciones de Google Play conforme a los permisos reales, especialmente micrófono, notificaciones e instalación de paquetes.
+4. Completar pruebas funcionales en dispositivos físicos: navegación, voz, audios, progreso, cierre/reinicio, modo avión, actualizaciones y accesibilidad.
+5. Verificar la cobertura y correspondencia semántica de todos los audios; no basta con que los WAV existan.
+6. Revisar la experiencia de cuenta, sincronización y eliminación de datos desde el contenedor Android.
+7. Confirmar estrategia offline y comportamiento cuando el sitio remoto no está disponible.
 
 ## Límites conocidos
-- El reconocimiento de voz devuelve una transcripción; no mide de forma fiable pronunciación, acento o fluidez.
-- La revisión de escritura comprueba únicamente la extensión orientativa, no gramática ni semántica.
-- Sin credenciales de firma no puede producirse una versión publicable.
-- La compilación de CI no sustituye las pruebas en dispositivos reales ni la revisión de Google Play.
+
+- El reconocimiento de voz devuelve texto; no realiza evaluación fonética.
+- El contenedor depende de la web publicada para cargar la experiencia principal.
+- El progreso web se almacena en el origen del sitio y no se comparte automáticamente con otros navegadores o dispositivos sin iniciar sesión y sincronizar.
+- Los workflows verdes no sustituyen las pruebas en un teléfono real.
+- La variante release actual conserva el sufijo .debug y no debe considerarse el paquete definitivo de Google Play.
 
 ## Política de entrega
-No entregar APK intermedio. Compartir una versión instalable sólo después de completar las comprobaciones automatizadas y la revisión funcional acordada.
+
+No declarar la APK lista para producción ni compartirla como versión final hasta resolver los bloqueos anteriores y completar las pruebas físicas.
