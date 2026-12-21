@@ -3195,17 +3195,16 @@ footer {
 }
 
 .passport-map-surface::before {
-  content: "POLSKA";
+  content: "";
   position: absolute;
-  inset: 20% 20%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  color: rgba(22, 131, 74, .13);
-  font-size: clamp(35px, 9vw, 75px);
-  font-weight: 900;
-  letter-spacing: 7px;
-  transform: rotate(-12deg);
+  z-index: 0;
+  inset: 3% 7%;
+  display: block;
+  background-image: url("assets/cultura/voivodships-interactive.svg");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  opacity: .30;
   pointer-events: none;
 }
 
