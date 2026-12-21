@@ -165,9 +165,11 @@ class MainActivity : ComponentActivity() {
         webView.addJavascriptInterface(AndroidHapticsBridge(this), "CzescAndroid")
         webView.addJavascriptInterface(AndroidNotificationsBridge(this), "CzescAndroidNotifications")
         webView.loadUrl("$SITE_URL?app=android")
-        updateDownloadId = getSharedPreferences("czesc_amigo_native", MODE_PRIVATE).getLong("update_download_id", -1L)
-        registerUpdateDownloadReceiver()
-        checkForAppUpdate()
+        if (BuildConfig.ENABLE_GITHUB_UPDATER) {
+            updateDownloadId = getSharedPreferences("czesc_amigo_native", MODE_PRIVATE).getLong("update_download_id", -1L)
+            registerUpdateDownloadReceiver()
+            checkForAppUpdate()
+        }
 
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
