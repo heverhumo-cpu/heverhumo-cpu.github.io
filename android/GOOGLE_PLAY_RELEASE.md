@@ -5,8 +5,8 @@ La aplicación usa el identificador permanente `com.heverhumo.cesciamigo`. No lo
 ## Estado técnico verificado — 21 de diciembre de 2026
 
 - El workflow de publicación restaura la clave JKS de carga desde GitHub Actions Secrets. No se necesita generar otra clave ni compartir contraseñas.
-- Ejecución más reciente correcta: [Android release bundle #50778367432](https://github.com/heverhumo-cpu/heverhumo-cpu.github.io/actions/runs/50778367432).
-- Commit empaquetado: `137f4740488db2bde4bebf08df95ef04a021c9e9`.
+- Ejecución más reciente correcta: [Android release bundle #50778367432](https://github.com/heverhumo-cpu/heverhumo-cpu.github.io/actions/runs/50780309870).
+- Commit empaquetado: `4da96c4a6b6461a397712c3aea31c766ae89a426`.
 - Artefacto: `czesc-amigo-signed-android`, disponible hasta el 21 de marzo de 2027.
 - Contiene `app-play-release.aab`, `app-play-release.apk` y `app-direct-release.apk`.
 - El workflow validó el application ID Play `com.heverhumo.cesciamigo`, el ID direct `com.heverhumo.cesciamigo.direct`, el SDK objetivo 36, la firma APK/AAB y que la variante Play no declare `REQUEST_INSTALL_PACKAGES`.
@@ -61,3 +61,6 @@ Se solicita una reconstrucción firmada desde el commit más reciente para que e
 
 
 El inventario interno para preparar Data safety está en `docs/PLAY_DATA_SAFETY_WORKSHEET.md`. No es una respuesta aprobada para Play Console; deben verificarse los SDK y los proveedores de voz antes de completar el formulario.
+
+
+Último artefacto firmado: SHA-256 del ZIP `fc310f45f0cf252c453196078c1356f103531c7aa759fd830fff27efbba9f768`. Tamaño del artefacto ZIP: 8.725.187 bytes. La suma corresponde al ZIP de GitHub Actions, no al hash individual del AAB.
