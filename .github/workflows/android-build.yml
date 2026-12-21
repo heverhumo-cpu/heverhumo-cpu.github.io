@@ -5,6 +5,7 @@ on:
     paths:
       - "android/**"
       - "scripts/test_android_distribution.mjs"
+      - "scripts/test_passport_map_geometry.mjs"
       - "assets/**"
       - "**/*.js"
       - "**/*.css"
@@ -72,6 +73,7 @@ jobs:
             exit 1
           fi
           node scripts/test_android_distribution.mjs
+          node scripts/test_passport_map_geometry.mjs
           grep -q 'WebView' android/app/src/main/java/com/heverhumo/cesciamigo/MainActivity.kt
           grep -q 'SITE_URL?app=android' android/app/src/main/java/com/heverhumo/cesciamigo/MainActivity.kt
       - name: Verify café mission uses the female Polish recording
