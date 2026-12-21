@@ -5,7 +5,7 @@ Actualizado: 19 de diciembre de 2026.
 ## Titularidad
 
 - Titular del proyecto: persona física. La identidad legal se mantiene únicamente en los textos legales que requieren identificar al responsable.
-- Contacto publicado: afuegomedio7@gmail.com.
+- Contacto publicado: nexplo.contact@gmail.com.
 - No se constituye una sociedad para este proyecto.
 - Edad mínima de la aplicación: 16 años.
 - El titular de la cuenta Google AdSense debe ser mayor de 18 años.
