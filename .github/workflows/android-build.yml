@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - "android/**"
+      - "scripts/test_android_distribution.mjs"
       - "assets/**"
       - "**/*.js"
       - "**/*.css"
@@ -70,6 +71,7 @@ jobs:
             echo "Speech recognition must not launch the external Google recognition dialog."
             exit 1
           fi
+          node scripts/test_android_distribution.mjs
           grep -q 'WebView' android/app/src/main/java/com/heverhumo/cesciamigo/MainActivity.kt
           grep -q 'SITE_URL?app=android' android/app/src/main/java/com/heverhumo/cesciamigo/MainActivity.kt
       - name: Verify café mission uses the female Polish recording
