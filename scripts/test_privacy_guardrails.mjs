@@ -2,14 +2,16 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
 const read = path => readFile(new URL(`../${path}`, import.meta.url), "utf8");
-const [html, account, privacy, terms, deletion, audit, runbook] = await Promise.all([
+const [html, account, privacy, terms, deletion, audit, runbook, privacyPage, androidManifest] = await Promise.all([
   read("index.html"),
   read("account-system.js"),
   read("docs/legal/PRIVACY_POLICY_DRAFT_ES.md"),
   read("docs/legal/TERMS_DRAFT_ES.md"),
   read("supabase/functions/delete-account/index.ts"),
   read("docs/LAUNCH_READINESS_AUDIT.md"),
-  read("docs/ACCOUNT_DELETION_RUNBOOK.md")
+  read("docs/ACCOUNT_DELETION_RUNBOOK.md"),
+  read("privacidad.html"),
+  read("android/app/src/main/AndroidManifest.xml")
 ]);
 
 // Advertising must remain unloaded unless the explicit ads module enables it.
@@ -39,6 +41,12 @@ assert.ok(runbook.includes("SUPABASE_SECRET_KEYS"));
 
 // No removed AI backend should silently return to the client.
 assert.doesNotMatch(html + account, /cze-amigo-ai|ai-config\.js|ai-conversation/i);
+
+// The published privacy page must describe the Android microphone permission accurately.
+assert.ok(androidManifest.includes('android.permission.RECORD_AUDIO'));
+assert.ok(privacyPage.includes('RECORD_AUDIO'));
+assert.ok(privacyPage.includes('SpeechRecognizer'));
+assert.doesNotMatch(privacyPage, /no solicita el permiso directo de grabación/i);
 
 // Prevent accidental publication of unfinished legal drafts.
 assert.match(privacy, /NO PUBLICAR TODAVÍA/);
