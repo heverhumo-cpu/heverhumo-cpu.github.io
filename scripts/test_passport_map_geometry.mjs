@@ -23,6 +23,9 @@ assert.ok(finalMapBlock.includes("linear-gradient(145deg,#DCE8C4 0%,#C9D9A7 52%,
 assert.ok(finalMapBlock.includes("mix-blend-mode:multiply!important"));
 assert.ok(finalMapBlock.includes("object-fit:contain!important"));
 assert.ok(finalMapBlock.includes("passport-map-country-label"));
+assert.ok(finalMapBlock.includes("#pasaporte .passport-map-surface::before"));
+assert.ok(finalMapBlock.includes("content:none!important"));
+assert.ok(finalMapBlock.includes("#pasaporte .passport-map-photo{display:none!important}"));
 assert.ok(!finalMapBlock.includes("display:none"));
 
 const destinationStart = app.indexOf("const PASSPORT_DESTINATIONS = [");
