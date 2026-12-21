@@ -39,7 +39,7 @@ Los manifiestos de audio web contienen 163 entradas de diálogos y 719 de vocabu
 
 ## Bloqueos antes de producción
 
-1. Corregir el identificador de paquete: el build actual añade .debug tanto a debug como a release.
+1. Verificar en el manifiesto final que release usa com.heverhumo.cesciamigo y que solo debug añade .debug.
 2. Configurar firma segura y generar AAB firmado.
 3. Revisar privacidad y declaraciones de Google Play conforme a los permisos reales, especialmente micrófono, notificaciones e instalación de paquetes.
 4. Completar pruebas funcionales en dispositivos físicos: navegación, voz, audios, progreso, cierre/reinicio, modo avión, actualizaciones y accesibilidad.
@@ -53,7 +53,7 @@ Los manifiestos de audio web contienen 163 entradas de diálogos y 719 de vocabu
 - El contenedor depende de la web publicada para cargar la experiencia principal.
 - El progreso web se almacena en el origen del sitio y no se comparte automáticamente con otros navegadores o dispositivos sin iniciar sesión y sincronizar.
 - Los workflows verdes no sustituyen las pruebas en un teléfono real.
-- La variante release actual conserva el sufijo .debug y no debe considerarse el paquete definitivo de Google Play.
+- La variante debug conserva el sufijo .debug; la variante release ya utiliza el identificador permanente com.heverhumo.cesciamigo.
 
 ## Política de entrega
 
