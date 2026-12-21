@@ -10,6 +10,7 @@ const expansion=fs.readFileSync(path.join(root,"learning-expansion.js"),"utf8");
 const communication=fs.readFileSync(path.join(root,"learning-communication.js"),"utf8");
 const world=fs.readFileSync(path.join(root,"poland-world.js"),"utf8");
 const vocab=JSON.parse(fs.readFileSync(path.join(root,"assets/audio/vocabulary-manifest.json"),"utf8"));
+const verbsSource=fs.readFileSync(path.join(root,"verbs-reference.js"),"utf8");
 const dialogues=JSON.parse(fs.readFileSync(path.join(root,"assets/audio/manifest.json"),"utf8"));
 const match=source.match(/const A0_ALPHABET = \[([\s\S]*?)\n  \];/);
 assert.ok(match,"Debe existir el catálogo de las 32 letras del alfabeto A0.");
@@ -77,4 +78,20 @@ for(const mission of Object.values(missions)){
   }
 }
 
-console.log("Audio: 32/32 letras, ejemplos A0/A1, 20 pasos de misión, laboratorio, PolFon Y y motor compartido verificados.");
+
+const verbBlock=verbsSource.match(/const DATA=\[([\s\S]*?)\n\];/);
+assert.ok(verbBlock,"Debe existir el catálogo de verbos frecuentes.");
+const verbPattern=/\{v:"((?:\\.|[^"\\])*)",m:"(?:\\.|[^"\\])*",p:\[([^\]]*)\],ex:"((?:\\.|[^"\\])*)"/g;
+const verbItems=[...verbBlock[1].matchAll(verbPattern)];
+assert.ok(verbItems.length>=20,"Debe auditarse el catálogo completo de verbos.");
+const decodeJsString=raw=>JSON.parse('"'+raw+'"');
+for(const item of verbItems){
+  const words=[decodeJsString(item[1]),...([...item[2].matchAll(/"((?:\\.|[^"\\])*)"/g)].map(m=>decodeJsString(m[1]))),decodeJsString(item[3])];
+  for(const word of words){
+    const audio=vocab["vocab|"+word];
+    assert.ok(audio,"Falta audio Piper para la sección Verbos frecuentes: "+word);
+    assert.ok(fs.existsSync(path.join(root,audio.replace(/^\.\//,""))),"No existe el WAV Piper de verbos: "+word);
+  }
+}
+
+console.log("Audio: 32/32 letras, ejemplos A0/A1, verbos frecuentes, 20 pasos de misión, laboratorio, PolFon Y y motor compartido verificados.");
