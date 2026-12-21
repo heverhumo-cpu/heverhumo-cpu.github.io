@@ -2,49 +2,37 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
 const read = path => readFile(new URL("../" + path, import.meta.url), "utf8");
-const [app, css, svg] = await Promise.all([
+const [app, css] = await Promise.all([
   read("script.js"),
-  read("style.css"),
-  read("assets/cultura/voivodships-interactive.svg")
+  read("style.css")
 ]);
 
-assert.match(svg, /viewBox="0 0 720 620"/);
-assert.ok(svg.includes("Państwowy Rejestr Granic (PRG)"));
-assert.ok(svg.includes("Geoportal.gov.pl"));
-assert.ok(app.includes("https://www.geoportal.gov.pl/en/data/national-register-of-boundaries/"));
-assert.ok(app.includes("Fuente: PRG · Geoportal.gov.pl"));
-assert.equal([...svg.matchAll(/<path\b/g)].length, 16, "El mapa debe conservar los 16 voivodatos.");
-assert.ok(css.includes('background-image: url("assets/cultura/voivodships-interactive.svg")'));
-const finalMapBlock = css.slice(css.lastIndexOf("/* Pasaporte: mapa verde oliva"));
-assert.ok(finalMapBlock.includes('content:""!important'));
-assert.ok(finalMapBlock.includes('display:block!important'));
-assert.ok(finalMapBlock.includes('background-image:url("assets/cultura/voivodships-interactive.svg")!important'));
-assert.doesNotMatch(finalMapBlock, /passport-map-surface::before[^}]*display:none/);
+assert.ok(app.includes('mapImage.className = "passport-poland-shape"'));
+assert.ok(app.includes('mapImage.src = "https://commons.wikimedia.org/wiki/Special:FilePath/Poland_-_shape.svg"'));
+assert.ok(app.includes('map.appendChild(passportElement("span", "passport-map-country-label", "POLSKA"))'));
+assert.ok(app.includes('pin.style.left = city.x + "%"'));
+assert.ok(app.includes('pin.style.top = city.y + "%"'));
+assert.ok(app.includes('Silueta de Polonia: Marcin “dome” Dąbrowski · dominio público · Wikimedia Commons'));
+assert.ok(app.includes('https://commons.wikimedia.org/wiki/File:Poland_-_shape.svg'));
+assert.ok(!app.includes("voivodships-interactive.svg"));
+assert.ok(!app.includes("passport-map-region-label"));
+assert.ok(!app.includes("passportMapResizeObserver"));
 
-assert.ok(app.includes("const positionPassportPins = () =>"));
-assert.ok(app.includes("const imageBoxWidth = width * 0.86"));
-assert.ok(app.includes("const imageBoxHeight = height * 0.94"));
-assert.ok(app.includes("const svgX = 12 + (cityX / 100) * 696"));
-assert.ok(app.includes('mapImage.className = "passport-poland-map-image"'));
-assert.ok(app.includes('mapImage.src = "./assets/cultura/voivodships-interactive.svg"'));
-assert.ok(css.includes("#pasaporte .passport-poland-map-image"));
-assert.ok(css.includes("object-fit:contain!important"));
-assert.ok(app.includes("const svgY = 202.9 + (cityY / 100) * 405.1"));
-assert.ok(app.includes('["north", 0.03]'));
-assert.ok(app.includes('["center", 0.5]'));
-assert.ok(app.includes('["south", 0.97]'));
-assert.ok(app.includes("new ResizeObserver(positionPassportPins)"));
-assert.ok(app.includes("pin.dataset.mapX = String(city.x)"));
-assert.ok(app.includes("pin.dataset.mapY = String(city.y)"));
+const finalMapBlock = css.slice(css.lastIndexOf("/* PASAPORTE · silueta clásica de Polonia"));
+assert.ok(finalMapBlock.includes("linear-gradient(145deg,#DCE8C4 0%,#C9D9A7 52%,#B8CC91 100%)"));
+assert.ok(finalMapBlock.includes("mix-blend-mode:multiply!important"));
+assert.ok(finalMapBlock.includes("object-fit:contain!important"));
+assert.ok(finalMapBlock.includes("passport-map-country-label"));
+assert.ok(!finalMapBlock.includes("display:none"));
 
 const destinationStart = app.indexOf("const PASSPORT_DESTINATIONS = [");
 const destinationEnd = app.indexOf("const PASSPORT_PHRASES", destinationStart);
 assert.ok(destinationStart >= 0 && destinationEnd > destinationStart);
 const destinationBlock = app.slice(destinationStart, destinationEnd);
 const cities = [...destinationBlock.matchAll(/id:\s*"([^"]+)"[\s\S]*?x:\s*(\d+),\s*y:\s*(\d+)/g)];
-assert.equal(cities.length, 13, "Todos los destinos deben conservar coordenadas para situarlos sobre el mapa.");
+assert.equal(cities.length, 13, "Todos los destinos deben conservar sus coordenadas.");
 for (const city of cities) {
   const x = Number(city[2]), y = Number(city[3]);
   assert.ok(x >= 0 && x <= 100 && y >= 0 && y <= 100, "Coordenadas fuera de rango: " + city[1]);
 }
-console.log("OK: silueta real con 16 voivodatos y 13 marcadores alineados al SVG, también al cambiar el tamaño.");
+console.log("OK: silueta clásica de Polonia, fondo oliva, etiqueta POLSKA y 13 marcadores.");
