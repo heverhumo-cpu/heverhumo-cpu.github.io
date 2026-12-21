@@ -18,6 +18,7 @@ assert.ok(gradle.includes('applicationId = "com.heverhumo.cesciamigo"'));
 const releaseBlock = gradle.match(/release\s*\{([\s\S]*?)\n        \}/)?.[1] || "";
 assert.doesNotMatch(releaseBlock, /applicationIdSuffix/);
 assert.match(activity, /if \(BuildConfig\.ENABLE_GITHUB_UPDATER\)\s*\{[\s\S]*?registerUpdateDownloadReceiver\(\)[\s\S]*?checkForAppUpdate\(\)/);
+assert.ok(activity.includes("setAcceptThirdPartyCookies(webView, false)"), "WebView no debe aceptar cookies de terceros innecesarias.");
 assert.ok(baseManifest.includes('android.permission.REQUEST_INSTALL_PACKAGES'));
 assert.match(playManifest, /android\.permission\.REQUEST_INSTALL_PACKAGES[^>]*tools:node="remove"/);
 assert.ok(buildWorkflow.includes(":app:testDirectDebugUnitTest :app:assembleDirectDebug :app:assemblePlayRelease"));
