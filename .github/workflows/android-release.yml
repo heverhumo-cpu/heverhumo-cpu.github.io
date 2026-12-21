@@ -32,8 +32,6 @@ jobs:
         run: node android/scripts/export-curriculum.mjs
       - name: Download Alex and mission illustrations
         run: node android/scripts/download-visual-assets.mjs
-      - name: Package original Polish dialogue and vocabulary audio
-        run: node android/scripts/download-dialog-audio.mjs
       - name: Validate and restore permanent Android signing key
         env:
           KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
