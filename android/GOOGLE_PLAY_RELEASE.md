@@ -2,11 +2,14 @@
 
 La aplicación usa el identificador permanente `com.heverhumo.cesciamigo`. No lo cambies después de publicar la primera versión.
 
-## Estado
+## Estado verificado el 21 de diciembre de 2026
 
-- El workflow `.github/workflows/android-release.yml` genera un Android App Bundle (AAB).
-- El workflow de publicación se detiene si no encuentra los cuatro secretos de firma. La compilación CI normal puede generar APK de validación, pero no sustituye al AAB firmado.
-- Para publicar, el AAB debe estar firmado con una clave de carga (upload key).
+- La clave JKS de carga ya está configurada como secretos de GitHub Actions; el workflow restauró el almacén y validó alias y contraseña.
+- Ejecución de publicación correcta: [Android release bundle #3](https://github.com/heverhumo-cpu/heverhumo-cpu.github.io/actions/runs/50775663010).
+- Se generaron el AAB de Play, el APK de Play y el APK directo. Los tres se incluyeron en el artefacto `czesc-amigo-signed-android`.
+- El workflow validó `com.heverhumo.cesciamigo`, la firma APK v2 y la firma del AAB. También confirmó que APK Play y APK directo usan el mismo certificado de carga.
+- SHA-256 del certificado de carga observado en el build: `50ae0fdfd921629fa6e5d92b6f723c03751725d99dba174bf06f14b9d133a844`. Debe compararse con el certificado de carga registrado en Play Console; la firma criptográfica correcta no demuestra por sí sola que Google Play ya lo haya registrado.
+- El artefacto está disponible hasta el 21 de marzo de 2027. La compilación corresponde al commit `0d727cb70c5d651d5941ff6123f7583290e4d92a`; debe generarse otro paquete desde el último commit antes de subirlo a Play.
 - La clave privada y sus contraseñas nunca deben subirse al repositorio.
 
 ## Configurar la clave de carga
@@ -57,7 +60,7 @@ No publicar hasta completar y verificar:
 4. Política de privacidad pública y formulario Data safety coherente con el comportamiento real y todos los SDK.
 5. Firma verificada automáticamente: el workflow comprueba el identificador de paquete Play y valida la firma del APK y del AAB antes de publicar los artefactos.
 6. Confirmar que Play Console acepta la clave de carga y que la cuenta ha terminado la verificación de identidad.
-5. Ficha de Play Store, capturas, icono, clasificación de contenido y declaración de anuncios.
-6. Prueba cerrada y demás requisitos que Play Console muestre para esta cuenta.
+7. Ficha de Play Store, capturas, icono, clasificación de contenido y declaración de anuncios.
+8. Prueba cerrada y demás requisitos que Play Console muestre para esta cuenta.
 
 La generación de un AAB no equivale a aprobación de Google Play ni significa que la aplicación esté lista para producción.
