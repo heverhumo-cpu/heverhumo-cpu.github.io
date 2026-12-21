@@ -54,3 +54,12 @@ No marcar el lanzamiento comercial como listo hasta que:
 - Certificado de carga observado: SHA-256 `50ae0fdfd921629fa6e5d92b6f723c03751725d99dba174bf06f14b9d133a844`. Debe cotejarse con Play Console.
 - El AAB de esa ejecución es técnicamente firmado, pero se construyó antes de los últimos cambios de audio. La publicación se debe reconstruir desde el último commit antes de subirla.
 - No se ha instalado el APK en un dispositivo físico en esta auditoría. Tampoco se ha completado la revisión de privacidad ni la verificación de la cuenta Play Console.
+
+
+## Ajuste de registro y edad — 21 de diciembre de 2026
+
+- El formulario de creación de cuenta ahora exige dos confirmaciones separadas: aceptación de términos/política y declaración expresa de tener al menos 16 años.
+- La declaración de edad se valida también en el controlador de registro; no depende solo del atributo HTML `required`.
+- El acceso a contenidos educativos básicos sigue disponible sin cuenta.
+- Esta medida es una autodeclaración, no una verificación documental ni un control robusto contra suplantación. No afirmar que la edad queda verificada.
+- Las páginas públicas de privacidad y términos describen esta diferencia. Sigue pendiente la evaluación jurídica de la política de edad y su idoneidad para los mercados elegidos.
