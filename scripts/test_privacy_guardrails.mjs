@@ -25,6 +25,9 @@ assert.ok(!html.includes("ca-age-16-v1"));
 assert.ok(!html.includes("age-gate.js"));
 assert.ok(account.includes("Los contenidos educativos básicos pueden consultarse sin cuenta."));
 assert.ok(account.includes("debes tener al menos 16 años"));
+assert.ok(account.includes('id="account-age-confirm"'), "El alta debe pedir confirmación expresa de edad.");
+assert.ok(account.includes('$("#account-age-confirm").required=m==="signup"'), "La confirmación de edad debe ser obligatoria solo al crear cuenta.");
+assert.ok(account.includes('if(!$("#account-age-confirm")?.checked)'), "El alta debe rechazarse si no se confirma la edad.");
 assert.ok(account.includes("mailto:nexplo.contact@gmail.com"), "El correo del panel de cuenta debe coincidir con el contacto público legal.");
 assert.doesNotMatch(account, /afuegomedio7@gmail\.com/);
 
