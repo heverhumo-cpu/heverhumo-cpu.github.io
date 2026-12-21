@@ -30,6 +30,12 @@ En macOS, usa `base64 czesc-amigo-upload.jks | tr -d '\\n'`.
 
 Después ejecuta manualmente el workflow **Android release bundle** desde GitHub Actions o crea un tag `android-v1.0.0`. Descarga el artefacto `czesc-amigo-release-aab`.
 
+## Bloqueos técnicos detectados en el build actual
+
+- La variante release todavía añade el sufijo `.debug` al application ID. El paquete release actual no coincide con el identificador permanente `com.heverhumo.cesciamigo` indicado arriba. Hay que resolverlo antes de publicar y probar la actualización desde cualquier APK de prueba anterior.
+- MainActivity comprueba versiones en GitHub Releases y permite descargar e instalar APK externos. El manifiesto declara `REQUEST_INSTALL_PACKAGES`. Para una distribución por Google Play, no debe darse por aprobada esta estrategia: hay que preparar una variante Play que desactive el actualizador externo y retire ese permiso, dejando las actualizaciones a cargo de Google Play. La publicación directa de APK fuera de Play puede mantener un flujo distinto si se decide expresamente.
+- El workflow de release actual publica el APK en GitHub Releases para el actualizador interno. Ese paso debe quedar deshabilitado en la variante Play.
+
 ## Antes de enviar a revisión
 
 No publicar hasta completar y verificar:
