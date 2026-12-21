@@ -53,14 +53,15 @@ jobs:
           echo "ANDROID_KEY_PASSWORD=$KEY_PASSWORD" >> "$GITHUB_ENV"
       - name: Build signed Play bundle and installable APK
         working-directory: android
-        run: gradle :app:testReleaseUnitTest :app:bundleRelease :app:assembleRelease
+        run: gradle :app:testPlayReleaseUnitTest :app:bundlePlayRelease :app:assemblePlayRelease :app:assembleDirectRelease
       - name: Upload signed Android outputs
         uses: actions/upload-artifact@v4
         with:
           name: czesc-amigo-signed-android
           path: |
-            android/app/build/outputs/bundle/release/app-release.aab
-            android/app/build/outputs/apk/release/app-release.apk
+            android/app/build/outputs/bundle/playRelease/app-play-release.aab
+            android/app/build/outputs/apk/play/release/app-play-release.apk
+            android/app/build/outputs/apk/direct/release/app-direct-release.apk
           if-no-files-found: error
       - name: Publish APK for in-app updates
         if: startsWith(github.ref, 'refs/tags/android-v') || github.event_name == 'workflow_dispatch'
@@ -73,7 +74,7 @@ jobs:
           else
             TAG="$GITHUB_REF_NAME"
           fi
-          APK="android/app/build/outputs/apk/release/app-release.apk"
+          APK="android/app/build/outputs/apk/direct/release/app-direct-release.apk"
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" "$APK" --clobber
           else
