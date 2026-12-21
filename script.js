@@ -3019,23 +3019,16 @@ function renderPassportMap(snapshot) {
   const content = document.getElementById("passport-content");
   const mapSection = passportElement("section", "passport-map-section");
   mapSection.append(
-    passportElement("h2", "", "Explora el mapa de Polonia"),
-    passportElement("p", "passport-note", "Silueta real de las fronteras de Polonia. Los marcadores son aproximados: pulsa una ciudad para abrir su ficha, ver fotografías y escuchar una frase en polaco.")
+    passportElement("h2", "", "Explora Polonia"),
+    passportElement("p", "passport-note", "Las ciudades están colocadas según su ubicación aproximada de oeste a este y de norte a sur. Pulsa un marcador para abrir su ficha, ver fotografías y escuchar una frase en polaco.")
   );
 
   const map = passportElement("div", "passport-map-surface");
   map.setAttribute("role", "group");
-  map.setAttribute("aria-label", "Mapa real de Polonia con ciudades seleccionables");
-  const mapPhoto = passportElement("div", "passport-map-photo");
-  mapPhoto.setAttribute("aria-hidden", "true");
-  map.appendChild(mapPhoto);
-  const mapImage = passportElement("img", "passport-poland-shape");
-  mapImage.src = "https://commons.wikimedia.org/wiki/Special:FilePath/Poland_-_shape.svg";
-  mapImage.alt = "Silueta real de las fronteras de Polonia";
-  mapImage.loading = "lazy";
-  mapImage.decoding = "async";
-  map.appendChild(mapImage);
-  map.appendChild(passportElement("span", "passport-map-country-label", "POLSKA"));
+  map.setAttribute("aria-label", "Explorador geográfico de ciudades de Polonia");
+  map.appendChild(passportElement("span", "passport-map-region-label north", "NORTE"));
+  map.appendChild(passportElement("span", "passport-map-region-label center", "CENTRO"));
+  map.appendChild(passportElement("span", "passport-map-region-label south", "SUR"));
 
   PASSPORT_DESTINATIONS.forEach(city => {
     const pin = passportElement(
@@ -3044,8 +3037,8 @@ function renderPassportMap(snapshot) {
       city.icon
     );
     pin.type = "button";
-    pin.style.left = (5 + city.x * 0.9) + "%";
-    pin.style.top = (5 + city.y * 0.9) + "%";
+    pin.style.left = (6 + city.x * 0.88) + "%";
+    pin.style.top = (7 + city.y * 0.86) + "%";
     pin.dataset.passportAction = "open";
     pin.dataset.destination = city.id;
     pin.dataset.citySearch = (city.name + " " + city.spanish + " " + city.region).toLocaleLowerCase("es");
