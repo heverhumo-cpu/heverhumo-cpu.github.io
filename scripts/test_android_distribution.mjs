@@ -1,0 +1,25 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+
+const read = path => readFile(new URL("../" + path, import.meta.url), "utf8");
+const [gradle, activity, baseManifest, playManifest, buildWorkflow, releaseWorkflow] = await Promise.all([
+  read("android/app/build.gradle.kts"),
+  read("android/app/src/main/java/com/heverhumo/cesciamigo/MainActivity.kt"),
+  read("android/app/src/main/AndroidManifest.xml"),
+  read("android/app/src/play/AndroidManifest.xml"),
+  read(".github/workflows/android-build.yml"),
+  read(".github/workflows/android-release.yml")
+]);
+
+assert.match(gradle, /create\("play"\)[\s\S]*?buildConfigField\("boolean", "ENABLE_GITHUB_UPDATER", "false"\)/);
+assert.match(gradle, /create\("direct"\)[\s\S]*?applicationIdSuffix = "\.direct"[\s\S]*?buildConfigField\("boolean", "ENABLE_GITHUB_UPDATER", "true"\)/);
+assert.match(gradle, /release\s*\{[\s\S]*?\/\/ Public release uses the permanent package ID/);
+assert.match(activity, /if \(BuildConfig\.ENABLE_GITHUB_UPDATER\)\s*\{[\s\S]*?registerUpdateDownloadReceiver\(\)[\s\S]*?checkForAppUpdate\(\)/);
+assert.ok(baseManifest.includes('android.permission.REQUEST_INSTALL_PACKAGES'));
+assert.match(playManifest, /android\.permission\.REQUEST_INSTALL_PACKAGES[^>]*tools:node="remove"/);
+assert.ok(buildWorkflow.includes(":app:testDirectDebugUnitTest :app:assembleDirectDebug :app:assemblePlayRelease"));
+assert.ok(releaseWorkflow.includes(":app:bundlePlayRelease :app:assemblePlayRelease :app:assembleDirectRelease"));
+assert.ok(releaseWorkflow.includes("app-play-release.aab"));
+assert.ok(releaseWorkflow.includes("app-direct-release.apk"));
+
+console.log("OK: Play variant uses the permanent app ID and removes external APK installation; direct variant retains its separate package and updater.");
