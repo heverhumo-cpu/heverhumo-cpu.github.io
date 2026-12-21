@@ -35,8 +35,7 @@ android {
 
     buildTypes {
         release {
-            // Keep the existing internal APK application ID during the migration to signed updates.
-            applicationIdSuffix = ".debug"
+            // Public release uses the permanent package ID: com.heverhumo.cesciamigo.
             if (!releaseStoreFile.isNullOrBlank()) signingConfig = signingConfigs.getByName("release")
             isMinifyEnabled = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
