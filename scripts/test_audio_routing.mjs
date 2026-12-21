@@ -84,6 +84,7 @@ assert.ok(verbBlock,"Debe existir el catálogo de verbos frecuentes.");
 const verbPattern=/\{v:"((?:\\.|[^"\\])*)",m:"(?:\\.|[^"\\])*",p:\[([^\]]*)\],ex:"((?:\\.|[^"\\])*)"/g;
 const verbItems=[...verbBlock[1].matchAll(verbPattern)];
 assert.ok(verbItems.length>=20,"Debe auditarse el catálogo completo de verbos.");
+assert.ok(verbsSource.includes('data-require-piper="true"'),"Los botones de verbos deben exigir la grabación Piper y no cambiar silenciosamente a TTS del dispositivo.");
 const decodeJsString=raw=>JSON.parse('"'+raw+'"');
 for(const item of verbItems){
   const words=[decodeJsString(item[1]),...([...item[2].matchAll(/"((?:\\.|[^"\\])*)"/g)].map(m=>decodeJsString(m[1]))),decodeJsString(item[3])];
