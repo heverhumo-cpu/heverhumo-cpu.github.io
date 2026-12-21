@@ -3,8 +3,13 @@ name: Android release bundle
 on:
   workflow_dispatch:
   push:
+    branches: [main]
     tags:
       - 'android-v*'
+    paths:
+      - ".github/workflows/android-release.yml"
+      - "android/**"
+      - "scripts/test_android_distribution.mjs"
 
 permissions:
   contents: write
@@ -63,10 +68,15 @@ jobs:
           test -s "$DIRECT_APK"
           PACKAGE_NAME="$("$BUILD_TOOLS/aapt" dump badging "$PLAY_APK" | sed -n "s/^package: name='\\([^']*\\)'.*/\\1/p")"
           test "$PACKAGE_NAME" = "com.heverhumo.cesciamigo"
-          "$BUILD_TOOLS/apksigner" verify --verbose --print-certs "$PLAY_APK"
-          "$BUILD_TOOLS/apksigner" verify --verbose --print-certs "$DIRECT_APK"
+          PLAY_CERT="$("$BUILD_TOOLS/apksigner" verify --print-certs "$PLAY_APK" | sed -n 's/^Signer #1 certificate SHA-256 digest: //p')"
+          DIRECT_CERT="$("$BUILD_TOOLS/apksigner" verify --print-certs "$DIRECT_APK" | sed -n 's/^Signer #1 certificate SHA-256 digest: //p')"
+          test -n "$PLAY_CERT"
+          test "$PLAY_CERT" = "$DIRECT_CERT"
+          "$BUILD_TOOLS/apksigner" verify --verbose "$PLAY_APK"
+          "$BUILD_TOOLS/apksigner" verify --verbose "$DIRECT_APK"
           jarsigner -verify "$PLAY_AAB" >/dev/null
           echo "Verified Play package: $PACKAGE_NAME"
+          echo "Upload certificate SHA-256: $PLAY_CERT"
       - name: Upload signed Android outputs
         uses: actions/upload-artifact@v4
         with:
