@@ -95,3 +95,14 @@ No marcar el lanzamiento comercial como listo hasta que:
 - El despliegue de GitHub Pages del mismo commit terminó SUCCESS. La compilación Android web-experience seguía en curso al actualizar esta auditoría.
 - Se corrigieron los enlaces de `android/DEVICE_RELEASE_QA.md` y `android/GOOGLE_PLAY_RELEASE.md` para que apunten a este candidato firmado.
 - El paquete sigue sin prueba física. El certificado aún debe cotejarse en Play Console y no se han completado Data safety, revisión legal, decisión de hosting, recursos gráficos ni ficha final.
+
+
+
+## Corrección de páginas legales y candidato Android — 21 de diciembre de 2026
+
+- Se detectó y corrigió un error de publicación: los contenidos de `privacidad.html` y `terminos.html` estaban intercambiados. Ahora cada URL contiene su documento correspondiente.
+- El despliegue de GitHub Pages y la compilación Android web-experience terminaron correctamente para el commit `c1a8d7392ce1c89ee14b4b8e93dfa1346505852d`.
+- Se actualizó `android/DEVICE_RELEASE_QA.md` para no seguir instalando un candidato Android anterior. La nueva ejecución de Android release bundle #19 (run ID `50807350369`) se inició desde el commit `a87e45970203d3b44ed34cfb785900ef5fcee93d`; al redactar esta nota seguía en curso. No se debe declarar un nuevo AAB listo hasta que finalice en SUCCESS y se compruebe su artefacto.
+- La última compilación firmada completada anterior a esta corrección es #18 (run ID `50782475156`, commit `66c0d49b73d5760334913fe7daef0f75797c6f29`). No es el candidato final tras la corrección legal.
+- Continúan bloqueando la publicación pública: prueba manual en dispositivo físico; cotejo del certificado con Play Console; Data safety basada en el paquete y proveedores reales; dirección/canal postal del responsable y confirmación del correo público; revisión profesional de privacidad/condiciones; ficha, recursos gráficos y requisitos de pruebas/verificación de Play Console.
+- Publicidad, analítica y pagos permanecen desactivados. GitHub Pages se mantiene; no se ha iniciado migración.
