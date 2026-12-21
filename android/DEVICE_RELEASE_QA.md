@@ -1,10 +1,10 @@
 # Prueba manual de prepublicación — Cześć Amigo Android
 
-**Objetivo:** comprobar el paquete Play firmado en un teléfono físico antes de enviar el AAB a Google Play. Última compilación firmada disponible: ejecución #50780560360 (commit `cdd0bcce11f3fb64113655e28719e3c4bd1f854e`).
+**Objetivo:** comprobar el paquete Play firmado en un teléfono físico antes de enviar el AAB a Google Play. Última compilación firmada disponible: ejecución #50782214342 (Artifact ID `17429742617`, generado el 21 de diciembre de 2026). (commit `cecab0690af957a509da859fc80dfc352d4cc879`).
 
 ## Paquete de prueba
 
-- Workflow: https://github.com/heverhumo-cpu/heverhumo-cpu.github.io/actions/runs/50780560360
+- Workflow: https://github.com/heverhumo-cpu/heverhumo-cpu.github.io/actions/runs/50782214342
 - Artefacto: `czesc-amigo-signed-android`
 - Instalar `app-play-release.apk`, no el APK `direct` ni el APK `debug`.
 - Application ID esperado: `com.heverhumo.cesciamigo`.
@@ -12,7 +12,7 @@
 
 ## Preparación
 
-1. Descargar el artefacto `czesc-amigo-signed-android` desde la ejecución #50780560360 y extraer el ZIP.
+1. Descargar el artefacto `czesc-amigo-signed-android` desde la ejecución #50782214342 y extraer el ZIP.
 2. En el teléfono, permitir temporalmente la instalación desde el gestor de archivos utilizado, si Android lo solicita.
 3. Instalar `app-play-release.apk`. Si ya existe una versión con el mismo application ID, actualizarla sin borrar los datos para comprobar continuidad.
 4. Abrir la app con conexión Wi-Fi y luego repetir las pruebas principales con datos móviles si es posible.
