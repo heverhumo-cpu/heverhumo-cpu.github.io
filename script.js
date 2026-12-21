@@ -2446,7 +2446,6 @@ const PASSPORT_PHRASES = [
 let passportSelectedDestination = null;
 let passportSelectedCulture = null;
 let passportPracticeDestination = null;
-let passportMapResizeObserver = null;
 
 function passportSnapshot() {
   const api = window.CzeAmigoProgress;
@@ -3020,23 +3019,21 @@ function renderPassportMap(snapshot) {
   const content = document.getElementById("passport-content");
   const mapSection = passportElement("section", "passport-map-section");
   mapSection.append(
-    passportElement("h2", "", "Explora Polonia"),
-    passportElement("p", "passport-note", "Las ciudades están colocadas según su ubicación aproximada de oeste a este y de norte a sur. Pulsa un marcador para abrir su ficha, ver fotografías y escuchar una frase en polaco.")
+    passportElement("h2", "", "Explora el mapa de Polonia"),
+    passportElement("p", "passport-note", "Silueta real de las fronteras de Polonia. Los marcadores son aproximados: pulsa una ciudad para abrir su ficha, ver fotografías y escuchar una frase en polaco.")
   );
 
   const map = passportElement("div", "passport-map-surface");
   map.setAttribute("role", "group");
   map.setAttribute("aria-label", "Explorador geográfico de ciudades de Polonia");
   const mapImage = document.createElement("img");
-  mapImage.className = "passport-poland-map-image";
-  mapImage.src = "./assets/cultura/voivodships-interactive.svg";
-  mapImage.alt = "";
-  mapImage.setAttribute("aria-hidden", "true");
+  mapImage.className = "passport-poland-shape";
+  mapImage.src = "https://commons.wikimedia.org/wiki/Special:FilePath/Poland_-_shape.svg";
+  mapImage.alt = "Silueta real de las fronteras de Polonia";
+  mapImage.loading = "eager";
   mapImage.decoding = "async";
   map.appendChild(mapImage);
-  map.appendChild(passportElement("span", "passport-map-region-label north", "NORTE"));
-  map.appendChild(passportElement("span", "passport-map-region-label center", "CENTRO"));
-  map.appendChild(passportElement("span", "passport-map-region-label south", "SUR"));
+  map.appendChild(passportElement("span", "passport-map-country-label", "POLSKA"));
 
   PASSPORT_DESTINATIONS.forEach(city => {
     const pin = passportElement(
@@ -3045,8 +3042,8 @@ function renderPassportMap(snapshot) {
       city.icon
     );
     pin.type = "button";
-    pin.dataset.mapX = String(city.x);
-    pin.dataset.mapY = String(city.y);
+    pin.style.left = city.x + "%";
+    pin.style.top = city.y + "%";
     pin.dataset.passportAction = "open";
     pin.dataset.destination = city.id;
     pin.dataset.citySearch = (city.name + " " + city.spanish + " " + city.region).toLocaleLowerCase("es");
@@ -3063,9 +3060,9 @@ function renderPassportMap(snapshot) {
     passportElement("span", "", "🟢 Descubierto")
   );
   mapSection.appendChild(legend);
-  const mapCreditLink = passportElement("a", "passport-photo-credit passport-map-credit-link", "ⓘ Fuente: PRG · Geoportal.gov.pl");
-  mapCreditLink.href = "https://www.geoportal.gov.pl/en/data/national-register-of-boundaries/";
-  mapCreditLink.title = "Datos oficiales de límites administrativos de Polonia. Descarga gratuita y uso permitido con cita de la fuente.";
+  const mapCreditLink = passportElement("a", "passport-photo-credit passport-map-credit-link", "Silueta de Polonia: Marcin “dome” Dąbrowski · dominio público · Wikimedia Commons");
+  mapCreditLink.href = "https://commons.wikimedia.org/wiki/File:Poland_-_shape.svg";
+  mapCreditLink.title = "Silueta de Polonia de Marcin “dome” Dąbrowski, publicada en dominio público.";
   mapCreditLink.target = "_blank";
   mapCreditLink.rel = "noopener noreferrer";
   mapSection.appendChild(mapCreditLink);
@@ -3120,51 +3117,6 @@ function renderPassportMap(snapshot) {
   mapSection.appendChild(noResults);
   content.replaceChildren(mapSection);
 
-  if (passportMapResizeObserver) {
-    passportMapResizeObserver.disconnect();
-    passportMapResizeObserver = null;
-  }
-  if (!passportSelectedDestination) {
-    const positionPassportPins = () => {
-      const width = map.clientWidth;
-      const height = map.clientHeight;
-      if (!width || !height) return;
-      const imageBoxWidth = width * 0.86;
-      const imageBoxHeight = height * 0.94;
-      const imageAspect = 720 / 620;
-      const imageWidth = Math.min(imageBoxWidth, imageBoxHeight * imageAspect);
-      const imageHeight = imageWidth / imageAspect;
-      const imageLeft = width * 0.07 + (imageBoxWidth - imageWidth) / 2;
-      const imageTop = height * 0.03 + (imageBoxHeight - imageHeight) / 2;
-
-      map.querySelectorAll(".passport-map-pin").forEach(pin => {
-        const cityX = Number(pin.dataset.mapX);
-        const cityY = Number(pin.dataset.mapY);
-        if (!Number.isFinite(cityX) || !Number.isFinite(cityY)) return;
-        const svgX = 12 + (cityX / 100) * 696;
-        const svgY = 202.9 + (cityY / 100) * 405.1;
-        pin.style.left = ((imageLeft + (svgX / 720) * imageWidth) / width * 100) + "%";
-        pin.style.top = ((imageTop + (svgY / 620) * imageHeight) / height * 100) + "%";
-      });
-
-      [
-        ["north", 0.03],
-        ["center", 0.5],
-        ["south", 0.97]
-      ].forEach(([region, position]) => {
-        const label = map.querySelector(".passport-map-region-label." + region);
-        if (!label) return;
-        const svgY = 202.9 + position * 405.1;
-        label.style.top = ((imageTop + (svgY / 620) * imageHeight) / height * 100) + "%";
-        if (region === "south") label.style.bottom = "auto";
-      });
-    };
-    positionPassportPins();
-    if (typeof ResizeObserver === "function") {
-      passportMapResizeObserver = new ResizeObserver(positionPassportPins);
-      passportMapResizeObserver.observe(map);
-    }
-  }
 
   if (passportSelectedDestination) {
     renderPassportDestination(snapshot, passportSelectedDestination);
@@ -3372,10 +3324,6 @@ const PASSPORT_CITY_EXTRAS = {
 };
 
 function renderPassportDestination(snapshot, id) {
-  if (passportMapResizeObserver) {
-    passportMapResizeObserver.disconnect();
-    passportMapResizeObserver = null;
-  }
   const city = PASSPORT_DESTINATIONS.find(item => item.id === id);
   const extra = PASSPORT_CITY_EXTRAS[id];
   const content = document.getElementById("passport-content");
