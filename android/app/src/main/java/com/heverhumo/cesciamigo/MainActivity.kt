@@ -328,7 +328,7 @@ class MainActivity : ComponentActivity() {
 
     private fun configureWebView() {
         CookieManager.getInstance().setAcceptCookie(true)
-        CookieManager.getInstance().setAcceptThirdPartyCookies(webView, true)
+        CookieManager.getInstance().setAcceptThirdPartyCookies(webView, false)
 
         webView.apply {
             setBackgroundColor(AndroidColor.rgb(231, 236, 217))
