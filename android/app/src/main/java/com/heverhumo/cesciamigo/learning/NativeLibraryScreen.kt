@@ -526,10 +526,18 @@ fun NativeLibraryScreen(modifier: Modifier = Modifier, progressStore: ProgressSt
                             }
                             }
                         } else if (item.details.isNotEmpty() || item.quizzes.isNotEmpty()) {
-                            Text(
-                                if (item.quizzes.isNotEmpty()) "Toca para abrir la actividad y responder" else "Toca para ver más contenido",
-                                color = LibraryOlive, fontSize = 12.sp
-                            )
+                            TextButton(
+                                onClick = { expanded = index },
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Text(
+                                    if (section == "Gramática") "Ver explicación →"
+                                    else if (item.quizzes.isNotEmpty()) "Abrir actividad →"
+                                    else "Ver contenido →",
+                                    color = LibraryOlive,
+                                    fontSize = 13.sp
+                                )
+                            }
                         }
                     }
                 }
