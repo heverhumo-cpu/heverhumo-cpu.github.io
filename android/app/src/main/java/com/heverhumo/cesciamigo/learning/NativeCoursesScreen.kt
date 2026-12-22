@@ -39,6 +39,7 @@ private val CourseOrange = Color(0xFFFF8A24)
 private val CourseInk = Color(0xFF243126)
 
 private fun polFonSoundId(value: String): String? = when (value.trim().lowercase()) {
+    "y" -> "4"           // [ɨ], vocal polaca Y
     "cz" -> "4400"       // [t͡ʂ]
     "sz" -> "4300"       // [ʂ]
     "rz", "ż" -> "4301"  // [ʐ]
