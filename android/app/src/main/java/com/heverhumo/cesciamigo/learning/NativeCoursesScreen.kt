@@ -61,11 +61,15 @@ private fun isPolFonSoundUnit(value: String): Boolean = polFonSoundId(value) != 
 private fun playCourseWord(context: android.content.Context, speech: TextToSpeech?, phrase: String) {
     val soundId = polFonSoundId(phrase)
     if (soundId != null) {
+        PolishDialogueAudio.stop()
         PolFonAudio.play(context, soundId) {
             context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://polfon.upol.cz/?sound=$soundId")))
         }
-    } else if (!PolishDialogueAudio.play(context, phrase)) {
-        speech?.speak(phrase, TextToSpeech.QUEUE_FLUSH, null, phrase)
+    } else {
+        PolFonAudio.stop()
+        if (!PolishDialogueAudio.play(context, phrase)) {
+            speech?.speak(phrase, TextToSpeech.QUEUE_FLUSH, null, phrase)
+        }
     }
 }
 
