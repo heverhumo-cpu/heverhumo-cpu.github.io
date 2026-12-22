@@ -1,6 +1,7 @@
 package com.heverhumo.cesciamigo.learning
 
 import android.content.Intent
+import android.net.Uri
 import android.speech.RecognizerIntent
 import android.speech.tts.TextToSpeech
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -384,7 +385,24 @@ fun NativeLibraryScreen(modifier: Modifier = Modifier, progressStore: ProgressSt
                         )
                         if (item.audioPhrase != null) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                IconButton(onClick = { item.audioPhrase?.let { phrase -> if (!PolishDialogueAudio.play(context, phrase)) speech?.speak(phrase, TextToSpeech.QUEUE_FLUSH, null, "library-audio") } }) {
+                                IconButton(onClick = {
+                                    item.audioPhrase?.let { phrase ->
+                                        val soundId = PolFonAudio.soundIdFor(phrase)
+                                        if (soundId != null) {
+                                            PolishDialogueAudio.stop()
+                                            PolFonAudio.play(context, soundId) {
+                                                runCatching {
+                                                    context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://polfon.upol.cz/?sound=$soundId")))
+                                                }
+                                            }
+                                        } else {
+                                            PolFonAudio.stop()
+                                            if (!PolishDialogueAudio.play(context, phrase)) {
+                                                speech?.speak(phrase, TextToSpeech.QUEUE_FLUSH, null, "library-audio")
+                                            }
+                                        }
+                                    }
+                                }) {
                                     Icon(Icons.Default.VolumeUp, contentDescription = "Escuchar pronunciación en polaco", tint = LibraryOlive)
                                 }
                                 Text("Escuchar audio original", color = LibraryOlive, fontSize = 12.sp)
