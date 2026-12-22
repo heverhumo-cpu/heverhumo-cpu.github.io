@@ -1,4 +1,5 @@
 name: Android release bundle
+# Rebuild release artifacts when launcher icon resources change.
 
 on:
   workflow_dispatch:
