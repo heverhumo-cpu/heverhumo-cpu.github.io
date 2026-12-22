@@ -28,7 +28,7 @@ android {
         applicationId = "com.heverhumo.cesciamigo"
         minSdk = 26
         targetSdk = 36
-        versionCode = 3
+        versionCode = 4
         versionName = "1.2.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
