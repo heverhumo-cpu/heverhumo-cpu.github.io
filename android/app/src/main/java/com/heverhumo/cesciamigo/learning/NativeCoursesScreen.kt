@@ -38,29 +38,10 @@ private val CourseOlive = Color(0xFF687B35)
 private val CourseOrange = Color(0xFFFF8A24)
 private val CourseInk = Color(0xFF243126)
 
-private fun polFonSoundId(value: String): String? = when (value.trim().lowercase()) {
-    "y" -> "4"           // [ɨ], vocal polaca Y
-    "cz" -> "4400"       // [t͡ʂ]
-    "sz" -> "4300"       // [ʂ]
-    "rz", "ż" -> "4301"  // [ʐ]
-    "ch", "h" -> "6300"  // [x]
-    "dz" -> "3401"       // [d͡z]
-    "dź" -> "5411"       // [d͡ʑ]
-    "dż" -> "4401"       // [d͡ʐ]
-    "ć" -> "5410"        // [t͡ɕ]
-    "ś" -> "5310"        // [ɕ]
-    "ź" -> "5311"        // [ʑ]
-    "ń" -> "5111"        // [ɲ]
-    else -> null
-}
-
-private fun polFonSoundUrl(value: String): String? =
-    polFonSoundId(value)?.let { "https://polfon.upol.cz/?sound=$it" }
-
-private fun isPolFonSoundUnit(value: String): Boolean = polFonSoundId(value) != null
+private fun isPolFonSoundUnit(value: String): Boolean = PolFonAudio.soundIdFor(value) != null
 
 private fun playCourseWord(context: android.content.Context, speech: TextToSpeech?, phrase: String) {
-    val soundId = polFonSoundId(phrase)
+    val soundId = PolFonAudio.soundIdFor(phrase)
     if (soundId != null) {
         PolishDialogueAudio.stop()
         PolFonAudio.play(context, soundId) {
