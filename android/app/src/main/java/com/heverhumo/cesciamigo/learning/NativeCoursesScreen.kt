@@ -38,12 +38,31 @@ private val CourseOlive = Color(0xFF687B35)
 private val CourseOrange = Color(0xFFFF8A24)
 private val CourseInk = Color(0xFF243126)
 
-private fun isPolFonSoundUnit(value: String): Boolean =
-    value.trim().lowercase() in setOf("ch", "cz", "dz", "dź", "dż", "rz", "sz", "szcz", "dzi", "ć", "ś", "ź", "ż")
+private fun polFonSoundUrl(value: String): String? {
+    val soundId = when (value.trim().lowercase()) {
+        "cz" -> "4400"       // [t͡ʂ]
+        "sz" -> "4300"       // [ʂ]
+        "rz", "ż" -> "4301"  // [ʐ]
+        "ch", "h" -> "6300"  // [x]
+        "dz" -> "3401"       // [d͡z]
+        "dź" -> "5411"       // [d͡ʑ]
+        "dż" -> "4401"       // [d͡ʐ]
+        "ć" -> "5410"        // [t͡ɕ]
+        "ś" -> "5310"        // [ɕ]
+        "ź" -> "5311"        // [ʑ]
+        "ń" -> "5111"        // [ɲ]
+        else -> null
+    }
+    return soundId?.let { "https://polfon.upol.cz/?sound=$it" }
+}
+
+private fun isPolFonSoundUnit(value: String): Boolean = polFonSoundUrl(value) != null
 
 private fun playCourseWord(context: android.content.Context, speech: TextToSpeech?, phrase: String) {
-    if (isPolFonSoundUnit(phrase)) {
-        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://polfon.upol.cz/index.php?page=orthography")))
+    val polFonUrl = polFonSoundUrl(phrase)
+    if (polFonUrl != null) {
+        // Open the exact PolFon sound page, not the general orthography index.
+        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(polFonUrl)))
     } else if (!PolishDialogueAudio.play(context, phrase)) {
         speech?.speak(phrase, TextToSpeech.QUEUE_FLUSH, null, phrase)
     }
