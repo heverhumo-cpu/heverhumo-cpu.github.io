@@ -4,11 +4,27 @@ import android.content.Context
 import android.media.MediaPlayer
 
 /**
- * Reproduce directamente el audio fonético aislado publicado por PolFon.
- * Si el MP3 no está disponible, permite abrir la ficha del sonido original.
+ * Reproductor de los sonidos fonéticos aislados de PolFon.
+ * Los identificadores se corresponden con las fichas IPA del portal oficial.
  */
 object PolFonAudio {
     private var player: MediaPlayer? = null
+
+    fun soundIdFor(value: String): String? = when (value.trim().lowercase()) {
+        "y" -> "4"           // [ɨ]
+        "cz" -> "4400"       // [t͡ʂ]
+        "sz" -> "4300"       // [ʂ]
+        "rz", "ż" -> "4301"  // [ʐ]
+        "ch", "h" -> "6300"  // [x]
+        "dz" -> "3401"       // [d͡z]
+        "dź" -> "5411"       // [d͡ʑ]
+        "dż" -> "4401"       // [d͡ʐ]
+        "ć" -> "5410"        // [t͡ɕ]
+        "ś" -> "5310"        // [ɕ]
+        "ź" -> "5311"        // [ʑ]
+        "ń" -> "5111"        // [ɲ]
+        else -> null
+    }
 
     @Synchronized
     fun play(context: Context, soundId: String, onUnavailable: () -> Unit) {
