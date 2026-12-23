@@ -570,3 +570,124 @@ button:focus-visible,a:focus-visible{outline:3px solid #ff963b!important;outline
  #pasaporte .passport-city-card:before,#pasaporte .passport-culture-card:before,
  #cursos .lesson-card:before,#cursos .unit-card:before{transition:none!important}
 }
+
+
+/* Pulido final: jerarquía, tacto y accesibilidad sin cambiar la identidad visual */
+#inicio .feature-card,
+#inicio .home-xp-card,
+#inicio .experience-card,
+#inicio .daily-adventure-card,
+#perfil .account-card,
+#cursos .vocab-card{
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+  border:1px solid rgba(67,91,67,.10)!important;
+  box-shadow:0 7px 22px rgba(48,72,54,.055)!important;
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease!important;
+}
+#inicio .feature-card:before,
+#inicio .home-xp-card:before,
+#inicio .experience-card:before,
+#inicio .daily-adventure-card:before,
+#perfil .account-card:before,
+#cursos .vocab-card:before{
+  content:""!important;
+  position:absolute!important;
+  z-index:-1!important;
+  width:138px!important;height:138px!important;
+  right:-48px!important;top:-52px!important;
+  border-radius:50%!important;
+  background:var(--card-orb,#e5f2e9)!important;
+  opacity:.64!important;
+  pointer-events:none!important;
+  transition:transform .25s ease,opacity .25s ease!important;
+}
+#inicio .feature-card:nth-child(4n+1),
+#inicio .home-xp-card:nth-child(4n+1){--card-orb:#dff2f7}
+#inicio .feature-card:nth-child(4n+2),
+#inicio .home-xp-card:nth-child(4n+2){--card-orb:#ffead5}
+#inicio .feature-card:nth-child(4n+3),
+#inicio .home-xp-card:nth-child(4n+3){--card-orb:#eee5fc}
+#inicio .feature-card:nth-child(4n),
+#inicio .home-xp-card:nth-child(4n){--card-orb:#dff2e9}
+#inicio .experience-card,#inicio .daily-adventure-card{--card-orb:#e5effb}
+#perfil .account-card{--card-orb:#e8f1df}
+#cursos .vocab-card:nth-child(3n+1){--card-orb:#dff2f7}
+#cursos .vocab-card:nth-child(3n+2){--card-orb:#ffead5}
+#cursos .vocab-card:nth-child(3n){--card-orb:#eee5fc}
+#inicio .feature-card:focus-visible,
+#inicio .home-xp-card:focus-visible,
+#inicio .experience-card:focus-visible,
+#inicio .daily-adventure-card:focus-visible,
+#misiones .mission-card:focus-visible,
+#cursos .level-card:focus-visible,
+#pasaporte .passport-city-card:focus-visible,
+#pasaporte .passport-culture-card:focus-visible{
+  outline:3px solid rgba(54,169,200,.55)!important;
+  outline-offset:3px!important;
+}
+#inicio .feature-card:active,
+#inicio .home-xp-card:active,
+#inicio .experience-card:active,
+#inicio .daily-adventure-card:active,
+#misiones .mission-card:active,
+#cursos .level-card:active,
+#pasaporte .passport-city-card:active,
+#pasaporte .passport-culture-card:active{
+  transform:scale(.985)!important;
+}
+#inicio .feature-card:hover,
+#inicio .home-xp-card:hover,
+#inicio .experience-card:hover,
+#inicio .daily-adventure-card:hover,
+#perfil .account-card:hover,
+#cursos .vocab-card:hover{
+  transform:translateY(-2px)!important;
+  border-color:rgba(54,169,200,.22)!important;
+  box-shadow:0 10px 26px rgba(48,72,54,.085)!important;
+}
+#inicio .feature-card:hover:before,
+#inicio .home-xp-card:hover:before,
+#inicio .experience-card:hover:before,
+#inicio .daily-adventure-card:hover:before,
+#perfil .account-card:hover:before,
+#cursos .vocab-card:hover:before{transform:scale(1.12)!important;opacity:.82!important}
+#inicio .feature-card p,
+#inicio .home-xp-card p,
+#inicio .experience-card p,
+#inicio .daily-adventure-card p,
+#misiones .mission-card p,
+#cursos .level-card p,
+#pasaporte .passport-city-card p,
+#pasaporte .passport-culture-card p{
+  line-height:1.48!important;
+}
+button,a,[role="button"]{-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,[role="button"]:focus-visible{
+  outline:3px solid rgba(54,169,200,.48)!important;
+  outline-offset:3px!important;
+}
+@media(max-width:700px){
+ #inicio .feature-card:before,#inicio .home-xp-card:before,
+ #inicio .experience-card:before,#inicio .daily-adventure-card:before,
+ #perfil .account-card:before,#cursos .vocab-card:before{
+  width:112px!important;height:112px!important;right:-40px!important;top:-42px!important;
+ }
+}
+@media(hover:none){
+ #inicio .feature-card:hover,#inicio .home-xp-card:hover,
+ #inicio .experience-card:hover,#inicio .daily-adventure-card:hover,
+ #perfil .account-card:hover,#cursos .vocab-card:hover{
+  transform:none!important;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ #inicio .feature-card,#inicio .home-xp-card,#inicio .experience-card,
+ #inicio .daily-adventure-card,#perfil .account-card,#cursos .vocab-card,
+ #inicio .feature-card:before,#inicio .home-xp-card:before,
+ #inicio .experience-card:before,#inicio .daily-adventure-card:before,
+ #perfil .account-card:before,#cursos .vocab-card:before{
+  transition:none!important;
+ }
+}
