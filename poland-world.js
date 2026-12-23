@@ -243,7 +243,7 @@
     const b=event.target.closest("[data-pw]");if(!b)return;const a=b.dataset.pw;
     if(a==="place"){place=b.dataset.id;render();return;}
     if(a==="visit"){if(!state.visited.includes(place))state.visited.push(place);mark("visit-"+place);const routes={market:["shop","talk"],cafe:["cafe","talk"],station:["station","talk"],home:["neighbor","talk"],pharmacy:["pharmacy","talk"],clinic:["clinic","talk"],work:["work","talk"],office:["office","talk"],city:["tram","stories"],park:["tram","stories"]};const route=routes[place]||["shop","talk"];if(route[1]==="talk"){role=route[0];if(!conversations[role].turns.some(item=>(item.level||"A1")===talkLevel))talkLevel="A1";turn=0;}else{story=route[0];}setTab(route[1]);return;}
-    if(a==="speak"){say(b.dataset.text);return;}
+    if(a==="speak"){sayCharacter(b.dataset.text,role);return;}
     if(a==="speak-character"){sayCharacter(b.dataset.text,b.dataset.role);return;}
     if(a==="role"){stopTalkRecognition();stopCharacterAudio();lastAutoPlayedTalkKey="";role=b.dataset.id;turn=0;render();playCurrentTalkLine();return;}
     if(a==="talk-level"){const next=b.dataset.level;if(["A1","B1","B2"].includes(next)){stopTalkRecognition();stopCharacterAudio();talkLevel=next;const available=getAvailableTalkRoles();if(!available.includes(role))role=available[0]||"shop";turn=0;lastAutoPlayedTalkKey="";render();playCurrentTalkLine();}return;}
