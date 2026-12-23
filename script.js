@@ -4336,17 +4336,14 @@ function resolveA0PolFonSound(word, declaredPhoneme = "") {
   const normalize = value => String(value || "").normalize("NFC").trim().toLocaleLowerCase("pl-PL");
   const target = normalize(declaredPhoneme);
   const example = normalize(word);
-  if (target && A0_POLFON_SOUNDS[target]) return A0_POLFON_SOUNDS[target];
-  if (A0_POLFON_SOUNDS[example]) return A0_POLFON_SOUNDS[example];
 
-  // Las tarjetas ilustradas suelen mostrar una palabra de ejemplo. En A0
-  // el objetivo es el sonido inicial que se está aprendiendo, no la palabra.
-  const digraphs = ["dź", "dż", "dz", "cz", "sz", "rz", "ch"];
-  const initial = digraphs.find(key => example.startsWith(key));
-  if (initial) return A0_POLFON_SOUNDS[initial];
-  const singleLetters = ["ć", "ś", "ź", "ż", "ń", "y"];
-  const initialLetter = singleLetters.find(key => example.startsWith(key));
-  if (initialLetter) return A0_POLFON_SOUNDS[initialLetter];
+  // PolFon se usa únicamente cuando la tarjeta representa el fonema aislado.
+  // Una palabra de ejemplo (p. ej. pięć) siempre conserva su audio completo,
+  // aunque sus metadatos indiquen que sirve para practicar la letra ć.
+  if (A0_POLFON_SOUNDS[example]) return A0_POLFON_SOUNDS[example];
+  if (target && example === target && A0_POLFON_SOUNDS[target]) {
+    return A0_POLFON_SOUNDS[target];
+  }
   return null;
 }
 
