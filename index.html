@@ -29,7 +29,7 @@
       display: none !important;
     }
   </style>
-  <script src="script.js?v=20261223-alex-xp-01" defer></script>
+  <script src="script.js?v=20261223-screen-switch-fix-01" defer></script>
   <script src="vocabulary-practice.js?v=20261220-mic-svg-01" defer></script>
   <script src="a2-course.js?v=20261218-01" defer></script>
   <script src="b1-b2-courses.js?v=20261217-04" defer></script>
@@ -843,33 +843,6 @@
     <small class="footer-age-note">Aprendizaje de polaco para estudiantes de todas las edades · Publicidad actualmente desactivada</small>
   </footer>
 
-  <script>
-    /* CZEŚĆ AMIGO · REPARACIÓN DE NAVEGACIÓN Y ACCIONES */
-    (() => {
-      "use strict";
-      document.addEventListener("click", (event) => {
-        const target = event.target instanceof Element ? event.target : null;
-        if (!target) return;
-        const mission = target.closest("[data-mission-start]");
-        if (mission) {
-          event.preventDefault();
-          event.stopPropagation();
-          if (typeof window.beginMission === "function") window.beginMission(mission.dataset.missionStart);
-          return;
-        }
-        const control = target.closest("[data-view]");
-        if (!control) return;
-        const screen = control.dataset.view;
-        if (!screen) return;
-        if (typeof window.findScreen === "function" && !window.findScreen(screen)) return;
-        event.preventDefault();
-        event.stopPropagation();
-        if (typeof event.stopImmediatePropagation === "function") event.stopImmediatePropagation();
-        if (typeof window.navigateTo === "function") window.navigateTo(screen);
-        else if (typeof window.showScreen === "function") window.showScreen(screen);
-      }, true);
-    })();
-  </script>
 
   <script>
     if ("serviceWorker" in navigator && location.protocol === "https:") {
