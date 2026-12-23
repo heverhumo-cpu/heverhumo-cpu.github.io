@@ -24,6 +24,15 @@
    track.append(node);
   });
   welcome.insertAdjacentElement("afterend",section);
+
+  // Panel de acción inmediata: el usuario elige cómo quiere practicar hoy.
+  if(!$("#ca-today-panel")){
+   const panel=document.createElement("section");
+   panel.id="ca-today-panel";
+   panel.className="ca-today-panel";
+   panel.innerHTML='<div class="ca-today-top"><div><span class="ca-today-kicker">TU SIGUIENTE PASO</span><h2>¿Qué te apetece practicar?</h2><p>Elige una actividad y continúa tu aventura.</p></div><span class="ca-today-spark" aria-hidden="true">✦</span></div><div class="ca-today-actions"><button type="button" class="ca-today-action ca-today-course" data-view="cursos"><span class="ca-today-icon">📘</span><span><strong>Aprender algo nuevo</strong><small>Continúa con tus cursos</small></span><b>→</b></button><button type="button" class="ca-today-action ca-today-mission" data-view="misiones"><span class="ca-today-icon">🎯</span><span><strong>Resolver una misión</strong><small>Practica una situación real</small></span><b>→</b></button><button type="button" class="ca-today-action ca-today-speak" data-view="laboratorio"><span class="ca-today-icon">🎙️</span><span><strong>Entrenar pronunciación</strong><small>Escucha y habla en polaco</small></span><b>→</b></button></div>';
+   section.insertAdjacentElement("afterend",panel);
+  }
  }
  function mascotTalk(){
   const mascot=$(".welcome-mascot");
