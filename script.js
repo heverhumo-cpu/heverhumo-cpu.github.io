@@ -5847,13 +5847,12 @@ function saveA0State() {
 
 function renderA0AlphabetGrid() {
   const cards = A0_ALPHABET.map(([letter, example, meaning]) => {
-    const sound = A0_POLFON_SOUNDS[String(letter).toLocaleLowerCase("pl-PL").normalize("NFC")];
-    const audioButton = sound
-      ? '<button type="button" class="phoneme-isolated-button" data-phoneme-page="' + sound.id +
-        '" aria-label="Escuchar el sonido aislado de ' + escapeA0(letter) +
-        ' en PolFon" title="Sonido original de PolFon">▶</button>'
-      : '<button type="button" class="polish-audio-button" data-polish-audio="' + escapeA0(example) +
-        '" aria-label="Escuchar ' + escapeA0(example) + ' en polaco">▶</button>';
+    // Estas tarjetas muestran una palabra real como ejemplo de cada letra.
+    // El botón debe pronunciar la palabra completa; PolFon se reserva para
+    // controles que presentan el fonema aislado, sin palabra de ejemplo.
+    const audioButton =
+      '<button type="button" class="polish-audio-button" data-polish-audio="' + escapeA0(example) +
+      '" aria-label="Escuchar la palabra ' + escapeA0(example) + ' en polaco" title="Escuchar palabra completa">▶</button>';
     return '<article class="a0-alphabet-card">' +
       '<strong class="a0-alphabet-letter">' + escapeA0(letter) + '</strong>' +
       '<span class="a0-alphabet-word" lang="pl">' + escapeA0(example) + '</span>' +
