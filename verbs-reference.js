@@ -9,7 +9,7 @@ const DATA=[
 {v:"mieć",m:"tener",p:["mam","masz","ma","mamy","macie","mają"],ex:"Mam małe mieszkanie.",tr:"Tengo un apartamento pequeño."},
 {v:"robić",m:"hacer",p:["robię","robisz","robi","robimy","robicie","robią"],ex:"Co robisz dzisiaj?",tr:"¿Qué haces hoy?"},
 {v:"mieszkać",m:"vivir / residir",p:["mieszkam","mieszkasz","mieszka","mieszkamy","mieszkacie","mieszkają"],ex:"Mieszkam w Polsce.",tr:"Vivo en Polonia."},
-{v:"pracować",m:"trabajar",p:["pracuję","pracujesz","pracuje","pracujemy","pracujecie","pracują"],ex:"Pracuję w Sławnie.",tr:"Trabajo en Sławno."},
+{v:"pracować",m:"trabajar",p:["pracuję","pracujesz","pracuje","pracujemy","pracujecie","pracują"],ex:"Pracuję w Gdańsku.",tr:"Trabajo en Gdańsk."},
 {v:"mówić",m:"hablar",p:["mówię","mówisz","mówi","mówimy","mówicie","mówią"],ex:"Mówię trochę po polsku.",tr:"Hablo un poco de polaco."},
 {v:"chcieć",m:"querer",p:["chcę","chcesz","chce","chcemy","chcecie","chcą"],ex:"Chcę uczyć się polskiego.",tr:"Quiero aprender polaco.",note:"Verbo irregular: presta atención a chcę y chcą."},
 {v:"móc",m:"poder",p:["mogę","możesz","może","możemy","możecie","mogą"],ex:"Czy możesz mi pomóc?",tr:"¿Puedes ayudarme?",note:"Alterna g y ż en varias formas."},
