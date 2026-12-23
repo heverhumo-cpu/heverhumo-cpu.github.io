@@ -2041,6 +2041,8 @@ function updateStatistics() {
   const streak = getStreak();
 
   updateText("home-xp", `${progress.xp} XP`);
+  updateText("header-xp", progress.xp);
+  updateText("header-streak", streak);
   updateText("home-missions", missions);
   updateText("home-words", words);
   updateText("home-days", days);
