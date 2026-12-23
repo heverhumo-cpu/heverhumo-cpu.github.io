@@ -4564,8 +4564,8 @@ document.addEventListener("click",event=>{
   // -------------------------------------------------------
 
   // Constructores para mantener una estructura uniforme.
-  const A0V = (id, word, meaning, pronunciation) => ({
-    id, word, meaning, pronunciation
+  const A0V = (id, word, meaning, pronunciation, phoneme = "") => ({
+    id, word, meaning, pronunciation, phoneme
   });
 
   const A0E = (polish, translation, pronunciation) => ({
@@ -4725,18 +4725,18 @@ La pronunciación aproximada sirve como orientación.
 Los sonidos polacos no siempre tienen un equivalente exacto
 en español.`,
           [
-            A0V("a0-word-szkola", "szkoła", "escuela", "SHKÓ-ua"),
-            A0V("a0-word-czesc", "cześć", "hola / adiós informal", "CHÉSHCH"),
-            A0V("a0-word-zaba", "żaba", "rana", "ZHÁ-ba"),
+            A0V("a0-word-szkola", "szkoła", "escuela", "SHKÓ-ua", "sz"),
+            A0V("a0-word-czesc", "cześć", "hola / adiós informal", "CHÉSHCH", "cz"),
+            A0V("a0-word-zaba", "żaba", "rana", "ZHÁ-ba", "ż"),
             A0V("a0-word-mis", "miś", "osito", "MISH"),
-            A0V("a0-u1-l2-cz", "cz", "combinación parecida a CH", "CH"),
-            A0V("a0-u1-l2-sz", "sz", "combinación parecida a SH", "SH"),
-            A0V("a0-u1-l2-rz", "rz", "sonido equivalente normalmente a Ż", "ZH"),
-            A0V("a0-u1-l2-n", "ń", "consonante nasal suave", "Ñ"),
-            A0V("a0-u1-l2-ch", "ch", "grupo con sonido parecido a H fuerte", "J"),
-            A0V("a0-u1-l2-dz", "dz", "grupo consonántico sonoro", "DZ"),
-            A0V("a0-u1-l2-dz-soft", "dź", "grupo consonántico suave", "DY"),
-            A0V("a0-u1-l2-dz-hard", "dż", "grupo consonántico sonoro", "DYZH")
+            A0V("a0-u1-l2-cz", "cz", "combinación parecida a CH", "CH", "cz"),
+            A0V("a0-u1-l2-sz", "sz", "combinación parecida a SH", "SH", "sz"),
+            A0V("a0-u1-l2-rz", "rz", "sonido equivalente normalmente a Ż", "ZH", "rz"),
+            A0V("a0-u1-l2-n", "ń", "consonante nasal suave", "Ñ", "ń"),
+            A0V("a0-u1-l2-ch", "ch", "grupo con sonido parecido a H fuerte", "J", "ch"),
+            A0V("a0-u1-l2-dz", "dz", "grupo consonántico sonoro", "DZ", "dz"),
+            A0V("a0-u1-l2-dz-soft", "dź", "grupo consonántico suave", "DY", "dź"),
+            A0V("a0-u1-l2-dz-hard", "dż", "grupo consonántico sonoro", "DYZH", "dż")
           ],
           [
             A0E("szkoła", "escuela", "SHKÓ-ua"),
@@ -5837,15 +5837,21 @@ function saveA0State() {
 
 
 function renderA0AlphabetGrid() {
-  const cards = A0_ALPHABET.map(([letter, example, meaning]) =>
-    '<article class="a0-alphabet-card">' +
+  const cards = A0_ALPHABET.map(([letter, example, meaning]) => {
+    const sound = A0_POLFON_SOUNDS[String(letter).toLocaleLowerCase("pl-PL").normalize("NFC")];
+    const audioButton = sound
+      ? '<button type="button" class="phoneme-isolated-button" data-phoneme-page="' + sound.id +
+        '" aria-label="Escuchar el sonido aislado de ' + escapeA0(letter) +
+        ' en PolFon" title="Sonido original de PolFon">▶</button>'
+      : '<button type="button" class="polish-audio-button" data-polish-audio="' + escapeA0(example) +
+        '" aria-label="Escuchar ' + escapeA0(example) + ' en polaco">▶</button>';
+    return '<article class="a0-alphabet-card">' +
       '<strong class="a0-alphabet-letter">' + escapeA0(letter) + '</strong>' +
       '<span class="a0-alphabet-word" lang="pl">' + escapeA0(example) + '</span>' +
       '<span class="a0-alphabet-meaning">' + escapeA0(meaning) + '</span>' +
-      '<button type="button" class="polish-audio-button" data-polish-audio="' + escapeA0(example) +
-      '" aria-label="Escuchar ' + escapeA0(example) + ' en polaco">▶</button>' +
-    '</article>'
-  ).join("");
+      audioButton +
+    '</article>';
+  }).join("");
   return '<section class="section-block a0-alphabet-section">' +
     '<div class="section-heading"><h2>Las 32 letras del alfabeto</h2>' +
     '<p>Escucha una palabra de ejemplo para reconocer cada letra dentro de una palabra real.</p></div>' +
