@@ -1844,57 +1844,38 @@ function getNavigationParent(screenName) {
 
 function showScreen(screenName) {
   const targetScreen = findScreen(screenName);
-
   if (!targetScreen) return false;
 
+  // Oculta cada pantalla de forma explícita. El atributo hidden por sí solo
+  // estaba siendo contradicho por reglas de display de módulos antiguos.
   document.querySelectorAll("[data-screen]").forEach((screen) => {
     screen.hidden = true;
+    screen.setAttribute("aria-hidden", "true");
+    screen.style.setProperty("display", "none", "important");
+    screen.style.setProperty("visibility", "hidden", "important");
   });
 
   targetScreen.hidden = false;
+  targetScreen.removeAttribute("aria-hidden");
+  targetScreen.style.removeProperty("display");
+  targetScreen.style.removeProperty("visibility");
 
   const navigationParent = getNavigationParent(screenName);
-
   document.querySelectorAll("[data-view]").forEach((link) => {
     const isActive = link.dataset.view === navigationParent;
-
     link.classList.toggle("active", isActive);
-
     if (link.closest(".main-navigation")) {
-      if (isActive) {
-        link.setAttribute("aria-current", "page");
-      } else {
-        link.removeAttribute("aria-current");
-      }
+      if (isActive) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
     }
   });
 
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
-  });
+  window.scrollTo({ top: 0, behavior: "auto" });
 
-  if (screenName === "verbos" && window.CzeAmigoVerbs?.render) {
-    window.CzeAmigoVerbs.render();
-  }
-
-  if (screenName === "gramatica" && window.CzeAmigoGrammar?.render) {
-    window.CzeAmigoGrammar.render();
-  }
-
-  if (
-    screenName === "vocabulario" &&
-    typeof window.renderVocabularyModule === "function"
-  ) {
-    window.renderVocabularyModule();
-  }
-
-  if (
-    screenName === "curso-a1" &&
-    typeof window.renderA1Module === "function"
-  ) {
-    window.renderA1Module();
-  }
+  if (screenName === "verbos" && window.CzeAmigoVerbs?.render) window.CzeAmigoVerbs.render();
+  if (screenName === "gramatica" && window.CzeAmigoGrammar?.render) window.CzeAmigoGrammar.render();
+  if (screenName === "vocabulario" && typeof window.renderVocabularyModule === "function") window.renderVocabularyModule();
+  if (screenName === "curso-a1" && typeof window.renderA1Module === "function") window.renderA1Module();
 
   return true;
 }
