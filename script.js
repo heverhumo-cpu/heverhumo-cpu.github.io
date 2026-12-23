@@ -1518,21 +1518,31 @@ function createCourseLevelScreen(level) {
 
 /* PRUEBA DE NIVELACIÓN: orienta, nunca bloquea */
 const PLACEMENT_QUESTIONS = [
-{level:"A0",question:"¿Qué significa «Dzień dobry»?",options:["Buenos días","Buenas noches","Hasta mañana"],correct:0,explanation:"Dzień dobry es un saludo educado que se utiliza durante el día."},
-{level:"A0",question:"¿Cómo dices «Me llamo Marta»?",options:["Jestem z Marta.","Mam na imię Marta.","Mieszkam Marta."],correct:1,explanation:"Mam na imię… significa «Me llamo…»."},
-{level:"A0",question:"¿Cómo pides un café educadamente?",options:["Poproszę kawę.","Do widzenia kawę.","Mam kawę?"],correct:0,explanation:"Poproszę kawę significa «Un café, por favor»."},
-{level:"A1",question:"¿Qué significa «Mieszkam w Polsce»?",options:["Trabajo en Polonia.","Vivo en Polonia.","Vengo de Polonia."],correct:1,explanation:"Mieszkam significa «vivo»; w Polsce significa «en Polonia»."},
-{level:"A1",question:"Completa: «Ona jest…» (Ella es estudiante).",options:["studentem","studentką","student"],correct:1,explanation:"Studentka es la forma femenina; studentką es el instrumental requerido en esta frase."},
-{level:"A1",question:"¿Qué pregunta significa «¿Cuántos años tienes?»?",options:["Gdzie mieszkasz?","Co robisz?","Ile masz lat?"],correct:2,explanation:"Ile masz lat? pregunta por la edad."},
-{level:"A2",question:"¿Qué significa «Wczoraj pracowałem do późna»?",options:["Ayer trabajé hasta tarde.","Mañana trabajaré temprano.","Trabajo aquí desde hace tiempo."],correct:0,explanation:"Wczoraj significa «ayer» y pracowałem es el pasado masculino de pracować."},
-{level:"A2",question:"Completa: «Nie mam…» (No tengo tiempo).",options:["czas","czasu","czasem"],correct:1,explanation:"En esta expresión se usa el genitivo: Nie mam czasu."},
-{level:"A2",question:"¿Qué expresa «Chciałbym kupić bilet»?",options:["Quiero vender un billete.","Me gustaría comprar un billete.","Ya he comprado un billete."],correct:1,explanation:"Chciałbym es una forma condicional cortés: «Me gustaría»."},
-{level:"B1",question:"¿Qué significa «Gdybym miał więcej czasu, uczyłbym się polskiego»?",options:["Cuando tenga tiempo, dejaré el polaco.","Si tuviera más tiempo, estudiaría polaco.","Aunque tengo tiempo, no estudio polaco."],correct:1,explanation:"Gdybym… uczyłbym się… forma una oración condicional."},
-{level:"B1",question:"Completa: «Mimo że padało, … na spacer».",options:["poszliśmy","pójdziemy","chodzimy"],correct:0,explanation:"Poszliśmy es el pasado plural masculino-personal de pójść: fuimos."},
-{level:"B1",question:"¿Qué significa «Zajmuję się nauką języków»?",options:["Estoy aprendiendo a conducir.","Me dedico al estudio de idiomas.","Estoy buscando un curso."],correct:1,explanation:"Zajmować się + instrumental significa ocuparse de o dedicarse a algo."},
-{level:"B2",question:"¿Qué matiz expresa «Nie tyle chodzi o cenę, ile o jakość»?",options:["No se trata tanto del precio como de la calidad.","El precio y la calidad son idénticos.","La calidad importa menos que el precio."],correct:0,explanation:"Nie tyle…, ile… contrapone dos aspectos: no tanto…, sino…"},
-{level:"B2",question:"Completa: «Gdybyśmy wcześniej …, zdążylibyśmy na pociąg».",options:["wychodzimy","wyszli","wyjdziemy"],correct:1,explanation:"En una condición irreal del pasado se usa gdybyśmy + pasado: gdybyśmy wyszli."},
-{level:"B2",question:"¿Qué significa «Zostało to uzgodnione z wyprzedzeniem»?",options:["Se ha acordado con antelación.","Se canceló sin previo aviso.","Todavía debe negociarse."],correct:0,explanation:"Zostało uzgodnione expresa que algo quedó acordado."}
+{level:"A0",question:"En una cafetería escuchas «Co podać?». ¿Qué te pregunta la persona?",options:["Qué deseas pedir.","Dónde vives.","Cuánto tiempo tienes."],correct:0,explanation:"Co podać? significa «¿Qué le pongo/qué desea?»."},
+{level:"A0",question:"¿Cómo dices «No entiendo»?",options:["Nie wiem.","Nie rozumiem.","Nie mówię."],correct:1,explanation:"Nie rozumiem significa «No entiendo»; nie wiem es «no sé»."},
+{level:"A0",question:"Completa: «Mam ___ lat» (Tengo 30 años).",options:["trzydzieści","trzydziestu","trzydziestym"],correct:0,explanation:"La expresión básica es Mam trzydzieści lat."},
+{level:"A0",question:"Alguien te dice «Do widzenia». ¿Qué respuesta encaja?",options:["Dzień dobry.","Do widzenia.","Smacznego."],correct:1,explanation:"Do widzenia es una despedida formal."},
+{level:"A0",question:"Quieres pedir agua educadamente. ¿Qué dices?",options:["Poproszę wodę.","Szukam wody?","Mam wodą."],correct:0,explanation:"Poproszę + acusativo es una forma cortés para pedir algo."},
+{level:"A1",question:"Completa: «Szukam ___» (Busco una farmacia).",options:["apteka","apteki","apteką"],correct:1,explanation:"Szukam rige genitivo: szukam apteki."},
+{level:"A1",question:"¿Cómo dice una mujer «Ayer compré pan»?",options:["Wczoraj kupiłam chleb.","Wczoraj kupiłem chleb.","Jutro kupuję chleb."],correct:0,explanation:"Kupiłam es pasado femenino; kupiłem es masculino."},
+{level:"A1",question:"Completa: «Jadę ___ Warszawy» (Voy a Varsovia).",options:["do","w","na"],correct:0,explanation:"Do + genitivo expresa destino hacia una ciudad."},
+{level:"A1",question:"Elige: «Interesuję się ___» (Me interesa la música).",options:["muzyka","muzykę","muzyką"],correct:2,explanation:"Interesować się rige instrumental: interesuję się muzyką."},
+{level:"A1",question:"¿Cómo preguntas si el tren sale a las ocho?",options:["Czy pociąg odjeżdża o ósmej?","Gdzie jest mój pociąg był?","Czy pociąg odjechał jutro?"],correct:0,explanation:"Czy…? forma una pregunta de sí/no; o ósmej significa «a las ocho»."},
+{level:"A2",question:"Completa: «W zeszłym tygodniu ___ do Gdańska» (La semana pasada fui a Gdańsk).",options:["pojadę","pojechałem","jadę"],correct:1,explanation:"Pojechałem es pasado masculino de pojechać."},
+{level:"A2",question:"¿Qué significa «Muszę załatwić tę sprawę przed piątkiem»?",options:["Tengo que resolver este asunto antes del viernes.","Ya resolví el asunto el viernes pasado.","Quiero aplazar el asunto hasta el viernes."],correct:0,explanation:"Muszę expresa obligación; załatwić sprawę es resolver un asunto."},
+{level:"A2",question:"Completa: «Gdybym miał samochód, ___ do pracy» (Si tuviera coche, iría al trabajo).",options:["pojechałbym","pojechałem","pojadę"],correct:0,explanation:"La hipótesis usa gdybym + pasado y el condicional pojechałbym."},
+{level:"A2",question:"Elige la frase correcta: «Estoy esperando al autobús».",options:["Czekam na autobus.","Czekam autobusem.","Czekam do autobusu."],correct:0,explanation:"Czekać na + acusativo: czekam na autobus."},
+{level:"A2",question:"¿Qué expresa «Mimo że byłem zmęczony, dokończyłem pracę»?",options:["Aunque estaba cansado, terminé el trabajo.","Como estaba cansado, no fui al trabajo.","Me cansé antes de empezar a trabajar."],correct:0,explanation:"Mimo że introduce una concesión: «aunque»."},
+{level:"B1",question:"Completa: «Kiedy przyjechałem na dworzec, pociąg już ___» (Cuando llegué, el tren ya se había ido).",options:["odjeżdża","odjechał","odjedzie"],correct:1,explanation:"Odjechał presenta la salida como un hecho terminado anterior."},
+{level:"B1",question:"¿Qué significa «Nie udało mi się skontaktować z urzędem»?",options:["Conseguí contactar con la oficina.","No conseguí ponerme en contacto con la oficina.","La oficina me pidió que volviera."],correct:1,explanation:"Nie udało mi się + infinitivo expresa que no se logró hacer algo."},
+{level:"B1",question:"Completa: «Gdybyś mi wcześniej powiedział, ___ inaczej» (Si me lo hubieras dicho, habría reaccionado de otra manera).",options:["zareagowałbym","reaguję","zareaguję"],correct:0,explanation:"La hipótesis irreal combina gdybyś + pasado y el condicional."},
+{level:"B1",question:"¿Cómo se dice «A pesar de las dificultades, seguimos adelante»?",options:["Pomimo trudności idziemy dalej.","Przez trudności będziemy wczoraj dalej.","Chociaż trudnościami dalej."],correct:0,explanation:"Pomimo + genitivo: pomimo trudności."},
+{level:"B1",question:"En «Powiedziano mi, że dokumenty są gotowe», ¿qué significa Powiedziano mi?",options:["Me dijeron.","Yo dije.","Voy a decir."],correct:0,explanation:"Powiedziano es una construcción impersonal en pasado."},
+{level:"B2",question:"¿Qué matiz expresa «Nie tyle brakuje nam czasu, ile dobrej organizacji»?",options:["No nos falta tanto tiempo como una buena organización.","Tenemos demasiado tiempo y organización.","Nos falta tiempo, pero la organización es suficiente."],correct:0,explanation:"Nie tyle…, ile… contrapone y corrige el foco."},
+{level:"B2",question:"Completa: «Dokument, ___ wczoraj przez urząd, jest już dostępny» (El documento enviado ayer ya está disponible).",options:["wysyłający","wysłany","wysyłać"],correct:1,explanation:"Wysłany es el participio pasivo concordado con dokument."},
+{level:"B2",question:"¿Qué significa «Nie sposób wykluczyć, że termin ulegnie zmianie»?",options:["No se puede descartar que la fecha cambie.","La fecha no puede cambiar.","La fecha ya cambió y no volverá."],correct:0,explanation:"Nie sposób wykluczyć significa «no se puede descartar»."},
+{level:"B2",question:"Completa: «Im dłużej tu mieszkam, tym ___ rozumiem lokalne zwyczaje».",options:["dobrze","lepiej","najlepiej"],correct:1,explanation:"La estructura im…, tym… expresa «cuanto más…, mejor…»."},
+{level:"B2",question:"¿Qué expresa «Gdyby decyzja została podjęta wcześniej, uniknięto by opóźnienia»?",options:["Si la decisión se hubiera tomado antes, se habría evitado el retraso.","La decisión se tomará después del retraso.","La decisión se tomó tarde porque hubo un retraso."],correct:0,explanation:"Es una hipótesis irreal del pasado con pasiva y condicional."}
 ];
 let placementTestState = null;
 function createPlacementTestScreen() {
@@ -1550,7 +1560,7 @@ function createPlacementTestScreen() {
 function renderPlacementIntro() {
   const screen = createPlacementTestScreen();
   placementTestState = {index:0,answers:[]};
-  screen.innerHTML = '<section class="page-heading"><button type="button" class="back-button" data-placement-action="back">← Volver a cursos</button><span class="eyebrow">TU PUNTO DE PARTIDA</span><h1>Prueba de nivelación</h1><p>15 preguntas breves para recomendarte dónde comenzar. No es un examen oficial y no bloquea ningún curso.</p></section><section class="placement-intro-card"><div class="placement-hero-icon">🧭</div><h2>Encuentra tu mejor punto de partida</h2><p>La prueba avanza desde A0 hasta B2. Responde sin traductor y elige la opción que te parezca correcta. Al terminar, podrás comenzar en cualquier nivel.</p><ul><li>15 preguntas · aproximadamente 5–8 minutos</li><li>Explicación después de cada respuesta</li><li>Resultado orientativo, sin XP ni penalizaciones</li></ul><button type="button" class="primary-button" data-placement-action="start">Comenzar prueba →</button></section>';
+  screen.innerHTML = '<section class="page-heading"><button type="button" class="back-button" data-placement-action="back">← Volver a cursos</button><span class="eyebrow">TU PUNTO DE PARTIDA</span><h1>Prueba de nivelación</h1><p>25 preguntas para evaluar comprensión, gramática y uso del polaco. No es un examen oficial y no bloquea ningún curso.</p></section><section class="placement-intro-card"><div class="placement-hero-icon">🧭</div><h2>Comprueba tu nivel real</h2><p>La prueba avanza desde A0 hasta B2. Responde sin traductor. Las respuestas se corrigen al final para medir lo que realmente sabes.</p><ul><li>25 preguntas · aproximadamente 10–15 minutos</li><li>5 preguntas por nivel</li><li>Necesitas al menos 4 de 5 para demostrar dominio de cada nivel</li></ul><button type="button" class="primary-button" data-placement-action="start">Comenzar prueba →</button></section>';
 }
 function renderPlacementQuestion() {
   const screen = createPlacementTestScreen(), state = placementTestState;
@@ -1559,7 +1569,7 @@ function renderPlacementQuestion() {
   const q = PLACEMENT_QUESTIONS[state.index], answered = state.answers.length > state.index;
   const selected = answered ? state.answers[state.index] : -1;
   const pct = Math.round(state.index / PLACEMENT_QUESTIONS.length * 100);
-  screen.innerHTML = '<section class="page-heading"><button type="button" class="back-button" data-placement-action="quit">Salir de la prueba</button><span class="eyebrow">NIVELACIÓN · ' + q.level + '</span><h1>Pregunta ' + (state.index+1) + ' de ' + PLACEMENT_QUESTIONS.length + '</h1><div class="progress-bar"><div class="progress-fill" style="width:' + pct + '%"></div></div></section><section class="placement-question-card"><div class="placement-question-meta"><span>Bloque ' + q.level + '</span><span>' + pct + '%</span></div><h2>' + escapeVisualWord(q.question) + '</h2><div class="placement-options">' + q.options.map((option,index)=>'<button type="button" class="placement-option' + (answered && index===q.correct?' correct':'') + (answered && index===selected && selected!==q.correct?' incorrect':'') + '" data-placement-answer="' + index + '"' + (answered?' disabled':'') + '>' + escapeVisualWord(option) + '</button>').join("") + '</div>' + (answered?'<div class="placement-feedback"><strong>' + (selected===q.correct?'¡Correcto!':'La respuesta correcta es: '+escapeVisualWord(q.options[q.correct])) + '</strong><p>' + escapeVisualWord(q.explanation) + '</p><button type="button" class="primary-button" data-placement-action="next">' + (state.index===PLACEMENT_QUESTIONS.length-1?'Ver recomendación':'Siguiente pregunta →') + '</button></div>':'<p class="placement-hint">Tómate tu tiempo. No hay penalización por equivocarte.</p>') + '</section>';
+  screen.innerHTML = '<section class="page-heading"><button type="button" class="back-button" data-placement-action="quit">Salir de la prueba</button><span class="eyebrow">NIVELACIÓN · ' + q.level + '</span><h1>Pregunta ' + (state.index+1) + ' de ' + PLACEMENT_QUESTIONS.length + '</h1><div class="progress-bar"><div class="progress-fill" style="width:' + pct + '%"></div></div></section><section class="placement-question-card"><div class="placement-question-meta"><span>Bloque ' + q.level + '</span><span>' + pct + '%</span></div><h2>' + escapeVisualWord(q.question) + '</h2><div class="placement-options">' + q.options.map((option,index)=>'<button type="button" class="placement-option' + (answered && index===selected?' selected':'') + '" data-placement-answer="' + index + '"' + (answered?' disabled':'') + '>' + escapeVisualWord(option) + '</button>').join("") + '</div>' + (answered?'<div class="placement-feedback"><strong>Respuesta registrada</strong><p>La corrección se mostrará al terminar la prueba. Así evitamos que una respuesta te dé pistas para las siguientes.</p><button type="button" class="primary-button" data-placement-action="next">' + (state.index===PLACEMENT_QUESTIONS.length-1?'Ver recomendación':'Siguiente pregunta →') + '</button></div>':'<p class="placement-hint">Tómate tu tiempo. No hay penalización por equivocarte.</p>') + '</section>';
 }
 function renderPlacementResult() {
   const screen = createPlacementTestScreen(), levels = ["A0","A1","A2","B1","B2"];
@@ -1567,7 +1577,7 @@ function renderPlacementResult() {
   PLACEMENT_QUESTIONS.forEach((q,index)=>{if(placementTestState.answers[index]===q.correct)scores[q.level]++;});
   let recommendation = "A0";
   for (let i=0;i<levels.length;i++) {
-    if (scores[levels[i]]>=2) recommendation = i===levels.length-1 ? "B2" : levels[i+1];
+    if (scores[levels[i]]>=4) recommendation = i===levels.length-1 ? "B2" : levels[i+1];
     else break;
   }
   const placementRecord = {
@@ -1575,7 +1585,8 @@ function renderPlacementResult() {
     scores,
     answers: placementTestState.answers.slice(),
     completedAt: new Date().toISOString(),
-    questionCount: PLACEMENT_QUESTIONS.length
+    questionCount: PLACEMENT_QUESTIONS.length,
+    thresholdPerLevel: 4
   };
   try { localStorage.setItem("cze-amigo-placement-result-v1", JSON.stringify(placementRecord)); }
   catch (error) { console.warn("No se pudo guardar el resultado de nivelación:", error); }
