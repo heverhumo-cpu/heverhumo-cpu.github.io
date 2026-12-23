@@ -66,3 +66,65 @@
 @media(max-width:760px){.guided-path-steps{grid-template-columns:1fr 1fr}.guided-path-step{min-height:90px}.memory-summary{gap:7px}.memory-summary article{padding:12px 6px}.memory-summary strong{font-size:1.45rem}.memory-summary span{font-size:.75rem}}
 @media(max-width:420px){.guided-path-steps{grid-template-columns:1fr}.guided-path-step{min-height:0}.memory-ratings button{flex:1 1 40%}.oral-actions .experience-action{flex:1 1 100%}}
 @media(prefers-reduced-motion:reduce){.eagle-companion-toggle.mood-excited img,.eagle-companion-toggle.mood-proud img,.eagle-companion-toggle.mood-thinking img{animation:none}}
+
+
+/* Ejercicios · feedback inmediato y transición entre preguntas */
+.capstone-options .experience-option,
+.culture-quiz .experience-option,
+.capstone-options [data-capstone-answer],
+.capstone-options [data-culture-answer]{
+ position:relative;
+ overflow:hidden;
+ border:1.5px solid rgba(65,107,74,.16)!important;
+ border-radius:15px!important;
+ background:linear-gradient(145deg,#fff 0%,#f8fbf6 100%)!important;
+ color:#365044!important;
+ box-shadow:0 3px 10px rgba(43,70,53,.045);
+ transition:transform .18s ease,border-color .18s ease,background .18s ease,box-shadow .18s ease!important;
+}
+.capstone-options .experience-option:not(:disabled):hover,
+.culture-quiz .experience-option:not(:disabled):hover{
+ transform:translateY(-2px);
+ border-color:rgba(54,169,200,.55)!important;
+ box-shadow:0 7px 16px rgba(43,70,53,.09);
+}
+.capstone-options .experience-option:active,
+.culture-quiz .experience-option:active{transform:scale(.985)}
+.capstone-options .experience-option:disabled,
+.culture-quiz .experience-option:disabled{cursor:default;opacity:1}
+.capstone-options .experience-option.answer-correct,
+.culture-quiz .experience-option.answer-correct{
+ border-color:#48a978!important;
+ background:linear-gradient(135deg,#e7f7eb,#d9f0e1)!important;
+ color:#235d3b!important;
+ animation:answer-correct-pop .34s ease both;
+}
+.capstone-options .experience-option.answer-incorrect,
+.culture-quiz .experience-option.answer-incorrect{
+ border-color:#e58b7e!important;
+ background:linear-gradient(135deg,#fff0ed,#fce2df)!important;
+ color:#934b42!important;
+ animation:answer-wrong-shake .32s ease both;
+}
+.capstone-feedback,.culture-quiz .growth-note{
+ transition:background .2s ease,color .2s ease;
+}
+.capstone-card .capstone-feedback[aria-live],
+.culture-quiz .growth-note{min-height:26px}
+@keyframes answer-correct-pop{
+ 0%{transform:scale(.98)}
+ 65%{transform:scale(1.015)}
+ 100%{transform:scale(1)}
+}
+@keyframes answer-wrong-shake{
+ 0%,100%{transform:translateX(0)}
+ 25%{transform:translateX(-3px)}
+ 75%{transform:translateX(3px)}
+}
+@media(prefers-reduced-motion:reduce){
+ .capstone-options .experience-option,.culture-quiz .experience-option{transition:none!important}
+ .capstone-options .experience-option.answer-correct,
+ .culture-quiz .experience-option.answer-correct,
+ .capstone-options .experience-option.answer-incorrect,
+ .culture-quiz .experience-option.answer-incorrect{animation:none!important}
+}
