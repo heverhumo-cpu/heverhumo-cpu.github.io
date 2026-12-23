@@ -162,3 +162,14 @@ button.ca-progress-tile:hover{transform:translateY(-3px);box-shadow:0 8px 17px #
  .ca-progress-companion{padding:14px!important}
  .ca-collectibles{padding:14px!important}
 }
+
+/* TARJETA CAFÉ · preservar texto y jerarquía visual */
+#ca-adventure-map .ca-tone-orange{color:#253b30!important;-webkit-text-fill-color:#253b30!important}
+#ca-adventure-map .ca-tone-orange .ca-map-node{display:grid!important;visibility:visible!important;opacity:1!important}
+#ca-adventure-map .ca-tone-orange .ca-map-stop-copy{position:relative!important;z-index:2!important;display:flex!important;flex-direction:column!important;gap:5px!important;align-items:flex-start!important;visibility:visible!important;opacity:1!important}
+#ca-adventure-map .ca-tone-orange .ca-map-stop-copy>*{display:block!important;visibility:visible!important;opacity:1!important}
+#ca-adventure-map .ca-tone-orange .ca-map-stop-copy strong{color:#253b30!important;font-size:clamp(15px,2vw,20px)!important;line-height:1.2!important}
+#ca-adventure-map .ca-tone-orange .ca-map-stop-copy .ca-map-tag{color:#a95b22!important;font-size:9px!important;font-weight:900!important}
+#ca-adventure-map .ca-tone-orange .ca-map-stop-copy>span:last-child{color:#53675d!important;font-size:12px!important;line-height:1.35!important}
+#ca-adventure-map .ca-tone-orange .ca-map-arrow{display:grid!important;place-items:center!important;color:#a95b22!important}
+@media(max-width:700px){#ca-adventure-map .ca-tone-orange .ca-map-stop-copy strong{font-size:15px!important}#ca-adventure-map .ca-tone-orange .ca-map-stop-copy>span:last-child{font-size:11px!important}}
