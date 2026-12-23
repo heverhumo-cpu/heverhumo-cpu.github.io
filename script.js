@@ -4015,7 +4015,7 @@ function missionIllustration(type,label){
 function updateMissionCardsDisplay(){
  const completed=new Set(progress.completedMissions);
  Object.values(MISSION_DATA).forEach(function(m){
-  const button=document.querySelector('[data-mission-start="'+m.id+'"]');
+  const button=document.querySelector('.mission-card [data-mission-start="'+m.id+'"]');
   const status=document.querySelector('[data-mission-status="'+m.id+'"]');
   if(button){button.textContent=completed.has(m.id)?"Practicar de nuevo →":"Comenzar misión →";button.setAttribute("aria-label",(completed.has(m.id)?"Volver a practicar ":"Comenzar ")+m.title+". Recompensa única de "+m.reward+" XP.");}
   if(status)status.textContent=completed.has(m.id)?"Completada · práctica libre":"Disponible · "+m.reward+" XP al completar por primera vez";
