@@ -25,5 +25,21 @@
   });
   welcome.insertAdjacentElement("afterend",section);
  }
- if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mount,{once:true});else mount();
+ function mascotTalk(){
+  const mascot=$(".welcome-mascot");
+  if(!mascot||mascot.dataset.caTalkReady)return;
+  mascot.dataset.caTalkReady="true";
+  const lines=["¡Cześć! ¿Listo para tu próxima aventura?","Un poquito de polaco cada día hace la diferencia. ¡Vamos!","¡Toca una misión y ganemos XP juntos!","Nie bój się mówić. ¡No tengas miedo de hablar!"];
+  const bubble=document.createElement("span");
+  bubble.className="ca-alex-speech";bubble.setAttribute("role","status");bubble.hidden=true;mascot.append(bubble);
+  const speak=()=>{
+   bubble.textContent=lines[Math.floor(Math.random()*lines.length)];bubble.hidden=false;
+   mascot.classList.remove("ca-alex-cheer");void mascot.offsetWidth;mascot.classList.add("ca-alex-cheer");
+   window.clearTimeout(mascot._caBubbleTimer);mascot._caBubbleTimer=window.setTimeout(()=>{bubble.hidden=true;},4200);
+  };
+  mascot.addEventListener("click",speak);
+  mascot.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();speak();}});
+ }
+ function boot(){mount();mascotTalk();}
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot,{once:true});else boot();
 })();
