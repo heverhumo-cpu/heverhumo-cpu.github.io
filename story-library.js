@@ -5,37 +5,24 @@ const stories=[{"level":"A0","title":"Pierwszy dzień w Polsce","topic":"Un prim
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let current=0,answers={},showTranslation=false;
-let storyAudio=null;
 function speakStory(){
- const level=stories[current].level;
- const audioPath="assets/audio/stories/story-"+level.toLowerCase()+".wav";
- if(storyAudio){storyAudio.pause();storyAudio.currentTime=0;}
- if("speechSynthesis" in window)speechSynthesis.cancel();
- storyAudio=new Audio(audioPath);
- storyAudio.oncanplay=()=>status("Narración Piper en polaco · voz asignada al personaje.");
- storyAudio.onended=()=>status("Historia terminada. Puedes volver a escucharla cuando quieras.");
- storyAudio.onerror=()=>{
-  status("La narración Piper aún no está disponible. Se intentará la lectura de voz del dispositivo.");
-  fallbackSpeech();
- };
- storyAudio.play().catch(()=>{storyAudio.onerror();});
-}
-function fallbackSpeech(){
- if(!("speechSynthesis" in window)||typeof SpeechSynthesisUtterance==="undefined"){status("Este dispositivo no ofrece lectura de voz.");return;}
- const voices=speechSynthesis.getVoices();
- const voice=voices.find(v=>/^pl([_-]|$)/i.test(v.lang));
- const utterance=new SpeechSynthesisUtterance(stories[current].paragraphs.join(" "));
- utterance.lang="pl-PL";if(voice)utterance.voice=voice;utterance.rate=.88;
- if(!voice)status("No se encontró una voz polaca específica. Se probará la voz predeterminada del dispositivo.");
- utterance.onstart=()=>status("Lectura alternativa del dispositivo.");
- utterance.onend=()=>status("Historia terminada.");
- speechSynthesis.speak(utterance);
+ const button=$("[data-story-audio]");
+ const text=stories[current].paragraphs.join(" ");
+ if(!button){status("No se encontró el control de audio de esta historia.");return;}
+ if(!window.CzeAmigoAudio?.playText){
+  status("El reproductor de audio no está disponible. Recarga la aplicación e inténtalo de nuevo.");
+  return;
+ }
+ status("Enviando la historia completa al reproductor polaco de Cześć Amigo…");
+ // Usa el mismo motor central que los cursos, el vocabulario y las misiones.
+ // Así evita rutas WAV inexistentes y mantiene una sola gestión de reproducción.
+ window.CzeAmigoAudio.playText(text,button);
 }
 function status(message){const node=$("#story-audio-status");if(node)node.textContent=message;}
 function render(){
  const host=$("#story-library");if(!host)return;
  const s=stories[current];
- host.innerHTML='<div class="story-library-head"><span class="eyebrow">LECTURA Y COMPRENSIÓN · A0–B2</span><h2>Biblioteca de historias</h2><p>Lee relatos completos en polaco, escucha la narración de principio a fin y comprueba cuánto has entendido.</p><div class="story-levels">'+stories.map((item,i)=>'<button type="button" class="story-level '+(i===current?'active':'')+'" data-story-index="'+i+'" aria-pressed="'+(i===current)+'">'+item.level+'</button>').join("")+'</div></div><article class="story-reading"><div class="story-meta"><span class="story-level-tag">'+s.level+'</span><span>'+s.duration+' de lectura y escucha</span></div><h3>'+esc(s.title)+'</h3><p class="story-topic">'+esc(s.topic)+'</p><div class="story-text">'+s.paragraphs.map(p=>'<p lang="pl">'+esc(p)+'</p>').join("")+'</div><div class="story-actions"><button type="button" class="story-audio-button" data-story-audio>▶ Escuchar historia</button><button type="button" class="story-translation-button" data-story-translation>'+ (showTranslation?'Ocultar traducción':'Ver traducción')+'</button></div><p id="story-audio-status" class="story-audio-status" aria-live="polite">Un único audio para todo el relato. Se utiliza una voz polaca del dispositivo.</p>'+ (showTranslation?'<div class="story-translation"><h4>Traducción al español</h4>'+s.paragraphs.map((p,i)=>'<p>'+esc(translate(s.level,i))+'</p>').join("")+'</div>':'')+'</article><section class="story-vocabulary"><h3>Palabras y expresiones clave</h3><p>Pronunciación aproximada al español; la sílaba tónica aparece en MAYÚSCULAS.</p><div class="story-vocab-grid">'+s.vocab.map(v=>'<article><strong lang="pl">'+esc(v[0])+'</strong><span>'+esc(v[1])+'</span><small>Pronunciación: '+esc(v[2])+'</small></article>').join("")+'</div></section><section class="story-quiz"><h3>Comprueba tu comprensión</h3><p>Responde después de leer o escuchar la historia.</p>'+s.questions.map((q,i)=>'<fieldset class="story-question"><legend>'+(i+1)+'. '+esc(q.q)+'</legend>'+q.o.map((o,j)=>'<label><input type="radio" name="story-q-'+i+'" value="'+j+'" '+(answers[i]===j?'checked':'')+'> '+esc(o)+'</label>').join("")+'<p class="story-feedback" id="story-feedback-'+i+'" aria-live="polite"></p></fieldset>').join("")+'<button type="button" class="story-check-button" data-story-check>Comprobar respuestas</button><p class="story-score" id="story-score" aria-live="polite"></p></section>';
+ host.innerHTML='<div class="story-library-head"><span class="eyebrow">LECTURA Y COMPRENSIÓN · A0–B2</span><h2>Biblioteca de historias</h2><p>Lee relatos completos en polaco, escucha la narración de principio a fin y comprueba cuánto has entendido.</p><div class="story-levels">'+stories.map((item,i)=>'<button type="button" class="story-level '+(i===current?'active':'')+'" data-story-index="'+i+'" aria-pressed="'+(i===current)+'">'+item.level+'</button>').join("")+'</div></div><article class="story-reading"><div class="story-meta"><span class="story-level-tag">'+s.level+'</span><span>'+s.duration+' de lectura y escucha</span></div><h3>'+esc(s.title)+'</h3><p class="story-topic">'+esc(s.topic)+'</p><div class="story-text">'+s.paragraphs.map(p=>'<p lang="pl">'+esc(p)+'</p>').join("")+'</div><div class="story-actions"><button type="button" class="story-audio-button" data-story-audio>▶ Escuchar historia</button><button type="button" class="story-translation-button" data-story-translation>'+ (showTranslation?'Ocultar traducción':'Ver traducción')+'</button></div><p id="story-audio-status" class="story-audio-status" aria-live="polite">La historia completa se reproduce con el motor de audio polaco de la aplicación.</p>'+ (showTranslation?'<div class="story-translation"><h4>Traducción al español</h4>'+s.paragraphs.map((p,i)=>'<p>'+esc(translate(s.level,i))+'</p>').join("")+'</div>':'')+'</article><section class="story-vocabulary"><h3>Palabras y expresiones clave</h3><p>Pronunciación aproximada al español; la sílaba tónica aparece en MAYÚSCULAS.</p><div class="story-vocab-grid">'+s.vocab.map(v=>'<article><strong lang="pl">'+esc(v[0])+'</strong><span>'+esc(v[1])+'</span><small>Pronunciación: '+esc(v[2])+'</small></article>').join("")+'</div></section><section class="story-quiz"><h3>Comprueba tu comprensión</h3><p>Responde después de leer o escuchar la historia.</p>'+s.questions.map((q,i)=>'<fieldset class="story-question"><legend>'+(i+1)+'. '+esc(q.q)+'</legend>'+q.o.map((o,j)=>'<label><input type="radio" name="story-q-'+i+'" value="'+j+'" '+(answers[i]===j?'checked':'')+'> '+esc(o)+'</label>').join("")+'<p class="story-feedback" id="story-feedback-'+i+'" aria-live="polite"></p></fieldset>').join("")+'<button type="button" class="story-check-button" data-story-check>Comprobar respuestas</button><p class="story-score" id="story-score" aria-live="polite"></p></section>';
 }
 function translate(level,index){
  const translations={
