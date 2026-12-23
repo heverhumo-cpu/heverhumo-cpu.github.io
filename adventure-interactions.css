@@ -1,0 +1,8 @@
+/* CZEŚĆ AMIGO · feedback táctil */
+.feature-card,.mission-card,.level-card,.daily-adventure-option,.primary-button{position:relative;overflow:hidden}
+.ca-tap-ripple{position:absolute;width:18px;height:18px;border-radius:50%;pointer-events:none;background:rgba(255,255,255,.72);transform:translate(-50%,-50%) scale(0);animation:caRipple .55s ease-out forwards;z-index:5}
+@keyframes caRipple{to{transform:translate(-50%,-50%) scale(13);opacity:0}}
+.home-xp-card.ca-xp-updated{animation:caXpGlow .9s ease}
+@keyframes caXpGlow{0%,100%{box-shadow:0 16px 35px rgba(52,100,63,.19)}35%{box-shadow:0 0 0 5px #ffbd5b55,0 18px 42px #318b6a44}}
+.daily-adventure-option.ca-answer-pressed{transform:scale(.97)}
+@media(prefers-reduced-motion:reduce){.ca-tap-ripple,.home-xp-card.ca-xp-updated{animation:none!important}}
