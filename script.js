@@ -4332,6 +4332,9 @@ function resolveA0PolFonSound(word, declaredPhoneme = "") {
   const digraphs = ["dź", "dż", "dz", "cz", "sz", "rz", "ch"];
   const initial = digraphs.find(key => example.startsWith(key));
   if (initial) return A0_POLFON_SOUNDS[initial];
+  const singleLetters = ["ć", "ś", "ź", "ż", "ń", "y"];
+  const initialLetter = singleLetters.find(key => example.startsWith(key));
+  if (initialLetter) return A0_POLFON_SOUNDS[initialLetter];
   return null;
 }
 
