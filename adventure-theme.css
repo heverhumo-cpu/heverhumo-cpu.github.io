@@ -471,3 +471,102 @@ button:focus-visible,a:focus-visible{outline:3px solid #ff963b!important;outline
  }
  .main-navigation{min-height:68px!important;padding:7px 4px!important}
 }
+
+
+/* CÍRCULOS DE COLOR SUAVE EN TODAS LAS TARJETAS BLANCAS */
+#inicio .ca-map-stop,
+#inicio .stat-card,
+#inicio .ca-today-action,
+#misiones .mission-card,
+#cursos .level-card,
+#pasaporte .passport-city-card,
+#pasaporte .passport-culture-card,
+#cursos .lesson-card,
+#cursos .unit-card{
+ position:relative!important;
+ isolation:isolate!important;
+ overflow:hidden!important;
+}
+#inicio .ca-map-stop:before,
+#inicio .stat-card:before,
+#misiones .mission-card:before,
+#cursos .level-card:before,
+#pasaporte .passport-city-card:before,
+#pasaporte .passport-culture-card:before,
+#cursos .lesson-card:before,
+#cursos .unit-card:before{
+ content:""!important;
+ position:absolute!important;
+ z-index:-1!important;
+ width:clamp(112px,17vw,190px)!important;
+ height:clamp(112px,17vw,190px)!important;
+ right:-48px!important;
+ top:-54px!important;
+ border-radius:50%!important;
+ background:var(--card-orb,#eaf3e8)!important;
+ opacity:.72!important;
+ pointer-events:none!important;
+ transition:transform .28s ease,opacity .28s ease!important;
+}
+#inicio .ca-map-stop:nth-child(4n+1){--card-orb:#dff2f7}
+#inicio .ca-map-stop:nth-child(4n+2){--card-orb:#ffead5}
+#inicio .ca-map-stop:nth-child(4n+3){--card-orb:#eee5fc}
+#inicio .ca-map-stop:nth-child(4n){--card-orb:#dff2e9}
+#inicio .stat-card:nth-child(4n+1){--card-orb:#eee5fc}
+#inicio .stat-card:nth-child(4n+2){--card-orb:#dff2f7}
+#inicio .stat-card:nth-child(4n+3){--card-orb:#dff2e9}
+#inicio .stat-card:nth-child(4n){--card-orb:#ffead5}
+#misiones .mission-card:nth-child(4n+1){--card-orb:#eee5fc}
+#misiones .mission-card:nth-child(4n+2){--card-orb:#ffead5}
+#misiones .mission-card:nth-child(4n+3){--card-orb:#dff2f7}
+#misiones .mission-card:nth-child(4n){--card-orb:#dff2e9}
+#cursos .level-card:nth-child(4n+1){--card-orb:#dff2f7}
+#cursos .level-card:nth-child(4n+2){--card-orb:#eee5fc}
+#cursos .level-card:nth-child(4n+3){--card-orb:#ffead5}
+#cursos .level-card:nth-child(4n){--card-orb:#dff2e9}
+#pasaporte .passport-city-card:nth-child(4n+1),
+#pasaporte .passport-culture-card:nth-child(4n+1){--card-orb:#dff2f7}
+#pasaporte .passport-city-card:nth-child(4n+2),
+#pasaporte .passport-culture-card:nth-child(4n+2){--card-orb:#ffead5}
+#pasaporte .passport-city-card:nth-child(4n+3),
+#pasaporte .passport-culture-card:nth-child(4n+3){--card-orb:#eee5fc}
+#pasaporte .passport-city-card:nth-child(4n),
+#pasaporte .passport-culture-card:nth-child(4n){--card-orb:#dff2e9}
+#cursos .lesson-card:nth-child(4n+1),
+#cursos .unit-card:nth-child(4n+1){--card-orb:#dff2f7}
+#cursos .lesson-card:nth-child(4n+2),
+#cursos .unit-card:nth-child(4n+2){--card-orb:#ffead5}
+#cursos .lesson-card:nth-child(4n+3),
+#cursos .unit-card:nth-child(4n+3){--card-orb:#eee5fc}
+#cursos .lesson-card:nth-child(4n),
+#cursos .unit-card:nth-child(4n){--card-orb:#dff2e9}
+#inicio .ca-map-stop:hover:before,
+#inicio .stat-card:hover:before,
+#misiones .mission-card:hover:before,
+#cursos .level-card:hover:before,
+#pasaporte .passport-city-card:hover:before,
+#pasaporte .passport-culture-card:hover:before,
+#cursos .lesson-card:hover:before,
+#cursos .unit-card:hover:before{transform:scale(1.18);opacity:.9!important}
+#inicio .ca-map-stop>*,
+#inicio .stat-card>*,
+#misiones .mission-card>*,
+#cursos .level-card>*,
+#pasaporte .passport-city-card>*,
+#pasaporte .passport-culture-card>*,
+#cursos .lesson-card>*,
+#cursos .unit-card>*{position:relative;z-index:1}
+@media(max-width:700px){
+ #inicio .ca-map-stop:before,#inicio .stat-card:before,
+ #misiones .mission-card:before,#cursos .level-card:before,
+ #pasaporte .passport-city-card:before,#pasaporte .passport-culture-card:before,
+ #cursos .lesson-card:before,#cursos .unit-card:before{
+  width:145px!important;height:145px!important;right:-42px!important;top:-46px!important;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ #inicio .ca-map-stop:before,#inicio .stat-card:before,
+ #misiones .mission-card:before,#cursos .level-card:before,
+ #pasaporte .passport-city-card:before,#pasaporte .passport-culture-card:before,
+ #cursos .lesson-card:before,#cursos .unit-card:before{transition:none!important}
+}
