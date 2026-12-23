@@ -838,3 +838,78 @@ button:focus-visible,a:focus-visible,[role="button"]:focus-visible{
 @media(prefers-reduced-motion:reduce){
   .main-navigation .nav-link{transition:none!important}
 }
+
+
+/* ACCESIBILIDAD MÓVIL · tipografía cómoda sin agrandar las tarjetas */
+@media(max-width:900px){
+  html{font-size:16px!important}
+  body{font-size:16px!important;line-height:1.55!important}
+  /* Navegación inferior: etiquetas legibles y objetivos táctiles */
+  .main-navigation .nav-link{
+    font-size:12px!important;
+    line-height:1.2!important;
+    font-weight:750!important;
+    min-height:54px!important;
+  }
+  .main-navigation .nav-link .nav-icon{width:21px!important;height:21px!important}
+  /* Camino de aventura: títulos y descripciones */
+  #inicio .section-heading .eyebrow,
+  #inicio .ca-map-stop .eyebrow,
+  #inicio .ca-map-stop .level-label,
+  #inicio .ca-map-stop small{
+    font-size:12px!important;
+    line-height:1.35!important;
+    letter-spacing:.06em!important;
+  }
+  #inicio .section-heading h2{font-size:clamp(23px,6vw,27px)!important;line-height:1.2!important}
+  #inicio .section-heading p{font-size:16px!important;line-height:1.5!important}
+  #inicio .ca-map-stop h3,
+  #inicio .ca-map-stop h4,
+  #inicio .ca-map-stop strong{
+    font-size:19px!important;
+    line-height:1.3!important;
+  }
+  #inicio .ca-map-stop p,
+  #inicio .ca-map-stop .description,
+  #inicio .ca-map-stop .card-description{
+    font-size:16px!important;
+    line-height:1.5!important;
+  }
+  #inicio .ca-map-stop .stop-number,
+  #inicio .ca-map-stop .step-number{font-size:13px!important}
+  /* Misiones, cursos, pasaporte y perfil */
+  #misiones .mission-card h3,
+  #misiones .mission-card h4,
+  #cursos .unit-card h3,
+  #cursos .lesson-card h3,
+  #pasaporte .passport-city-card h3,
+  #pasaporte .passport-culture-card h3{font-size:19px!important;line-height:1.3!important}
+  #misiones .mission-card p,
+  #cursos .unit-card p,
+  #cursos .lesson-card p,
+  #pasaporte .passport-city-card p,
+  #pasaporte .passport-culture-card p,
+  #perfil .account-card p{font-size:16px!important;line-height:1.5!important}
+  #misiones .mission-card .level-label,
+  #misiones .mission-card .mission-reward,
+  #cursos .unit-card small,
+  #cursos .lesson-card small,
+  #pasaporte .passport-city-card small{font-size:13px!important;line-height:1.35!important}
+  /* Tarjetas compactas, pero con contenido legible */
+  #inicio .ca-map-stop{padding:16px!important}
+  #inicio .ca-map-stop .stop-icon,
+  #inicio .ca-map-stop .map-stop-icon{width:58px!important;height:58px!important}
+  /* Hero: no sacrificar legibilidad para encajar la mascota */
+  #inicio .welcome-content p{font-size:15px!important;line-height:1.5!important}
+  #inicio .welcome .primary-button{font-size:14px!important}
+  /* Controles y texto auxiliar */
+  button,input,select,textarea{font-size:15px}
+}
+@media(max-width:390px){
+  .main-navigation .nav-link{font-size:11px!important}
+  #inicio .ca-map-stop h3,#inicio .ca-map-stop h4,
+  #misiones .mission-card h3,#misiones .mission-card h4,
+  #cursos .unit-card h3,#cursos .lesson-card h3{font-size:18px!important}
+  #inicio .ca-map-stop p,#misiones .mission-card p,
+  #cursos .unit-card p,#cursos .lesson-card p{font-size:15px!important}
+}
