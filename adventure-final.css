@@ -81,3 +81,41 @@ main{width:min(1120px,calc(100% - 24px))!important;margin:18px auto 110px!import
  #ca-adventure-map .ca-map-footer{font-size:11px!important;flex-wrap:wrap!important}
 }
 @media(max-width:370px){#inicio>.welcome{grid-template-columns:minmax(0,1fr) 100px!important;padding:17px 11px 15px 14px!important}#inicio .welcome-content h1{font-size:23px!important}#inicio .welcome-content p{font-size:13px!important}#inicio .welcome-mascot img{max-height:190px!important}#ca-adventure-map .ca-map-stop{min-height:185px!important}#ca-adventure-map .ca-map-stop-copy strong{font-size:14px!important}}
+
+
+/* CÍRCULOS DECORATIVOS · tarjetas del mapa de aventura */
+#ca-adventure-map .ca-map-stop::before{
+  content:"";
+  position:absolute;
+  z-index:0;
+  width:clamp(112px,48%,190px);
+  aspect-ratio:1;
+  right:-7px;
+  top:15px;
+  border-radius:50%;
+  pointer-events:none;
+  opacity:.88;
+}
+#ca-adventure-map .ca-map-stop>*{
+  position:relative;
+  z-index:1;
+}
+#ca-adventure-map .ca-tone-blue::before{
+  background:radial-gradient(circle at 42% 38%,rgba(255,255,255,.82),rgba(112,194,225,.23) 72%);
+}
+#ca-adventure-map .ca-tone-orange::before{
+  background:radial-gradient(circle at 42% 38%,rgba(255,255,255,.86),rgba(255,166,75,.25) 72%);
+}
+#ca-adventure-map .ca-tone-violet::before{
+  background:radial-gradient(circle at 42% 38%,rgba(255,255,255,.84),rgba(166,123,222,.25) 72%);
+}
+#ca-adventure-map .ca-tone-teal::before{
+  background:radial-gradient(circle at 42% 38%,rgba(255,255,255,.84),rgba(86,190,157,.25) 72%);
+}
+@media(max-width:700px){
+  #ca-adventure-map .ca-map-stop::before{
+    width:clamp(105px,58%,155px);
+    right:-8px;
+    top:18px;
+  }
+}
