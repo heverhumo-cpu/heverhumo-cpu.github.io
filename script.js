@@ -7355,17 +7355,15 @@ function renderVocabularyTabs() {
 
 function getA0PolFonSoundId(item) {
   if (!item || typeof item !== "object") return null;
-  const unit = String(item.unitTitle || "");
-  const lesson = String(item.lessonTitle || "");
-  const context = (unit + " " + lesson).toLocaleLowerCase("es");
+  const context = (String(item.unitTitle || "") + " " + String(item.lessonTitle || ""))
+    .toLocaleLowerCase("es");
   if (!context.includes("alfabeto") && !context.includes("pronunciación")) return null;
 
-  // En esta unidad el botón reproduce el fonema aislado desde PolFon.
-  // "miś" es la palabra de ejemplo para practicar la letra Ś.
-  const word = String(item.word || "").trim().toLocaleLowerCase("pl-PL").normalize("NFC");
+  // Solo letras y combinaciones ortográficas polacas: nunca palabras de ejemplo.
+  const sound = String(item.word || "").trim().toLocaleLowerCase("pl-PL").normalize("NFC");
   const sounds = {
-    "miś": "5310",
-    "ś": "5310",
+    "y": "4",
+    "ą": "7",
     "cz": "4400",
     "sz": "4300",
     "rz": "4301",
@@ -7373,14 +7371,14 @@ function getA0PolFonSoundId(item) {
     "ch": "6300",
     "h": "6300",
     "ć": "5410",
+    "ś": "5310",
     "ź": "5311",
     "ń": "5111",
     "dz": "3401",
     "dź": "5411",
-    "dż": "4401",
-    "y": "4"
+    "dż": "4401"
   };
-  return sounds[word] || null;
+  return sounds[sound] || null;
 }
 
 function renderVocabularyLibraryList() {
