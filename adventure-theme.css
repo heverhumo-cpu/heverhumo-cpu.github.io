@@ -137,3 +137,68 @@ button:active{transition:transform .12s ease;transform:scale(.985)}
 @media(hover:none){
  .visual-word-card:hover{transform:none;box-shadow:0 6px 18px rgba(43,65,47,.065)!important}
 }
+
+/* AVENTURA MODERNA · SEGUNDA PASADA VISUAL */
+.header{background:rgba(255,255,251,.9)!important;border-bottom:1px solid rgba(86,119,76,.12)!important;backdrop-filter:blur(18px);box-shadow:0 5px 20px rgba(40,61,44,.045)!important}
+.logo{font-weight:900;letter-spacing:-.035em;color:#304b39!important}
+.logo-icon{filter:drop-shadow(0 3px 5px rgba(54,85,54,.13))}
+.main-navigation{gap:7px!important}
+.main-navigation .nav-link{position:relative;min-height:44px;border:1px solid transparent!important;border-radius:14px!important;color:#66776a!important;font-weight:750!important;transition:background .2s ease,color .2s ease,transform .2s ease}
+.main-navigation .nav-link .nav-icon{width:19px;height:19px;stroke:currentColor;stroke-width:1.8;fill:none}
+.main-navigation .nav-link.active{background:linear-gradient(140deg,#e9f1dc,#dff0e9)!important;color:#3e7049!important;border-color:rgba(83,126,77,.18)!important;box-shadow:0 4px 12px rgba(60,97,62,.09)!important}
+.main-navigation .nav-link.active:after{content:"";position:absolute;bottom:3px;left:28%;right:28%;height:3px;border-radius:9px;background:#ff963b}
+#inicio .welcome{position:relative;isolation:isolate;overflow:hidden;min-height:270px;padding:clamp(23px,4vw,38px)!important;border:1px solid rgba(83,126,77,.18)!important;border-radius:30px!important;background:radial-gradient(circle at 88% 18%,rgba(255,255,255,.82),transparent 28%),linear-gradient(118deg,#eaf2dc 0%,#e1f1e9 52%,#e5f1f8 100%)!important;box-shadow:0 14px 32px rgba(51,78,56,.09)!important}
+#inicio .welcome:before{content:"";position:absolute;z-index:-1;width:260px;height:260px;right:-75px;bottom:-150px;border:1px solid rgba(255,255,255,.72);border-radius:50%;box-shadow:0 0 0 22px rgba(255,255,255,.13),0 0 0 46px rgba(255,255,255,.1)}
+#inicio .welcome-content{max-width:620px}
+#inicio .welcome .eyebrow{display:inline-flex;padding:7px 11px;border:1px solid rgba(91,129,76,.14);border-radius:999px;background:rgba(255,255,255,.68);color:#537744!important;font-size:.7rem;letter-spacing:.11em}
+#inicio .welcome-content h1{max-width:620px;color:#294936!important;font-size:clamp(1.9rem,4vw,2.8rem)!important;line-height:1.08!important;letter-spacing:-.045em!important}
+#inicio .welcome-content p{max-width:48ch;color:#607366!important;font-size:1rem;line-height:1.65}
+#inicio .welcome .primary-button{min-height:50px;padding:0 22px!important;border-radius:16px!important;box-shadow:0 7px 16px rgba(215,119,42,.22),inset 0 1px 0 rgba(255,255,255,.55)!important}
+#inicio .welcome-mascot{width:clamp(130px,21vw,205px)!important;min-width:120px;align-self:flex-end}
+#inicio .welcome-mascot img{filter:drop-shadow(0 12px 12px rgba(45,61,39,.16))!important;transform:translateY(4px)}
+#inicio .section-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:28px 0 15px}
+#inicio .section-heading h2{color:#304b39!important;font-size:clamp(1.3rem,3vw,1.7rem);letter-spacing:-.03em}
+#inicio .feature-grid{grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}
+#inicio .feature-card{position:relative;display:flex;align-items:center;gap:14px;min-height:112px;padding:18px!important;overflow:hidden;border:1px solid rgba(79,110,75,.14)!important;border-top:3px solid var(--ca-green)!important;border-radius:21px!important;background:rgba(255,255,252,.96)!important;box-shadow:0 7px 18px rgba(43,65,47,.055)!important;text-align:left;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+#inicio .feature-card:after{content:"↗";position:absolute;right:15px;top:13px;color:#9bad9a;font-size:17px;font-weight:800;opacity:.65}
+#inicio .feature-card:hover{transform:translateY(-4px);box-shadow:0 13px 25px rgba(43,65,47,.1)!important;border-color:rgba(54,169,200,.35)!important}
+#inicio .feature-icon{display:grid;place-items:center;flex:0 0 52px;width:52px;height:52px;border:1px solid rgba(86,119,76,.12)!important;border-radius:17px!important;background:linear-gradient(145deg,#eef5e5,#e8f4f2)!important;color:#4b754b!important;font-size:25px;box-shadow:inset 0 1px 0 rgba(255,255,255,.85)}
+#inicio .feature-content{display:grid;gap:5px;padding-right:15px}
+#inicio .feature-content strong{font-size:1rem;color:#304b39!important}
+#inicio .feature-content>span{font-size:.84rem;line-height:1.4;color:#758276!important}
+#misiones .mission-card{border:1px solid rgba(139,91,184,.16)!important;border-radius:23px!important;box-shadow:0 8px 22px rgba(70,50,91,.07)!important;transition:transform .2s ease,box-shadow .2s ease}
+#misiones .mission-card:hover{transform:translateY(-3px);box-shadow:0 14px 27px rgba(70,50,91,.11)!important}
+#misiones .mission-icon{border-radius:17px!important;background:linear-gradient(145deg,#f3eafd,#eee8fb)!important}
+#cursos .unit-card,#curso-a0 .lesson-card,#cursos .level-card{border-radius:22px!important;box-shadow:0 7px 18px rgba(41,76,91,.055)!important}
+#cursos .unit-card{border:1px solid rgba(54,169,200,.17)!important}
+#pasaporte .passport-city-card,#pasaporte .passport-culture-card{border:1px solid rgba(38,129,119,.15)!important;box-shadow:0 7px 18px rgba(37,94,83,.06)!important;transition:transform .2s ease,box-shadow .2s ease}
+#pasaporte .passport-city-card:hover,#pasaporte .passport-culture-card:hover{transform:translateY(-3px);box-shadow:0 13px 23px rgba(37,94,83,.1)!important}
+@media(max-width:700px){
+ .header{padding:9px 13px!important}
+ .logo{font-size:1rem}
+ .main-navigation{gap:3px!important;padding:8px 6px!important}
+ .main-navigation .nav-link{min-width:0;min-height:48px;padding:6px 8px!important;border-radius:12px!important;font-size:.69rem!important}
+ .main-navigation .nav-link .nav-icon{width:18px;height:18px}
+ #inicio .welcome{display:flex;min-height:245px;padding:20px!important;border-radius:24px!important}
+ #inicio .welcome-content{position:relative;z-index:2;max-width:72%}
+ #inicio .welcome-content h1{font-size:1.8rem!important}
+ #inicio .welcome-content p{font-size:.88rem;line-height:1.5}
+ #inicio .welcome-mascot{position:absolute!important;right:5px;bottom:4px;width:36%!important;min-width:105px;max-width:150px;opacity:.98}
+ #inicio .welcome .primary-button{min-height:45px;padding:0 14px!important;font-size:.84rem}
+ #inicio .feature-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ #inicio .feature-card{min-height:118px;padding:13px!important;align-items:flex-start;flex-direction:column;gap:8px;border-radius:17px!important}
+ #inicio .feature-card:after{right:10px;top:9px;font-size:14px}
+ #inicio .feature-icon{width:42px;height:42px;flex-basis:42px;border-radius:14px!important;font-size:21px}
+ #inicio .feature-content{gap:3px;padding-right:0}
+ #inicio .feature-content strong{font-size:.9rem}
+ #inicio .feature-content>span{font-size:.73rem}
+}
+@media(max-width:360px){
+ #inicio .welcome-content{max-width:76%}
+ #inicio .welcome-content h1{font-size:1.55rem!important}
+ #inicio .welcome-mascot{right:-2px;width:33%!important}
+ #inicio .feature-card{min-height:110px}
+}
+@media(prefers-reduced-motion:reduce){
+ #inicio .feature-card,#misiones .mission-card,#pasaporte .passport-city-card,#pasaporte .passport-culture-card{transition:none!important}
+}
