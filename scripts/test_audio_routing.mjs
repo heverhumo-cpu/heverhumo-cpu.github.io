@@ -14,7 +14,7 @@ const vocab=JSON.parse(fs.readFileSync(path.join(root,"assets/audio/vocabulary-m
 const verbsSource=fs.readFileSync(path.join(root,"verbs-reference.js"),"utf8");
 const dialogues=JSON.parse(fs.readFileSync(path.join(root,"assets/audio/manifest.json"),"utf8"));
 
-const placementMatch=source.match(/const PLACEMENT_QUESTIONS = \\[([\\s\\S]*?)\\n\\];/);
+const placementMatch=source.match(/const PLACEMENT_QUESTIONS = \[([\s\S]*?)\n\];/);
 assert.ok(placementMatch,"Debe existir el banco de preguntas de nivelación.");
 const placementQuestions=Function("return (["+placementMatch[1]+"])")();
 assert.equal(placementQuestions.length,25,"La prueba de nivelación debe contener 25 preguntas.");
