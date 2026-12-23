@@ -81,8 +81,8 @@
   let card=$("#ca-progress-companion");
   if(!card){
    card=document.createElement("section");card.id="ca-progress-companion";card.className="ca-progress-companion";
-   const today=$("#ca-today-panel");
-   if(today)today.insertAdjacentElement("afterend",card);else home.append(card);
+   const map=$("#ca-adventure-map",home);
+   if(map)map.insertAdjacentElement("afterend",card);else home.append(card);
   }
   card.innerHTML='<div class="ca-companion-head"><div><span class="ca-companion-kicker">TU AVENTURA EN DATOS</span><h2>Tu semana de aprendizaje</h2><p>Un vistazo a lo que has conseguido.</p></div><span class="ca-companion-flame">🔥</span></div><div class="ca-week-card"><div class="ca-week-top"><strong>Actividad semanal</strong><span>'+count+' / 3 días</span></div><div class="ca-week-days">'+days+'</div><div class="ca-week-meter"><span style="width:'+pct+'%"></span></div><small>'+(count>=target?'¡Objetivo semanal alcanzado!': 'Activa '+(target-count)+' día'+(target-count===1?'':'s')+' más para completar tu objetivo.')+'</small></div><div class="ca-progress-tiles"><div class="ca-progress-tile"><span>⚡</span><strong>'+xp+'</strong><small>XP acumulados</small></div><div class="ca-progress-tile"><span>🔥</span><strong>'+streak+'</strong><small>Días de racha</small></div><button type="button" class="ca-progress-tile" data-view="perfil"><span>🏅</span><strong>'+badgeCount+'</strong><small>Logros obtenidos</small></button><button type="button" class="ca-progress-tile" data-view="pasaporte"><span>📍</span><strong>'+places+'</strong><small>Lugares descubiertos</small></button></div><div class="ca-companion-footer"><span>🎯 '+missions+' misiones completadas</span><span>¡Sigue sumando experiencias!</span></div>';
  }
