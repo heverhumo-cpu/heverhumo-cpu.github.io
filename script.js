@@ -4303,21 +4303,40 @@ document.addEventListener("click", event => {
   }
 });
 
+const A0_POLFON_SOUNDS = {
+  "cz": { ipa: "t͡ʂ", id: "4400", description: "Africada retrofleja sorda" },
+  "sz": { ipa: "ʂ", id: "4300", description: "Fricativa retrofleja sorda" },
+  "rz": { ipa: "ʐ", id: "4301", description: "Fricativa retrofleja sonora" },
+  "ż": { ipa: "ʐ", id: "4301", description: "Mismo fonema que RZ" },
+  "ch": { ipa: "x", id: "6300", description: "Fricativa velar sorda" },
+  "h": { ipa: "x", id: "6300", description: "Mismo fonema que CH" },
+  "dz": { ipa: "d͡z", id: "3401", description: "Africada alveolar sonora" },
+  "dź": { ipa: "d͡ʑ", id: "5411", description: "Africada alveolopalatal sonora" },
+  "dż": { ipa: "d͡ʐ", id: "4401", description: "Africada retrofleja sonora" },
+  "ć": { ipa: "t͡ɕ", id: "5410", description: "Africada alveolopalatal sorda" },
+  "ś": { ipa: "ɕ", id: "5310", description: "Fricativa alveolopalatal sorda" },
+  "ź": { ipa: "ʑ", id: "5311", description: "Fricativa alveolopalatal sonora" },
+  "ń": { ipa: "ɲ", id: "5111", description: "Nasal palatal sonora" },
+  "y": { ipa: "ɨ", id: "4", description: "Vocal central cerrada no redondeada" }
+};
+
+function resolveA0PolFonSound(word, declaredPhoneme = "") {
+  const normalize = value => String(value || "").normalize("NFC").trim().toLocaleLowerCase("pl-PL");
+  const target = normalize(declaredPhoneme);
+  const example = normalize(word);
+  if (target && A0_POLFON_SOUNDS[target]) return A0_POLFON_SOUNDS[target];
+  if (A0_POLFON_SOUNDS[example]) return A0_POLFON_SOUNDS[example];
+
+  // Las tarjetas ilustradas suelen mostrar una palabra de ejemplo. En A0
+  // el objetivo es el sonido inicial que se está aprendiendo, no la palabra.
+  const digraphs = ["dź", "dż", "dz", "cz", "sz", "rz", "ch"];
+  const initial = digraphs.find(key => example.startsWith(key));
+  if (initial) return A0_POLFON_SOUNDS[initial];
+  return null;
+}
+
 function renderInteractiveVocabularyScene(vocabulary, sceneLabel) {
   if (!Array.isArray(vocabulary) || !vocabulary.length) return "";
-  const isolatedSounds = {
-    "cz": { ipa: "t͡ʂ", id: "4400", description: "Africada retrofleja sorda" },
-    "sz": { ipa: "ʂ", id: "4300", description: "Fricativa retrofleja sorda" },
-    "rz": { ipa: "ʐ", id: "4301", description: "Fricativa retrofleja sonora" },
-    "ż": { ipa: "ʐ", id: "4301", description: "Mismo fonema que RZ" },
-    "ch": { ipa: "x", id: "6300", description: "Fricativa velar sorda" },
-    "h": { ipa: "x", id: "6300", description: "En polaco estándar, mismo fonema que CH" },
-    "dz": { ipa: "d͡z", id: "3401", description: "Africada alveolar sonora" },
-    "dź": { ipa: "d͡ʑ", id: "5411", description: "Africada alveolopalatal sonora" },
-    "dż": { ipa: "d͡ʐ", id: "4401", description: "Africada retrofleja sonora" },
-    "ń": { ipa: "ɲ", id: "5111", description: "Nasal palatal sonora" },
-    "y": { ipa: "ɨ", id: "4", description: "Vocal central cerrada no redondeada; no suena como la i española" }
-  };
   const useIsolatedSounds = String(sceneLabel || "").startsWith("a0-");
   return '<section class="section-block visual-vocabulary-section"><div class="section-heading"><span class="eyebrow">DESCUBRE TOCANDO</span><h2>Explora las palabras</h2><p>Toca cada ilustración para descubrir su significado y escuchar cómo se pronuncia.</p></div><div class="visual-word-grid">' +
     vocabulary.map((word, index) => {
@@ -4325,32 +4344,20 @@ function renderInteractiveVocabularyScene(vocabulary, sceneLabel) {
       const polish = escapeVisualWord(word.word);
       const meaning = escapeVisualWord(word.meaning);
       const pronunciation = escapeVisualWord(word.pronunciation || "");
-      const normalizedWord = String(word.word || "").normalize("NFC").trim().toLocaleLowerCase("pl-PL");
-      // Los ejemplos ilustrados pueden ser palabras completas (p. ej. "dzwon"),
-      // mientras que la ficha enseña el fonema inicial. Prioriza el fonema
-      // explícito del contenido y, si falta, reconoce el dígrafo inicial.
-      const declaredPhoneme = String(
-        word.phoneme || word.sound || word.targetSound || word.focusSound || word.letter || ""
-      ).normalize("NFC").trim().toLocaleLowerCase("pl-PL");
-      const phonemeKey = declaredPhoneme || normalizedWord;
-      const phoneme = useIsolatedSounds
-        ? (isolatedSounds[phonemeKey] ||
-          (["dź", "dż", "dz", "cz", "sz", "rz", "ch"].find(key => normalizedWord.startsWith(key))
-            ? isolatedSounds[["dź", "dż", "dz", "cz", "sz", "rz", "ch"].find(key => normalizedWord.startsWith(key))]
-            : null))
-        : null;
+      const declaredPhoneme = word.phoneme || word.sound || word.targetSound || word.focusSound || word.letter || "";
+      const phoneme = useIsolatedSounds ? resolveA0PolFonSound(word.word, declaredPhoneme) : null;
       const audioControl = phoneme
         ? '<button type="button" class="phoneme-isolated-button" data-phoneme-page="' + phoneme.id +
           '" aria-label="Escuchar el sonido aislado ' + escapeVisualWord(phoneme.ipa) +
-          '" title="Reproducir sonido">▶</button>'
+          '" title="Reproducir sonido original de PolFon">▶</button>'
         : '<button type="button" class="polish-audio-button" data-polish-audio="' + polish +
-          '" aria-label="Escuchar en polaco" title="Reproducir audio en polaco">▶</button>';
+          '" aria-label="Escuchar en polaco" title="Reproducir audio de la palabra">▶</button>';
       return '<article class="visual-word-card"><button type="button" class="visual-word-trigger" data-visual-toggle="' + id + '" aria-expanded="false" aria-controls="visual-detail-' + id + '">' +
         '<span class="visual-word-illustration" aria-hidden="true">' + getVisualWordIcon(word, sceneLabel) + '</span><span class="visual-word-polish">' + polish + '</span><span class="visual-word-hint">Toca para descubrir</span></button>' +
         '<div class="visual-word-detail" id="visual-detail-' + id + '" hidden><strong>' + meaning + '</strong><span>Pronunciación: ' + pronunciation + '</span>' +
         (phoneme ? '<span class="phoneme-ipa">IPA [' + phoneme.ipa + '] · ' + phoneme.description + '</span>' : '') +
         audioControl + '</div></article>';
-    }).join("") + '</div><p class="phoneme-source-note">Pulsa ▶ para escuchar el sonido aislado. Si el servidor no permite la reproducción directa, abre la ficha original. <a href="https://polfon.upol.cz/?page=home" target="_blank" rel="noopener noreferrer">Conocer PolFon</a>.</p></section>';
+    }).join("") + '</div><p class="phoneme-source-note">Pulsa ▶ para escuchar el sonido aislado en PolFon. Las palabras de ejemplo mantienen su audio normal cuando no corresponden a un fonema aislado. <a href="https://polfon.upol.cz/?page=home" target="_blank" rel="noopener noreferrer">Conocer PolFon</a>.</p></section>';
 }
 document.addEventListener("click", event => {
   const toggle = event.target.closest("[data-visual-toggle]");
