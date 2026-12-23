@@ -13,7 +13,7 @@
   const welcome=$(".welcome",home);
   if(!home||!welcome||$("#ca-adventure-map"))return;
   const progressBlock=$(".home-xp-card",home)?.closest(".section-block");
-  if(progressBlock)welcome.insertAdjacentElement("afterend",progressBlock);
+  if(progressBlock)welcome.insertAdjacentElement("beforebegin",progressBlock);
   const section=document.createElement("section");
   section.id="ca-adventure-map";
   section.className="ca-adventure-map section-block";
@@ -25,7 +25,7 @@
    node.innerHTML='<span class="ca-map-node"><span class="ca-map-emoji">'+step.emoji+'</span><span class="ca-map-number">'+step.n+'</span></span><span class="ca-map-stop-copy"><span class="ca-map-tag">'+step.tag+'</span><strong>'+step.title+'</strong><span>'+step.desc+'</span></span><span class="ca-map-arrow" aria-hidden="true">↗</span>';
    track.append(node);
   });
-  (progressBlock||welcome).insertAdjacentElement("afterend",section);
+  welcome.insertAdjacentElement("afterend",section);
 
   // Panel de acción inmediata: el usuario elige cómo quiere practicar hoy.
   if(!$("#ca-today-panel")){
