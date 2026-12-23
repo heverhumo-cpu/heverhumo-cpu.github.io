@@ -13,6 +13,20 @@ const world=fs.readFileSync(path.join(root,"poland-world.js"),"utf8");
 const vocab=JSON.parse(fs.readFileSync(path.join(root,"assets/audio/vocabulary-manifest.json"),"utf8"));
 const verbsSource=fs.readFileSync(path.join(root,"verbs-reference.js"),"utf8");
 const dialogues=JSON.parse(fs.readFileSync(path.join(root,"assets/audio/manifest.json"),"utf8"));
+
+const placementMatch=source.match(/const PLACEMENT_QUESTIONS = \\[([\\s\\S]*?)\\n\\];/);
+assert.ok(placementMatch,"Debe existir el banco de preguntas de nivelación.");
+const placementQuestions=Function("return (["+placementMatch[1]+"])")();
+assert.equal(placementQuestions.length,25,"La prueba de nivelación debe contener 25 preguntas.");
+for(const level of ["A0","A1","A2","B1","B2"]){
+  const levelQuestions=placementQuestions.filter(q=>q.level===level);
+  assert.equal(levelQuestions.length,5,"La prueba debe contener cinco preguntas de "+level+".");
+  for(const q of levelQuestions){
+    assert.ok(q.options.length>=3 && q.correct>=0 && q.correct<q.options.length,"Pregunta mal configurada en "+level+": "+q.question);
+  }
+}
+assert.ok(source.includes("scores[levels[i]]>=4"),"La recomendación debe exigir al menos 4/5 en cada nivel superado.");
+assert.ok(source.includes("La corrección se mostrará al terminar la prueba"),"La prueba no debe revelar respuestas durante el examen.");
 const match=source.match(/const A0_ALPHABET = \[([\s\S]*?)\n  \];/);
 assert.ok(match,"Debe existir el catálogo de las 32 letras del alfabeto A0.");
 const alphabet=Function("return ["+match[1]+"]")();
