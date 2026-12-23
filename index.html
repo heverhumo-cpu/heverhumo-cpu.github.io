@@ -54,7 +54,7 @@
   <link rel="stylesheet" href="adventure-final.css?v=20261223-circles-01">
   <link rel="stylesheet" href="adventure-interactions.css?v=20261223-01">
   <link rel="stylesheet" href="adventure-map.css?v=20261223-06">
-  <link rel="stylesheet" href="home-composition.css?v=20261223-bottom-nav-fix-02">
+  <link rel="stylesheet" href="home-composition.css?v=20261223-gamification-compact-01">
   <script src="daily-adventure.js?v=20261223-01" defer></script>
   <script src="adventure-interactions.js?v=20261223-01" defer></script>
   <script src="adventure-map.js?v=20261223-07" defer></script>
@@ -71,6 +71,10 @@
       <span class="logo-icon"><img src="assets/alex-icon.svg?v=20261219-03" alt="Álex"></span>
       <span>Cześć Amigo</span>
     </a>
+    <div class="header-gamification" aria-label="Tu progreso en Cześć Amigo">
+      <div class="header-stat header-streak"><span aria-hidden="true">🔥</span><strong id="header-streak">0</strong><small>días</small></div>
+      <div class="header-stat header-xp"><span aria-hidden="true">⭐</span><strong id="header-xp">0</strong><small>XP</small></div>
+    </div>
   </header>
 
   <nav class="main-navigation" aria-label="Navegación principal">
@@ -117,6 +121,24 @@
           <button type="button" class="ca-map-stop ca-tone-orange" data-mission-start="cafe-01" role="listitem"><span class="ca-map-node"><span class="ca-map-emoji">☕</span><span class="ca-map-number">02</span></span><span class="ca-map-stop-copy"><span class="ca-map-tag">MISIÓN · +20 XP</span><strong>Un café en Polonia</strong><span>Pide algo con seguridad en una cafetería.</span></span><span class="ca-map-arrow" aria-hidden="true">→</span></button>
           <button type="button" class="ca-map-stop ca-tone-violet" data-view="laboratorio" role="listitem"><span class="ca-map-node"><span class="ca-map-emoji">🗣️</span><span class="ca-map-number">03</span></span><span class="ca-map-stop-copy"><span class="ca-map-tag">PRÁCTICA</span><strong>Pierde el miedo a hablar</strong><span>Escucha, repite y practica tu pronunciación.</span></span><span class="ca-map-arrow" aria-hidden="true">→</span></button>
           <button type="button" class="ca-map-stop ca-tone-teal" data-view="pasaporte" role="listitem"><span class="ca-map-node"><span class="ca-map-emoji">🗺️</span><span class="ca-map-number">04</span></span><span class="ca-map-stop-copy"><span class="ca-map-tag">EXPLORACIÓN</span><strong>Descubre Polonia</strong><span>Conoce ciudades, cultura y lugares reales.</span></span><span class="ca-map-arrow" aria-hidden="true">→</span></button>
+        </div>
+      </section>
+
+      <section class="home-quick-progress" aria-label="Progreso de experiencia">
+        <div class="home-quick-progress-heading">
+          <span class="eyebrow">TU EXPERIENCIA</span>
+          <strong id="home-xp">0 XP</strong>
+        </div>
+        <div class="home-quick-progress-meta">
+          <span>Nivel A0 · <strong id="home-rank-name">Principiante</strong></span>
+          <span>Progreso al siguiente nivel</span>
+        </div>
+        <div id="home-rank-bar" class="progress-bar">
+          <div id="home-rank-fill" class="progress-fill"></div>
+        </div>
+        <div class="home-quick-progress-footer">
+          <span id="home-rank-next">Tu próxima aventura te espera</span>
+          <span>⭐ XP acumulados</span>
         </div>
       </section>
 
@@ -167,22 +189,6 @@
             <span class="eyebrow">TU AVENTURA</span>
             <h2>Tu progreso</h2>
           </div>
-        </div>
-
-        <div class="progress home-xp-card">
-          <div class="home-xp-eyebrow">TU PROGRESO</div>
-          <div class="home-xp-level">
-            <span>Nivel A0 · </span><strong id="home-rank-name">Principiante</strong>
-          </div>
-          <p class="home-xp-caption">Progreso hacia los próximos 100 XP</p>
-          <div id="home-rank-bar" class="progress-bar">
-            <div id="home-rank-fill" class="progress-fill"></div>
-          </div>
-          <div class="home-xp-total"><strong id="home-xp">0 XP</strong><span>acumulados</span></div>
-        </div>
-
-        <div class="progress-details home-rank-details">
-          <span id="home-rank-next">Tu próxima aventura te espera</span>
         </div>
 
         <div class="stats-grid">
