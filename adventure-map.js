@@ -12,6 +12,8 @@
   const home=$('[data-screen="inicio"]');
   const welcome=$(".welcome",home);
   if(!home||!welcome||$("#ca-adventure-map"))return;
+  const progressBlock=$(".home-xp-card",home)?.closest(".section-block");
+  if(progressBlock)welcome.insertAdjacentElement("afterend",progressBlock);
   const section=document.createElement("section");
   section.id="ca-adventure-map";
   section.className="ca-adventure-map section-block";
@@ -23,7 +25,7 @@
    node.innerHTML='<span class="ca-map-node"><span class="ca-map-emoji">'+step.emoji+'</span><span class="ca-map-number">'+step.n+'</span></span><span class="ca-map-stop-copy"><span class="ca-map-tag">'+step.tag+'</span><strong>'+step.title+'</strong><span>'+step.desc+'</span></span><span class="ca-map-arrow" aria-hidden="true">↗</span>';
    track.append(node);
   });
-  welcome.insertAdjacentElement("afterend",section);
+  (progressBlock||welcome).insertAdjacentElement("afterend",section);
 
   // Panel de acción inmediata: el usuario elige cómo quiere practicar hoy.
   if(!$("#ca-today-panel")){
@@ -94,12 +96,6 @@
   {id:"discoverer",name:"Descubridor",icon:"🗺️",category:"Cultura",desc:"Descubre varios destinos de Polonia."},
   {id:"word-hawk",name:"Halcón de las palabras",icon:"🦅",category:"Vocabulario",desc:"Supera tu primer desafío de vocabulario."}
  ];
- const rankTreasures=[
-  {id:"explorer",name:"Cofre del explorador",xp:100,icon:"🧭",reward:"Marco de explorador"},
-  {id:"traveler",name:"Cofre del viajero",xp:250,icon:"🎒",reward:"Sello de viajero"},
-  {id:"resident",name:"Cofre del residente",xp:500,icon:"🏅",reward:"Emblema de residente"},
-  {id:"friend",name:"Cofre amigo de Polonia",xp:1000,icon:"🦅",reward:"Insignia Amigo de Polonia"}
- ];
  function renderCollectibles(){
   const home=$('[data-screen="inicio"]');
   const snapshot=window.CzeAmigoProgress?.getSnapshot?.();
@@ -115,29 +111,12 @@
    const done=earned.has(b.id);
    return '<article class="ca-badge-item '+(done?'is-earned':'is-locked')+'"><span class="ca-badge-art">'+b.icon+'</span><span class="ca-badge-copy"><small>'+b.category+'</small><strong>'+b.name+'</strong><em>'+b.desc+'</em></span><span class="ca-badge-state">'+(done?'✓':'🔒')+'</span></article>';
   }).join("");
-  const xp=Number(snapshot.xp)||0;
-  const treasures=rankTreasures.map(t=>{
-   const open=xp>=t.xp;
-   return '<button type="button" class="ca-treasure '+(open?'is-open':'is-closed')+'" data-treasure="'+t.id+'" aria-expanded="false" '+(open?'':'disabled')+'><span class="ca-treasure-chest">'+(open?'🎁':'🧰')+'</span><span class="ca-treasure-copy"><strong>'+t.name+'</strong><small>'+t.xp.toLocaleString("es-ES")+' XP · '+(open?'Disponible para descubrir':'Te faltan '+(t.xp-xp)+' XP')+'</small><em class="ca-treasure-reward" hidden>Recompensa: '+t.reward+'</em></span><span class="ca-treasure-arrow">'+(open?'＋':'🔒')+'</span></button>';
-  }).join("");
-  section.innerHTML='<div class="ca-collect-head"><div><span class="ca-collect-kicker">COLECCIÓN DE AVENTURA</span><h2>Tu cofre de recompensas</h2><p>Insignias que ya has ganado y cofres que podrás descubrir con tu XP.</p></div><span class="ca-collect-icon">✨</span></div><div class="ca-collect-summary"><strong>'+earned.size+' / '+collectibleBadges.length+'</strong><span>insignias conseguidas</span><span class="ca-collect-summary-bar"><i style="width:'+Math.round(earned.size/collectibleBadges.length*100)+'%"></i></span></div><div class="ca-badge-grid">'+badges+'</div><div class="ca-treasure-heading"><strong> cofres de rango</strong><small>Se desbloquean con tu experiencia acumulada.</small></div><div class="ca-treasure-list">'+treasures+'</div><p class="ca-collect-note">Los cofres son recompensas visuales de colección: no suman XP ni alteran tu progreso.</p>';
+  section.innerHTML='<div class="ca-collect-head"><div><span class="ca-collect-kicker">TUS LOGROS</span><h2>Insignias conseguidas</h2><p>Reconocimientos por lo que vas aprendiendo.</p></div><span class="ca-collect-icon">🏅</span></div><div class="ca-collect-summary"><strong>'+earned.size+' / '+collectibleBadges.length+'</strong><span>insignias obtenidas</span><span class="ca-collect-summary-bar"><i style="width:'+Math.round(earned.size/collectibleBadges.length*100)+'%"></i></span></div><div class="ca-badge-grid">'+badges+'</div>';
  }
- function toggleTreasure(event){
-  const button=event.target.closest("[data-treasure]");
-  if(!button||button.disabled)return;
-  const opened=button.getAttribute("aria-expanded")==="true";
-  button.setAttribute("aria-expanded",String(!opened));
-  const reward=button.querySelector(".ca-treasure-reward");
-  if(reward)reward.hidden=opened;
-  const arrow=button.querySelector(".ca-treasure-arrow");
-  if(arrow)arrow.textContent=opened?"＋":"✓";
-  button.classList.toggle("is-revealed",!opened);
- }
-
  function boot(){mount();mascotTalk();renderProgressCompanion();renderCollectibles();}
  window.addEventListener('focus',refreshCompanion);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshCompanion();});
  window.addEventListener('czeamigo:progress-updated',()=>{refreshCompanion();renderCollectibles();});
- document.addEventListener('click',toggleTreasure);
+
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot,{once:true});else boot();
 })();
