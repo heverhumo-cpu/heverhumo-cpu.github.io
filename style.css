@@ -6675,6 +6675,33 @@ textarea:focus-visible {
 }
 
 
+/* La foto principal de cada destino debe ocupar todo el marco; no heredar el tamaño del retrato del pasaporte. */
+#pasaporte .passport-destination-detail > .passport-photo-frame{
+  display:block!important;
+  width:100%!important;
+  height:clamp(230px,48vw,420px)!important;
+  min-height:0!important;
+  margin:16px 0 14px!important;
+  overflow:hidden!important;
+  border-radius:18px!important;
+  background:#E7EBDD!important;
+}
+#pasaporte .passport-destination-detail > .passport-photo-frame > .passport-photo{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  max-width:none!important;
+  flex:none!important;
+  aspect-ratio:auto!important;
+  object-fit:cover!important;
+  object-position:center!important;
+  border-radius:0!important;
+}
+@media(max-width:520px){
+  #pasaporte .passport-destination-detail > .passport-photo-frame{height:clamp(220px,62vw,340px)!important}
+}
+ 
 /* Ajuste compacto de Cursos en pantallas pequeñas. */
 @media(max-width:600px){
   #cursos .level-grid{
