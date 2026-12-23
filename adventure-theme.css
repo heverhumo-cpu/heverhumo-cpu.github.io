@@ -1395,3 +1395,7 @@ main{width:min(1120px,calc(100% - 40px))!important;max-width:1120px!important;ma
 @media(prefers-reduced-motion:reduce){
  #ca-adventure-map .ca-map-stop,#inicio .welcome-content .primary-button{transition:none!important}
 }
+
+/* Home: retirar módulos heredados redundantes del primer recorrido */
+#inicio>.section-block:has(.feature-card){display:none!important}
+#inicio .stats-grid,#inicio .last-achievement{display:none!important}
