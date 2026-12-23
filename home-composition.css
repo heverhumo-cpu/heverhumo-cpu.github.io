@@ -1,0 +1,128 @@
+/* CZEŚĆ AMIGO · HOME COMPOSITION 3.0
+   Final override: real mobile composition, not another decorative skin. */
+:root{
+  --ca-brand-green:#078b38;
+  --ca-brand-deep:#05652d;
+  --ca-sky:#dff3ff;
+  --ca-orange:#ff7900;
+}
+@media (max-width:700px){
+  body{padding-bottom:calc(88px + env(safe-area-inset-bottom))!important}
+  .header{
+    position:relative!important;top:auto!important;z-index:20!important;
+    display:flex!important;flex-direction:row!important;align-items:center!important;
+    justify-content:flex-start!important;min-height:66px!important;
+    padding:9px 16px!important;
+    background:linear-gradient(112deg,#22b52e 0%,#078b36 58%,#00682f 100%)!important;
+    border:0!important;box-shadow:0 5px 18px rgba(0,83,36,.2)!important;
+  }
+  .header .logo{color:#fff!important;font-size:23px!important;font-weight:950!important;gap:9px!important}
+  .header .logo-icon{width:42px!important;height:42px!important;background:rgba(255,255,255,.16)!important;border:1px solid rgba(255,255,255,.3)!important;box-shadow:none!important}
+  .header .logo-icon img{width:36px!important;height:36px!important}
+  .main-navigation{
+    position:fixed!important;z-index:1005!important;
+    top:auto!important;left:10px!important;right:10px!important;bottom:calc(8px + env(safe-area-inset-bottom))!important;
+    display:flex!important;flex-direction:row!important;align-items:stretch!important;
+    width:auto!important;max-width:620px!important;margin:0 auto!important;
+    padding:7px 5px!important;gap:3px!important;
+    border:1px solid #e1e9e2!important;border-radius:25px!important;
+    background:rgba(255,255,255,.98)!important;
+    box-shadow:0 9px 28px rgba(22,61,39,.22)!important;
+    backdrop-filter:blur(16px)!important;
+  }
+  .main-navigation .nav-link{
+    flex:1 1 20%!important;min-width:0!important;min-height:59px!important;
+    display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;
+    gap:3px!important;padding:5px 2px!important;border-radius:17px!important;
+    color:#263d33!important;font-size:11px!important;font-weight:800!important;line-height:1.15!important;
+  }
+  .main-navigation .nav-link .nav-icon{width:25px!important;height:25px!important;stroke-width:2.1!important}
+  .main-navigation .nav-link.active{background:#e8f8dc!important;color:#087c36!important;border:1px solid #ccebb9!important;box-shadow:inset 0 1px #fff,0 3px 8px rgba(48,130,48,.1)!important}
+  .main-navigation .nav-link.active:after{display:none!important}
+  main{width:calc(100% - 22px)!important;margin:12px auto 28px!important}
+  #inicio{gap:14px!important}
+  #inicio>.section-block:has(.home-xp-card){order:0!important}
+  #inicio .home-xp-card{
+    display:grid!important;grid-template-columns:auto minmax(0,1fr) auto!important;
+    grid-template-areas:"level bar pct" "total total total"!important;
+    align-items:center!important;gap:7px 9px!important;
+    padding:12px 14px!important;border:1px solid #d5e5d7!important;border-radius:20px!important;
+    background:linear-gradient(110deg,#fff 0%,#f1f8f2 100%)!important;
+    box-shadow:0 6px 17px rgba(37,87,52,.1)!important;
+  }
+  #inicio .home-xp-eyebrow,#inicio .home-xp-caption{display:none!important}
+  #inicio .home-xp-level{grid-area:level!important;font-size:14px!important;font-weight:900!important;white-space:nowrap!important;color:#172d25!important}
+  #inicio .home-xp-level span,#inicio .home-xp-level strong{color:#172d25!important}
+  #inicio .home-xp-card .progress-bar{grid-area:bar!important;height:12px!important;margin:0!important;border-radius:99px!important;background:#d9e5ed!important}
+  #inicio .home-xp-card .progress-fill{border-radius:99px!important;background:linear-gradient(90deg,#079b39,#48c94b)!important}
+  #inicio .home-xp-total{grid-area:total!important;display:flex!important;align-items:baseline!important;gap:6px!important;margin:0!important}
+  #inicio .home-xp-total strong{font-size:17px!important;color:#087d39!important}
+  #inicio .home-xp-total span{font-size:12px!important;color:#687b70!important}
+  #inicio .home-rank-details{margin:0!important;padding:0 4px!important;border:0!important;background:transparent!important;box-shadow:none!important;font-size:12px!important}
+  #inicio>.welcome{
+    order:1!important;position:relative!important;isolation:isolate!important;overflow:hidden!important;
+    display:block!important;min-height:285px!important;height:auto!important;
+    margin:0!important;padding:25px 42% 23px 20px!important;
+    border:2px solid #b8e3f5!important;border-radius:27px!important;
+    background:
+      linear-gradient(90deg,rgba(218,241,255,.97) 0%,rgba(218,241,255,.9) 43%,rgba(218,241,255,.23) 76%,rgba(218,241,255,.04) 100%),
+      url("assets/poland-warsaw.webp") center/cover no-repeat!important;
+    box-shadow:0 12px 28px rgba(30,94,126,.16),inset 0 1px rgba(255,255,255,.9)!important;
+  }
+  #inicio>.welcome:before{
+    content:""!important;position:absolute!important;z-index:-1!important;inset:auto -30px -85px auto!important;
+    width:210px!important;height:210px!important;border-radius:50%!important;
+    background:rgba(255,255,255,.23)!important;pointer-events:none!important;
+  }
+  #inicio .welcome-content{position:relative!important;z-index:3!important;width:100%!important;max-width:none!important;text-align:left!important}
+  #inicio .welcome-content .eyebrow{display:none!important}
+  #inicio .welcome-content h1{
+    max-width:100%!important;margin:0 0 11px!important;text-align:left!important;
+    color:#10213e!important;font-size:clamp(25px,6.3vw,32px)!important;
+    font-weight:950!important;line-height:1.08!important;letter-spacing:-.8px!important;
+  }
+  #inicio .welcome-content p{max-width:100%!important;margin:0 0 16px!important;text-align:left!important;color:#233e55!important;font-size:14px!important;line-height:1.4!important}
+  #inicio .welcome-content .primary-button{
+    display:inline-flex!important;align-items:center!important;justify-content:center!important;
+    min-height:48px!important;width:auto!important;max-width:100%!important;
+    padding:10px 15px!important;border:2px solid #ffd28b!important;border-radius:17px!important;
+    background:linear-gradient(180deg,#ff9b12,#f36b00)!important;color:#fff!important;
+    box-shadow:0 5px 0 #c74e00,0 9px 16px rgba(192,82,0,.24)!important;
+    font-size:14px!important;font-weight:900!important;white-space:normal!important;text-align:center!important;
+  }
+  #inicio .welcome-mascot{
+    position:absolute!important;z-index:2!important;right:0!important;bottom:0!important;
+    display:flex!important;align-items:flex-end!important;justify-content:flex-end!important;
+    width:47%!important;max-width:190px!important;min-width:0!important;height:100%!important;min-height:0!important;
+    margin:0!important;pointer-events:auto!important;
+  }
+  #inicio .welcome-mascot img{
+    display:block!important;width:100%!important;max-width:none!important;height:94%!important;max-height:270px!important;
+    object-fit:contain!important;object-position:center bottom!important;
+    filter:drop-shadow(0 9px 9px rgba(38,59,48,.22))!important;
+  }
+  #ca-adventure-map{order:2!important;margin:0!important;padding:18px!important;border-radius:25px!important}
+  #ca-adventure-map .ca-map-heading h2{font-size:24px!important}
+  #ca-adventure-map .ca-map-heading p{font-size:14px!important}
+  #ca-adventure-map .ca-map-track{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+  #ca-adventure-map .ca-map-stop{min-height:205px!important;padding:13px!important;border-radius:19px!important}
+  #ca-adventure-map .ca-map-stop-copy strong{font-size:17px!important}
+  #ca-adventure-map .ca-map-stop-copy>span:last-child{font-size:13px!important}
+  body>.footer,.footer{padding-bottom:calc(95px + env(safe-area-inset-bottom))!important}
+}
+@media(max-width:390px){
+  #inicio>.welcome{min-height:270px!important;padding-left:17px!important;padding-right:41%!important}
+  #inicio .welcome-content h1{font-size:25px!important}
+  #inicio .welcome-content p{font-size:13px!important}
+  #inicio .welcome-mascot{width:44%!important}
+  #inicio .welcome-content .primary-button{font-size:13px!important;padding-inline:12px!important}
+  .main-navigation .nav-link{font-size:10px!important}
+}
+@media(min-width:701px){
+  #inicio>.welcome{
+    background:
+      linear-gradient(90deg,rgba(218,241,255,.96),rgba(218,241,255,.78) 48%,rgba(218,241,255,.08)),
+      url("assets/poland-warsaw.webp") center/cover no-repeat!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){#inicio .welcome-mascot img{animation:none!important}}
