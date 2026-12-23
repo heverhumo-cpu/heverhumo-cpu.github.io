@@ -7353,6 +7353,36 @@ function renderVocabularyTabs() {
     '</div>';
 }
 
+function getA0PolFonSoundId(item) {
+  if (!item || typeof item !== "object") return null;
+  const unit = String(item.unitTitle || "");
+  const lesson = String(item.lessonTitle || "");
+  const context = (unit + " " + lesson).toLocaleLowerCase("es");
+  if (!context.includes("alfabeto") && !context.includes("pronunciación")) return null;
+
+  // En esta unidad el botón reproduce el fonema aislado desde PolFon.
+  // "miś" es la palabra de ejemplo para practicar la letra Ś.
+  const word = String(item.word || "").trim().toLocaleLowerCase("pl-PL").normalize("NFC");
+  const sounds = {
+    "miś": "5310",
+    "ś": "5310",
+    "cz": "4400",
+    "sz": "4300",
+    "rz": "4301",
+    "ż": "4301",
+    "ch": "6300",
+    "h": "6300",
+    "ć": "5410",
+    "ź": "5311",
+    "ń": "5111",
+    "dz": "3401",
+    "dź": "5411",
+    "dż": "4401",
+    "y": "4"
+  };
+  return sounds[word] || null;
+}
+
 function renderVocabularyLibraryList() {
   const list = document.getElementById("vocab-library-list");
   if (!list) return;
@@ -7375,12 +7405,17 @@ function renderVocabularyLibraryList() {
   const visible = filtered.slice(0, vocabularyVisibleCount);
   list.innerHTML = visible.map(item => {
     const learned = learnedIds.has(item.id);
+    const polfonId = getA0PolFonSoundId(item);
+    const audioButton = polfonId
+      ? '<button type="button" class="phoneme-isolated-button" data-phoneme-page="' + polfonId +
+        '" aria-label="Escuchar el sonido aislado en PolFon" title="Reproducir sonido original de PolFon">▶</button>'
+      : '<button type="button" class="polish-audio-button" data-polish-audio="' +
+        escapeVocabulary(item.word) + '" aria-label="Escuchar '+ escapeVocabulary(item.word) +
+        '" title="Reproducir audio en polaco">▶</button>';
     return '<article class="vocab-card">' +
       '<div class="vocab-card-heading"><div><span class="vocab-unit">' +
       escapeVocabulary(item.unitTitle) + '</span><h3>' + escapeVocabulary(item.word) +
-      '</h3></div><button type="button" class="polish-audio-button" data-polish-audio="' +
-      escapeVocabulary(item.word) + '" aria-label="Escuchar '+ escapeVocabulary(item.word) +
-      '" title="Reproducir audio en polaco">▶</button></div>' +
+      '</h3></div>' + audioButton + '</div>' +
       '<p class="vocab-meaning">' + escapeVocabulary(item.meaning) + '</p>' +
       '<p class="vocab-pronunciation">Pronunciación: <strong>' +
       escapeVocabulary(item.pronunciation) + '</strong></p>' +
