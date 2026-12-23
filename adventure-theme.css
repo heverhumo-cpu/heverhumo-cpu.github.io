@@ -913,3 +913,110 @@ button:focus-visible,a:focus-visible,[role="button"]:focus-visible{
   #inicio .ca-map-stop p,#misiones .mission-card p,
   #cursos .unit-card p,#cursos .lesson-card p{font-size:15px!important}
 }
+
+
+/* CZEŚĆ AMIGO · PALETA EXPANDIDA Y SISTEMA DE COLOR POR MÓDULO */
+:root{
+ --ca-violet:#8963c7;--ca-violet-soft:#f0eafa;
+ --ca-sky:#36a9c8;--ca-sky-soft:#e4f5f8;
+ --ca-orange:#ff963b;--ca-orange-soft:#fff0df;
+ --ca-coral:#e96d91;--ca-coral-soft:#ffedf2;
+ --ca-gold:#e9c84a;--ca-gold-soft:#fff8d9;
+ --ca-emerald:#269b82;--ca-emerald-soft:#e4f5ef;
+ --ca-olive-soft:#eaf1dd;
+}
+html{scroll-behavior:smooth}
+body{background:linear-gradient(145deg,#f3f7ed 0%,#f0f7f7 48%,#f7f2fa 100%)!important}
+button,a{transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+:focus-visible{outline:3px solid #36a9c8!important;outline-offset:3px!important}
+
+/* Accesos principales: cada uno tiene un color reconocible */
+#inicio .feature-grid .feature-card:nth-child(1){--tile:#8963c7;--tile-bg:#f0eafa;border-top-color:#8963c7!important}
+#inicio .feature-grid .feature-card:nth-child(2){--tile:#36a9c8;--tile-bg:#e4f5f8;border-top-color:#36a9c8!important}
+#inicio .feature-grid .feature-card:nth-child(3){--tile:#269b82;--tile-bg:#e4f5ef;border-top-color:#269b82!important}
+#inicio .feature-grid .feature-card:nth-child(4){--tile:#ff963b;--tile-bg:#fff0df;border-top-color:#ff963b!important}
+#inicio .feature-grid .feature-card:nth-child(5){--tile:#71864a;--tile-bg:#eaf1dd;border-top-color:#71864a!important}
+#inicio .feature-grid .feature-card .feature-icon{background:var(--tile-bg)!important;color:var(--tile)!important;border-color:color-mix(in srgb,var(--tile) 22%,white)!important}
+#inicio .feature-grid .feature-card:after{color:var(--tile)!important;opacity:.8}
+
+/* Tarjetas del mapa: colores pastel diferenciados, texto oscuro de alto contraste */
+.ca-tone-blue{background:linear-gradient(160deg,#fff 0%,#f0fafc 100%)!important;border-color:#cceaf0!important}
+.ca-tone-orange{background:linear-gradient(160deg,#fff 0%,#fff5e9 100%)!important;border-color:#f8dfc2!important}
+.ca-tone-violet{background:linear-gradient(160deg,#fff 0%,#f6f0ff 100%)!important;border-color:#e4d7f8!important}
+.ca-tone-teal{background:linear-gradient(160deg,#fff 0%,#eaf7f2 100%)!important;border-color:#cde9df!important}
+.ca-tone-blue .ca-map-tag{color:#1683a4!important}
+.ca-tone-orange .ca-map-tag{color:#bd681e!important}
+.ca-tone-violet .ca-map-tag{color:#7951b5!important}
+.ca-tone-teal .ca-map-tag{color:#187d69!important}
+.ca-map-stop-copy strong{font-size:clamp(16px,2vw,19px)!important;color:#26392f!important}
+.ca-map-stop-copy>span:last-child{font-size:14px!important;line-height:1.45!important;color:#586b60!important}
+.ca-map-tag{font-size:11px!important;letter-spacing:.7px!important}
+.ca-map-node{width:62px!important;height:62px!important;border-radius:21px!important}
+.ca-map-emoji{font-size:31px!important}
+.ca-map-number{width:25px!important;height:25px!important;font-size:11px!important;border:2px solid #fff!important}
+
+/* Cursos, misiones, pasaporte y perfil: acento propio sin perder unidad */
+#misiones .mission-card{background:linear-gradient(150deg,#fff 0%,#faf6ff 100%)!important;border-top:4px solid #8963c7!important}
+#misiones .mission-card .mission-icon{background:linear-gradient(145deg,#eee4ff,#d9c8f6)!important;color:#7049ad!important}
+#misiones .mission-content .level-label{color:#7951b5!important}
+#misiones .mission-reward{display:inline-flex;align-items:center;padding:5px 9px;border-radius:999px;background:#fff2d6;color:#956313!important;font-weight:850}
+#cursos .unit-card{background:linear-gradient(150deg,#fff 0%,#f0fafc 100%)!important;border-top:4px solid #36a9c8!important}
+#cursos .lesson-card{background:linear-gradient(150deg,#fff 0%,#f4fafb 100%)!important}
+#cursos .level-card{border-top:4px solid #36a9c8!important}
+#cursos .level-card:nth-child(2){border-top-color:#269b82!important}
+#cursos .level-card:nth-child(3){border-top-color:#8963c7!important}
+#cursos .level-card:nth-child(4){border-top-color:#ff963b!important}
+#pasaporte .passport-city-card,#pasaporte .passport-culture-card{background:linear-gradient(150deg,#fff 0%,#eff9f5 100%)!important;border-top:3px solid #269b82!important}
+#pasaporte .passport-city-card .passport-city-icon{background:#dff3eb!important}
+#perfil .account-card,#perfil .account-panel{background:linear-gradient(145deg,#fff 0%,#fff3f6 100%)!important;border-color:#f4dce4!important}
+#perfil .account-card{border-top:4px solid #e96d91!important}
+
+/* XP, actividad y logros: dorado y esmeralda para distinguir recompensa */
+#inicio .home-xp-card{background:linear-gradient(120deg,#f0f5df 0%,#e5f4e9 52%,#fff4df 100%)!important;border:1px solid #dce8c9!important}
+#inicio .home-xp-card .progress-fill{background:linear-gradient(90deg,#269b82,#e9c84a,#ff963b)!important}
+.ca-progress-tile:nth-child(1){background:linear-gradient(145deg,#fff7df,#fff0cf)!important;border-color:#f1dfaa!important}
+.ca-progress-tile:nth-child(2){background:linear-gradient(145deg,#fff0e8,#ffe3d3)!important;border-color:#f4d0b9!important}
+.ca-progress-tile:nth-child(3){background:linear-gradient(145deg,#f4efff,#e9defb)!important;border-color:#dfd0f4!important}
+.ca-progress-tile:nth-child(4){background:linear-gradient(145deg,#e9f8f2,#d9f0e8)!important;border-color:#cce8dc!important}
+.ca-week-meter span{background:linear-gradient(90deg,#269b82,#9acb65,#e9c84a)!important}
+.ca-week-day.is-active{background:#e4f5ef!important;color:#187d69!important;border-color:#b9e2d2!important}
+.ca-today-panel{background:linear-gradient(120deg,#3b6248 0%,#287f7e 55%,#397f9d 100%)!important}
+.ca-today-action:nth-child(1) .ca-today-icon{background:#36a9c8!important;color:white}
+.ca-today-action:nth-child(2) .ca-today-icon{background:#8963c7!important;color:white}
+.ca-today-action:nth-child(3) .ca-today-icon{background:#e96d91!important;color:white}
+
+/* Acciones: naranja; estados positivos: esmeralda; avisos: coral */
+.primary-button,.experience-action:not(.secondary){background:linear-gradient(145deg,#ffb45f,#ff963b 58%,#e9782c)!important}
+button.success,.is-correct,.answer-correct{border-color:#269b82!important;background:#e4f5ef!important;color:#176e5c!important}
+button.error,.is-incorrect,.answer-incorrect{border-color:#e96d91!important;background:#ffedf2!important;color:#9e3d5d!important}
+
+/* Tipografía móvil: tamaño cómodo en todos los módulos, no solo en el inicio */
+@media(max-width:900px){
+ .ca-map-stop-copy strong{font-size:18px!important;line-height:1.3!important}
+ .ca-map-stop-copy>span:last-child{font-size:15px!important;line-height:1.48!important}
+ .ca-map-tag{font-size:12px!important}
+ .ca-map-heading h2{font-size:25px!important}
+ .ca-map-heading p{font-size:15px!important;line-height:1.5!important}
+ .ca-today-top h2{font-size:21px!important}
+ .ca-today-top p{font-size:14px!important}
+ .ca-today-action strong{font-size:15px!important}
+ .ca-today-action small{font-size:13px!important}
+ .ca-progress-tile strong{font-size:21px!important}
+ .ca-progress-tile small{font-size:13px!important}
+ #misiones .mission-card h3,#cursos .unit-card h3,#cursos .lesson-card h3,
+ #pasaporte .passport-city-card h3,#pasaporte .passport-culture-card h3{font-size:20px!important}
+ #misiones .mission-card p,#cursos .unit-card p,#cursos .lesson-card p,
+ #pasaporte .passport-city-card p,#pasaporte .passport-culture-card p{font-size:16px!important;line-height:1.55!important}
+}
+@media(max-width:700px){
+ .ca-adventure-map{background:linear-gradient(145deg,#fff 0%,#f0f8f1 52%,#f2effb 100%)!important}
+ .ca-map-stop{min-height:180px!important;padding:15px!important}
+ .ca-map-node{width:64px!important;height:64px!important}
+ .ca-map-stop-copy strong{font-size:17px!important}
+ .ca-map-stop-copy>span:last-child{font-size:14px!important}
+ .ca-map-tag{font-size:11px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ button,a{transition:none!important}
+}
