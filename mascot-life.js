@@ -169,6 +169,19 @@
    else img.addEventListener("load",()=>setTimeout(freeze,1900),{once:true});
   });
  }
+ window.CzeAmigoMascot = {
+  say(text,value="calm",open=true){say(String(text||""),value,open);},
+  mood(value="calm"){mood(value);}
+ };
+ window.addEventListener("czeamigo:xp-awarded",event=>{
+  const detail=event.detail||{};
+  const amount=Number(detail.amount)||0;
+  if(!amount)return;
+  const message=detail.rankUp
+   ? "¡Nuevo rango: "+detail.rankUp+"! ¡Tu esfuerzo está dando frutos!"
+   : "¡+"+amount+" XP! "+(detail.title?"Has avanzado en "+detail.title+".":"Cada paso cuenta.");
+  say(message,"proud",false);
+ });
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>{build();bindReactions();bindHeroAlex();freezeAlexAfterGreeting();});
  else{build();bindReactions();bindHeroAlex();freezeAlexAfterGreeting();}
 })();
