@@ -5866,7 +5866,7 @@ function renderA0AlphabetGrid() {
   }).join("");
   return '<section class="section-block a0-alphabet-section">' +
     '<div class="section-heading"><h2>Las 32 letras del alfabeto</h2>' +
-    '<p>Escucha una palabra de ejemplo para reconocer cada letra dentro de una palabra real.</p></div>' +
+    '<p>Escucha el sonido aislado de las letras especiales y una palabra de ejemplo para las demás.</p></div>' +
     '<div class="a0-alphabet-grid">' + cards + '</div>' +
     '<p class="a0-alphabet-note">Q, V y X no forman parte de las 32 letras tradicionales; aparecen sobre todo en nombres y palabras extranjeras.</p>' +
     '</section>';
