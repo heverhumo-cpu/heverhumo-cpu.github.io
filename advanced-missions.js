@@ -1,4 +1,5 @@
-/* Misiones avanzadas: comparten el motor, la progresión y el sistema de XP existentes. */
+/* Misiones avanzadas: comparten el motor, la progresión y el sistema de XP existentes.
+   Sus frases también se incluyen en la generación y validación del audio Piper. */
 (function(){
 "use strict";
 if(typeof MISSION_DATA==="undefined") return;
