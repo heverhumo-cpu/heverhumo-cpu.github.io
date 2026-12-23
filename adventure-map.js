@@ -52,9 +52,53 @@
   mascot.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();speak();}});
  }
 
+ function readProgressSnapshot(){
+  try{
+   const api=window.CzeAmigoProgress;
+   const live=api?.getSnapshot?.();
+   if(live&&typeof live==="object")return live;
+  }catch(error){console.warn("No se pudo leer el progreso activo:",error);}
+  try{
+   const saved=JSON.parse(localStorage.getItem("cze-amigo-progress-v1")||"null");
+   if(saved&&typeof saved==="object"){
+    const dates=Array.isArray(saved.activeDates)?saved.activeDates:[];
+    const valid=dates.filter(x=>/^\\d{4}-\\d{2}-\\d{2}$/.test(x)).sort();
+    let streak=0;
+    if(valid.length){
+     const today=new Date();today.setHours(0,0,0,0);
+     const last=new Date(valid[valid.length-1]+"T00:00:00");
+     const gap=Math.round((today-last)/86400000);
+     if(gap<=1){streak=1;for(let i=valid.length-1;i>0;i--){const a=new Date(valid[i-1]+"T00:00:00"),b=new Date(valid[i]+"T00:00:00");if(Math.round((b-a)/86400000)===1)streak++;else break;}}
+    }
+    return {...saved,streak};
+   }
+  }catch(error){console.warn("No se pudo recuperar el progreso guardado:",error);}
+  return null;
+ }
+ function syncHeader(snapshot){
+  if(!snapshot)return;
+  const xp=document.getElementById("header-xp");
+  const streak=document.getElementById("header-streak");
+  if(xp)xp.textContent=String(Math.max(0,Number(snapshot.xp)||0));
+  if(streak)streak.textContent=String(Math.max(0,Number(snapshot.streak)||0));
+ }
+ function repairCafeCard(){
+  const card=$("#ca-adventure-map .ca-tone-orange");
+  if(!card)return;
+  const copy=card.querySelector(".ca-map-stop-copy");
+  const title=copy?.querySelector("strong")?.textContent?.trim();
+  const description=copy?.querySelector("span:last-child")?.textContent?.trim();
+  const hasCup=card.querySelector(".ca-map-emoji")?.textContent?.includes("☕");
+  if(copy&&title==="Un café en Polonia"&&description&&hasCup)return;
+  card.dataset.missionStart="cafe-01";
+  card.removeAttribute("data-view");
+  card.setAttribute("aria-label","Comenzar la misión Un café en Polonia. Recompensa: 25 XP.");
+  card.innerHTML='<span class="ca-map-node"><span class="ca-map-emoji" aria-hidden="true">☕</span><span class="ca-map-number">02</span></span><span class="ca-map-stop-copy"><span class="ca-map-tag">MISIÓN · +25 XP</span><strong>Un café en Polonia</strong><span>Pide algo con seguridad en una cafetería.</span></span><span class="ca-map-arrow" aria-hidden="true">→</span>';
+ }
  function renderProgressCompanion(){
   const home=$('[data-screen="inicio"]');
-  const snapshot=window.CzeAmigoProgress?.getSnapshot?.();
+  const snapshot=readProgressSnapshot();
+  syncHeader(snapshot);
   const panel=$("#ca-progress-companion");
   if(!home||!snapshot)return;
   const now=new Date();
@@ -86,7 +130,7 @@
   }
   card.innerHTML='<div class="ca-companion-head"><div><span class="ca-companion-kicker">TU AVENTURA EN DATOS</span><h2>Tu semana de aprendizaje</h2><p>Un vistazo a lo que has conseguido.</p></div><span class="ca-companion-flame">🔥</span></div><div class="ca-week-card"><div class="ca-week-top"><strong>Actividad semanal</strong><span>'+count+' / 3 días</span></div><div class="ca-week-days">'+days+'</div><div class="ca-week-meter"><span style="width:'+pct+'%"></span></div><small>'+(count>=target?'¡Objetivo semanal alcanzado!': 'Activa '+(target-count)+' día'+(target-count===1?'':'s')+' más para completar tu objetivo.')+'</small></div><div class="ca-progress-tiles"><div class="ca-progress-tile"><span>⚡</span><strong>'+xp+'</strong><small>XP acumulados</small></div><div class="ca-progress-tile"><span>🔥</span><strong>'+streak+'</strong><small>Días de racha</small></div><button type="button" class="ca-progress-tile" data-view="perfil"><span>🏅</span><strong>'+badgeCount+'</strong><small>Logros obtenidos</small></button><button type="button" class="ca-progress-tile" data-view="pasaporte"><span>📍</span><strong>'+places+'</strong><small>Lugares descubiertos</small></button></div><div class="ca-companion-footer"><span>🎯 '+missions+' misiones completadas</span><span>¡Sigue sumando experiencias!</span></div>';
  }
- function refreshCompanion(){renderProgressCompanion();}
+ function refreshCompanion(){repairCafeCard();renderProgressCompanion();renderCollectibles();}
 
  const collectibleBadges=[
   {id:"first-conversation",name:"Primera conversación",icon:"💬",category:"Conversación",desc:"Completa tu primera conversación en polaco."},
@@ -113,10 +157,10 @@
   }).join("");
   section.innerHTML='<div class="ca-collect-head"><div><span class="ca-collect-kicker">TUS LOGROS</span><h2>Insignias conseguidas</h2><p>Reconocimientos por lo que vas aprendiendo.</p></div><span class="ca-collect-icon">🏅</span></div><div class="ca-collect-summary"><strong>'+earned.size+' / '+collectibleBadges.length+'</strong><span>insignias obtenidas</span><span class="ca-collect-summary-bar"><i style="width:'+Math.round(earned.size/collectibleBadges.length*100)+'%"></i></span></div><div class="ca-badge-grid">'+badges+'</div>';
  }
- function boot(){mount();mascotTalk();renderProgressCompanion();renderCollectibles();}
+ function boot(){mount();repairCafeCard();mascotTalk();renderProgressCompanion();renderCollectibles();}
  window.addEventListener('focus',refreshCompanion);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshCompanion();});
- window.addEventListener('czeamigo:progress-updated',()=>{refreshCompanion();renderCollectibles();});
+ window.addEventListener("czeamigo:progress-updated",refreshCompanion);
 
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot,{once:true});else boot();
 })();
