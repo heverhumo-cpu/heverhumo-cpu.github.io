@@ -48,17 +48,31 @@ for(const [key,audioPath] of Object.entries({...dialogues,...vocab})){
  assert.ok(fs.existsSync(path.join(root,audioPath.replace(/^\.\//,""))),"Falta el WAV del catálogo: "+key+" -> "+audioPath);
 }
 
-assert.ok(source.includes('"y": { ipa: "ɨ", id: "4"'),"La vocal Y debe usar el audio fonético real de PolFon.");
+// Cada grafía especial enseñada como sonido aislado debe apuntar al ID oficial de PolFon.
 for (const [sound, expected] of [
-  ['"rz": { ipa: "ʐ", id: "4301"', "RZ"],
+  ['"ą": { ipa: "ɔw̃", id: "7"', "Ą"],
+  ['"ę": { ipa: "ɛw̃", id: "8"', "Ę"],
+  ['"ł": { ipa: "w", id: "6501"', "Ł"],
+  ['"ó": { ipa: "u", id: "6"', "Ó"],
+  ['"ć": { ipa: "t͡ɕ", id: "5410"', "Ć"],
+  ['"ń": { ipa: "ɲ", id: "5111"', "Ń"],
+  ['"ś": { ipa: "ɕ", id: "5310"', "Ś"],
+  ['"ź": { ipa: "ʑ", id: "5311"', "Ź"],
   ['"ż": { ipa: "ʐ", id: "4301"', "Ż"],
+  ['"rz": { ipa: "ʐ", id: "4301"', "RZ"],
   ['"ch": { ipa: "x", id: "6300"', "CH"],
   ['"h": { ipa: "x", id: "6300"', "H"],
   ['"cz": { ipa: "t͡ʂ", id: "4400"', "CZ"],
-  ['"sz": { ipa: "ʂ", id: "4300"', "SZ"]
+  ['"sz": { ipa: "ʂ", id: "4300"', "SZ"],
+  ['"dz": { ipa: "d͡z", id: "3401"', "DZ"],
+  ['"dź": { ipa: "d͡ʑ", id: "5411"', "DŹ"],
+  ['"dż": { ipa: "d͡ʐ", id: "4401"', "DŻ"],
+  ['"y": { ipa: "ɨ", id: "4"', "Y"]
 ]) {
   assert.ok(source.includes(sound), expected + " debe tener su identificador de sonido aislado PolFon.");
 }
+assert.ok(source.includes('A0_POLFON_SOUNDS[sound]?.id'),"El vocabulario A0 debe utilizar el catálogo único de identificadores PolFon.");
+assert.ok(source.includes('A0_POLFON_SOUNDS[String(letter).toLocaleLowerCase("pl-PL").normalize("NFC")]'),"El alfabeto A0 debe enviar las letras especiales al sonido aislado PolFon.");
 assert.ok(source.includes('https://polfon.upol.cz/sounds/'), "Los sonidos aislados deben reproducirse desde el origen PolFon.");
 assert.ok(source.includes('https://polfon.upol.cz/?sound='), "Si falla el MP3 directo, debe abrirse la ficha original PolFon.");
 assert.ok(source.includes('data-phoneme-page'), "Los controles de sonidos aislados deben usar la ruta PolFon y no el motor TTS general.");
@@ -95,4 +109,4 @@ for(const item of verbItems){
   }
 }
 
-console.log("Audio: 32/32 letras, ejemplos A0/A1, verbos frecuentes, 20 pasos de misión, laboratorio, PolFon Y y motor compartido verificados.");
+console.log("Audio: 32/32 letras, ejemplos A0/A1, verbos frecuentes, 20 pasos de misión, laboratorio, 18 grafías especiales PolFon y motor compartido verificados.");
