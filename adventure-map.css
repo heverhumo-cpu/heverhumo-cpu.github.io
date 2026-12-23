@@ -136,3 +136,29 @@ button.ca-progress-tile:hover{transform:translateY(-3px);box-shadow:0 8px 17px #
 .ca-collect-note{margin:12px 0 0;font-size:9px;line-height:1.45;color:#8b9388}
 @media(max-width:700px){.ca-collectibles{padding:17px;border-radius:22px}.ca-badge-grid{grid-template-columns:1fr}.ca-badge-item{padding:10px}.ca-collect-summary{gap:7px}.ca-collect-summary strong{font-size:18px}}
 @media(prefers-reduced-motion:reduce){.ca-treasure{transition:none!important}}
+
+
+/* INICIO MÁS COMPACTO · progreso arriba, sin cofres */
+#inicio>.section-block:has(.home-xp-card){margin-top:16px!important;margin-bottom:18px!important}
+#inicio .home-xp-card{padding:16px 18px!important;border-radius:20px!important}
+#inicio .home-xp-card .home-xp-caption{margin:4px 0 8px!important}
+#inicio .home-xp-card .progress-bar{height:11px!important;margin:7px 0!important}
+#inicio .home-rank-details{margin-top:7px!important}
+.ca-progress-companion{margin:14px 0 18px!important;padding:16px!important}
+.ca-companion-head{margin-bottom:10px!important}
+.ca-week-card{padding:12px!important}
+.ca-collectibles{margin:14px 0 20px!important;padding:15px!important}
+.ca-collect-head{margin-bottom:10px!important}
+.ca-collect-head p{font-size:11px!important}
+.ca-collect-summary{margin:8px 0 10px!important;padding:9px 11px!important}
+.ca-badge-grid{gap:7px!important}
+.ca-badge-item{padding:9px!important}
+.ca-badge-art{width:38px!important;height:38px!important;font-size:20px!important}
+.ca-badge-copy strong{font-size:11px!important}
+.ca-badge-copy em{font-size:9px!important}
+@media(max-width:700px){
+ #inicio>.section-block:has(.home-xp-card){margin-top:13px!important}
+ #inicio .home-xp-card{padding:14px!important}
+ .ca-progress-companion{padding:14px!important}
+ .ca-collectibles{padding:14px!important}
+}
