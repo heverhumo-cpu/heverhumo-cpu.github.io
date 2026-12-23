@@ -4304,7 +4304,10 @@ document.addEventListener("click", event => {
 });
 
 const A0_POLFON_SOUNDS = {
-  "ą": { ipa: "ɔ̃", id: "7", description: "Vocal nasal" },
+  "ą": { ipa: "ɔw̃", id: "7", description: "Diptongo nasal posterior" },
+  "ę": { ipa: "ɛw̃", id: "8", description: "Diptongo nasal anterior" },
+  "ł": { ipa: "w", id: "6501", description: "Aproximante labiovelar sonora" },
+  "ó": { ipa: "u", id: "6", description: "Vocal cerrada posterior redondeada" },
   "cz": { ipa: "t͡ʂ", id: "4400", description: "Africada retrofleja sorda" },
   "sz": { ipa: "ʂ", id: "4300", description: "Fricativa retrofleja sorda" },
   "rz": { ipa: "ʐ", id: "4301", description: "Fricativa retrofleja sonora" },
@@ -7388,26 +7391,10 @@ function getA0PolFonSoundId(item) {
     .toLocaleLowerCase("es");
   if (!context.includes("alfabeto") && !context.includes("pronunciación")) return null;
 
-  // Solo letras y combinaciones ortográficas polacas: nunca palabras de ejemplo.
+  // El catálogo único evita que el alfabeto, las tarjetas A0 y el vocabulario
+  // utilicen identificadores PolFon diferentes para el mismo fonema.
   const sound = String(item.word || "").trim().toLocaleLowerCase("pl-PL").normalize("NFC");
-  const sounds = {
-    "y": "4",
-    "ą": "7",
-    "cz": "4400",
-    "sz": "4300",
-    "rz": "4301",
-    "ż": "4301",
-    "ch": "6300",
-    "h": "6300",
-    "ć": "5410",
-    "ś": "5310",
-    "ź": "5311",
-    "ń": "5111",
-    "dz": "3401",
-    "dź": "5411",
-    "dż": "4401"
-  };
-  return sounds[sound] || null;
+  return A0_POLFON_SOUNDS[sound]?.id || null;
 }
 
 function renderVocabularyLibraryList() {
