@@ -112,3 +112,24 @@ html.native-app .welcome-mascot img{width:100%!important;max-width:148px!importa
   .ip-independence-callout strong{white-space:normal!important}
   .ip-independence-callout span{max-width:none!important}
 }
+
+
+/* CONTRASTE DEL HERO CULTURAL · título legible sobre fotografía */
+#integrate-poland .ip-hero h1,
+#integrate-poland .ip-screen .ip-hero h1,
+.ip-screen .ip-hero h1{
+  color:#FFFFFF!important;
+  -webkit-text-fill-color:#FFFFFF!important;
+  text-shadow:0 2px 5px rgba(8,24,15,.72),0 8px 22px rgba(8,24,15,.35)!important;
+  opacity:1!important;
+  mix-blend-mode:normal!important;
+}
+#integrate-poland .ip-hero .ip-kicker,
+.ip-screen .ip-hero .ip-kicker{
+  color:#F0FFD9!important;
+  text-shadow:0 1px 4px rgba(8,24,15,.65)!important;
+}
+#integrate-poland .ip-hero-shade,
+.ip-screen .ip-hero-shade{
+  background:linear-gradient(90deg,rgba(8,27,17,.91) 0%,rgba(12,35,23,.72) 58%,rgba(12,35,23,.24) 100%)!important;
+}
