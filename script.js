@@ -892,6 +892,12 @@ function awardXP(
     showRankCelebration(result.rankUp);
   }
 
+  if (result.awarded) {
+    window.dispatchEvent(new CustomEvent("czeamigo:xp-awarded", {
+      detail: { amount: result.amount, title, type, rankUp: result.rankUp?.name || null }
+    }));
+  }
+
   return result;
 }
 
@@ -1012,6 +1018,12 @@ function completeRewardedActivity({
 
   if (result.saved && result.rankUp) {
     showRankCelebration(result.rankUp);
+  }
+
+  if (result.awarded) {
+    window.dispatchEvent(new CustomEvent("czeamigo:xp-awarded", {
+      detail: { amount: result.amount, title, type, rankUp: result.rankUp?.name || null }
+    }));
   }
 
   return result;
