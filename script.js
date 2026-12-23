@@ -2871,6 +2871,14 @@ function playPolishAudioLegacy(text, button) {
 function playPolishAudio(text, button) {
   const requirePiper = button?.dataset?.requirePiper === "true";
   if (!button) return;
+
+  // Cualquier botón que represente únicamente un fonema especial debe ir
+  // directamente a PolFon, independientemente del módulo que lo haya creado.
+  const isolatedSound = A0_POLFON_SOUNDS[normalizePolishAudioText(text)];
+  if (isolatedSound) {
+    playPolFonAudio(isolatedSound.id, button);
+    return;
+  }
   // Un segundo toque en el mismo botón cancela la espera de red.
   if (button.dataset.audioRoutePending === "true" && pendingPolishAudioButton === button) {
     stopActivePiperAudio();
@@ -8497,22 +8505,45 @@ if (typeof window.renderVocabularyModule === "function") {
 renderA1Module();
 
 let activePolFonAudio = null;
+function playPolFonAudio(rawId, button) {
+  const id = String(rawId || "").replace(/[^0-9]/g, "");
+  if (!id || !button) return;
+  window.CzeAmigoAudio?.stop();
+  if (activePolFonAudio) {
+    activePolFonAudio.pause();
+    activePolFonAudio.currentTime = 0;
+  }
+  const audioUrl = "https://polfon.upol.cz/sounds/" + id + "/" + id + "_p01-a.mp3";
+  const audio = new Audio(audioUrl);
+  activePolFonAudio = audio;
+  const idleText = button.dataset.polfonIdleText || button.textContent || "▶";
+  button.dataset.polfonIdleText = idleText;
+  button.disabled = true;
+  button.textContent = "Ⅱ";
+  button.classList.add("is-playing");
+  const reset = () => {
+    button.disabled = false;
+    button.textContent = idleText;
+    button.classList.remove("is-playing");
+    if (activePolFonAudio === audio) activePolFonAudio = null;
+  };
+  audio.addEventListener("ended", reset, { once: true });
+  audio.addEventListener("error", () => {
+    reset();
+    button.title = "No se pudo cargar el MP3 directo. Abriendo la ficha original de PolFon.";
+    window.open("https://polfon.upol.cz/?sound=" + encodeURIComponent(id), "_blank", "noopener");
+  }, { once: true });
+  audio.play().catch(() => {
+    reset();
+    button.title = "No se pudo reproducir el MP3 directo. Abriendo la ficha original de PolFon.";
+    window.open("https://polfon.upol.cz/?sound=" + encodeURIComponent(id), "_blank", "noopener");
+  });
+}
 document.addEventListener("click", event => {
   const button = event.target.closest("[data-phoneme-page]");
   if (!button) return;
   event.preventDefault();
-  const id = String(button.dataset.phonemePage || "").replace(/[^0-9]/g, "");
-  if (!id) return;
-  const audioUrl = "https://polfon.upol.cz/sounds/" + id + "/" + id + "_p01-a.mp3";
-  if (activePolFonAudio) { activePolFonAudio.pause(); activePolFonAudio.currentTime = 0; }
-  const audio = new Audio(audioUrl);
-  activePolFonAudio = audio;
-  button.disabled = true;
-  button.classList.add("is-playing");
-  const reset = () => { button.disabled = false; button.classList.remove("is-playing"); if (activePolFonAudio === audio) activePolFonAudio = null; };
-  audio.addEventListener("ended", reset, { once: true });
-  audio.addEventListener("error", () => { reset(); window.open("https://polfon.upol.cz/?sound=" + encodeURIComponent(id), "_blank", "noopener"); }, { once: true });
-  audio.play().catch(() => { reset(); window.open("https://polfon.upol.cz/?sound=" + encodeURIComponent(id), "_blank", "noopener"); });
+  playPolFonAudio(button.dataset.phonemePage, button);
 });
 
 
