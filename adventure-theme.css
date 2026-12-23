@@ -1203,3 +1203,195 @@ body{background:linear-gradient(145deg,#e9f4e5 0%,#edf6fa 52%,#f5effb 100%)!impo
  #ca-adventure-map .ca-map-stop-copy strong{font-size:18px!important}
  #ca-adventure-map .ca-map-stop-copy>span:last-child{font-size:13px!important}
 }
+
+
+/* ==========================================================
+   CZEŚĆ AMIGO · REDISEÑO PROFUNDO DE LA EXPERIENCIA
+   Jerarquía móvil: marca > nivel > bienvenida > aventuras.
+   No altera los motores de cursos, misiones ni XP.
+========================================================== */
+:root{
+ --ca-forest:#087d35;
+ --ca-forest-deep:#075c2b;
+ --ca-lime:#62c52d;
+ --ca-blue-card:#dff3ff;
+ --ca-orange-card:#fff0d9;
+ --ca-violet-card:#f0e5ff;
+ --ca-teal-card:#dff7ef;
+ --ca-deep-ink:#111b38;
+ --ca-body-ink:#26364b;
+ --ca-soft-shadow:0 10px 24px rgba(28,66,47,.10);
+}
+html,body{background:#edf5ef!important;color:var(--ca-body-ink)!important}
+body{font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.48}
+.header{
+ display:flex!important;flex-wrap:wrap;align-items:center;justify-content:space-between;
+ gap:12px;padding:12px clamp(16px,3vw,34px)!important;
+ background:linear-gradient(112deg,#159a42 0%,#087e32 55%,#05652b 100%)!important;
+ color:#fff!important;border:0!important;box-shadow:0 7px 22px rgba(5,94,42,.22)!important;
+}
+.logo{color:#fff!important;font-size:clamp(20px,2.4vw,27px)!important;font-weight:950;letter-spacing:-.7px}
+.logo-icon{width:42px;height:42px;display:grid;place-items:center}
+.logo-icon img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 2px 2px #003d1d66)}
+.main-navigation{
+ display:flex!important;align-items:center;justify-content:space-around;gap:4px;
+ background:#fff!important;border:1px solid rgba(255,255,255,.72);
+ box-shadow:0 8px 22px rgba(16,54,34,.14)!important;
+}
+.main-navigation .nav-link{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+ min-width:78px;padding:9px 11px!important;border:0!important;border-radius:17px!important;
+ color:#34483b!important;font-size:13px!important;font-weight:800!important;background:transparent!important}
+.main-navigation .nav-icon{width:25px;height:25px;stroke:currentColor;fill:none;stroke-width:2.1}
+.main-navigation .nav-link.active{background:#e8f8dc!important;color:#147d38!important;box-shadow:inset 0 0 0 1px #c7edb4!important}
+main{width:min(1120px,calc(100% - 40px))!important;max-width:1120px!important;margin:24px auto 110px!important;padding:0!important}
+#inicio{display:flex;flex-direction:column;gap:20px;padding-bottom:24px}
+#inicio>.section-block{margin:0!important}
+
+/* Nivel y XP: compacto, legible y en la parte superior */
+#inicio>.section-block:has(.home-xp-card){order:0}
+#inicio>.section-block:has(.home-xp-card)>.section-heading{display:none!important}
+#inicio .home-xp-card{
+ display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"level bar pct" "caption caption caption" "total total total";
+ align-items:center;gap:8px 14px;min-height:0!important;height:auto!important;
+ padding:13px 18px!important;margin:0!important;border-radius:20px!important;
+ background:#fff!important;color:var(--ca-deep-ink)!important;
+ border:1px solid #dce9df!important;box-shadow:var(--ca-soft-shadow)!important;
+}
+#inicio .home-xp-eyebrow{display:none!important}
+#inicio .home-xp-level{grid-area:level;color:var(--ca-deep-ink)!important;font-size:16px!important;font-weight:900;white-space:nowrap}
+#inicio .home-xp-level span,#inicio .home-xp-level strong{color:var(--ca-deep-ink)!important}
+#inicio .home-xp-caption{grid-area:caption;margin:0!important;color:#607269!important;font-size:12px!important}
+#inicio .home-xp-card .progress-bar{grid-area:bar;width:100%;height:13px!important;margin:0!important;border-radius:99px;background:#dce7ed!important;overflow:hidden}
+#inicio .home-xp-card .progress-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#159b36,#62ca32)!important}
+#inicio .home-xp-total{grid-area:total;display:flex;align-items:baseline;gap:6px;margin:0!important}
+#inicio .home-xp-total strong{font-size:16px!important;color:#16823c!important}
+#inicio .home-xp-total span{font-size:12px;color:#718077!important}
+#inicio .home-rank-details{margin:-12px 0 0!important;padding:0 4px!important;border:0!important;background:transparent!important;box-shadow:none!important;color:#65786c!important;font-size:12px!important}
+#inicio .stats-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px!important;margin:0!important}
+#inicio .stat-card{min-height:86px!important;padding:11px 9px!important;border-radius:17px!important;background:#fff!important;border:1px solid #e0ebe3!important;box-shadow:0 5px 15px rgba(33,67,45,.06)!important}
+#inicio .stat-card strong{font-size:22px!important;color:#17233c!important}
+#inicio .stat-card>span:last-child{font-size:11px!important;color:#6b7b70!important}
+
+/* Portada: horizontal, con espacio real para texto y mascota */
+#inicio>.welcome{order:1;display:grid!important;grid-template-columns:minmax(0,1.12fr) minmax(190px,.88fr);
+ align-items:center;gap:10px;min-height:300px;padding:30px 32px!important;margin:0!important;
+ border-radius:28px!important;border:1px solid #c7e5f1!important;
+ background:linear-gradient(112deg,#d9f0ff 0%,#e8f7ff 58%,#d5ecfa 100%)!important;
+ box-shadow:0 12px 28px rgba(34,93,123,.12)!important;overflow:hidden}
+#inicio .welcome-content{position:relative;z-index:2;min-width:0}
+#inicio .welcome-content .eyebrow{display:block;color:#176b91!important;font-size:11px!important;font-weight:900;letter-spacing:1.4px;margin-bottom:12px}
+#inicio .welcome-content h1{max-width:600px;font-size:clamp(29px,4vw,45px)!important;line-height:1.08!important;letter-spacing:-1.3px!important;color:#111b38!important;margin:0 0 12px!important}
+#inicio .welcome-content p{max-width:490px;font-size:clamp(16px,1.8vw,19px)!important;line-height:1.45!important;color:#31465a!important;margin:0 0 20px!important}
+#inicio .welcome-content .primary-button{min-height:54px;padding:13px 25px!important;border-radius:18px!important;
+ background:linear-gradient(180deg,#ff9d16,#f36b00)!important;border:2px solid #ffd08a!important;
+ box-shadow:0 5px 0 #c94d00,0 10px 18px rgba(213,91,0,.2)!important;
+ color:#fff!important;font-size:17px!important;font-weight:900!important}
+#inicio .welcome-mascot{display:flex!important;align-items:flex-end;justify-content:center;align-self:stretch;
+ min-width:0;min-height:230px;background:transparent!important;box-shadow:none!important;z-index:1}
+#inicio .welcome-mascot img{display:block;width:min(100%,290px)!important;max-height:300px!important;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 12px 10px rgba(48,70,62,.16))!important}
+
+/* Mapa: cuatro aventuras con tarjetas de color, textos grandes */
+#ca-adventure-map{order:2;margin:0!important;padding:22px!important;border-radius:27px!important;
+ background:#fff!important;border:1px solid #e0eae3!important;box-shadow:var(--ca-soft-shadow)!important}
+#ca-adventure-map .ca-map-heading{align-items:center;margin-bottom:18px!important}
+#ca-adventure-map .ca-map-heading h2{font-size:clamp(24px,3vw,31px)!important;line-height:1.15;color:#111b38!important}
+#ca-adventure-map .ca-map-heading p{font-size:15px!important;color:#566b61!important}
+#ca-adventure-map .ca-map-stamp{width:68px;height:68px;background:#e6f4eb!important;box-shadow:none!important}
+#ca-adventure-map .ca-map-track{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:13px!important}
+#ca-adventure-map .ca-map-stop{min-height:208px!important;padding:17px!important;border-radius:22px!important;
+ border-width:1px!important;box-shadow:0 5px 13px rgba(28,60,45,.07)!important;overflow:hidden}
+#ca-adventure-map .ca-map-node{width:62px!important;height:62px!important;border-radius:19px!important}
+#ca-adventure-map .ca-map-emoji{font-size:34px!important}
+#ca-adventure-map .ca-map-number{width:25px!important;height:25px!important;font-size:11px!important}
+#ca-adventure-map .ca-map-stop-copy{gap:7px!important}
+#ca-adventure-map .ca-map-tag{font-size:11px!important;letter-spacing:.7px!important}
+#ca-adventure-map .ca-map-stop-copy strong{font-size:clamp(17px,2vw,21px)!important;line-height:1.18!important;color:#111b38!important}
+#ca-adventure-map .ca-map-stop-copy>span:last-child{font-size:14px!important;line-height:1.35!important;color:#405366!important}
+#ca-adventure-map .ca-tone-blue{background:linear-gradient(145deg,#e1f5ff,#ccecff)!important;border:1px solid #8bd1f2!important;border-top:4px solid #28a9d8!important}
+#ca-adventure-map .ca-tone-orange{background:linear-gradient(145deg,#fff1dd,#ffe2bd)!important;border:1px solid #f6c68b!important;border-top:4px solid #ff8a24!important}
+#ca-adventure-map .ca-tone-violet{background:linear-gradient(145deg,#f3eaff,#e5d6ff)!important;border:1px solid #c4a4ef!important;border-top:4px solid #9361d4!important}
+#ca-adventure-map .ca-tone-teal{background:linear-gradient(145deg,#e1f8f0,#c9f0e3)!important;border:1px solid #9edcc8!important;border-top:4px solid #169b79!important}
+#ca-adventure-map .ca-map-footer{margin-top:16px!important}
+#ca-adventure-map .ca-map-encouragement{font-size:13px!important;color:#5a7164!important}
+#ca-adventure-map .ca-map-all{font-size:13px!important;color:#16783d!important}
+
+/* El bloque de accesos duplicados ya no compite con el mapa */
+#inicio>.section-block:has(.feature-grid){display:none!important}
+#inicio>.section-block:has(.home-xp-card){display:block!important}
+#inicio>.section-block:has(.home-xp-card) .last-achievement{margin:12px 2px 0!important;font-size:13px!important;color:#65766b!important}
+#inicio>.section-block:has(.home-xp-card) .last-achievement strong{color:#304b3b!important}
+
+/* Acción de hoy: compacta y colocada después del recorrido */
+#ca-today-panel{order:3;margin:0!important;padding:17px!important;border-radius:22px!important;
+ background:linear-gradient(120deg,#e4f6e8,#e0f3f7)!important;color:#173c2a!important;
+ border:1px solid #cfe7d7!important;box-shadow:none!important}
+#ca-today-panel .ca-today-top h2{color:#173c2a!important;font-size:21px!important}
+#ca-today-panel .ca-today-top p{color:#526b60!important;font-size:13px!important}
+#ca-today-panel .ca-today-kicker{color:#25804a!important}
+#ca-today-panel .ca-today-actions{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+#ca-today-panel .ca-today-action{background:#fff!important;color:#203a2c!important;border:1px solid #d3e6d8!important;border-radius:15px!important}
+#ca-today-panel .ca-today-action strong{font-size:13px!important}
+#ca-today-panel .ca-today-action small{color:#687c70!important}
+
+/* Pie y navegación móvil */
+.footer{background:#fff!important}
+@media(max-width:700px){
+ .header{padding:10px 15px!important;gap:7px!important}
+ .logo{font-size:20px!important}
+ .logo-icon{width:34px;height:34px}
+ .main-navigation{position:fixed!important;z-index:1000!important;left:10px!important;right:10px!important;bottom:calc(8px + env(safe-area-inset-bottom))!important;
+  width:auto!important;padding:7px 5px!important;border-radius:23px!important;background:rgba(255,255,255,.97)!important;
+  box-shadow:0 8px 28px rgba(22,52,36,.2)!important;border:1px solid #e0e9e1!important}
+ .main-navigation .nav-link{flex:1;min-width:0!important;padding:7px 3px!important;font-size:11px!important;gap:3px!important}
+ .main-navigation .nav-icon{width:23px;height:23px}
+ main{width:calc(100% - 24px)!important;margin:13px auto 105px!important}
+ #inicio{gap:14px!important}
+ #inicio .home-xp-card{grid-template-columns:auto minmax(0,1fr) auto!important;gap:6px 9px!important;padding:12px 13px!important;border-radius:17px!important}
+ #inicio .home-xp-level{font-size:13px!important}
+ #inicio .home-xp-caption{font-size:11px!important}
+ #inicio .home-xp-card .progress-bar{height:11px!important}
+ #inicio .home-xp-total strong{font-size:14px!important}
+ #inicio .home-rank-details{font-size:11px!important;margin-top:-8px!important}
+ #inicio .stats-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important}
+ #inicio .stat-card{min-height:75px!important;padding:8px 4px!important}
+ #inicio .stat-card .stat-icon{font-size:19px!important}
+ #inicio .stat-card strong{font-size:18px!important}
+ #inicio .stat-card>span:last-child{font-size:9px!important;line-height:1.2}
+ #inicio>.welcome{grid-template-columns:minmax(0,1.08fr) minmax(112px,.82fr)!important;min-height:255px!important;
+  padding:20px 15px 18px 19px!important;border-radius:23px!important;gap:0!important}
+ #inicio .welcome-content .eyebrow{font-size:9px!important;letter-spacing:1px!important;margin-bottom:9px!important}
+ #inicio .welcome-content h1{font-size:clamp(23px,6.1vw,31px)!important;line-height:1.08!important;letter-spacing:-.8px!important;margin-bottom:9px!important}
+ #inicio .welcome-content p{font-size:14px!important;line-height:1.38!important;margin-bottom:15px!important}
+ #inicio .welcome-content .primary-button{min-height:47px!important;padding:10px 14px!important;font-size:14px!important;border-radius:15px!important;white-space:normal}
+ #inicio .welcome-mascot{min-height:205px!important;margin-left:-8px}
+ #inicio .welcome-mascot img{width:100%!important;max-height:220px!important}
+ #ca-adventure-map{padding:16px!important;border-radius:22px!important}
+ #ca-adventure-map .ca-map-heading{gap:8px!important;margin-bottom:13px!important}
+ #ca-adventure-map .ca-map-heading h2{font-size:22px!important}
+ #ca-adventure-map .ca-map-heading p{font-size:12px!important;line-height:1.35}
+ #ca-adventure-map .ca-map-stamp{width:54px;height:54px;border-radius:15px}
+ #ca-adventure-map .ca-map-track{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+ #ca-adventure-map .ca-map-stop{min-height:180px!important;padding:12px!important;border-radius:18px!important;gap:10px!important}
+ #ca-adventure-map .ca-map-node{width:51px!important;height:51px!important;border-radius:16px!important}
+ #ca-adventure-map .ca-map-emoji{font-size:29px!important}
+ #ca-adventure-map .ca-map-number{width:22px!important;height:22px!important;font-size:10px!important}
+ #ca-adventure-map .ca-map-tag{font-size:9px!important;letter-spacing:.45px!important}
+ #ca-adventure-map .ca-map-stop-copy strong{font-size:16px!important;line-height:1.18!important}
+ #ca-adventure-map .ca-map-stop-copy>span:last-child{font-size:12px!important;line-height:1.32!important}
+ #ca-adventure-map .ca-map-arrow{right:10px;top:10px;font-size:14px}
+ #ca-today-panel{padding:14px!important}
+ #ca-today-panel .ca-today-top h2{font-size:18px!important}
+ #ca-today-panel .ca-today-actions{grid-template-columns:1fr!important;gap:7px!important}
+ #ca-today-panel .ca-today-action{padding:10px!important}
+}
+@media(max-width:370px){
+ #inicio>.welcome{grid-template-columns:minmax(0,1fr) 105px!important;padding:17px 12px 16px 15px!important}
+ #inicio .welcome-content h1{font-size:22px!important}
+ #inicio .welcome-content p{font-size:13px!important}
+ #inicio .welcome-mascot img{max-height:190px!important}
+ #ca-adventure-map .ca-map-stop{min-height:190px!important}
+ #ca-adventure-map .ca-map-stop-copy strong{font-size:14px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #ca-adventure-map .ca-map-stop,#inicio .welcome-content .primary-button{transition:none!important}
+}
