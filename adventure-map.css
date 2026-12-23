@@ -28,3 +28,12 @@
 .ca-map-all span{color:#ff963b;font-size:17px;margin-left:4px}
 @media(max-width:700px){.ca-adventure-map{padding:18px!important;border-radius:23px}.ca-map-track{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.ca-map-stop{min-height:160px;padding:13px!important}.ca-map-heading p{font-size:12px}.ca-map-stamp{width:58px;height:58px;border-radius:17px}}
 @media(max-width:370px){.ca-map-stop-copy strong{font-size:13px}.ca-map-stop-copy>span:last-child{font-size:10px}.ca-map-stop{min-height:170px}}
+
+.ca-alex-speech{position:absolute;z-index:8;right:4px;top:-8px;max-width:210px;padding:10px 13px;border-radius:16px 16px 4px 16px;background:#fff;color:#354b3c;font-size:12px;line-height:1.35;font-weight:700;box-shadow:0 8px 22px #24452b24;border:1px solid #e0eadc;animation:caBubbleIn .22s ease-out}
+.ca-alex-speech[hidden]{display:none}
+.welcome-mascot{position:relative;cursor:pointer}
+.ca-alex-cheer img{animation:caAlexCheer .58s ease}
+@keyframes caBubbleIn{from{opacity:0;transform:translateY(6px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes caAlexCheer{0%,100%{transform:translateY(0) rotate(0)}35%{transform:translateY(-13px) rotate(-5deg)}70%{transform:translateY(-4px) rotate(4deg)}}
+@media(max-width:700px){.ca-alex-speech{right:-2px;top:-12px;max-width:155px;font-size:10px;padding:8px 10px}}
+@media(prefers-reduced-motion:reduce){.ca-alex-speech,.ca-alex-cheer img{animation:none!important}}
