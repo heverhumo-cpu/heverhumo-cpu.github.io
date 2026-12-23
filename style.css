@@ -6793,3 +6793,13 @@ textarea:focus-visible {
 #pasaporte .passport-map-pin{
   z-index:3!important;
 }
+
+/* FIX DE AISLAMIENTO: una sola pantalla visible a la vez */
+[data-screen][hidden]{
+  display:none!important;
+  visibility:hidden!important;
+  pointer-events:none!important;
+}
+[data-screen]:not([hidden]){
+  visibility:visible;
+}
