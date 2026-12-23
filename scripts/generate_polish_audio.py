@@ -30,13 +30,14 @@ def main():
     voices = {}
     manifest = {}
     OUT.mkdir(parents=True, exist_ok=True)
-    # Añade todas las intervenciones de las cuatro misiones desde el catálogo real.
+    # Añade todas las frases de las misiones base y avanzadas desde sus catálogos reales.
     mission_match = re.search(r'const MISSION_DATA = \{([\s\S]*?)\n\};', mission_source)
     mission_texts = {"cafe": set(), "office": set(), "station": set(), "work": set()}
     mission_sources = [mission_match.group(1)] if mission_match else []
     advanced_match = re.search(r"Object\.assign\(MISSION_DATA,\{([\s\S]*?)\n\}\);", advanced_mission_source)
-    if advanced_match:
-        mission_sources.append(advanced_match.group(1))
+    if not advanced_match:
+        raise RuntimeError("No se pudo leer el catálogo de misiones avanzadas.")
+    mission_sources.append(advanced_match.group(1))
     for mission_catalog in mission_sources:
         mission_blocks = re.split(r'(?m)^\s*"[^"]+":\s*\{', mission_catalog)
         for block in mission_blocks[1:]:
@@ -44,6 +45,10 @@ def main():
             role = {"cafe":"cafe", "home":"office", "transport":"station", "work":"work"}.get(scene_match.group(1) if scene_match else "")
             if role:
                 mission_texts[role].update(unescape(x) for x in POLISH_RE.findall(block))
+    available_roles = {role for role, _ in ROLE_RE.findall(source)}
+    missing_roles = [role for role, texts in mission_texts.items() if texts and role not in available_roles]
+    if missing_roles:
+        raise RuntimeError("No hay voz definida para las misiones: " + ", ".join(missing_roles))
     for role, block in ROLE_RE.findall(source):
         voice_name = VOICES.get(role, "pl_PL-gosia-medium")
         if voice_name not in voices:
