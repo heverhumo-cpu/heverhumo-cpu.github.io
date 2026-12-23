@@ -4304,6 +4304,7 @@ document.addEventListener("click", event => {
 });
 
 const A0_POLFON_SOUNDS = {
+  "ą": { ipa: "ɔ̃", id: "7", description: "Vocal nasal" },
   "cz": { ipa: "t͡ʂ", id: "4400", description: "Africada retrofleja sorda" },
   "sz": { ipa: "ʂ", id: "4300", description: "Fricativa retrofleja sorda" },
   "rz": { ipa: "ʐ", id: "4301", description: "Fricativa retrofleja sonora" },
