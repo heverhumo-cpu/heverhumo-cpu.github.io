@@ -1,0 +1,22 @@
+/* CZEŚĆ AMIGO · DAILY ADVENTURE */
+.daily-adventure{margin-block:24px}
+.daily-adventure-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.daily-adventure-head h2{margin:5px 0 0}
+.daily-adventure-reward{white-space:nowrap;border-radius:999px;padding:9px 13px;background:#fff0d9;color:#a94e12;font-weight:850;font-size:.85rem}
+.daily-adventure-card{display:grid;grid-template-columns:88px minmax(0,1fr);gap:16px;align-items:center;padding:clamp(16px,3vw,24px);border:1px solid #dce5c9;border-radius:24px;background:linear-gradient(125deg,#fff 0%,#f2f7e8 100%);box-shadow:0 10px 26px #32451a12}
+.daily-adventure-mascot{display:grid;place-items:center;width:78px;height:78px;border-radius:24px;background:#e6efce;font-size:3rem;animation:dailyAlexFloat 3s ease-in-out infinite}
+.daily-adventure-intro{margin:0 0 5px;color:#66764e;font-size:.9rem}
+.daily-adventure-question{margin:0 0 14px;color:#27372b;font-size:1.2rem}
+.daily-adventure-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.daily-adventure-option{min-height:48px;padding:10px;border:1.5px solid #d6dfc7;border-radius:14px;background:#fff;color:#2d3b2e;font:inherit;font-weight:700;cursor:pointer;transition:transform .16s,border-color .16s,background .16s}
+.daily-adventure-option:active{transform:scale(.97)}
+.daily-adventure-option:disabled{cursor:default;opacity:.72}
+.daily-adventure-option.is-right{border-color:#25834c;background:#e6f5e9;color:#176139;opacity:1}
+.daily-adventure-option.is-wrong{border-color:#c64e4e;background:#fff0f0}
+.daily-adventure-feedback{min-height:1.5em;margin:12px 0 4px;font-size:.9rem;font-weight:700}
+.daily-adventure-feedback.is-success{color:#197044}
+.daily-adventure-feedback.is-error{color:#a44937}
+.daily-adventure-foot{display:flex;justify-content:space-between;gap:8px;color:#78816f;font-size:.75rem}
+@keyframes dailyAlexFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-5px) rotate(3deg)}}
+@media(max-width:520px){.daily-adventure-card{grid-template-columns:1fr}.daily-adventure-mascot{width:58px;height:58px;font-size:2.2rem;border-radius:18px}.daily-adventure-options{grid-template-columns:1fr}.daily-adventure-option{text-align:left}.daily-adventure-foot{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){.daily-adventure-mascot{animation:none}.daily-adventure-option{transition:none}}
