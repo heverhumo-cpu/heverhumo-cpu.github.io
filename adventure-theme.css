@@ -1020,3 +1020,88 @@ button.error,.is-incorrect,.answer-incorrect{border-color:#e96d91!important;back
  html{scroll-behavior:auto}
  button,a{transition:none!important}
 }
+
+
+/* ── HOME: REFERENCIA VISUAL CZEŚĆ AMIGO ── */
+:root{
+ --ref-green:#20a928;--ref-green-dark:#087b28;--ref-blue:#35a9df;
+ --ref-orange:#ff7900;--ref-violet:#873bd2;--ref-teal:#08a783;
+ --ref-pink:#df3f91;--ref-ink:#11182f;--ref-muted:#425466;
+ --ref-bg:#edf7ef;--ref-card:#fff;
+}
+body{background:linear-gradient(145deg,#e9f4e5 0%,#edf6fa 52%,#f5effb 100%)!important;color:var(--ref-ink)!important}
+.header{background:linear-gradient(105deg,#0c922b,#31bd22 55%,#079b46)!important;border:0!important;box-shadow:0 7px 22px #087b2830!important}
+.logo{color:#fff!important;font-weight:950!important;text-shadow:0 2px 3px #064b20!important}
+.logo-icon{background:#fff!important;border:3px solid #fff!important}
+.main-navigation{background:#fff!important;border:1px solid #dcebe2!important;border-radius:26px!important;box-shadow:0 9px 24px #153d3020!important}
+.nav-link{color:#344b43!important;font-weight:800!important}
+.nav-link .nav-icon{stroke-width:2.6!important}
+.nav-link.active{background:#e2f8d8!important;color:#087b28!important;border-radius:20px!important}
+#inicio{padding-bottom:105px!important}
+#inicio>.section-block:has(.home-xp-card){margin:12px 0 16px!important;padding:14px 18px!important;border-radius:24px!important;background:#fff!important;box-shadow:0 7px 20px #254a3020!important}
+#inicio .section-heading{display:none!important}
+#inicio .home-xp-card{padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+#inicio .home-xp-eyebrow{font-size:12px!important;font-weight:900!important;color:#087b28!important;letter-spacing:.07em}
+#inicio .home-xp-level{font-size:20px!important;font-weight:900!important;color:var(--ref-ink)!important}
+#inicio .home-xp-caption{font-size:14px!important;color:var(--ref-muted)!important;margin:5px 0 8px!important}
+#inicio .progress-bar{height:13px!important;border-radius:99px!important;background:#dce7ed!important}
+#inicio .progress-fill{background:linear-gradient(90deg,#087d24,#2ecb20)!important;border-radius:99px!important}
+#inicio .home-xp-total{font-size:14px!important;font-weight:800!important}
+#inicio .progress-details,#inicio .stats-grid{display:none!important}
+#inicio .welcome{margin:0 0 16px!important;min-height:230px!important;padding:25px 22px!important;border-radius:30px!important;background:linear-gradient(115deg,#c8edff 0%,#e9f8ff 48%,#c9e8f7 100%)!important;border:2px solid #fff!important;box-shadow:0 9px 24px #1c547022!important;overflow:hidden!important}
+#inicio .welcome-content{max-width:62%!important;z-index:2!important}
+#inicio .welcome .eyebrow{display:none!important}
+#inicio .welcome h1{font-size:clamp(25px,5vw,36px)!important;line-height:1.12!important;font-weight:950!important;color:#10182f!important;letter-spacing:-.035em!important}
+#inicio .welcome p{font-size:17px!important;line-height:1.4!important;color:#34465a!important}
+#inicio .welcome .primary-button{background:linear-gradient(100deg,#ff9b00,#f45a00)!important;color:white!important;border:2px solid #fff!important;border-radius:18px!important;font-size:17px!important;font-weight:900!important;padding:14px 20px!important;box-shadow:0 6px 0 #c94d00!important}
+#inicio .welcome-mascot{width:39%!important;max-width:255px!important;right:0!important;bottom:0!important}
+#inicio .welcome-mascot img{max-height:250px!important;object-fit:contain!important}
+.ca-adventure-map{margin:0 0 16px!important;padding:22px!important;border-radius:30px!important;background:#fff!important;border:2px solid #fff!important;box-shadow:0 9px 24px #254a3020!important}
+.ca-map-heading{align-items:center!important;margin-bottom:18px!important}
+.ca-map-heading .eyebrow{color:#087b28!important;font-weight:950!important;letter-spacing:.09em!important}
+.ca-map-heading h2{font-size:clamp(23px,4.5vw,32px)!important;line-height:1.15!important;color:#11182f!important;font-weight:950!important}
+.ca-map-heading p{font-size:16px!important;line-height:1.4!important;color:#425466!important}
+.ca-map-stamp{background:#e5f6e8!important;color:#087b28!important;border-radius:22px!important;box-shadow:0 5px 16px #0a813020!important}
+.ca-map-track{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
+.ca-map-stop{min-height:190px!important;padding:16px!important;border-radius:24px!important;border:2px solid transparent!important;box-shadow:0 4px 0 #172b3518,0 8px 18px #172b3510!important;text-align:left!important}
+.ca-map-stop.ca-tone-blue{background:linear-gradient(145deg,#d9f3ff,#f4fbff)!important;border-color:#a6def5!important;border-top:5px solid #31a9df!important}
+.ca-map-stop.ca-tone-orange{background:linear-gradient(145deg,#ffe4c4,#fff7eb)!important;border-color:#ffd0a0!important;border-top:5px solid #ff8a24!important}
+.ca-map-stop.ca-tone-violet{background:linear-gradient(145deg,#eadcff,#faf5ff)!important;border-color:#d3b3f5!important;border-top:5px solid #9146d4!important}
+.ca-map-stop.ca-tone-teal{background:linear-gradient(145deg,#d1f6e9,#f1fff9)!important;border-color:#a3e6cf!important;border-top:5px solid #10a582!important}
+.ca-map-node{width:68px!important;height:68px!important;border-radius:22px!important;background:#ffffffa8!important;box-shadow:0 4px 12px #20304018!important}
+.ca-map-emoji{font-size:39px!important}
+.ca-map-number{font-size:13px!important;font-weight:950!important;color:#263b45!important}
+.ca-map-tag{font-size:12px!important;font-weight:950!important;letter-spacing:.06em!important}
+.ca-map-stop-copy strong{font-size:20px!important;line-height:1.15!important;font-weight:950!important;color:#11182f!important}
+.ca-map-stop-copy>span:last-child{font-size:15px!important;line-height:1.35!important;color:#34465a!important}
+.ca-map-arrow{width:36px!important;height:36px!important;border-radius:50%!important;background:#fff!important;font-size:22px!important;font-weight:900!important}
+.ca-tone-blue .ca-map-arrow{color:#1699d3!important}.ca-tone-orange .ca-map-arrow{color:#ed6500!important}.ca-tone-violet .ca-map-arrow{color:#8135c8!important}.ca-tone-teal .ca-map-arrow{color:#079b78!important}
+.ca-map-footer{display:none!important}
+#ca-today-panel,#ca-progress-companion,#ca-collectibles{display:none!important}
+.main-navigation{position:fixed!important;z-index:1000!important;left:12px!important;right:12px!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;top:auto!important;width:auto!important;max-width:760px!important;margin:0 auto!important;padding:8px!important;display:flex!important;justify-content:space-around!important}
+.main-navigation .nav-link{flex:1!important;min-width:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;padding:9px 3px!important;font-size:13px!important}
+.main-navigation .nav-icon{width:28px!important;height:28px!important}
+@media(min-width:900px){
+ .header{position:relative!important}
+ .main-navigation{position:static!important;max-width:none!important}
+ #inicio{max-width:920px!important;margin:0 auto!important}
+}
+@media(max-width:600px){
+ #inicio>.section-block:has(.home-xp-card){padding:12px 15px!important}
+ #inicio .welcome{min-height:215px!important;padding:20px 16px!important}
+ #inicio .welcome-content{max-width:66%!important}
+ #inicio .welcome h1{font-size:25px!important}
+ #inicio .welcome p{font-size:15px!important}
+ #inicio .welcome .primary-button{font-size:14px!important;padding:11px 13px!important}
+ #inicio .welcome-mascot{width:38%!important}
+ .ca-adventure-map{padding:16px!important}
+ .ca-map-track{gap:10px!important}
+ .ca-map-stop{min-height:185px!important;padding:12px!important}
+ .ca-map-node{width:57px!important;height:57px!important}
+ .ca-map-emoji{font-size:32px!important}
+ .ca-map-stop-copy strong{font-size:17px!important}
+ .ca-map-stop-copy>span:last-child{font-size:13px!important}
+ .ca-map-tag{font-size:10px!important}
+ .main-navigation .nav-link{font-size:11px!important}
+ .main-navigation .nav-icon{width:25px!important;height:25px!important}
+}
