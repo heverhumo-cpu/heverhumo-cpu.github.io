@@ -4325,8 +4325,20 @@ function renderInteractiveVocabularyScene(vocabulary, sceneLabel) {
       const polish = escapeVisualWord(word.word);
       const meaning = escapeVisualWord(word.meaning);
       const pronunciation = escapeVisualWord(word.pronunciation || "");
-      const normalizedWord = String(word.word || "").normalize("NFC").toLocaleLowerCase("pl-PL");
-      const phoneme = useIsolatedSounds ? isolatedSounds[normalizedWord] : null;
+      const normalizedWord = String(word.word || "").normalize("NFC").trim().toLocaleLowerCase("pl-PL");
+      // Los ejemplos ilustrados pueden ser palabras completas (p. ej. "dzwon"),
+      // mientras que la ficha enseña el fonema inicial. Prioriza el fonema
+      // explícito del contenido y, si falta, reconoce el dígrafo inicial.
+      const declaredPhoneme = String(
+        word.phoneme || word.sound || word.targetSound || word.focusSound || word.letter || ""
+      ).normalize("NFC").trim().toLocaleLowerCase("pl-PL");
+      const phonemeKey = declaredPhoneme || normalizedWord;
+      const phoneme = useIsolatedSounds
+        ? (isolatedSounds[phonemeKey] ||
+          (["dź", "dż", "dz", "cz", "sz", "rz", "ch"].find(key => normalizedWord.startsWith(key))
+            ? isolatedSounds[["dź", "dż", "dz", "cz", "sz", "rz", "ch"].find(key => normalizedWord.startsWith(key))]
+            : null))
+        : null;
       const audioControl = phoneme
         ? '<button type="button" class="phoneme-isolated-button" data-phoneme-page="' + phoneme.id +
           '" aria-label="Escuchar el sonido aislado ' + escapeVisualWord(phoneme.ipa) +
