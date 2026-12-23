@@ -407,3 +407,67 @@ button:focus-visible,a:focus-visible{outline:3px solid #ff963b!important;outline
  .welcome .primary-button{min-height:40px!important;padding:9px 12px!important;font-size:12px!important;border-radius:13px!important}
 }
 @media(max-width:390px){.welcome{grid-template-columns:minmax(0,1fr) 108px!important;padding:17px 13px 14px!important}.welcome-content h1{font-size:25px!important}.welcome-mascot img{max-height:145px!important}}
+
+
+/* PASAPORTE: foto principal a sangre y navegación legible sobre el contenido */
+#pasaporte .passport-destination-detail > .passport-photo-frame{
+  position:relative!important;
+  display:block!important;
+  width:100%!important;
+  height:clamp(250px,58vw,430px)!important;
+  min-height:0!important;
+  aspect-ratio:16/9!important;
+  margin:16px 0 18px!important;
+  padding:0!important;
+  overflow:hidden!important;
+  border-radius:20px!important;
+  background:#e9e3d3!important;
+  isolation:isolate;
+}
+#pasaporte .passport-destination-detail > .passport-photo-frame > img.passport-photo,
+#pasaporte .passport-destination-detail > .passport-photo-frame > img.passport-city-hero{
+  position:absolute!important;
+  inset:0!important;
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  height:100%!important;
+  min-height:100%!important;
+  max-height:none!important;
+  margin:0!important;
+  padding:0!important;
+  aspect-ratio:auto!important;
+  object-fit:cover!important;
+  object-position:center 50%!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+#pasaporte .passport-destination-detail > .passport-photo-frame > .passport-photo-info{
+  position:absolute!important;
+  top:12px!important;
+  right:12px!important;
+  z-index:5!important;
+}
+/* La navegación no debe dejar transparentar el encabezado ni el contenido */
+.main-navigation{
+  position:sticky!important;
+  top:0!important;
+  z-index:120!important;
+  background:rgba(255,255,252,.99)!important;
+  background-color:#fffefa!important;
+  border-bottom:1px solid rgba(48,72,54,.12)!important;
+  box-shadow:0 5px 16px rgba(37,61,45,.07)!important;
+  backdrop-filter:blur(16px) saturate(1.15)!important;
+  isolation:isolate!important;
+}
+.main-navigation .nav-link{background-clip:padding-box!important}
+@media(max-width:700px){
+ #pasaporte .passport-destination-detail{padding:18px!important}
+ #pasaporte .passport-destination-detail > .passport-photo-frame{
+  height:clamp(230px,68vw,360px)!important;
+  aspect-ratio:4/3!important;
+  border-radius:17px!important;
+ }
+ .main-navigation{min-height:68px!important;padding:7px 4px!important}
+}
