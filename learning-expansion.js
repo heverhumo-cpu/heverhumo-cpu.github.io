@@ -507,19 +507,34 @@
     if(speech){speakPolish(speech.dataset.memorySpeak);return;}
     const answer=event.target.closest("[data-capstone-answer]");
     if(answer){
+      const card=answer.closest(".capstone-card");
+      if(card?.dataset.answerLocked==="true")return;
+      if(card)card.dataset.answerLocked="true";
       const q=capstoneQuestions[capstone.index],choice=Number(answer.dataset.capstoneAnswer);
-      if(choice===q.a){capstone.score++;capstone.byUnit[q.u]=(capstone.byUnit[q.u]||0)+1;}
-      capstone.index++;
-      if(capstone.index===capstoneQuestions.length){
-        const unitCoverage=Object.keys(capstone.byUnit).length;
-        if(capstone.score<9||unitCoverage<6){
-          const host=$("#a1-integrative-challenge");
-          if(host)host.innerHTML='<article class="growth-card capstone-card"><h2>Necesitas un poco más de práctica</h2><p>Resultado: '+capstone.score+'/12. Debes alcanzar 9 aciertos y responder al menos una pregunta de cada unidad.</p><button type="button" class="primary-button" data-growth-action="capstone-start">Repetir evaluación →</button></article>';
-          return;
+      const correct=choice===q.a;
+      if(correct){capstone.score++;capstone.byUnit[q.u]=(capstone.byUnit[q.u]||0)+1;}
+      card?.querySelectorAll("[data-capstone-answer]").forEach(button=>{
+        button.disabled=true;
+        const selected=Number(button.dataset.capstoneAnswer);
+        if(selected===q.a)button.classList.add("answer-correct");
+        else if(selected===choice)button.classList.add("answer-incorrect");
+      });
+      const feedback=card?.querySelector(".capstone-feedback");
+      if(feedback)feedback.textContent=correct?"¡Correcto! Muy bien.":"No es esa. La respuesta correcta está marcada en verde.";
+      window.setTimeout(()=>{
+        capstone.index++;
+        if(capstone.index===capstoneQuestions.length){
+          const unitCoverage=Object.keys(capstone.byUnit).length;
+          if(capstone.score<9||unitCoverage<6){
+            const host=$("#a1-integrative-challenge");
+            if(host)host.innerHTML='<article class="growth-card capstone-card"><h2>Necesitas un poco más de práctica</h2><p>Resultado: '+capstone.score+'/12. Debes alcanzar 9 aciertos y responder al menos una pregunta de cada unidad.</p><button type="button" class="primary-button" data-growth-action="capstone-start">Repetir evaluación →</button></article>';
+            return;
+          }
+          capstone.phase="listening";
         }
-        capstone.phase="listening";
-      }
-      showCapstone();return;
+        showCapstone();
+      },560);
+      return;
     }
     const listeningAnswer=event.target.closest("[data-capstone-listening-answer]");
     if(listeningAnswer){
@@ -533,15 +548,29 @@
     }
     const cultureAnswer=event.target.closest("[data-culture-answer]");
     if(cultureAnswer&&cultureSession){
-      const q=cultureQuestions[cultureSession.index];
-      if(Number(cultureAnswer.dataset.cultureAnswer)===q.a)cultureSession.score++;
-      cultureSession.index++;
-      if(cultureSession.index>=cultureQuestions.length){
-        const result={passed:cultureSession.score>=5,score:cultureSession.score,completedAt:new Date().toISOString()};
-        write(KEYS.culture,result);
-      }
-      const panel=$("#passport-culture-growth");
-      if(panel)panel.innerHTML=culturePanel();
+      const card=cultureAnswer.closest(".culture-quiz");
+      if(card?.dataset.answerLocked==="true")return;
+      if(card)card.dataset.answerLocked="true";
+      const q=cultureQuestions[cultureSession.index],choice=Number(cultureAnswer.dataset.cultureAnswer);
+      const correct=choice===q.a;
+      if(correct)cultureSession.score++;
+      card?.querySelectorAll("[data-culture-answer]").forEach(button=>{
+        button.disabled=true;
+        const selected=Number(button.dataset.cultureAnswer);
+        if(selected===q.a)button.classList.add("answer-correct");
+        else if(selected===choice)button.classList.add("answer-incorrect");
+      });
+      const note=card?.querySelector(".growth-note");
+      if(note)note.textContent=correct?"¡Correcto! Has sumado un acierto.":"La respuesta correcta está marcada en verde.";
+      window.setTimeout(()=>{
+        cultureSession.index++;
+        if(cultureSession.index>=cultureQuestions.length){
+          const result={passed:cultureSession.score>=5,score:cultureSession.score,completedAt:new Date().toISOString()};
+          write(KEYS.culture,result);
+        }
+        const panel=$("#passport-culture-growth");
+        if(panel)panel.innerHTML=culturePanel();
+      },560);
       return;
     }
   });
