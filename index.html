@@ -71,15 +71,15 @@
       <span class="logo-icon"><img src="assets/alex-icon.svg?v=20261219-03" alt="Álex"></span>
       <span>Cześć Amigo</span>
     </a>
+  </header>
 
-    <nav class="main-navigation" aria-label="Navegación principal">
+  <nav class="main-navigation" aria-label="Navegación principal">
       <button class="nav-link active" data-view="inicio" aria-label="Inicio" aria-current="page"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Inicio</span></button>
       <button class="nav-link" data-view="misiones" aria-label="Misiones"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/><path d="m14 10 6-6"/></svg><span>Misiones</span></button>
       <button class="nav-link" data-view="cursos" aria-label="Cursos"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7 9-4 9 4-9 4z"/><path d="M5 9v7c4 3 10 3 14 0V9M21 7v8"/></svg><span>Cursos</span></button>
       <button class="nav-link" data-view="pasaporte" aria-label="Pasaporte"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2.5"/><circle cx="12" cy="11" r="4"/><path d="M8 11h8M12 7c1.4 1.2 1.4 6.8 0 8M7.5 18h9"/></svg><span>Pasaporte</span></button>
       <button class="nav-link" data-view="perfil" aria-label="Mi perfil"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Perfil</span></button>
     </nav>
-  </header>
 
   <main>
 
@@ -113,8 +113,8 @@
           <div class="ca-map-stamp" aria-label="Mapa de aventura">🇵🇱<span>MAPA<br>DE AVENTURA</span></div>
         </div>
         <div class="ca-map-track" role="list">
-          <button type="button" class="ca-map-stop ca-tone-blue" data-view="cursos" role="listitem"><span class="ca-map-node"><span class="ca-map-emoji">👋</span><span class="ca-map-number">01</span></span><span class="ca-map-stop-copy"><span class="ca-map-tag">A0 · COMIENZA</span><strong>Primeros pasos</strong><span>Aprende a saludar y presentarte.</span></span><span class="ca-map-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="ca-map-stop ca-tone-orange" data-view="misiones" role="listitem"><span class="ca-map-node"><span class="ca-map-emoji">☕</span><span class="ca-map-number">02</span></span><span class="ca-map-stop-copy"><span class="ca-map-tag">MISIÓN · +20 XP</span><strong>Un café en Polonia</strong><span>Pide algo con seguridad en una cafetería.</span></span><span class="ca-map-arrow" aria-hidden="true">→</span></button>
+          <button type="button" class="ca-map-stop ca-tone-blue" data-view="curso-a0" role="listitem"><span class="ca-map-node"><span class="ca-map-emoji">👋</span><span class="ca-map-number">01</span></span><span class="ca-map-stop-copy"><span class="ca-map-tag">A0 · COMIENZA</span><strong>Primeros pasos</strong><span>Aprende a saludar y presentarte.</span></span><span class="ca-map-arrow" aria-hidden="true">→</span></button>
+          <button type="button" class="ca-map-stop ca-tone-orange" data-mission-start="cafe-01" role="listitem"><span class="ca-map-node"><span class="ca-map-emoji">☕</span><span class="ca-map-number">02</span></span><span class="ca-map-stop-copy"><span class="ca-map-tag">MISIÓN · +20 XP</span><strong>Un café en Polonia</strong><span>Pide algo con seguridad en una cafetería.</span></span><span class="ca-map-arrow" aria-hidden="true">→</span></button>
           <button type="button" class="ca-map-stop ca-tone-violet" data-view="laboratorio" role="listitem"><span class="ca-map-node"><span class="ca-map-emoji">🗣️</span><span class="ca-map-number">03</span></span><span class="ca-map-stop-copy"><span class="ca-map-tag">PRÁCTICA</span><strong>Pierde el miedo a hablar</strong><span>Escucha, repite y practica tu pronunciación.</span></span><span class="ca-map-arrow" aria-hidden="true">→</span></button>
           <button type="button" class="ca-map-stop ca-tone-teal" data-view="pasaporte" role="listitem"><span class="ca-map-node"><span class="ca-map-emoji">🗺️</span><span class="ca-map-number">04</span></span><span class="ca-map-stop-copy"><span class="ca-map-tag">EXPLORACIÓN</span><strong>Descubre Polonia</strong><span>Conoce ciudades, cultura y lugares reales.</span></span><span class="ca-map-arrow" aria-hidden="true">→</span></button>
         </div>
@@ -842,6 +842,35 @@
     </nav>
     <small class="footer-age-note">Aprendizaje de polaco para estudiantes de todas las edades · Publicidad actualmente desactivada</small>
   </footer>
+
+  <script>
+    /* CZEŚĆ AMIGO · REPARACIÓN DE NAVEGACIÓN Y ACCIONES */
+    (() => {
+      "use strict";
+      document.addEventListener("click", (event) => {
+        const target = event.target instanceof Element ? event.target : null;
+        if (!target) return;
+        const mission = target.closest("[data-mission-start]");
+        if (mission) {
+          event.preventDefault();
+          event.stopPropagation();
+          if (typeof window.beginMission === "function") window.beginMission(mission.dataset.missionStart);
+          return;
+        }
+        const control = target.closest("[data-view]");
+        if (!control) return;
+        const screen = control.dataset.view;
+        if (!screen) return;
+        if (typeof window.findScreen === "function" && !window.findScreen(screen)) return;
+        event.preventDefault();
+        event.stopPropagation();
+        if (typeof event.stopImmediatePropagation === "function") event.stopImmediatePropagation();
+        if (typeof window.navigateTo === "function") window.navigateTo(screen);
+        else if (typeof window.showScreen === "function") window.showScreen(screen);
+      }, true);
+    })();
+  </script>
+
   <script>
     if ("serviceWorker" in navigator && location.protocol === "https:") {
       window.addEventListener("load", () => {
