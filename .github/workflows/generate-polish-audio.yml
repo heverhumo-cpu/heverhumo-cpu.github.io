@@ -5,6 +5,7 @@ on:
     paths:
       - "poland-world.js"
       - "script.js"
+      - "advanced-missions.js"
       - "a2-course.js"
       - "b1-b2-courses.js"
       - "scripts/generate_vocabulary_audio.py"
