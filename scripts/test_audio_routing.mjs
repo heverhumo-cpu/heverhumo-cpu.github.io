@@ -4,6 +4,7 @@ import path from "node:path";
 
 const root=process.cwd();
 const source=fs.readFileSync(path.join(root,"script.js"),"utf8");
+const advancedSource=fs.readFileSync(path.join(root,"advanced-missions.js"),"utf8");
 const experience=fs.readFileSync(path.join(root,"experience.js"),"utf8");
 const mascot=fs.readFileSync(path.join(root,"mascot-life.js"),"utf8");
 const expansion=fs.readFileSync(path.join(root,"learning-expansion.js"),"utf8");
@@ -96,6 +97,21 @@ for(const mission of Object.values(missions)){
   }
 }
 
+const advancedBlock=advancedSource.match(/Object\.assign\(MISSION_DATA,\{([\s\S]*?)\n\}\);/);
+assert.ok(advancedBlock,"Debe existir el catálogo de misiones avanzadas.");
+const advancedMissions=Function("return ({"+advancedBlock[1]+"})")();
+for(const mission of Object.values(advancedMissions)){
+  const role=({cafe:"cafe",home:"office",transport:"station",work:"work"})[mission.scene];
+  assert.ok(role,"La misión avanzada "+mission.id+" debe tener una ruta de voz definida.");
+  for(const step of mission.steps){
+    const audioPath=dialogues[role+"|"+step.polish]||Object.entries(dialogues).find(([key])=>key.endsWith("|"+step.polish))?.[1];
+    assert.ok(audioPath,"Falta audio Piper para la misión avanzada "+mission.id+": "+step.polish);
+    assert.ok(fs.existsSync(path.join(root,audioPath.replace(/^\.\//,""))),
+      "El archivo WAV no existe para la misión avanzada "+mission.id+": "+step.polish);
+  }
+}
+assert.ok(source.includes('if(audioButton)listenToMissionPhrase(audioButton);'),"Cada nueva etapa debe iniciar su audio al mostrarse.");
+
 
 const verbBlock=verbsSource.match(/const DATA=\[([\s\S]*?)\n\];/);
 assert.ok(verbBlock,"Debe existir el catálogo de verbos frecuentes.");
@@ -113,4 +129,4 @@ for(const item of verbItems){
   }
 }
 
-console.log("Audio: 32/32 letras, ejemplos A0/A1, verbos frecuentes, 20 pasos de misión, laboratorio, 18 grafías especiales PolFon y motor compartido verificados.");
+console.log("Audio: 32/32 letras, ejemplos A0/A1, verbos frecuentes, 56 pasos de misión, laboratorio, 18 grafías especiales PolFon y motor compartido verificados.");
