@@ -5862,22 +5862,24 @@ function saveA0State() {
 
 function renderA0AlphabetGrid() {
   const cards = A0_ALPHABET.map(([letter, example, meaning]) => {
-    // Estas tarjetas muestran una palabra real como ejemplo de cada letra.
-    // El botón debe pronunciar la palabra completa; PolFon se reserva para
-    // controles que presentan el fonema aislado, sin palabra de ejemplo.
-    const audioButton =
+    const isolatedSound = A0_POLFON_SOUNDS[String(letter).toLocaleLowerCase("pl-PL").normalize("NFC")];
+    const phonemeButton = isolatedSound
+      ? '<button type="button" class="phoneme-isolated-button" data-phoneme-page="' + isolatedSound.id +
+        '" aria-label="Escuchar el sonido aislado ' + escapeA0(letter) + ' en PolFon" title="Sonido aislado original de PolFon">Fonema ▶</button>'
+      : "";
+    const wordButton =
       '<button type="button" class="polish-audio-button" data-polish-audio="' + escapeA0(example) +
-      '" aria-label="Escuchar la palabra ' + escapeA0(example) + ' en polaco" title="Escuchar palabra completa">▶</button>';
+      '" aria-label="Escuchar la palabra ' + escapeA0(example) + ' en polaco" title="Escuchar palabra completa">Palabra ▶</button>';
     return '<article class="a0-alphabet-card">' +
       '<strong class="a0-alphabet-letter">' + escapeA0(letter) + '</strong>' +
       '<span class="a0-alphabet-word" lang="pl">' + escapeA0(example) + '</span>' +
       '<span class="a0-alphabet-meaning">' + escapeA0(meaning) + '</span>' +
-      audioButton +
+      '<div class="a0-alphabet-audio-controls">' + phonemeButton + wordButton + '</div>' +
     '</article>';
   }).join("");
   return '<section class="section-block a0-alphabet-section">' +
     '<div class="section-heading"><h2>Las 32 letras del alfabeto</h2>' +
-    '<p>Escucha el sonido aislado de las letras especiales y una palabra de ejemplo para las demás.</p></div>' +
+    '<p>En las letras especiales puedes escuchar el sonido aislado de PolFon y también la palabra de ejemplo.</p></div>' +
     '<div class="a0-alphabet-grid">' + cards + '</div>' +
     '<p class="a0-alphabet-note">Q, V y X no forman parte de las 32 letras tradicionales; aparecen sobre todo en nombres y palabras extranjeras.</p>' +
     '</section>';
