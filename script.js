@@ -508,6 +508,9 @@ function commitProgress(mutator, shouldRender = true) {
     renderProgress();
   }
 
+  // Notifica a los módulos visuales para que refresquen sus indicadores.
+  window.dispatchEvent(new Event("czeamigo:progress-updated"));
+
   return {
     saved: true,
     progress: next
