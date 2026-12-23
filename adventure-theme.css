@@ -1105,3 +1105,101 @@ body{background:linear-gradient(145deg,#e9f4e5 0%,#edf6fa 52%,#f5effb 100%)!impo
  .main-navigation .nav-link{font-size:11px!important}
  .main-navigation .nav-icon{width:25px!important;height:25px!important}
 }
+
+
+/* RECONSTRUCCIÓN DE INICIO · referencia visual 2026-12-23 */
+.header{
+  position:relative!important;z-index:1001!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  min-height:82px!important;padding:12px 20px!important;
+  background:linear-gradient(115deg,#087d25 0%,#18a936 48%,#078321 100%)!important;
+  border:0!important;box-shadow:0 7px 22px #0b69272b!important;
+}
+.header .logo{
+  display:flex!important;align-items:center!important;gap:10px!important;
+  color:#fff!important;font-size:clamp(23px,4vw,34px)!important;
+  font-weight:1000!important;letter-spacing:-1px!important;
+  text-shadow:0 2px 2px #064d1c,0 4px 8px #063b1c66!important;
+}
+.header .logo-icon{width:54px!important;height:54px!important;display:grid!important;place-items:center!important}
+.header .logo-icon img{width:100%!important;height:100%!important;object-fit:contain!important}
+.main-navigation{
+  position:fixed!important;z-index:1200!important;
+  left:12px!important;right:12px!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;
+  top:auto!important;width:auto!important;max-width:760px!important;margin:0 auto!important;
+  display:flex!important;justify-content:space-around!important;gap:3px!important;
+  padding:8px!important;border:1px solid #dfe9df!important;border-radius:26px!important;
+  background:#fffffff5!important;box-shadow:0 9px 28px #203b2930!important;
+  backdrop-filter:blur(16px)!important;
+}
+.main-navigation .nav-link{flex:1!important;min-width:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;padding:8px 2px!important;font-size:13px!important;font-weight:850!important;color:#34483a!important;border-radius:18px!important}
+.main-navigation .nav-link.active{background:#e5f7d8!important;color:#147d2d!important;box-shadow:inset 0 0 0 1px #cdebbd!important}
+.main-navigation .nav-icon{width:28px!important;height:28px!important;stroke-width:2.4!important}
+#inicio{padding-bottom:112px!important}
+#inicio>.section-block:has(.home-xp-card){margin:12px 0 14px!important;padding:0 14px!important}
+#inicio>.section-block:has(.home-xp-card)>.section-heading{display:none!important}
+#inicio .home-xp-card{
+  display:grid!important;grid-template-columns:52px minmax(0,1fr) auto!important;
+  grid-template-areas:"level level percent" "bar bar bar" "total total total"!important;
+  align-items:center!important;gap:5px 12px!important;
+  min-height:78px!important;padding:12px 16px!important;margin:0!important;
+  border:1px solid #d9e8d8!important;border-radius:22px!important;
+  background:#fff!important;color:#172d1d!important;
+  box-shadow:0 7px 20px #244c2917!important;
+}
+#inicio .home-xp-eyebrow{display:none!important}
+#inicio .home-xp-level{grid-area:level!important;font-size:17px!important;font-weight:950!important;color:#152b1c!important}
+#inicio .home-xp-caption{display:none!important}
+#inicio .home-xp-card .progress-bar{grid-area:bar!important;height:13px!important;margin:0!important;border-radius:99px!important;background:#dce7ed!important;overflow:hidden!important}
+#inicio .home-xp-card .progress-fill{background:linear-gradient(90deg,#079b32,#37c34e)!important;border-radius:99px!important}
+#inicio .home-xp-total{grid-area:total!important;display:none!important}
+#inicio .home-rank-details,#inicio .stats-grid,#inicio .last-achievement{display:none!important}
+#inicio .welcome{
+  min-height:270px!important;margin:12px 14px 18px!important;padding:25px 22px!important;
+  border-radius:28px!important;background:linear-gradient(115deg,#c9edff 0%,#e5f6ff 55%,#c7e9f9 100%)!important;
+  border:2px solid #b8e3f7!important;box-shadow:0 8px 22px #285c7a20!important;
+}
+#inicio .welcome-content{max-width:65%!important;position:relative!important;z-index:2!important}
+#inicio .welcome-content .eyebrow{display:none!important}
+#inicio .welcome h1{font-size:clamp(27px,5vw,39px)!important;line-height:1.06!important;font-weight:1000!important;color:#101a35!important}
+#inicio .welcome p{font-size:17px!important;line-height:1.35!important;color:#1c344b!important}
+#inicio .welcome .primary-button{background:linear-gradient(180deg,#ff9b13,#f05b00)!important;color:#fff!important;border:2px solid #ffd08a!important;border-radius:999px!important;padding:13px 22px!important;font-size:17px!important;font-weight:950!important;box-shadow:0 5px 0 #c94b00,0 8px 16px #a84a1c35!important}
+#inicio .welcome-mascot{width:39%!important;right:0!important;bottom:0!important}
+#inicio .welcome-mascot img{max-height:300px!important;object-fit:contain!important}
+#ca-adventure-map{margin:0 14px 20px!important;padding:22px 18px!important;border-radius:30px!important;background:#fffffff2!important;box-shadow:0 9px 25px #263b301b!important}
+#ca-adventure-map .ca-map-heading h2{font-size:clamp(24px,5vw,34px)!important;font-weight:1000!important;color:#101a35!important}
+#ca-adventure-map .ca-map-heading p{font-size:16px!important;color:#43566a!important}
+#ca-adventure-map .ca-map-track{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
+#ca-adventure-map .ca-map-stop{min-height:218px!important;padding:17px!important;border-radius:25px!important;box-shadow:0 4px 0 #253b3a18,0 8px 16px #253b3a12!important}
+#ca-adventure-map .ca-map-stop-copy strong{font-size:clamp(18px,3.8vw,25px)!important;line-height:1.1!important;color:#101a35!important}
+#ca-adventure-map .ca-map-stop-copy>span:last-child{font-size:15px!important;line-height:1.35!important;color:#243b4c!important}
+#ca-adventure-map .ca-map-tag{font-size:12px!important;font-weight:950!important}
+#ca-adventure-map .ca-map-node{width:66px!important;height:66px!important;border-radius:22px!important}
+#ca-adventure-map .ca-map-emoji{font-size:39px!important}
+#ca-adventure-map .ca-map-number{font-size:13px!important}
+#ca-adventure-map .ca-map-arrow{width:38px!important;height:38px!important;font-size:22px!important}
+#ca-adventure-map .ca-tone-blue{background:linear-gradient(145deg,#c8efff,#f4fbff)!important;border:2px solid #8bd3f4!important;border-top:6px solid #26a9df!important}
+#ca-adventure-map .ca-tone-orange{background:linear-gradient(145deg,#ffe2c0,#fff8ef)!important;border:2px solid #ffd09b!important;border-top:6px solid #ff831a!important}
+#ca-adventure-map .ca-tone-violet{background:linear-gradient(145deg,#e7d5ff,#fbf7ff)!important;border:2px solid #d1a9f5!important;border-top:6px solid #9348d1!important}
+#ca-adventure-map .ca-tone-teal{background:linear-gradient(145deg,#c9f5e8,#f2fff9)!important;border:2px solid #9cdec8!important;border-top:6px solid #12a47d!important}
+#inicio>.section-block:has(.home-xp-card)~.section-block{display:none!important}
+@media(min-width:900px){.header{justify-content:flex-start!important;padding-inline:max(24px,calc((100vw - 1120px)/2))!important}.main-navigation{bottom:18px!important}}
+@media(max-width:600px){
+ .header{min-height:76px!important;padding:8px 16px!important;justify-content:flex-start!important}
+ .header .logo{font-size:25px!important}
+ .header .logo-icon{width:48px!important;height:48px!important}
+ .main-navigation{left:10px!important;right:10px!important;bottom:calc(8px + env(safe-area-inset-bottom))!important}
+ .main-navigation .nav-link{font-size:12px!important;padding:7px 1px!important}
+ .main-navigation .nav-icon{width:27px!important;height:27px!important}
+ #inicio .welcome{min-height:255px!important;padding:21px 16px!important;margin:10px 12px 16px!important}
+ #inicio .welcome-content{max-width:66%!important}
+ #inicio .welcome h1{font-size:26px!important}
+ #inicio .welcome p{font-size:15px!important}
+ #inicio .welcome .primary-button{font-size:14px!important;padding:11px 14px!important}
+ #inicio .welcome-mascot{width:40%!important}
+ #ca-adventure-map{margin-inline:12px!important;padding:19px 14px!important}
+ #ca-adventure-map .ca-map-track{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ #ca-adventure-map .ca-map-stop{min-height:210px!important;padding:12px!important}
+ #ca-adventure-map .ca-map-stop-copy strong{font-size:18px!important}
+ #ca-adventure-map .ca-map-stop-copy>span:last-child{font-size:13px!important}
+}
