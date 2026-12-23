@@ -20,3 +20,17 @@
 @keyframes dailyAlexFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-5px) rotate(3deg)}}
 @media(max-width:520px){.daily-adventure-card{grid-template-columns:1fr}.daily-adventure-mascot{width:58px;height:58px;font-size:2.2rem;border-radius:18px}.daily-adventure-options{grid-template-columns:1fr}.daily-adventure-option{text-align:left}.daily-adventure-foot{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){.daily-adventure-mascot{animation:none}.daily-adventure-option{transition:none}}
+
+.daily-adventure-overlay{position:fixed;inset:0;z-index:10050;display:grid;place-items:center;padding:18px;background:rgba(15,35,25,.58);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);animation:dailyOverlayIn .22s ease-out}
+.daily-adventure-overlay .daily-adventure{width:min(100%,650px);max-height:min(90dvh,760px);overflow:auto;margin:0;padding:clamp(17px,4vw,27px);border:1px solid #e1e9d8;border-radius:26px;background:linear-gradient(145deg,#fff 0%,#f2f7e8 55%,#f1effb 100%);box-shadow:0 24px 80px #102b1d55}
+.daily-adventure-overlay .daily-adventure-head{margin-bottom:16px}
+.daily-adventure-overlay .daily-adventure-head h2{margin:5px 0!important;font-size:clamp(24px,5vw,32px)!important}
+.daily-adventure-overlay .daily-adventure-head p{margin:0;color:#778477;font-size:12px}
+.daily-adventure-overlay .daily-adventure-card{grid-template-columns:74px minmax(0,1fr);gap:14px}
+.daily-adventure-overlay .daily-adventure-options{grid-template-columns:1fr}
+.daily-adventure-overlay .daily-adventure-option{text-align:left;min-height:54px}
+.daily-adventure-overlay.is-closing{opacity:0;transform:scale(.97);transition:opacity .28s,transform .28s}
+body.daily-adventure-open{overflow:hidden}
+@keyframes dailyOverlayIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:520px){.daily-adventure-overlay{padding:14px}.daily-adventure-overlay .daily-adventure{border-radius:22px}.daily-adventure-overlay .daily-adventure-card{grid-template-columns:1fr}.daily-adventure-overlay .daily-adventure-mascot{width:58px;height:58px}}
+@media(prefers-reduced-motion:reduce){.daily-adventure-overlay{animation:none}.daily-adventure-overlay.is-closing{transition:none}}
