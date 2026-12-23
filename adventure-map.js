@@ -49,6 +49,46 @@
   mascot.addEventListener("click",speak);
   mascot.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();speak();}});
  }
- function boot(){mount();mascotTalk();}
+
+ function renderProgressCompanion(){
+  const home=$('[data-screen="inicio"]');
+  const snapshot=window.CzeAmigoProgress?.getSnapshot?.();
+  const panel=$("#ca-progress-companion");
+  if(!home||!snapshot)return;
+  const now=new Date();
+  const monday=new Date(now);
+  monday.setHours(0,0,0,0);
+  monday.setDate(now.getDate()-((now.getDay()+6)%7));
+  const names=["L","M","X","J","V","S","D"];
+  const active=new Set(Array.isArray(snapshot.activeDates)?snapshot.activeDates:[]);
+  const days=names.map((label,i)=>{
+   const date=new Date(monday);date.setDate(monday.getDate()+i);
+   const key=[date.getFullYear(),String(date.getMonth()+1).padStart(2,"0"),String(date.getDate()).padStart(2,"0")].join("-");
+   const isActive=active.has(key);
+   const isToday=key===[now.getFullYear(),String(now.getMonth()+1).padStart(2,"0"),String(now.getDate()).padStart(2,"0")].join("-");
+   return '<div class="ca-week-day'+(isActive?' is-active':'')+(isToday?' is-today':'')+'"><span>'+label+'</span><b>'+(isActive?'✓':'·')+'</b></div>';
+  }).join("");
+  const count=days?names.filter((_,i)=>{const d=new Date(monday);d.setDate(monday.getDate()+i);const k=[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");return active.has(k);}).length:0;
+  const target=3;
+  const pct=Math.min(100,Math.round(count/target*100));
+  const streak=Number(snapshot.streak)||0;
+  const badgeCount=Array.isArray(snapshot.badges)?snapshot.badges.length:0;
+  const places=Array.isArray(snapshot.discoveredDestinations)?snapshot.discoveredDestinations.length:0;
+  const missions=Array.isArray(snapshot.completedMissions)?snapshot.completedMissions.length:0;
+  const xp=Number(snapshot.xp)||0;
+  let card=$("#ca-progress-companion");
+  if(!card){
+   card=document.createElement("section");card.id="ca-progress-companion";card.className="ca-progress-companion";
+   const today=$("#ca-today-panel");
+   if(today)today.insertAdjacentElement("afterend",card);else home.append(card);
+  }
+  card.innerHTML='<div class="ca-companion-head"><div><span class="ca-companion-kicker">TU AVENTURA EN DATOS</span><h2>Tu semana de aprendizaje</h2><p>Un vistazo a lo que has conseguido.</p></div><span class="ca-companion-flame">🔥</span></div><div class="ca-week-card"><div class="ca-week-top"><strong>Actividad semanal</strong><span>'+count+' / 3 días</span></div><div class="ca-week-days">'+days+'</div><div class="ca-week-meter"><span style="width:'+pct+'%"></span></div><small>'+(count>=target?'¡Objetivo semanal alcanzado!': 'Activa '+(target-count)+' día'+(target-count===1?'':'s')+' más para completar tu objetivo.')+'</small></div><div class="ca-progress-tiles"><div class="ca-progress-tile"><span>⚡</span><strong>'+xp+'</strong><small>XP acumulados</small></div><div class="ca-progress-tile"><span>🔥</span><strong>'+streak+'</strong><small>Días de racha</small></div><button type="button" class="ca-progress-tile" data-view="perfil"><span>🏅</span><strong>'+badgeCount+'</strong><small>Logros obtenidos</small></button><button type="button" class="ca-progress-tile" data-view="pasaporte"><span>📍</span><strong>'+places+'</strong><small>Lugares descubiertos</small></button></div><div class="ca-companion-footer"><span>🎯 '+missions+' misiones completadas</span><span>¡Sigue sumando experiencias!</span></div>';
+ }
+ function refreshCompanion(){renderProgressCompanion();}
+
+ function boot(){mount();mascotTalk();renderProgressCompanion();}
+ window.addEventListener('focus',refreshCompanion);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshCompanion();});
+ window.addEventListener('czeamigo:progress-updated',refreshCompanion);
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot,{once:true});else boot();
 })();
