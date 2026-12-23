@@ -34,11 +34,11 @@ def main():
     mission_match = re.search(r'const MISSION_DATA = \{([\s\S]*?)\n\};', mission_source)
     mission_texts = {"cafe": set(), "office": set(), "station": set(), "work": set()}
     mission_sources = [mission_match.group(1)] if mission_match else []
-    advanced_match = re.search(r"Object\\.assign\\(MISSION_DATA,\\{([\\s\\S]*?)\\n\\}\\);", advanced_mission_source)
+    advanced_match = re.search(r"Object\.assign\(MISSION_DATA,\{([\s\S]*?)\n\}\);", advanced_mission_source)
     if advanced_match:
         mission_sources.append(advanced_match.group(1))
     for mission_catalog in mission_sources:
-        mission_blocks = re.split(r'(?m)^\\s*"[^"]+":\\s*\\{', mission_catalog)
+        mission_blocks = re.split(r'(?m)^\s*"[^"]+":\s*\{', mission_catalog)
         for block in mission_blocks[1:]:
             scene_match = re.search(r'scene:"([^"]+)"', block)
             role = {"cafe":"cafe", "home":"office", "transport":"station", "work":"work"}.get(scene_match.group(1) if scene_match else "")
