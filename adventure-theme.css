@@ -691,3 +691,64 @@ button:focus-visible,a:focus-visible,[role="button"]:focus-visible{
   transition:none!important;
  }
 }
+
+
+/* ÁLEX · panel integrado a la identidad Aventura moderna */
+.eagle-companion-bubble{
+ background:linear-gradient(145deg,#ffffff 0%,#f2faf7 100%)!important;
+ color:#29483b!important;
+ border:1px solid rgba(54,169,200,.22)!important;
+ border-radius:22px!important;
+ box-shadow:0 12px 32px rgba(37,69,57,.15)!important;
+ padding:16px!important;
+}
+.alex-bubble-heading{color:#29483b!important;font-size:15px!important}
+.alex-close{
+ background:#e6f3eb!important;color:#416b4a!important;
+ border:1px solid rgba(65,107,74,.12)!important;
+}
+.alex-message{color:#52665e!important;line-height:1.55!important}
+.alex-actions button{
+ min-height:42px!important;padding:9px 11px!important;
+ border:1px solid rgba(218,112,39,.2)!important;
+ border-radius:13px!important;
+ background:linear-gradient(135deg,#ffb65e,#ff963b 58%,#e67827)!important;
+ color:#fff!important;font-weight:750!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.55)!important;
+ transition:transform .16s ease,filter .16s ease!important;
+}
+.alex-actions button:hover{filter:brightness(1.04)!important;transform:translateY(-1px)!important}
+.alex-actions button:active{transform:scale(.97)!important}
+.alex-quiz{
+ background:linear-gradient(135deg,#edf8fa,#f3effc)!important;
+ border:1px solid rgba(54,169,200,.15)!important;
+ border-radius:16px!important;
+}
+.alex-quiz-prompt{color:#29483b!important;line-height:1.45!important}
+.alex-quiz-options button{
+ background:#fff!important;color:#40574d!important;
+ border:1px solid rgba(65,107,74,.16)!important;
+ border-radius:12px!important;min-height:42px!important;
+ transition:background .16s,border-color .16s,transform .16s!important;
+}
+.alex-quiz-options button.is-correct{
+ background:#e7f5e9!important;border-color:#42a66a!important;color:#24613c!important;
+}
+.alex-quiz-options button.is-wrong{
+ background:#fff0ed!important;border-color:#e78a78!important;color:#934d42!important;
+}
+.alex-quiz-hint,.alex-companion-tip{color:#71827a!important;line-height:1.45!important}
+.eagle-companion-toggle:focus-visible,.alex-actions button:focus-visible,
+.alex-close:focus-visible,.alex-quiz-options button:focus-visible{
+ outline:3px solid rgba(54,169,200,.58)!important;outline-offset:3px!important;
+}
+.alex-companion-dot{box-shadow:0 0 0 3px rgba(54,169,200,.14)!important}
+.eagle-companion-toggle.is-excited .alex-companion-dot{animation:alex-dot-pop .7s ease 2}
+@keyframes alex-dot-pop{50%{transform:scale(1.35);box-shadow:0 0 0 7px rgba(54,169,200,.12)}}
+@media(max-width:600px){
+ .eagle-companion-bubble{padding:14px!important;border-radius:19px!important}
+ .alex-actions{gap:8px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .alex-actions button,.alex-quiz-options button,.eagle-companion-toggle.is-excited .alex-companion-dot{transition:none!important;animation:none!important}
+}
