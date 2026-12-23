@@ -752,3 +752,89 @@ button:focus-visible,a:focus-visible,[role="button"]:focus-visible{
 @media(prefers-reduced-motion:reduce){
  .alex-actions button,.alex-quiz-options button,.eagle-companion-toggle.is-excited .alex-companion-dot{transition:none!important;animation:none!important}
 }
+
+
+/* Navegación móvil inferior y tarjetas más compactas */
+@media(max-width:700px){
+  .header{
+    position:sticky!important;top:0!important;z-index:120!important;
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    min-height:58px!important;padding:7px 14px!important;
+    background:rgba(250,253,249,.97)!important;
+    backdrop-filter:blur(16px)!important;
+  }
+  .header .logo{font-size:17px!important;margin:0 auto!important}
+  .header .logo-icon{width:34px!important;height:34px!important}
+  .main-navigation{
+    position:fixed!important;left:10px!important;right:10px!important;
+    bottom:calc(8px + env(safe-area-inset-bottom))!important;top:auto!important;
+    z-index:999!important;display:grid!important;
+    grid-template-columns:repeat(5,minmax(0,1fr))!important;
+    gap:3px!important;padding:7px 6px!important;
+    min-height:66px!important;height:auto!important;
+    border:1px solid rgba(61,91,69,.13)!important;
+    border-radius:20px!important;
+    background:rgba(255,255,255,.96)!important;
+    box-shadow:0 7px 26px rgba(35,65,49,.16)!important;
+    backdrop-filter:blur(18px) saturate(1.25)!important;
+  }
+  .main-navigation .nav-link{
+    display:flex!important;min-width:0!important;width:100%!important;
+    min-height:52px!important;padding:5px 2px!important;
+    flex-direction:column!important;align-items:center!important;justify-content:center!important;
+    gap:3px!important;border-radius:14px!important;
+    font-size:10px!important;line-height:1.1!important;
+  }
+  .main-navigation .nav-link .nav-icon{width:19px!important;height:19px!important}
+  .main-navigation .nav-link.active{background:#e8f2df!important;color:#456638!important}
+  body{padding-bottom:calc(88px + env(safe-area-inset-bottom))!important}
+  main{margin-top:12px!important;margin-bottom:12px!important}
+  #inicio .welcome{
+    min-height:190px!important;height:auto!important;
+    grid-template-columns:minmax(0,1fr) 112px!important;
+    gap:4px!important;padding:17px 14px!important;
+    border-radius:23px!important;
+  }
+  #inicio .welcome-content{min-width:0!important;max-width:none!important}
+  #inicio .welcome-content h1{
+    font-size:clamp(23px,6.1vw,30px)!important;
+    line-height:1.08!important;letter-spacing:-.7px!important;
+    max-width:100%!important;margin:10px 0!important;
+  }
+  #inicio .welcome-content p{font-size:13px!important;line-height:1.42!important;margin:8px 0 12px!important}
+  #inicio .welcome .eyebrow{font-size:8px!important;padding:5px 8px!important}
+  #inicio .welcome-mascot{width:112px!important;right:0!important;bottom:0!important}
+  #inicio .welcome-mascot img{max-height:142px!important;width:100%!important;object-fit:contain!important}
+  #inicio .welcome .primary-button{min-height:39px!important;padding:9px 13px!important;font-size:12px!important}
+  #inicio .section-block{margin-top:25px!important}
+  #inicio .ca-map-stop,#inicio .stat-card,#inicio .feature-card,
+  #inicio .home-xp-card,#inicio .experience-card,#inicio .daily-adventure-card{
+    border-radius:18px!important;
+  }
+  #inicio .feature-card{min-height:100px!important;padding:12px!important}
+  #inicio .feature-icon{width:40px!important;height:40px!important;min-width:40px!important}
+  #inicio .feature-content strong{font-size:14px!important}
+  #inicio .feature-content>span{font-size:11px!important;line-height:1.35!important}
+  #cursos .placement-test-launch{
+    min-height:104px!important;padding:15px!important;gap:12px!important;
+    border-radius:17px!important;
+  }
+  #cursos .placement-launch-icon{width:58px!important;height:58px!important;font-size:30px!important}
+  #cursos .placement-test-launch strong{font-size:16px!important;line-height:1.3!important}
+  #cursos .placement-test-launch small{font-size:12px!important;line-height:1.35!important}
+  #cursos .level-grid{gap:9px!important}
+  #cursos .level-card{
+    min-height:142px!important;height:auto!important;
+    padding:13px 9px!important;border-radius:18px!important;
+  }
+  #cursos .level-card strong{font-size:25px!important}
+  #cursos .level-card span{font-size:13px!important;margin-top:5px!important}
+  #cursos .level-card small{font-size:10px!important;line-height:1.3!important;margin-top:5px!important}
+  #inicio .welcome:before{width:190px!important;height:190px!important;right:-65px!important}
+}
+@media(min-width:701px){
+  .main-navigation{position:relative!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .main-navigation .nav-link{transition:none!important}
+}
