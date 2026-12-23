@@ -86,9 +86,58 @@
  }
  function refreshCompanion(){renderProgressCompanion();}
 
- function boot(){mount();mascotTalk();renderProgressCompanion();}
+ const collectibleBadges=[
+  {id:"first-conversation",name:"Primera conversación",icon:"💬",category:"Conversación",desc:"Completa tu primera conversación en polaco."},
+  {id:"first-coffee",name:"Primer café",icon:"☕",category:"Aventura",desc:"Completa la misión Un café en Polonia."},
+  {id:"alphabet-friend",name:"Amigo del alfabeto",icon:"🔤",category:"Pronunciación",desc:"Domina las letras y los sonidos básicos."},
+  {id:"consistency",name:"Constancia",icon:"🔥",category:"Hábitos",desc:"Mantén una racha de aprendizaje de 7 días."},
+  {id:"discoverer",name:"Descubridor",icon:"🗺️",category:"Cultura",desc:"Descubre varios destinos de Polonia."},
+  {id:"word-hawk",name:"Halcón de las palabras",icon:"🦅",category:"Vocabulario",desc:"Supera tu primer desafío de vocabulario."}
+ ];
+ const rankTreasures=[
+  {id:"explorer",name:"Cofre del explorador",xp:100,icon:"🧭",reward:"Marco de explorador"},
+  {id:"traveler",name:"Cofre del viajero",xp:250,icon:"🎒",reward:"Sello de viajero"},
+  {id:"resident",name:"Cofre del residente",xp:500,icon:"🏅",reward:"Emblema de residente"},
+  {id:"friend",name:"Cofre amigo de Polonia",xp:1000,icon:"🦅",reward:"Insignia Amigo de Polonia"}
+ ];
+ function renderCollectibles(){
+  const home=$('[data-screen="inicio"]');
+  const snapshot=window.CzeAmigoProgress?.getSnapshot?.();
+  if(!home||!snapshot)return;
+  let section=$("#ca-collectibles");
+  if(!section){
+   section=document.createElement("section");section.id="ca-collectibles";section.className="ca-collectibles";
+   const progress=$("#ca-progress-companion");
+   if(progress)progress.insertAdjacentElement("afterend",section);else home.append(section);
+  }
+  const earned=new Set(snapshot.badges||[]);
+  const badges=collectibleBadges.map(b=>{
+   const done=earned.has(b.id);
+   return '<article class="ca-badge-item '+(done?'is-earned':'is-locked')+'"><span class="ca-badge-art">'+b.icon+'</span><span class="ca-badge-copy"><small>'+b.category+'</small><strong>'+b.name+'</strong><em>'+b.desc+'</em></span><span class="ca-badge-state">'+(done?'✓':'🔒')+'</span></article>';
+  }).join("");
+  const xp=Number(snapshot.xp)||0;
+  const treasures=rankTreasures.map(t=>{
+   const open=xp>=t.xp;
+   return '<button type="button" class="ca-treasure '+(open?'is-open':'is-closed')+'" data-treasure="'+t.id+'" aria-expanded="false" '+(open?'':'disabled')+'><span class="ca-treasure-chest">'+(open?'🎁':'🧰')+'</span><span class="ca-treasure-copy"><strong>'+t.name+'</strong><small>'+t.xp.toLocaleString("es-ES")+' XP · '+(open?'Disponible para descubrir':'Te faltan '+(t.xp-xp)+' XP')+'</small><em class="ca-treasure-reward" hidden>Recompensa: '+t.reward+'</em></span><span class="ca-treasure-arrow">'+(open?'＋':'🔒')+'</span></button>';
+  }).join("");
+  section.innerHTML='<div class="ca-collect-head"><div><span class="ca-collect-kicker">COLECCIÓN DE AVENTURA</span><h2>Tu cofre de recompensas</h2><p>Insignias que ya has ganado y cofres que podrás descubrir con tu XP.</p></div><span class="ca-collect-icon">✨</span></div><div class="ca-collect-summary"><strong>'+earned.size+' / '+collectibleBadges.length+'</strong><span>insignias conseguidas</span><span class="ca-collect-summary-bar"><i style="width:'+Math.round(earned.size/collectibleBadges.length*100)+'%"></i></span></div><div class="ca-badge-grid">'+badges+'</div><div class="ca-treasure-heading"><strong> cofres de rango</strong><small>Se desbloquean con tu experiencia acumulada.</small></div><div class="ca-treasure-list">'+treasures+'</div><p class="ca-collect-note">Los cofres son recompensas visuales de colección: no suman XP ni alteran tu progreso.</p>';
+ }
+ function toggleTreasure(event){
+  const button=event.target.closest("[data-treasure]");
+  if(!button||button.disabled)return;
+  const opened=button.getAttribute("aria-expanded")==="true";
+  button.setAttribute("aria-expanded",String(!opened));
+  const reward=button.querySelector(".ca-treasure-reward");
+  if(reward)reward.hidden=opened;
+  const arrow=button.querySelector(".ca-treasure-arrow");
+  if(arrow)arrow.textContent=opened?"＋":"✓";
+  button.classList.toggle("is-revealed",!opened);
+ }
+
+ function boot(){mount();mascotTalk();renderProgressCompanion();renderCollectibles();}
  window.addEventListener('focus',refreshCompanion);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshCompanion();});
- window.addEventListener('czeamigo:progress-updated',refreshCompanion);
+ window.addEventListener('czeamigo:progress-updated',()=>{refreshCompanion();renderCollectibles();});
+ document.addEventListener('click',toggleTreasure);
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot,{once:true});else boot();
 })();
