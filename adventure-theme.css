@@ -1,0 +1,95 @@
+/* CZEŚĆ AMIGO · AVENTURA MODERNA
+   Capa visual unificada: alegre, clara y elegante.
+   Conserva navegación, contenido, progreso y comportamiento existentes. */
+:root{
+ --ca-ink:#26392f;--ca-muted:#65776b;--ca-paper:#f3f6ec;--ca-surface:#fffefa;
+ --ca-olive:#71864a;--ca-olive-dark:#526b36;--ca-olive-soft:#e8efd9;
+ --ca-blue:#36a9c8;--ca-blue-soft:#e4f5f8;--ca-violet:#8963c7;--ca-violet-soft:#f0eafa;
+ --ca-orange:#ff963b;--ca-orange-deep:#db6c1d;--ca-green:#29965d;--ca-green-soft:#e4f4e9;
+ --ca-teal:#239fa6;--ca-pink:#e87991;--ca-gold:#e5b844;
+ --ca-line:rgba(48,72,54,.12);--ca-card-shadow:0 9px 24px rgba(47,69,50,.075);
+}
+html,body{background:var(--ca-paper)!important;color:var(--ca-ink)!important}
+body{line-height:1.58}
+.header,.main-navigation,.footer{background:rgba(255,255,252,.96)!important;color:var(--ca-ink)!important}
+.header{border-bottom:1px solid var(--ca-line);backdrop-filter:blur(12px)}
+.logo{color:var(--ca-ink)!important}
+main{max-width:1120px}
+.app-screen{padding-bottom:32px}
+h1,h2,h3,h4,.section-heading h2,.page-heading h1,.welcome-content h1{color:var(--ca-ink)!important}
+p,.page-heading p,.section-heading p{color:var(--ca-muted)}
+.eyebrow,.level-label{color:var(--ca-olive-dark)!important;letter-spacing:1.25px}
+.welcome{
+ position:relative;overflow:hidden;isolation:isolate;
+ background:linear-gradient(125deg,#e8f4e6 0%,#e1f3f5 58%,#f4ecff 100%)!important;
+ border:1px solid rgba(91,133,103,.17)!important;border-radius:30px!important;
+ box-shadow:var(--ca-card-shadow)!important;padding:clamp(22px,4vw,42px)!important;
+}
+.welcome:after{content:"";position:absolute;z-index:-1;width:230px;height:230px;right:13%;top:-135px;border-radius:50%;background:rgba(255,255,255,.4)}
+.welcome-content h1{font-size:clamp(29px,4.2vw,43px)!important;line-height:1.12;max-width:650px}
+.welcome-content p{max-width:560px;font-size:clamp(15px,1.8vw,18px)}
+.welcome-mascot img{filter:drop-shadow(0 13px 12px rgba(45,73,53,.16))!important}
+.section-block{margin-top:38px}
+.section-heading{margin-bottom:16px}
+.section-heading h2{font-size:clamp(21px,2.7vw,27px)}
+.feature-grid{gap:14px}
+.feature-card,.mission-card,.unit-card,.lesson-card,.stat-card,.progress-details,
+.daily-adventure-card,.experience-panel,.experience-card{
+ border:1px solid var(--ca-line)!important;border-radius:20px!important;
+ box-shadow:var(--ca-card-shadow)!important;
+}
+.feature-card{background:var(--ca-surface)!important;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.feature-card:hover,.mission-card:hover,.unit-card:hover,.lesson-card:hover{transform:translateY(-3px);box-shadow:0 13px 28px rgba(47,69,50,.11)!important}
+.feature-grid .feature-card:nth-child(1) .feature-icon{background:var(--ca-violet-soft)!important;color:var(--ca-violet)!important}
+.feature-grid .feature-card:nth-child(2) .feature-icon{background:var(--ca-blue-soft)!important;color:#1683a4!important}
+.feature-grid .feature-card:nth-child(3) .feature-icon{background:#e2f4f1!important;color:var(--ca-teal)!important}
+.feature-grid .feature-card:nth-child(4) .feature-icon{background:#fff0df!important;color:#d97824!important}
+.feature-grid .feature-card:nth-child(5) .feature-icon{background:#e9efdc!important;color:var(--ca-olive-dark)!important}
+.stat-card{background:#fffefa!important}
+.stat-card:nth-child(1) .stat-icon{color:var(--ca-violet)}
+.stat-card:nth-child(2) .stat-icon{color:var(--ca-blue)}
+.stat-card:nth-child(3) .stat-icon{color:var(--ca-teal)}
+.stat-card:nth-child(4) .stat-icon{color:var(--ca-orange-deep)}
+#inicio .home-xp-card{background:linear-gradient(120deg,#617d3e,#78954d 58%,#91a95d)!important;border-radius:24px!important}
+#inicio .home-xp-card .progress-fill{background:linear-gradient(90deg,#ffb34f,#ff963b)!important}
+.primary-button,.mission-content .primary-button,.experience-action:not(.secondary){
+ background:linear-gradient(145deg,#ffb35f 0%,#ff963b 52%,#e87925 100%)!important;
+ color:#fff!important;border:1px solid rgba(255,255,255,.75)!important;
+ border-radius:14px!important;box-shadow:0 5px 13px rgba(213,112,37,.2),inset 0 1px 0 rgba(255,255,255,.5)!important;
+}
+.primary-button:hover,.experience-action:not(.secondary):hover{filter:brightness(1.05);transform:translateY(-2px)}
+.main-navigation button{border-radius:13px!important}
+@media(min-width:701px){
+ .main-navigation{gap:8px!important;padding:12px 16px!important}
+ .main-navigation .nav-link{border-radius:13px!important;padding:10px 15px!important}
+ .main-navigation .nav-link.active{background:var(--ca-olive-soft)!important;color:var(--ca-olive-dark)!important;border:1px solid #c9d8b1!important;box-shadow:0 3px 10px rgba(87,116,57,.1)!important}
+}
+@media(max-width:700px){
+ .main-navigation{background:rgba(255,255,252,.97)!important;backdrop-filter:blur(14px)}
+ .main-navigation .nav-link.active{background:var(--ca-olive-soft)!important;color:var(--ca-olive-dark)!important}
+ main{width:92%;margin:20px auto}
+ .welcome{border-radius:23px!important;padding:20px!important}
+ .welcome-content h1{font-size:29px!important}
+ .section-block{margin-top:27px}
+ .feature-grid{gap:10px}
+ .feature-card{border-radius:17px!important}
+}
+.page-heading{padding:clamp(18px,3vw,28px);border-radius:24px;background:linear-gradient(115deg,#f0eafa,#f7f4ff 65%,#e8f5f7);border:1px solid rgba(137,99,199,.13)}
+#misiones .mission-card{overflow:hidden;background:#fffefa!important}
+#misiones .mission-card-art{background:var(--ca-violet-soft)}
+#misiones .mission-content .level-label{color:var(--ca-violet)!important}
+#misiones .mission-reward{color:#94621b}
+#cursos .level-card{border-radius:21px!important;background:#f0f8fa!important;border:1px solid #cde8ed!important;color:#28566a!important}
+#cursos .level-card.selected{background:linear-gradient(145deg,#56bfd5,#238eaf)!important;border-color:#238eaf!important;color:white!important;box-shadow:0 8px 18px rgba(35,142,175,.22)!important}
+#cursos .level-card.selected small,#cursos .level-card.selected span{color:white!important}
+#cursos .placement-test-launch{border-left-color:var(--ca-blue)!important;background:#f2fafb!important;border-radius:20px!important}
+#pasaporte .passport-visual{background:linear-gradient(145deg,#d9f0e9,#9ed5c6 58%,#79c2b5)!important}
+#pasaporte .passport-tabs button.active{background:linear-gradient(145deg,#b8f0ed,#53c7c7)!important;color:#164e50!important}
+#pasaporte .passport-city-card{border-radius:18px!important}
+#perfil .account-card,#perfil .account-panel{border-radius:21px!important}
+.daily-adventure-card{background:linear-gradient(120deg,#f0f6e5,#e8f6f7 65%,#f2eafa)!important}
+.daily-adventure-mascot{background:#fff0df!important}
+.daily-adventure-option{border-radius:13px!important}
+.progress-fill,.course-progress-fill,.learning-progress-fill{background:linear-gradient(90deg,#29965d,#71c58a)!important}
+:focus-visible{outline:3px solid var(--ca-blue)!important;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.feature-card,.mission-card,.unit-card,.lesson-card{transition:none!important}}
