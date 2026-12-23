@@ -1399,3 +1399,52 @@ main{width:min(1120px,calc(100% - 40px))!important;max-width:1120px!important;ma
 /* Home: retirar módulos heredados redundantes del primer recorrido */
 #inicio>.section-block:has(.feature-card){display:none!important}
 #inicio .stats-grid,#inicio .last-achievement{display:none!important}
+
+
+/* FIX DEFINITIVO · mostrar seguimiento semanal debajo del mapa */
+#ca-progress-companion,
+#ca-collectibles,
+#ca-today-panel{
+ display:block!important;
+ visibility:visible!important;
+ opacity:1!important;
+ position:relative!important;
+}
+#ca-progress-companion{order:2!important}
+#ca-collectibles{order:3!important}
+#ca-today-panel{order:4!important}
+#ca-adventure-map .ca-tone-orange{
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:flex-start!important;
+ justify-content:flex-start!important;
+ gap:10px!important;
+ padding:15px 13px!important;
+ color:#253b30!important;
+ -webkit-text-fill-color:#253b30!important;
+}
+#ca-adventure-map .ca-tone-orange .ca-map-node{
+ display:grid!important;
+ visibility:visible!important;
+ opacity:1!important;
+}
+#ca-adventure-map .ca-tone-orange .ca-map-stop-copy{
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:flex-start!important;
+ gap:5px!important;
+ width:100%!important;
+ min-width:0!important;
+ visibility:visible!important;
+ opacity:1!important;
+ color:#253b30!important;
+}
+#ca-adventure-map .ca-tone-orange .ca-map-stop-copy>*{
+ display:block!important;
+ visibility:visible!important;
+ opacity:1!important;
+}
+#ca-adventure-map .ca-tone-orange .ca-map-stop-copy .ca-map-tag{color:#a95b22!important;font-size:9px!important;font-weight:900!important}
+#ca-adventure-map .ca-tone-orange .ca-map-stop-copy strong{color:#253b30!important;font-size:clamp(15px,2vw,20px)!important;line-height:1.2!important}
+#ca-adventure-map .ca-tone-orange .ca-map-stop-copy>span:last-child{color:#53675d!important;font-size:12px!important;line-height:1.35!important}
+#ca-adventure-map .ca-tone-orange .ca-map-arrow{display:grid!important;place-items:center!important;color:#a95b22!important}
