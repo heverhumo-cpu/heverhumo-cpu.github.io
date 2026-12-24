@@ -6803,3 +6803,9 @@ textarea:focus-visible {
 [data-screen]:not([hidden]){
   visibility:visible;
 }
+
+
+/* Ilustraciones fotográficas para las escenas de misión */
+.mission-scene-image{overflow:hidden;width:100%;border-radius:20px;background:#e8eee6;box-shadow:0 10px 24px rgba(27,54,43,.08)}
+.mission-scene-image img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:center;}
+@media (max-width:560px){.mission-scene-image{border-radius:18px}.mission-scene-image img{aspect-ratio:4/3}}
