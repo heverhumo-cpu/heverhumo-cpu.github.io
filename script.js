@@ -8267,8 +8267,10 @@ function renderA1Dashboard() {
     '<section class="page-heading"><button class="back-button" data-a1-action="back-courses">← Volver a cursos</button>' +
     '<span class="eyebrow">NIVEL A1 · PRINCIPIANTE</span><h1>Tu polaco empieza a crecer</h1>' +
     '<p>Ya puedes construir una base. Ahora aprenderás a hablar de tu vida y participar en conversaciones sencillas.</p></section>' +
-    '<section class="a1-progress-panel a1-level-progress"><div class="a1-progress-heading"><strong>Progreso real del nivel A1</strong>' +
-    '<strong>' + completedUnits + ' de ' + totalUnits + ' unidades · ' + levelPercent + '%</strong></div>' +
+    '<section class="a1-level-overview"><div class="a1-level-overview-heading"><strong>Tu progreso en A1</strong><strong>' + completedUnits + ' de ' + totalUnits + ' unidades · ' + levelPercent + '%</strong></div>' +
+    '<div class="a1-level-overview-track" role="progressbar" aria-label="Progreso del nivel A1" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + levelPercent + '"><span style="width:' + levelPercent + '%"></span></div></section>' +
+    renderA1Roadmap(true) +
+    '<section class="a1-progress-panel a1-level-progress"><div class="a1-progress-heading"><strong>Progreso detallado del nivel A1</strong><strong>' + completedUnits + ' de ' + totalUnits + ' unidades · ' + levelPercent + '%</strong></div>' +
     '<div class="progress-bar"><div class="progress-fill" style="width:' + levelPercent + '%"></div></div>' +
     '<p>Contenido disponible: ' + availableUnits + ' de ' + totalUnits + ' unidades. Solo se cuenta una unidad cuando completas todas sus lecciones y superas su evaluación.</p>' +
     '<div class="a1-progress-heading"><strong>Lecciones de las unidades disponibles</strong><strong>' + completedLessons + ' de ' + totalLessons + ' · ' + lessonPercent + '%</strong></div>' +
@@ -8276,8 +8278,7 @@ function renderA1Dashboard() {
     '<p>Evaluaciones superadas: ' + completedEvaluations + ' de ' + availableUnits + ' disponibles.</p>' +
     (isLevelComplete ? '<p class="a1-level-earned">✓ Has completado el nivel A1 en Cześć Amigo.</p>' :
       (completedUnits === totalUnits ? '<p class="a1-level-pending">Has completado las seis unidades. Supera el reto integrador final para conseguir el reconocimiento interno A1.</p>' : '<p class="a1-level-pending">Completa las seis unidades y sus evaluaciones para desbloquear el reto integrador A1.</p>')) +
-    '</section>' +
-    renderA1Roadmap(true);
+    '</section>';
 }
 
 function renderA1Roadmap(unlocked) {
