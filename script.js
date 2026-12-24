@@ -6666,6 +6666,12 @@ function renderA0Question() {
 
   a0Container.innerHTML = html;
   a0Session.answered = false;
+
+  // Al sustituir una lección larga por el cuestionario, el navegador puede
+  // conservar el scroll anterior y dejar la primera pregunta fuera de vista.
+  // Restablecemos la posición después de pintar el nuevo contenido.
+  window.scrollTo({ top: 0, behavior: "auto" });
+  requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: "auto" }));
 }
 
 function findGrowthQuestionWord(question, units) {
