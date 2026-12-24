@@ -176,3 +176,50 @@ main{padding-bottom:calc(95px + env(safe-area-inset-bottom))!important}
 .eagle-companion-toggle.alex-pose-cheer{animation:alexCheer .9s ease both}
 .eagle-companion-toggle.alex-pose-award{animation:alexAward 1.2s ease both}
 @media(prefers-reduced-motion:reduce){.eagle-companion-toggle{animation:none!important}}
+
+/* ALEX · NUEVE EXPRESIONES HD INDEPENDIENTES */
+.eagle-companion-toggle{
+ position:relative!important;
+ display:grid!important;
+ place-items:center!important;
+ overflow:visible!important;
+ background:transparent!important;
+ background-image:none!important;
+}
+.eagle-companion-toggle>img{display:none!important}
+.eagle-companion-toggle::before{
+ content:""!important;
+ position:absolute!important;
+ inset:-7px!important;
+ display:block!important;
+ width:auto!important;
+ height:auto!important;
+ border:0!important;
+ border-radius:0!important;
+ background-color:transparent!important;
+ background-repeat:no-repeat!important;
+ background-position:center!important;
+ background-size:contain!important;
+ box-shadow:none!important;
+ transform-origin:50% 85%;
+ filter:drop-shadow(0 6px 6px #25415a35);
+}
+.eagle-companion-toggle.alex-pose-hello::before{background-image:url("assets/alex-pose-1.webp?v=20261224-hd-poses-01")!important}
+.eagle-companion-toggle.alex-pose-correct::before{background-image:url("assets/alex-pose-2.webp?v=20261224-hd-poses-01")!important}
+.eagle-companion-toggle.alex-pose-win::before{background-image:url("assets/alex-pose-3.webp?v=20261224-hd-poses-01")!important}
+.eagle-companion-toggle.alex-pose-xp::before{background-image:url("assets/alex-pose-4.webp?v=20261224-hd-poses-01")!important}
+.eagle-companion-toggle.alex-pose-think::before{background-image:url("assets/alex-pose-5.webp?v=20261224-hd-poses-01")!important}
+.eagle-companion-toggle.alex-pose-study::before{background-image:url("assets/alex-pose-6.webp?v=20261224-hd-poses-01")!important}
+.eagle-companion-toggle.alex-pose-explore::before{background-image:url("assets/alex-pose-7.webp?v=20261224-hd-poses-01")!important}
+.eagle-companion-toggle.alex-pose-cheer::before{background-image:url("assets/alex-pose-8.webp?v=20261224-hd-poses-01")!important}
+.eagle-companion-toggle.alex-pose-award::before{background-image:url("assets/alex-pose-9.webp?v=20261224-hd-poses-01")!important}
+.eagle-companion-toggle.alex-pose-hello::before{animation:alexHello .85s ease both}
+.eagle-companion-toggle.alex-pose-correct::before{animation:alexCorrect .8s ease both}
+.eagle-companion-toggle.alex-pose-win::before{animation:alexWin 1.45s cubic-bezier(.2,.8,.2,1) both}
+.eagle-companion-toggle.alex-pose-xp::before{animation:alexXp 1.1s ease both}
+.eagle-companion-toggle.alex-pose-think::before{animation:alexThink 1s ease both}
+.eagle-companion-toggle.alex-pose-study::before{animation:alexStudy .9s ease both}
+.eagle-companion-toggle.alex-pose-explore::before{animation:alexExplore 1s ease both}
+.eagle-companion-toggle.alex-pose-cheer::before{animation:alexCheer .9s ease both}
+.eagle-companion-toggle.alex-pose-award::before{animation:alexAward 1.2s ease both}
+@media(prefers-reduced-motion:reduce){.eagle-companion-toggle::before{animation:none!important}}
