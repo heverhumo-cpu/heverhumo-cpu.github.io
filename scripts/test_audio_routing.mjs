@@ -70,6 +70,7 @@ for(const [key,audioPath] of Object.entries({...dialogues,...vocab})){
 
 // Cada grafía especial enseñada como sonido aislado debe apuntar al ID oficial de PolFon.
 for (const [sound, expected] of [
+  ['"a": { ipa: "a", id: "1"', "A"],
   ['"ą": { ipa: "ɔw̃", id: "7"', "Ą"],
   ['"ę": { ipa: "ɛw̃", id: "8"', "Ę"],
   ['"ł": { ipa: "w", id: "6501"', "Ł"],
@@ -97,6 +98,7 @@ assert.ok(source.includes('playPolFonAudio(isolatedSound.id, button)'),"El motor
 assert.ok(source.includes('window.CzeAmigoAudio?.stop()'),"Al iniciar PolFon debe detenerse cualquier audio anterior.");
 assert.ok(source.includes('button.dataset.phonemePage, button'),"Los botones PolFon explícitos deben utilizar el mismo reproductor central.");
 assert.ok(source.includes('A0_POLFON_SOUNDS[String(letter).toLocaleLowerCase("pl-PL").normalize("NFC")]'),"El alfabeto A0 debe enviar las letras especiales al sonido aislado PolFon.");
+assert.ok(source.includes('normalizedLetter === "a"'),"La tarjeta A debe ofrecer el sonido aislado /a/ aunque su palabra de ejemplo contenga la letra.");
 assert.ok(source.includes('https://polfon.upol.cz/sounds/'), "Los sonidos aislados deben reproducirse desde el origen PolFon.");
 assert.ok(source.includes('https://polfon.upol.cz/?sound='), "Si falla el MP3 directo, debe abrirse la ficha original PolFon.");
 assert.ok(source.includes('data-phoneme-page'), "Los controles de sonidos aislados deben usar la ruta PolFon y no el motor TTS general.");
