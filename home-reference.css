@@ -98,3 +98,21 @@ body{
  #inicio .welcome-content .primary-button{font-size:13px!important;padding-inline:12px!important}
 }
 /* La navegación inferior se mantiene exactamente con la capa de composición. */
+
+/* B1/B2 · resumen de progreso arriba y desglose debajo del recorrido */
+.a1-level-overview{
+ margin:14px 0 22px;padding:14px 17px 16px;
+ border:1px solid #cfe5d6;border-radius:18px;
+ background:linear-gradient(110deg,#f8fff9,#edf8ef);
+ box-shadow:0 5px 15px rgba(34,92,53,.08);
+}
+.a1-level-overview-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;color:#176b3b;font-size:14px;font-weight:850}
+.a1-level-overview-track{height:13px;overflow:hidden;border-radius:99px;background:#dce9df;border:1px solid #c9ddce}
+.a1-level-overview-track span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#078b38,#45c75a);transition:width .35s ease}
+.a1-level-progress{margin-top:22px!important}
+@media(max-width:600px){
+ .a1-level-overview{margin:12px 0 18px;padding:13px 14px 14px}
+ .a1-level-overview-heading{font-size:13px}
+ .a1-level-overview-track{height:12px}
+ .a1-level-progress{margin-top:18px!important}
+}
