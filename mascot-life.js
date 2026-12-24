@@ -20,8 +20,10 @@
  let toggle,bubble,message,quizArea,quizIndex=0,currentQuiz=phrases[0],idleTimer;
  function mood(value="calm"){
   if(!toggle)return;
-  toggle.classList.remove("is-excited","is-thinking","is-proud","is-idle");
+  toggle.classList.remove("is-excited","is-thinking","is-proud","is-idle","alex-pose-hello","alex-pose-correct","alex-pose-win","alex-pose-xp","alex-pose-think","alex-pose-study","alex-pose-explore","alex-pose-cheer","alex-pose-award");
   toggle.classList.add("is-"+value);
+  const poseMap={calm:"hello",idle:"hello",excited:"cheer",thinking:"think",proud:"correct"};
+  toggle.classList.add("alex-pose-"+(poseMap[value]||"hello"));
   document.querySelectorAll(".eagle-mascot").forEach(el=>{
    el.classList.remove("mood-excited","mood-thinking","mood-proud","mood-calm");
    el.classList.add("mood-"+(value==="idle"?"calm":value));
@@ -75,7 +77,7 @@
     <small class="alex-companion-tip">Tócame cuando quieras para practicar.</small>
    </section>
    <button type="button" class="eagle-companion-toggle is-idle" aria-controls="alex-companion-panel" aria-expanded="false" aria-label="Hablar con Álex">
-    <img src="assets/alex-icon.svg?v=20261218-10" alt="" draggable="false"><span class="alex-companion-dot" aria-hidden="true"></span>
+    <img src="assets/alex-full-body.webp?v=20261224-alex-poses-01" alt="" draggable="false"><span class="alex-companion-dot" aria-hidden="true"></span>
    </button>`;
   document.body.append(root);
   toggle=$(".eagle-companion-toggle",root);bubble=$(".eagle-companion-bubble",root);
@@ -134,7 +136,8 @@
   if(message)message.textContent="¡Lección superada! "+(title?title+". ":"")+"¡Estoy orgulloso de ti! Sigue avanzando, cada palabra cuenta.";
   mood("proud");
   if(toggle){
-   toggle.classList.remove("alex-celebrating");
+   toggle.classList.remove("alex-celebrating","alex-pose-win");
+   toggle.classList.add("alex-pose-win");
    void toggle.offsetWidth;
    toggle.classList.add("alex-celebrating");
    clearTimeout(toggle._alexCelebrateTimer);
@@ -193,10 +196,14 @@
   celebrate(detail={}){celebrateLesson(detail);}
  };
  window.addEventListener("czeamigo:lesson-completed",event=>celebrateLesson(event.detail||{}));
+ window.addEventListener("czeamigo:achievement-unlocked",()=>{if(toggle){toggle.classList.add("alex-pose-award");setTimeout(()=>toggle.classList.remove("alex-pose-award"),1500);}});
+ window.addEventListener("czeamigo:course-opened",()=>mood("proud"));
+ window.addEventListener("czeamigo:mission-started",()=>mood("excited"));
  window.addEventListener("czeamigo:xp-awarded",event=>{
   const detail=event.detail||{};
   const amount=Number(detail.amount)||0;
   if(!amount)return;
+  if(toggle){toggle.classList.remove("alex-pose-xp");toggle.classList.add("alex-pose-xp");setTimeout(()=>toggle.classList.remove("alex-pose-xp"),1200);}
   const message=detail.rankUp
    ? "¡Nuevo rango: "+detail.rankUp+"! ¡Tu esfuerzo está dando frutos!"
    : "¡+"+amount+" XP! "+(detail.title?"Has avanzado en "+detail.title+".":"Cada paso cuenta.");
