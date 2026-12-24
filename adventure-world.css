@@ -108,3 +108,23 @@ main{padding-bottom:calc(95px + env(safe-area-inset-bottom))!important}
 @keyframes alexAward{0%,100%{transform:scale(1)}35%{transform:scale(1.2) rotate(-8deg)}70%{transform:scale(1.12) rotate(8deg)}}
 @media(max-width:700px){.eagle-companion-toggle{width:66px!important;height:66px!important}}
 @media(prefers-reduced-motion:reduce){.eagle-companion-toggle img{animation:none!important}}
+
+
+/* ÁLEX · sprite sheet 3×3 con nueve expresiones ilustradas */
+.eagle-companion-toggle{
+ background-image:url("assets/alex-nine-poses.webp?v=20261224-nine-poses-01")!important;
+ background-repeat:no-repeat!important;
+ background-size:300% 300%!important;
+ background-position:0% 0%!important;
+}
+.eagle-companion-toggle>img{display:none!important}
+.eagle-companion-toggle.alex-pose-hello{background-position:0% 0%!important}
+.eagle-companion-toggle.alex-pose-correct{background-position:50% 0%!important}
+.eagle-companion-toggle.alex-pose-win{background-position:100% 0%!important}
+.eagle-companion-toggle.alex-pose-xp{background-position:0% 50%!important}
+.eagle-companion-toggle.alex-pose-think{background-position:50% 50%!important}
+.eagle-companion-toggle.alex-pose-study{background-position:100% 50%!important}
+.eagle-companion-toggle.alex-pose-explore{background-position:0% 100%!important}
+.eagle-companion-toggle.alex-pose-cheer{background-position:50% 100%!important}
+.eagle-companion-toggle.alex-pose-award{background-position:100% 100%!important}
+.eagle-companion-toggle.alex-pose-xp,.eagle-companion-toggle.alex-pose-win,.eagle-companion-toggle.alex-pose-award{background-size:300% 300%!important}
