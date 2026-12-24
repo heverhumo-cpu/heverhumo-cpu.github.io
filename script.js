@@ -6060,11 +6060,11 @@ function renderA0AlphabetGrid() {
     const isolatedSound = A0_POLFON_SOUNDS[String(letter).toLocaleLowerCase("pl-PL").normalize("NFC")];
     const phonemeButton = isolatedSound
       ? '<button type="button" class="phoneme-isolated-button" data-phoneme-page="' + isolatedSound.id +
-        '" aria-label="Escuchar el sonido aislado ' + escapeA0(letter) + ' en PolFon" title="Sonido aislado original de PolFon">Fonema ▶</button>'
+        '" aria-label="Escuchar el sonido aislado ' + escapeA0(letter) + ' en PolFon" title="Sonido aislado original de PolFon">▶</button>'
       : "";
     const wordButton =
       '<button type="button" class="polish-audio-button" data-polish-audio="' + escapeA0(example) +
-      '" aria-label="Escuchar la palabra ' + escapeA0(example) + ' en polaco" title="Escuchar palabra completa">Palabra ▶</button>';
+      '" aria-label="Escuchar la palabra ' + escapeA0(example) + ' en polaco" title="Escuchar palabra completa">▶</button>';
     return '<article class="a0-alphabet-card">' +
       '<strong class="a0-alphabet-letter">' + escapeA0(letter) + '</strong>' +
       '<span class="a0-alphabet-word" lang="pl">' + escapeA0(example) + '</span>' +
