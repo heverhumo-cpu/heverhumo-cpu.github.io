@@ -7039,3 +7039,36 @@ textarea:focus-visible {
 #curso-a0 #course-a0-content[hidden]{display:none!important}
 #curso-a0 #a0-course-lessons{display:block!important;visibility:visible!important;min-height:1px}
 #curso-a0 #a0-course-lessons>.section-block{display:block!important;visibility:visible!important}
+
+
+/* Ajuste suave de color para las tarjetas de unidades: más presencia sin saturar. */
+#curso-a0 .unit-card,
+#curso-a0 #a0-course-lessons .lesson-card {
+  background:
+    radial-gradient(circle at 100% 0%, var(--unit-glow, rgba(43,155,114,.18)) 0 132px, transparent 133px),
+    linear-gradient(112deg,
+      color-mix(in srgb, var(--unit-wash, #EFF8F1) 72%, #FFFFFF) 0%,
+      #FFFFFF 76%) !important;
+  border-color: color-mix(in srgb, var(--unit-accent, #2B9B72) 22%, #FFFFFF) !important;
+  box-shadow: 0 10px 26px rgba(34,64,51,.085), inset 0 1px 0 rgba(255,255,255,.9) !important;
+}
+#curso-a0 .unit-card .unit-number,
+#curso-a0 #a0-course-lessons .lesson-card .unit-number {
+  box-shadow:
+    0 6px 15px color-mix(in srgb, var(--unit-accent, #2B9B72) 22%, transparent),
+    inset 0 1px 0 rgba(255,255,255,.45) !important;
+}
+
+/* La misma intensidad moderada en los itinerarios de A1 a B2. */
+#curso-a1 .a1-roadmap-card,
+#curso-a2 .a1-roadmap-card,
+#curso-b1 .a1-roadmap-card,
+#curso-b2 .a1-roadmap-card {
+  background:
+    radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--level-accent) 18%, transparent) 0 126px, transparent 127px),
+    linear-gradient(112deg,
+      color-mix(in srgb, var(--level-wash) 76%, #FFFFFF) 0%,
+      #FFFFFF 76%) !important;
+  border-color: color-mix(in srgb, var(--level-accent) 23%, #FFFFFF) !important;
+  box-shadow: 0 10px 26px rgba(34,64,51,.085), inset 0 1px 0 rgba(255,255,255,.9) !important;
+}
