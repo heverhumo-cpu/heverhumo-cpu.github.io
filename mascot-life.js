@@ -203,7 +203,7 @@
   const detail=event.detail||{};
   const amount=Number(detail.amount)||0;
   if(!amount)return;
-  if(toggle){toggle.classList.remove("alex-pose-xp");toggle.classList.add("alex-pose-xp");setTimeout(()=>toggle.classList.remove("alex-pose-xp"),1200);}
+  if(toggle){toggle.classList.remove("alex-pose-xp");toggle.classList.remove("alex-pose-xp");toggle.classList.add("alex-pose-xp");setTimeout(()=>toggle.classList.remove("alex-pose-xp"),1200);}
   const message=detail.rankUp
    ? "¡Nuevo rango: "+detail.rankUp+"! ¡Tu esfuerzo está dando frutos!"
    : "¡+"+amount+" XP! "+(detail.title?"Has avanzado en "+detail.title+".":"Cada paso cuenta.");
