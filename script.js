@@ -4317,7 +4317,7 @@ function finishMission(){
  const m=MISSION_DATA[activeMissionId];if(!m)return;stopMissionRecognition();
  const reward=completeMission(m.id,m.title,m.reward),stage=document.getElementById("mission-stage");if(!stage)return;
  if(!reward.saved){stage.innerHTML='<div class="mission-complete-card"><h1>No se pudo guardar el progreso</h1><p>Tu práctica ha terminado, pero no se han añadido puntos. Comprueba el almacenamiento del navegador y vuelve a intentarlo.</p><button type="button" class="primary-button" data-mission-action="save">Intentar guardar de nuevo</button><button type="button" class="secondary-button" data-mission-action="exit">Volver a misiones</button></div>';return;}
- renderProgress();const msg=reward.awarded?"¡Has ganado "+reward.amount+" XP!":"La recompensa de esta misión ya estaba conseguida. Puedes practicar todas las veces que quieras.";
+ renderProgress();window.dispatchEvent(new CustomEvent("czeamigo:mission-completed",{detail:{id:m.id,title:m.title,amount:reward.amount,awarded:!!reward.awarded}}));const msg=reward.awarded?"¡Has ganado "+reward.amount+" XP!":"La recompensa de esta misión ya estaba conseguida. Puedes practicar todas las veces que quieras.";
  stage.innerHTML='<div class="mission-complete-card"><div class="mission-complete-art">'+missionIllustration(m.scene,m.setting)+'</div><p class="eyebrow">MISIÓN COMPLETADA</p><h1>¡Gratulacje!</h1><h2>'+escapeMissionText(m.title)+'</h2><p>'+escapeMissionText(msg)+'</p><button type="button" class="primary-button" data-mission-action="replay">Practicar esta misión otra vez →</button><button type="button" class="secondary-button" data-mission-action="exit">Volver a misiones</button></div>';
 }
 
