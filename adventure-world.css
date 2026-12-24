@@ -128,3 +128,15 @@ main{padding-bottom:calc(95px + env(safe-area-inset-bottom))!important}
 .eagle-companion-toggle.alex-pose-cheer{background-position:50% 100%!important}
 .eagle-companion-toggle.alex-pose-award{background-position:100% 100%!important}
 .eagle-companion-toggle.alex-pose-xp,.eagle-companion-toggle.alex-pose-win,.eagle-companion-toggle.alex-pose-award{background-size:300% 300%!important}
+
+/* Animaciones aplicadas al contenedor del sprite (la imagen interna queda oculta) */
+.eagle-companion-toggle.alex-pose-hello{animation:alexHello .85s ease both}
+.eagle-companion-toggle.alex-pose-correct{animation:alexCorrect .8s ease both}
+.eagle-companion-toggle.alex-pose-win{animation:alexWin 1.45s cubic-bezier(.2,.8,.2,1) both}
+.eagle-companion-toggle.alex-pose-xp{animation:alexXp 1.1s ease both}
+.eagle-companion-toggle.alex-pose-think{animation:alexThink 1s ease both}
+.eagle-companion-toggle.alex-pose-study{animation:alexStudy .9s ease both}
+.eagle-companion-toggle.alex-pose-explore{animation:alexExplore 1s ease both}
+.eagle-companion-toggle.alex-pose-cheer{animation:alexCheer .9s ease both}
+.eagle-companion-toggle.alex-pose-award{animation:alexAward 1.2s ease both}
+@media(prefers-reduced-motion:reduce){.eagle-companion-toggle{animation:none!important}}
