@@ -7072,3 +7072,76 @@ textarea:focus-visible {
   border-color: color-mix(in srgb, var(--level-accent) 23%, #FFFFFF) !important;
   box-shadow: 0 10px 26px rgba(34,64,51,.085), inset 0 1px 0 rgba(255,255,255,.9) !important;
 }
+
+
+/* Álex celebra las lecciones completadas con un saludo breve y visible. */
+.alex-completion-mascot,
+.alex-result-mascot{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:clamp(10px,3vw,22px);
+  width:100%;
+  min-height:142px;
+  margin:4px auto 20px;
+  overflow:visible;
+}
+.alex-completion-mascot img,
+.alex-result-mascot img{
+  display:block;
+  width:clamp(112px,31vw,168px);
+  height:clamp(128px,36vw,184px);
+  object-fit:contain;
+  object-position:center bottom;
+  filter:drop-shadow(0 9px 10px rgba(37,66,48,.15));
+  transform-origin:50% 90%;
+}
+.alex-cheer-bubble,
+.alex-result-mascot>span{
+  position:relative;
+  max-width:210px;
+  padding:12px 16px;
+  border:1px solid rgba(43,137,91,.18);
+  border-radius:18px 18px 18px 5px;
+  background:linear-gradient(135deg,#F0F8D9,#E5F4F2);
+  color:#24583E;
+  font-size:clamp(14px,3.8vw,17px);
+  font-weight:750;
+  line-height:1.35;
+  box-shadow:0 7px 18px rgba(40,84,59,.09);
+}
+.alex-completion-mascot.alex-celebrating img,
+.alex-result-mascot.alex-celebrating img,
+.eagle-companion-toggle.alex-celebrating img,
+.welcome-mascot.alex-celebrating img{
+  animation:alexLessonHello 1.35s cubic-bezier(.3,.75,.35,1) 1 both;
+}
+.alex-completion-mascot.alex-celebrating .alex-cheer-bubble,
+.alex-result-mascot.alex-celebrating>span{
+  animation:alexCheerPop .48s cubic-bezier(.2,.8,.25,1.25) both;
+}
+.alex-result-mascot{min-height:120px;margin:0 auto 16px}
+.alex-result-mascot img{width:clamp(88px,24vw,126px);height:clamp(105px,29vw,145px)}
+.alex-result-mascot>span{font-size:14px}
+@keyframes alexLessonHello{
+  0%{transform:translateY(12px) rotate(-7deg) scale(.94)}
+  28%{transform:translateY(-13px) rotate(5deg) scale(1.04)}
+  48%{transform:translateY(-5px) rotate(-4deg) scale(1.02)}
+  68%{transform:translateY(-10px) rotate(4deg) scale(1.03)}
+  100%{transform:translateY(0) rotate(0) scale(1)}
+}
+@keyframes alexCheerPop{
+  0%{opacity:0;transform:translateY(8px) scale(.86)}
+  100%{opacity:1;transform:translateY(0) scale(1)}
+}
+.eagle-companion-toggle.alex-celebrating{animation:alexCompanionPulse 1.35s ease-out}
+@keyframes alexCompanionPulse{
+  0%,100%{filter:drop-shadow(0 0 0 rgba(43,155,114,0))}
+  35%{filter:drop-shadow(0 0 13px rgba(43,155,114,.48))}
+}
+@media(prefers-reduced-motion:reduce){
+ .alex-completion-mascot img,.alex-result-mascot img,
+ .alex-completion-mascot .alex-cheer-bubble,.alex-result-mascot>span,
+ .eagle-companion-toggle.alex-celebrating{animation:none!important}
+}
