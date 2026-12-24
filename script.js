@@ -7097,8 +7097,9 @@ function renderA0Result(data) {
 
     <section class="section-block">
       <div class="welcome">
-        <div class="mascot">
-          <span>🦅</span>
+        <div class="mascot alex-completion-mascot" role="img" aria-label="Álex te felicita por completar la lección">
+          <img src="assets/alex-full-body.webp?v=20261224-alex-celebration-01" alt="Álex, tu compañero de aprendizaje">
+          <span class="alex-cheer-bubble">¡Lo lograste! ¡Sigue así! 👋</span>
         </div>
 
         <h2>¡Gratulacje!</h2>
@@ -7127,7 +7128,10 @@ function renderA0Result(data) {
         </button>
       </div>
     </section>
-  `;
+  
+  if (session.type === "lesson") {
+    window.dispatchEvent(new CustomEvent("czeamigo:lesson-completed", { detail: { level: "A0", title: session.title || "" } }));
+  }`;
 }
 
 // -------------------------------------------------------
@@ -8614,13 +8618,16 @@ function renderA1Result(data) {
     : '<p>' + (data.alreadyCompleted ? "La recompensa de esta actividad ya estaba conseguida." : "Actividad completada.") + '</p>';
 
   a1Screen.innerHTML =
-    '<section class="a1-result-panel"><span class="a1-result-icon">🎉</span><span class="eyebrow">A1 · ACTIVIDAD SUPERADA</span>' +
+    '<section class="a1-result-panel"><div class="alex-result-mascot" role="img" aria-label="Álex te felicita"><img src="assets/alex-full-body.webp?v=20261224-alex-celebration-01" alt="Álex, tu compañero"><span>¡Muy bien! ¡Sigue así! 👋</span></div><span class="eyebrow">A1 · ACTIVIDAD SUPERADA</span>' +
     '<h2>¡Gratulacje!</h2><p>Has acertado ' + data.score + ' de ' + data.total + ' preguntas.</p>' +
     reward + '<p>' + (session.type === "lesson" ? "Tu lección ya forma parte de tu progreso A1." : "Has superado la evaluación de la unidad.") + '</p>' +
     (session.type === "lesson"
       ? '<button type="button" class="primary-button" data-a1-action="open-unit" data-unit="' + session.unitId + '">Continuar con la unidad →</button>'
       : '<button type="button" class="primary-button" data-a1-action="dashboard">Volver al nivel A1 →</button>') +
     '</section>';
+  if (session.type === "lesson") {
+    window.dispatchEvent(new CustomEvent("czeamigo:lesson-completed", { detail: { level: "A1", title: session.title || "" } }));
+  }
 }
 
 function renderA1Module() {
