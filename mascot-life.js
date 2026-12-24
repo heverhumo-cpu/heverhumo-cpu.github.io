@@ -203,11 +203,17 @@
   const detail=event.detail||{};
   const amount=Number(detail.amount)||0;
   if(!amount)return;
-  if(toggle){toggle.classList.remove("alex-pose-xp");toggle.classList.remove("alex-pose-xp");toggle.classList.add("alex-pose-xp");setTimeout(()=>toggle.classList.remove("alex-pose-xp"),1200);}
-  const message=detail.rankUp
+  const xpMessage=detail.rankUp
    ? "¡Nuevo rango: "+detail.rankUp+"! ¡Tu esfuerzo está dando frutos!"
    : "¡+"+amount+" XP! "+(detail.title?"Has avanzado en "+detail.title+".":"Cada paso cuenta.");
-  say(message,"proud",false);
+  say(xpMessage,"proud",false);
+  if(toggle){
+   toggle.classList.remove("alex-pose-xp");
+   void toggle.offsetWidth;
+   toggle.classList.add("alex-pose-xp");
+   clearTimeout(toggle._alexXpTimer);
+   toggle._alexXpTimer=setTimeout(()=>toggle.classList.remove("alex-pose-xp"),1200);
+  }
  });
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>{build();bindReactions();bindHeroAlex();freezeAlexAfterGreeting();});
  else{build();bindReactions();bindHeroAlex();freezeAlexAfterGreeting();}
