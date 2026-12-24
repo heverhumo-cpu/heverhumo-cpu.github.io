@@ -7128,10 +7128,10 @@ function renderA0Result(data) {
         </button>
       </div>
     </section>
-  
+  `;
   if (session.type === "lesson") {
     window.dispatchEvent(new CustomEvent("czeamigo:lesson-completed", { detail: { level: "A0", title: session.title || "" } }));
-  }`;
+  }
 }
 
 // -------------------------------------------------------
