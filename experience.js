@@ -108,7 +108,7 @@
     if(state.daily[key])return false;
     const api=window.CzeAmigoProgress;
     if(!api||typeof api.completeChallenge!=="function")return false;
-    const result=api.completeChallenge("eagle-daily-"+key,"Reto diario de Álex");
+    const result=api.completeChallenge("alex-daily-"+key,"Reto diario de Álex");
     if(result&&result.saved){state.daily[key]=true;write(STORE,state);return Boolean(result.awarded);}
     if(result&&result.duplicate){state.daily[key]=true;write(STORE,state);}
     return Boolean(state.daily[key]);
@@ -188,7 +188,7 @@
     const id="experience-review-"+today();
     let earned=false;
     if(reviewState.queue.length&&api&&typeof api.completeDailyReview==="function"){
-      const result=api.completeDailyReview(id,"Repaso personalizado del águila",5);
+      const result=api.completeDailyReview(id,"Repaso personalizado con Álex",5);
       earned=Boolean(result&&result.awarded);
     }
     return '<div class="experience-card"><h2>Repaso terminado</h2><p>Has recordado '+reviewState.score+' de '+reviewState.queue.length+' palabras.</p><p>'+(earned?"Has conseguido 5 XP por completar este repaso diario.":"La recompensa diaria ya se había obtenido o no se pudo guardar.")+'</p>'+panelButton("Volver a empezar","review-start","secondary")+'</div>';
@@ -213,7 +213,7 @@
     return '<h2>Tu progreso real</h2><p>Estas cifras reúnen tu progreso académico y la práctica realizada en este módulo.</p><div class="experience-metrics"><div class="experience-metric"><strong>'+Number(snap.xp||0)+'</strong><span>XP acumulados</span></div><div class="experience-metric"><strong>'+((snap.learnedWords||[]).length)+'</strong><span>Palabras en tu colección</span></div><div class="experience-metric"><strong>'+((snap.completedLessons||[]).length)+'</strong><span>Lecciones completadas</span></div><div class="experience-metric"><strong>'+accuracy+'%</strong><span>Acierto en esta sección</span></div><div class="experience-metric"><strong>'+recent.length+'</strong><span>Respuestas esta semana</span></div><div class="experience-metric"><strong>'+mistakes+'</strong><span>Errores registrados para repasar</span></div></div><h3>Progreso académico</h3>'+[['A0',unitsA0],['A1',unitsA1]].map(([level,p])=>'<div class="experience-card"><strong>'+level+'</strong><p>'+(p?(p.completedUnits||0)+' de '+(p.totalUnits||6)+' unidades completadas':"Aún no hay datos disponibles")+'</p><div class="experience-progress"><span style="width:'+(p?Math.round((p.completedUnits||0)/(p.totalUnits||6)*100):0)+'%"></span></div></div>').join("")+'<p class="experience-muted">Los errores se usan para orientar el repaso, no reducen XP. Las estadísticas reflejan los ejercicios realizados en este dispositivo; los errores sirven para orientar el repaso y no reducen XP.</p>';
   }
   function renderTabs(){
-    const tabs=[["daily","🦅 Reto"],["train","🧩 Entrenar"],["speak","💬 Situaciones"],["sounds","🔊 Pronunciar"],["review","🧠 Repasar"],["notebook","📓 Cuaderno"],["story","📖 Historias"],["progress","📊 Progreso"]];
+    const tabs=[["daily","Álex · Reto"],["train","🧩 Entrenar"],["speak","💬 Situaciones"],["sounds","🔊 Pronunciar"],["review","🧠 Repasar"],["notebook","📓 Cuaderno"],["story","📖 Historias"],["progress","📊 Progreso"]];
     return '<div class="experience-tabs" role="tablist" aria-label="Herramientas de aprendizaje">'+tabs.map(([id,label])=>'<button class="experience-tab" type="button" role="tab" data-exp-tab="'+id+'" aria-selected="'+(activeTab===id)+'">'+label+'</button>').join("")+'</div>';
   }
   function render(){
