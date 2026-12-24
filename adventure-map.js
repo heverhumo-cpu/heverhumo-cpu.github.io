@@ -105,7 +105,7 @@
   const monday=new Date(now);
   monday.setHours(0,0,0,0);
   monday.setDate(now.getDate()-((now.getDay()+6)%7));
-  const names=["L","M","X","J","V","S","D"];
+  const names=["L","M","M","J","V","S","D"];
   const active=new Set(Array.isArray(snapshot.activeDates)?snapshot.activeDates:[]);
   const days=names.map((label,i)=>{
    const date=new Date(monday);date.setDate(monday.getDate()+i);
