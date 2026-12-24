@@ -25,7 +25,8 @@ for(const level of ["A0","A1","A2","B1","B2"]){
     assert.ok(q.options.length>=3 && q.correct>=0 && q.correct<q.options.length,"Pregunta mal configurada en "+level+": "+q.question);
   }
 }
-assert.ok(source.includes("scores[levels[i]]>=4"),"La recomendación debe exigir al menos 4/5 en cada nivel superado.");
+assert.ok(source.includes("scores[levels[i]]>=3"),"La recomendación debe exigir al menos 3/4 en cada nivel superado.");
+assert.ok(source.includes("thresholdPerLevel: 3"),"El resultado debe guardar el umbral aplicado de tres respuestas correctas por bloque.");
 assert.ok(source.includes("La corrección se mostrará al terminar la prueba"),"La prueba no debe revelar respuestas durante el examen.");
 const match=source.match(/const A0_ALPHABET = \[([\s\S]*?)\n  \];/);
 assert.ok(match,"Debe existir el catálogo de las 32 letras del alfabeto A0.");
