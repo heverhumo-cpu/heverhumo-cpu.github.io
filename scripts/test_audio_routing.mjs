@@ -17,10 +17,10 @@ const dialogues=JSON.parse(fs.readFileSync(path.join(root,"assets/audio/manifest
 const placementMatch=source.match(/const PLACEMENT_QUESTIONS = \[([\s\S]*?)\n\];/);
 assert.ok(placementMatch,"Debe existir el banco de preguntas de nivelación.");
 const placementQuestions=Function("return (["+placementMatch[1]+"])")();
-assert.equal(placementQuestions.length,25,"La prueba de nivelación debe contener 25 preguntas.");
+assert.equal(placementQuestions.length,20,"La prueba de nivelación debe contener 20 preguntas.");
 for(const level of ["A0","A1","A2","B1","B2"]){
   const levelQuestions=placementQuestions.filter(q=>q.level===level);
-  assert.equal(levelQuestions.length,5,"La prueba debe contener cinco preguntas de "+level+".");
+  assert.equal(levelQuestions.length,4,"La prueba debe contener cuatro preguntas de "+level+".");
   for(const q of levelQuestions){
     assert.ok(q.options.length>=3 && q.correct>=0 && q.correct<q.options.length,"Pregunta mal configurada en "+level+": "+q.question);
   }
