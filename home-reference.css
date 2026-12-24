@@ -1,0 +1,100 @@
+/* CZEŚĆ AMIGO · RESTAURACIÓN DEL INICIO DE REFERENCIA (imagen 2)
+   Se carga después de todas las capas visuales. La navegación inferior
+   se conserva desde home-composition.css. */
+:root{
+ --ca-home-green:#08a83b;
+ --ca-home-deep:#006b31;
+ --ca-home-ink:#10213e;
+}
+body{
+ background:linear-gradient(145deg,#eff9f0 0%,#e9f6ee 52%,#f2faf5 100%)!important;
+ color:var(--ca-home-ink)!important;
+}
+.header{
+ background:linear-gradient(105deg,#20b52c 0%,#079b38 52%,#006b32 100%)!important;
+ color:#fff!important;border:0!important;
+ box-shadow:0 5px 18px rgba(0,83,36,.19)!important;
+}
+.header .logo,.header .logo a{color:#fff!important;text-shadow:0 2px 3px rgba(0,0,0,.2)!important}
+.header .logo-icon{
+ background:rgba(255,255,255,.16)!important;border:1px solid rgba(255,255,255,.3)!important;
+ box-shadow:none!important;
+}
+.header-stat{
+ background:rgba(0,77,34,.45)!important;color:#fff!important;
+ border:1px solid rgba(255,255,255,.65)!important;border-radius:999px!important;
+ box-shadow:inset 0 1px rgba(255,255,255,.18)!important;
+}
+.header-streak,.header-xp{background:rgba(0,77,34,.45)!important;color:#fff!important}
+#inicio .home-xp-card{
+ background:linear-gradient(110deg,#fff 0%,#f1f8f2 100%)!important;
+ border:1px solid #d5e5d7!important;
+ box-shadow:0 6px 17px rgba(37,87,52,.1)!important;
+}
+#inicio>.welcome{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+ border:2px solid #b8e3f5!important;border-radius:27px!important;
+ background:
+  linear-gradient(90deg,rgba(218,241,255,.97) 0%,rgba(218,241,255,.91) 42%,rgba(218,241,255,.28) 72%,rgba(218,241,255,.05) 100%),
+  url("assets/poland-warsaw.webp") center/cover no-repeat!important;
+ box-shadow:0 12px 28px rgba(30,94,126,.16),inset 0 1px rgba(255,255,255,.9)!important;
+}
+#inicio .welcome-content h1{color:#10213e!important}
+#inicio .welcome-content p{color:#233e55!important}
+#inicio .welcome-content .eyebrow{color:#087b3a!important}
+#inicio .welcome-mascot{filter:drop-shadow(0 10px 10px rgba(38,59,48,.22))!important}
+#inicio .welcome-mascot img{object-fit:contain!important;object-position:center bottom!important}
+#ca-adventure-map{
+ background:#fff!important;border:1px solid #e1ece4!important;
+ box-shadow:0 8px 22px rgba(33,76,48,.09)!important;
+}
+#ca-adventure-map .ca-map-heading h2{color:#10213e!important}
+#ca-adventure-map .ca-map-heading p{color:#64756c!important}
+@media(max-width:700px){
+ .header{
+  display:flex!important;flex-direction:row!important;align-items:center!important;
+  justify-content:space-between!important;min-height:66px!important;
+  padding:9px 16px!important;
+ }
+ .header .logo{color:#fff!important}
+ .header-gamification{margin-left:auto!important}
+ .header-stat{min-height:38px!important}
+ #inicio>.welcome{
+  display:block!important;min-height:285px!important;height:auto!important;
+  padding:25px 42% 23px 20px!important;
+ }
+ #inicio .welcome-content{position:relative!important;z-index:3!important;width:100%!important}
+ #inicio .welcome-content h1{
+  max-width:100%!important;font-size:clamp(25px,6.3vw,32px)!important;
+  line-height:1.08!important;letter-spacing:-.8px!important;color:#10213e!important;
+ }
+ #inicio .welcome-content p{font-size:14px!important;line-height:1.4!important}
+ #inicio .welcome-content .primary-button{
+  min-height:48px!important;padding:10px 15px!important;border-radius:17px!important;
+  background:linear-gradient(180deg,#ff9b12,#f36b00)!important;color:#fff!important;
+  border:2px solid #ffd28b!important;box-shadow:0 5px 0 #c74e00,0 9px 16px rgba(192,82,0,.24)!important;
+  font-size:14px!important;font-weight:900!important;
+ }
+ #inicio .welcome-mascot{
+  position:absolute!important;z-index:2!important;right:0!important;bottom:0!important;
+  display:flex!important;align-items:flex-end!important;justify-content:flex-end!important;
+  width:47%!important;max-width:190px!important;height:100%!important;min-height:0!important;
+  margin:0!important;
+ }
+ #inicio .welcome-mascot img{
+  display:block!important;width:100%!important;height:94%!important;max-height:270px!important;
+  object-fit:contain!important;object-position:center bottom!important;
+ }
+ #ca-adventure-map{
+  background:#fff!important;border:1px solid #e1ece4!important;
+  border-radius:25px!important;box-shadow:0 8px 22px rgba(33,76,48,.09)!important;
+ }
+}
+@media(max-width:390px){
+ #inicio>.welcome{min-height:270px!important;padding-left:17px!important;padding-right:41%!important}
+ #inicio .welcome-content h1{font-size:25px!important}
+ #inicio .welcome-content p{font-size:13px!important}
+ #inicio .welcome-mascot{width:44%!important}
+ #inicio .welcome-content .primary-button{font-size:13px!important;padding-inline:12px!important}
+}
+/* La navegación inferior se mantiene exactamente con la capa de composición. */
