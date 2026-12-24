@@ -223,3 +223,11 @@ main{padding-bottom:calc(95px + env(safe-area-inset-bottom))!important}
 .eagle-companion-toggle.alex-pose-cheer::before{animation:alexCheer .9s ease both}
 .eagle-companion-toggle.alex-pose-award::before{animation:alexAward 1.2s ease both}
 @media(prefers-reduced-motion:reduce){.eagle-companion-toggle::before{animation:none!important}}
+
+
+/* FIX: render Alex with a real IMG element; avoid pseudo-element image fallback */
+.eagle-companion-toggle{width:82px!important;height:82px!important;min-width:82px!important;min-height:82px!important;position:relative!important;overflow:visible!important;background:transparent!important;background-image:none!important}
+.eagle-companion-toggle>img{display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;height:100%!important;object-fit:contain!important;position:relative!important;z-index:2!important}
+.eagle-companion-toggle::before{content:none!important;display:none!important;background:none!important}
+.eagle-companion-dot{z-index:3!important}
+@media(max-width:700px){.eagle-companion-toggle{width:74px!important;height:74px!important;min-width:74px!important;min-height:74px!important}}
