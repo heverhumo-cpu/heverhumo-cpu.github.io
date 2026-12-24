@@ -110,26 +110,61 @@ main{padding-bottom:calc(95px + env(safe-area-inset-bottom))!important}
 @media(prefers-reduced-motion:reduce){.eagle-companion-toggle img{animation:none!important}}
 
 
-/* ÁLEX HD · recurso individual de alta definición */
+/* ÁLEX HD · nueve expresiones diferenciadas para el compañero flotante */
 .eagle-companion-toggle{
+ position:relative!important;
+ isolation:isolate;
  background-image:url("assets/alex-hello-hd.webp?v=20261224-alex-hd-02")!important;
  background-repeat:no-repeat!important;
  background-size:contain!important;
  background-position:center bottom!important;
+ overflow:visible!important;
 }
 .eagle-companion-toggle>img{display:none!important}
-.eagle-companion-toggle.alex-pose-hello,
-.eagle-companion-toggle.alex-pose-correct,
-.eagle-companion-toggle.alex-pose-win,
-.eagle-companion-toggle.alex-pose-xp,
-.eagle-companion-toggle.alex-pose-think,
-.eagle-companion-toggle.alex-pose-study,
-.eagle-companion-toggle.alex-pose-explore,
-.eagle-companion-toggle.alex-pose-cheer,
-.eagle-companion-toggle.alex-pose-award{
- background-position:center bottom!important;
- background-size:contain!important;
+.eagle-companion-toggle::before{
+ content:"";
+ position:absolute;
+ z-index:2;
+ top:-5px;
+ right:-4px;
+ width:27px;
+ height:27px;
+ display:grid;
+ place-items:center;
+ border:2px solid #fff;
+ border-radius:50%;
+ background:#fff;
+ box-shadow:0 2px 8px #183b3440;
+ font:700 17px/1 system-ui,sans-serif;
+ opacity:0;
+ transform:scale(.55) rotate(-12deg);
+ transition:opacity .16s ease,transform .2s ease;
 }
+.eagle-companion-toggle[class*="alex-pose-"]::before{opacity:1;transform:scale(1) rotate(0)}
+.eagle-companion-toggle.alex-pose-hello::before{content:"👋";background:#fff4d8}
+.eagle-companion-toggle.alex-pose-correct::before{content:"😉";background:#fff1b8}
+.eagle-companion-toggle.alex-pose-win::before{content:"🎉";background:#ffe5ef}
+.eagle-companion-toggle.alex-pose-xp::before{content:"⭐";background:#fff0a8}
+.eagle-companion-toggle.alex-pose-think::before{content:"🤔";background:#e2f2ff}
+.eagle-companion-toggle.alex-pose-study::before{content:"📘";background:#e3efff}
+.eagle-companion-toggle.alex-pose-explore::before{content:"🗺️";background:#e4f8e9}
+.eagle-companion-toggle.alex-pose-cheer::before{content:"💪";background:#ffe7d7}
+.eagle-companion-toggle.alex-pose-award::before{content:"🏅";background:#fff0b8}
+
+/* Nueve estados con microgestos distintos, sin deformar la ilustración HD. */
+.eagle-companion-toggle.alex-pose-hello{animation:alexHello .85s ease both}
+.eagle-companion-toggle.alex-pose-correct{animation:alexCorrect .8s ease both}
+.eagle-companion-toggle.alex-pose-win{animation:alexWin 1.45s cubic-bezier(.2,.8,.2,1) both}
+.eagle-companion-toggle.alex-pose-xp{animation:alexXp 1.1s ease both}
+.eagle-companion-toggle.alex-pose-think{animation:alexThink 1s ease both}
+.eagle-companion-toggle.alex-pose-study{animation:alexStudy .9s ease both}
+.eagle-companion-toggle.alex-pose-explore{animation:alexExplore 1s ease both}
+.eagle-companion-toggle.alex-pose-cheer{animation:alexCheer 1s ease both}
+.eagle-companion-toggle.alex-pose-award{animation:alexAward 1.2s ease both}
+@keyframes alexStudy{0%,100%{transform:translateY(0) rotate(0)}40%{transform:translateY(-3px) rotate(-4deg)}70%{transform:translateY(0) rotate(3deg)}}
+@keyframes alexExplore{0%,100%{transform:translateX(0)}30%{transform:translateX(-3px) rotate(-4deg)}65%{transform:translateX(3px) rotate(4deg)}}
+@keyframes alexCheer{0%,100%{transform:translateY(0) scale(1)}35%{transform:translateY(-7px) scale(1.05)}70%{transform:translateY(0) scale(.98)}}
+@keyframes alexAward{0%,100%{transform:rotate(0) scale(1)}30%{transform:rotate(-9deg) scale(1.08)}60%{transform:rotate(9deg) scale(1.08)}}
 /* Animaciones aplicadas al contenedor del sprite (la imagen interna queda oculta) */
 .eagle-companion-toggle.alex-pose-hello{animation:alexHello .85s ease both}
 .eagle-companion-toggle.alex-pose-correct{animation:alexCorrect .8s ease both}
