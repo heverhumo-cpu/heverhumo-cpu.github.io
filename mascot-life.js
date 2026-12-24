@@ -22,8 +22,15 @@
   if(!toggle)return;
   toggle.classList.remove("is-excited","is-thinking","is-proud","is-idle","alex-pose-hello","alex-pose-correct","alex-pose-win","alex-pose-xp","alex-pose-think","alex-pose-study","alex-pose-explore","alex-pose-cheer","alex-pose-award");
   toggle.classList.add("is-"+value);
-  const poseMap={calm:"hello",idle:"hello",excited:"cheer",thinking:"think",proud:"correct",study:"study",explore:"explore"};
-  toggle.classList.add("alex-pose-"+(poseMap[value]||"hello"));
+  const poseMap={calm:1,idle:1,excited:8,thinking:5,proud:2,study:6,explore:7};
+  const poseNumber=poseMap[value]||1;
+  toggle.classList.add("alex-pose-"+({1:"hello",2:"correct",3:"win",4:"xp",5:"think",6:"study",7:"explore",8:"cheer",9:"award"}[poseNumber]));
+  const alexImage=$("img",toggle);
+  if(alexImage){
+   const nextSrc="assets/alex-pose-"+poseNumber+".webp?v=20261224-hd-poses-02";
+   if(!alexImage.src.endsWith(nextSrc))alexImage.src=nextSrc;
+   alexImage.style.display="block";
+  }
   document.querySelectorAll(".eagle-mascot").forEach(el=>{
    el.classList.remove("mood-excited","mood-thinking","mood-proud","mood-calm");
    el.classList.add("mood-"+(value==="idle"?"calm":value));
@@ -77,7 +84,7 @@
     <small class="alex-companion-tip">Tócame cuando quieras para practicar.</small>
    </section>
    <button type="button" class="eagle-companion-toggle is-idle" aria-controls="alex-companion-panel" aria-expanded="false" aria-label="Hablar con Álex">
-    <img src="assets/alex-full-body.webp?v=20261224-alex-poses-01" alt="" draggable="false"><span class="alex-companion-dot" aria-hidden="true"></span>
+    <img src="assets/alex-pose-1.webp?v=20261224-hd-poses-02" alt="" draggable="false"><span class="alex-companion-dot" aria-hidden="true"></span>
    </button>`;
   document.body.append(root);
   toggle=$(".eagle-companion-toggle",root);bubble=$(".eagle-companion-bubble",root);
@@ -165,7 +172,7 @@
  }
 
  function freezeAlexAfterGreeting(){
-  const selectors='.welcome-mascot img[src*="alex-full-body.webp"],.eagle-companion-toggle img[src*="alex-full-body.webp"]';
+  const selectors='.welcome-mascot img[src*="alex-full-body.webp"]';
   const images=[...document.querySelectorAll(selectors)];
   images.forEach(img=>{
    if(img.dataset.alexFreezeBound)return;
