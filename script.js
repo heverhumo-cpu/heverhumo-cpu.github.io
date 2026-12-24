@@ -4998,10 +4998,13 @@ en español.`,
 sílaba.
 
 Ejemplos:
-KAWA → KA-wa.
-KOBIETA → ko-BIE-ta.
-DZIEŃ DOBRY → DYEN DO-brɨ.
-DZIĘKUJĘ → dyen-KÚ-ye.
+SZKOŁA → SHKÓ-wa.
+MUZYKA → mɨ-Zɨ-ka.
+RODZINA → ro-DZI-na.
+POGODA → po-GÓ-da.
+
+Las palabras de esta sección son distintas de las del vocabulario
+anterior para ampliar poco a poco tu repertorio.
 
 En palabras de una sola sílaba, como DOM o KOT,
 no hay que buscar una penúltima sílaba.
@@ -5022,10 +5025,10 @@ no una transcripción fonética exacta.`,
             A0V("a0-u1-l3-woda", "woda", "agua", "VÓ-da")
           ],
           [
-            A0E("kawa", "café", "KA-va"),
-            A0E("kobieta", "mujer", "ko-BIE-ta"),
-            A0E("dziękuję", "gracias", "dyen-KÚ-ye"),
-            A0E("dzień", "día", "DYEN")
+            A0E("szkoła", "escuela", "SHKÓ-wa"),
+            A0E("muzyka", "música", "mɨ-Zɨ-ka"),
+            A0E("rodzina", "familia", "ro-DZI-na"),
+            A0E("pogoda", "tiempo / clima", "po-GÓ-da")
           ],
           [
             A0Q(
