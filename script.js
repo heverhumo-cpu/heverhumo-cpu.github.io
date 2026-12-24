@@ -4522,6 +4522,7 @@ document.addEventListener("click", event => {
 });
 
 const A0_POLFON_SOUNDS = {
+  "a": { ipa: "a", id: "1", description: "Vocal abierta central oral" },
   "ą": { ipa: "ɔw̃", id: "7", description: "Diptongo nasal posterior" },
   "ę": { ipa: "ɛw̃", id: "8", description: "Diptongo nasal anterior" },
   "ł": { ipa: "w", id: "6501", description: "Aproximante labiovelar sonora" },
@@ -6063,7 +6064,7 @@ function renderA0AlphabetGrid() {
     // Si la palabra de ejemplo ya contiene la letra especial, evitamos duplicar
     // controles: el único botón reproduce la palabra completa.
     const exampleContainsLetter = normalizedExample.includes(normalizedLetter);
-    const phonemeButton = isolatedSound && !exampleContainsLetter
+    const phonemeButton = isolatedSound && (!exampleContainsLetter || normalizedLetter === "a")
       ? '<button type="button" class="phoneme-isolated-button" data-phoneme-page="' + isolatedSound.id +
         '" aria-label="Escuchar el sonido aislado ' + escapeA0(letter) + ' en PolFon" title="Sonido aislado original de PolFon">▶</button>'
       : "";
@@ -6079,7 +6080,7 @@ function renderA0AlphabetGrid() {
   }).join("");
   return '<section class="section-block a0-alphabet-section">' +
     '<div class="section-heading"><h2>Las 32 letras del alfabeto</h2>' +
-    '<p>Escucha cada palabra de ejemplo con un solo botón. El audio aislado de PolFon solo aparece cuando la palabra no contiene esa letra.</p></div>' +
+    '<p>Escucha el sonido de la letra y la palabra de ejemplo. Para A, PolFon ofrece también la vocal aislada /a/. Las letras especiales mantienen un solo botón cuando su ejemplo ya contiene la grafía.</p></div>' +
     '<div class="a0-alphabet-grid">' + cards + '</div>' +
     '<p class="a0-alphabet-note">Q, V y X no forman parte de las 32 letras tradicionales; aparecen sobre todo en nombres y palabras extranjeras.</p>' +
     '</section>';
