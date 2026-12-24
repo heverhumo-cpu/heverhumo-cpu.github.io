@@ -128,6 +128,24 @@
    if(event.key==="Enter"||event.key===" "){event.preventDefault();animate();}
   });
  }
+ function celebrateLesson(detail={}){
+  const level=String(detail.level||"");
+  const title=String(detail.title||"");
+  if(message)message.textContent="¡Lección superada! "+(title?title+". ":"")+"¡Estoy orgulloso de ti! Sigue avanzando, cada palabra cuenta.";
+  mood("proud");
+  if(toggle){
+   toggle.classList.remove("alex-celebrating");
+   void toggle.offsetWidth;
+   toggle.classList.add("alex-celebrating");
+   clearTimeout(toggle._alexCelebrateTimer);
+   toggle._alexCelebrateTimer=setTimeout(()=>toggle.classList.remove("alex-celebrating"),1500);
+  }
+  document.querySelectorAll(".alex-completion-mascot,.alex-result-mascot").forEach(node=>{
+   node.classList.remove("alex-celebrating");
+   void node.offsetWidth;
+   node.classList.add("alex-celebrating");
+  });
+ }
  function activeView(){return document.querySelector(".app-screen:not([hidden])")?.dataset.screen||"inicio";}
  function bindReactions(){
   document.addEventListener("click",event=>{
@@ -171,8 +189,10 @@
  }
  window.CzeAmigoMascot = {
   say(text,value="calm",open=true){say(String(text||""),value,open);},
-  mood(value="calm"){mood(value);}
+  mood(value="calm"){mood(value);},
+  celebrate(detail={}){celebrateLesson(detail);}
  };
+ window.addEventListener("czeamigo:lesson-completed",event=>celebrateLesson(event.detail||{}));
  window.addEventListener("czeamigo:xp-awarded",event=>{
   const detail=event.detail||{};
   const amount=Number(detail.amount)||0;
