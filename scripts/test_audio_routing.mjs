@@ -97,7 +97,7 @@ assert.ok(source.includes('const isolatedSound = A0_POLFON_SOUNDS[normalizePolis
 assert.ok(source.includes('playPolFonAudio(isolatedSound.id, button)'),"El motor general debe desviar los fonemas especiales a la reproducción PolFon.");
 assert.ok(source.includes('window.CzeAmigoAudio?.stop()'),"Al iniciar PolFon debe detenerse cualquier audio anterior.");
 assert.ok(source.includes('button.dataset.phonemePage, button'),"Los botones PolFon explícitos deben utilizar el mismo reproductor central.");
-assert.ok(source.includes('A0_POLFON_SOUNDS[String(letter).toLocaleLowerCase("pl-PL").normalize("NFC")]'),"El alfabeto A0 debe enviar las letras especiales al sonido aislado PolFon.");
+assert.ok(source.includes("const normalizedLetter = String(letter).toLocaleLowerCase(\"pl-PL\").normalize(\"NFC\")") && source.includes("const isolatedSound = A0_POLFON_SOUNDS[normalizedLetter]"),"El alfabeto A0 debe resolver cada grafía desde el catálogo único de sonidos PolFon.");
 assert.ok(source.includes('normalizedLetter === "a"'),"La tarjeta A debe ofrecer el sonido aislado /a/ aunque su palabra de ejemplo contenga la letra.");
 assert.ok(source.includes('https://polfon.upol.cz/sounds/'), "Los sonidos aislados deben reproducirse desde el origen PolFon.");
 assert.ok(source.includes('https://polfon.upol.cz/?sound='), "Si falla el MP3 directo, debe abrirse la ficha original PolFon.");
