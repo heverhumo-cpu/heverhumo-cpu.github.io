@@ -108,7 +108,7 @@
     if(state.daily[key])return false;
     const api=window.CzeAmigoProgress;
     if(!api||typeof api.completeChallenge!=="function")return false;
-    const result=api.completeChallenge("alex-daily-"+key,"Reto diario de Álex");
+    const result=api.completeChallenge("eagle-daily-"+key,"Reto diario de Álex");
     if(result&&result.saved){state.daily[key]=true;write(STORE,state);return Boolean(result.awarded);}
     if(result&&result.duplicate){state.daily[key]=true;write(STORE,state);}
     return Boolean(state.daily[key]);
