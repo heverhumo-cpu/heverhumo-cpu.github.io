@@ -1518,36 +1518,226 @@ function createCourseLevelScreen(level) {
 
 /* PRUEBA DE NIVELACIÓN: orienta, nunca bloquea */
 const PLACEMENT_QUESTIONS = [
-{level:"A0",question:"En una cafetería escuchas «Co podać?». ¿Qué te pregunta la persona?",options:["Qué deseas pedir.","Dónde vives.","Cuánto tiempo tienes."],correct:0,explanation:"Co podać? significa «¿Qué le pongo/qué desea?»."},
-{level:"A0",question:"¿Cómo dices «No entiendo»?",options:["Nie wiem.","Nie rozumiem.","Nie mówię."],correct:1,explanation:"Nie rozumiem significa «No entiendo»; nie wiem es «no sé»."},
-{level:"A0",question:"Completa: «Mam ___ lat» (Tengo 30 años).",options:["trzydzieści","trzydziestu","trzydziestym"],correct:0,explanation:"La expresión básica es Mam trzydzieści lat."},
-{level:"A0",question:"Alguien te dice «Do widzenia». ¿Qué respuesta encaja?",options:["Dzień dobry.","Do widzenia.","Smacznego."],correct:1,explanation:"Do widzenia es una despedida formal."},
-{level:"A0",question:"En una cafetería, ¿qué significa «Czy mogę prosić rachunek?»",options:["¿Puedo pedir la cuenta?","¿Puedo reservar una mesa?","¿Puedo pagar mañana?"],correct:0,explanation:"Czy mogę prosić…? es una fórmula cortés para pedir algo; rachunek significa cuenta."},
-{level:"A0",question:"Quieres pedir agua educadamente. ¿Qué dices?",options:["Poproszę wodę.","Szukam wody?","Mam wodą."],correct:0,explanation:"Poproszę + acusativo es una forma cortés para pedir algo."},
-{level:"A1",question:"Completa: «Szukam ___» (Busco una farmacia).",options:["apteka","apteki","apteką"],correct:1,explanation:"Szukam rige genitivo: szukam apteki."},
-{level:"A1",question:"¿Cómo dice una mujer «Ayer compré pan»?",options:["Wczoraj kupiłam chleb.","Wczoraj kupiłem chleb.","Jutro kupuję chleb."],correct:0,explanation:"Kupiłam es pasado femenino; kupiłem es masculino."},
-{level:"A1",question:"Completa: «Jadę ___ Warszawy» (Voy a Varsovia).",options:["do","w","na"],correct:0,explanation:"Do + genitivo expresa destino hacia una ciudad."},
-{level:"A1",question:"Elige: «Interesuję się ___» (Me interesa la música).",options:["muzyka","muzykę","muzyką"],correct:2,explanation:"Interesować się rige instrumental: interesuję się muzyką."},
-{level:"A1",question:"¿Cómo preguntas si el tren sale a las ocho?",options:["Czy pociąg odjeżdża o ósmej?","Gdzie jest mój pociąg był?","Czy pociąg odjechał jutro?"],correct:0,explanation:"Czy…? forma una pregunta de sí/no; o ósmej significa «a las ocho»."},
-{level:"A1",question:"Completa: «Nie poszedłem do pracy, ___ byłem chory» (No fui al trabajo porque estaba enfermo).",options:["ponieważ","chociaż","zanim"],correct:0,explanation:"Ponieważ introduce la causa: porque. Chociaż significa aunque y zanim, antes de que."},
-{level:"A2",question:"Completa: «W zeszłym tygodniu ___ do Gdańska» (La semana pasada fui a Gdańsk).",options:["pojadę","pojechałem","jadę"],correct:1,explanation:"Pojechałem es pasado masculino de pojechać."},
-{level:"A2",question:"¿Qué significa «Muszę załatwić tę sprawę przed piątkiem»?",options:["Tengo que resolver este asunto antes del viernes.","Ya resolví el asunto el viernes pasado.","Quiero aplazar el asunto hasta el viernes."],correct:0,explanation:"Muszę expresa obligación; załatwić sprawę es resolver un asunto."},
-{level:"A2",question:"Completa: «Gdybym miał samochód, ___ do pracy» (Si tuviera coche, iría al trabajo).",options:["pojechałbym","pojechałem","pojadę"],correct:0,explanation:"La hipótesis usa gdybym + pasado y el condicional pojechałbym."},
-{level:"A2",question:"Elige la frase correcta: «Estoy esperando al autobús».",options:["Czekam na autobus.","Czekam autobusem.","Czekam do autobusu."],correct:0,explanation:"Czekać na + acusativo: czekam na autobus."},
-{level:"A2",question:"¿Qué expresa «Mimo że byłem zmęczony, dokończyłem pracę»?",options:["Aunque estaba cansado, terminé el trabajo.","Como estaba cansado, no fui al trabajo.","Me cansé antes de empezar a trabajar."],correct:0,explanation:"Mimo że introduce una concesión: «aunque»."},
-{level:"A2",question:"Elige la forma correcta: «Kiedy będę miał czas, ___ do urzędu» (Cuando tenga tiempo, iré a la oficina).",options:["poszedłem","pójdę","chodziłbym"],correct:1,explanation:"Pójdę es el futuro perfectivo de pójść; expresa una acción futura concreta."},
-{level:"B1",question:"Completa: «Kiedy przyjechałem na dworzec, pociąg już ___» (Cuando llegué, el tren ya se había ido).",options:["odjeżdża","odjechał","odjedzie"],correct:1,explanation:"Odjechał presenta la salida como un hecho terminado anterior."},
-{level:"B1",question:"¿Qué significa «Nie udało mi się skontaktować z urzędem»?",options:["Conseguí contactar con la oficina.","No conseguí ponerme en contacto con la oficina.","La oficina me pidió que volviera."],correct:1,explanation:"Nie udało mi się + infinitivo expresa que no se logró hacer algo."},
-{level:"B1",question:"Completa: «Gdybyś mi wcześniej powiedział, ___ inaczej» (Si me lo hubieras dicho, habría reaccionado de otra manera).",options:["zareagowałbym","reaguję","zareaguję"],correct:0,explanation:"La hipótesis irreal combina gdybyś + pasado y el condicional."},
-{level:"B1",question:"¿Cómo se dice «A pesar de las dificultades, seguimos adelante»?",options:["Pomimo trudności idziemy dalej.","Przez trudności będziemy wczoraj dalej.","Chociaż trudnościami dalej."],correct:0,explanation:"Pomimo + genitivo: pomimo trudności."},
-{level:"B1",question:"En «Powiedziano mi, że dokumenty są gotowe», ¿qué significa Powiedziano mi?",options:["Me dijeron.","Yo dije.","Voy a decir."],correct:0,explanation:"Powiedziano es una construcción impersonal en pasado."},
-{level:"B1",question:"Completa: «Zanim ___ wniosek, sprawdź wszystkie załączniki» (Antes de presentar la solicitud, comprueba todos los anexos).",options:["złożysz","składałeś","złożyłbyś"],correct:0,explanation:"Zanim introduce una acción anterior a otra; en esta instrucción se usa el futuro perfectivo złożysz."},
-{level:"B2",question:"¿Qué matiz expresa «Nie tyle brakuje nam czasu, ile dobrej organizacji»?",options:["No nos falta tanto tiempo como una buena organización.","Tenemos demasiado tiempo y organización.","Nos falta tiempo, pero la organización es suficiente."],correct:0,explanation:"Nie tyle…, ile… contrapone y corrige el foco."},
-{level:"B2",question:"Completa: «Dokument, ___ wczoraj przez urząd, jest już dostępny» (El documento enviado ayer ya está disponible).",options:["wysyłający","wysłany","wysyłać"],correct:1,explanation:"Wysłany es el participio pasivo concordado con dokument."},
-{level:"B2",question:"¿Qué significa «Nie sposób wykluczyć, że termin ulegnie zmianie»?",options:["No se puede descartar que la fecha cambie.","La fecha no puede cambiar.","La fecha ya cambió y no volverá."],correct:0,explanation:"Nie sposób wykluczyć significa «no se puede descartar»."},
-{level:"B2",question:"Completa: «Im dłużej tu mieszkam, tym ___ rozumiem lokalne zwyczaje».",options:["dobrze","lepiej","najlepiej"],correct:1,explanation:"La estructura im…, tym… expresa «cuanto más…, mejor…»."},
-{level:"B2",question:"¿Qué expresa «Gdyby decyzja została podjęta wcześniej, uniknięto by opóźnienia»?",options:["Si la decisión se hubiera tomado antes, se habría evitado el retraso.","La decisión se tomará después del retraso.","La decisión se tomó tarde porque hubo un retraso."],correct:0,explanation:"Es una hipótesis irreal del pasado con pasiva y condicional."},
-{level:"B2",question:"¿Qué significa «La propuesta fue rechazada por falta de datos concluyentes» en «Wniosek odrzucono z powodu braku rozstrzygających danych»?",options:["La propuesta se aprobó porque los datos eran claros.","La propuesta se rechazó porque faltaban datos concluyentes.","La propuesta se aplazó hasta recibir más datos."],correct:1,explanation:"Odrzucono es una forma impersonal de odrzucić (rechazar); z powodu rige genitivo y braku rozstrzygających danych significa por falta de datos concluyentes."}
+  {
+    "level": "A0",
+    "question": "Lees: «Przepraszam, czy mówi pani po hiszpańsku?». ¿Qué quiere saber la persona?",
+    "options": [
+      "Si la mujer habla español.",
+      "Si la mujer es de España.",
+      "Si la mujer entiende polaco."
+    ],
+    "correct": 0,
+    "explanation": "Czy mówi pani po hiszpańsku? pregunta si la mujer habla español."
+  },
+  {
+    "level": "A0",
+    "question": "Estás en una tienda y el vendedor pregunta: «Coś jeszcze?». ¿Qué significa?",
+    "options": [
+      "¿Algo más?",
+      "¿Cuánto cuesta?",
+      "¿Está cerrado?"
+    ],
+    "correct": 0,
+    "explanation": "Coś jeszcze? se utiliza para preguntar si necesitas algo más."
+  },
+  {
+    "level": "A0",
+    "question": "Completa la respuesta natural: «Skąd jesteś?» — «___ Kolumbii» (¿De dónde eres? — De Colombia).",
+    "options": [
+      "Jestem z",
+      "Jestem do",
+      "Jestem na"
+    ],
+    "correct": 0,
+    "explanation": "Para indicar procedencia se usa być + z y el genitivo: z Kolumbii."
+  },
+  {
+    "level": "A0",
+    "question": "Quieres decir que hoy no trabajas porque es tu día libre. ¿Qué frase encaja?",
+    "options": [
+      "Dzisiaj nie pracuję, mam wolne.",
+      "Wczoraj pracuję, mam wolny.",
+      "Jutro nie pracowałem, mam wolne."
+    ],
+    "correct": 0,
+    "explanation": "Dzisiaj nie pracuję, mam wolne significa que hoy no trabajas y tienes el día libre."
+  },
+  {
+    "level": "A1",
+    "question": "Completa: «Czy możesz ___ mi ten adres?» (¿Puedes mostrarme esta dirección?).",
+    "options": [
+      "pokazać",
+      "pokazuję",
+      "pokazałem"
+    ],
+    "correct": 0,
+    "explanation": "Después de móc se usa infinitivo: możesz pokazać."
+  },
+  {
+    "level": "A1",
+    "question": "Elige la frase correcta para decir «No tengo tiempo para cocinar hoy».",
+    "options": [
+      "Nie mam dziś czasu gotować.",
+      "Nie jestem dziś czas gotować.",
+      "Nie mam dziś czas na gotuję."
+    ],
+    "correct": 0,
+    "explanation": "Negar mam exige genitivo: nie mam czasu. Gotować es infinitivo."
+  },
+  {
+    "level": "A1",
+    "question": "Completa: «Mieszkam ___ małym mieszkaniu niedaleko centrum».",
+    "options": [
+      "w",
+      "do",
+      "z"
+    ],
+    "correct": 0,
+    "explanation": "La ubicación dentro de un lugar se expresa con w + locativo: w małym mieszkaniu."
+  },
+  {
+    "level": "A1",
+    "question": "Tu compañero pregunta «Czy już wysłałeś dokumenty?». ¿Qué respuesta indica que todavía no, pero lo harás?",
+    "options": [
+      "Jeszcze nie, wyślę je po pracy.",
+      "Nie, wysyłałem je wczoraj.",
+      "Tak, wysyłam je jutro."
+    ],
+    "correct": 0,
+    "explanation": "Jeszcze nie significa todavía no; wyślę expresa una acción futura."
+  },
+  {
+    "level": "A2",
+    "question": "Completa: «Gdy ___ wcześniej, zdążylibyśmy na pociąg» (Si hubiéramos salido antes, habríamos llegado al tren).",
+    "options": [
+      "wyszliśmy",
+      "wyszlibyśmy",
+      "wyszli"
+    ],
+    "correct": 2,
+    "explanation": "En esta hipótesis pasada, gdy + pasado (wyszli) se combina con zdążylibyśmy."
+  },
+  {
+    "level": "A2",
+    "question": "¿Qué frase expresa que llevas dos años viviendo en Polonia?",
+    "options": [
+      "Mieszkam w Polsce od dwóch lat.",
+      "Mieszkam w Polsce przez dwa lata temu.",
+      "Zamieszkałem w Polsce za dwa lata."
+    ],
+    "correct": 0,
+    "explanation": "Od dwóch lat con presente expresa una situación que comenzó hace dos años y continúa."
+  },
+  {
+    "level": "A2",
+    "question": "Elige la forma correcta: «Nie mogłem wejść do budynku, ponieważ ___ klucz».",
+    "options": [
+      "zgubiłem",
+      "zgubiłem się",
+      "zgubiłbym"
+    ],
+    "correct": 0,
+    "explanation": "Zgubiłem klucz significa perdí la llave; zgubiłem się significa me perdí."
+  },
+  {
+    "level": "A2",
+    "question": "En una oficina te dicen: «Proszę złożyć wniosek najpóźniej do piątku». ¿Qué debes hacer?",
+    "options": [
+      "Presentar la solicitud como máximo el viernes.",
+      "Recoger la solicitud después del viernes.",
+      "Esperar hasta que la oficina te llame."
+    ],
+    "correct": 0,
+    "explanation": "Złożyć wniosek es presentar una solicitud; najpóźniej do piątku fija el límite máximo."
+  },
+  {
+    "level": "B1",
+    "question": "Completa: «Nie przypuszczałem, że sprawa ___ aż tyle czasu».",
+    "options": [
+      "zajmie",
+      "zajmowała się",
+      "zajmując"
+    ],
+    "correct": 0,
+    "explanation": "Zajmie expresa aquí el tiempo que acabará requiriendo el asunto; la oración presenta una previsión pasada sobre el futuro."
+  },
+  {
+    "level": "B1",
+    "question": "¿Qué implica «Mimo wcześniejszych zapewnień termin nie został dotrzymany»?",
+    "options": [
+      "Aunque antes lo habían asegurado, no se cumplió el plazo.",
+      "El plazo se cumplió gracias a las promesas anteriores.",
+      "Todavía no se ha fijado ningún plazo."
+    ],
+    "correct": 0,
+    "explanation": "Mimo wcześniejszych zapewnień introduce un contraste; termin nie został dotrzymany significa que no se cumplió el plazo."
+  },
+  {
+    "level": "B1",
+    "question": "Completa: «Gdyby urząd poinformował mnie o brakach, ___ dokumenty na czas».",
+    "options": [
+      "uzupełniłbym",
+      "uzupełniam",
+      "uzupełniłem"
+    ],
+    "correct": 0,
+    "explanation": "La condición irreal se construye con gdyby + pasado y el condicional uzupełniłbym."
+  },
+  {
+    "level": "B1",
+    "question": "En el contexto laboral, ¿qué significa «Musimy uzgodnić szczegóły, zanim podejmiemy decyzję»?",
+    "options": [
+      "Tenemos que acordar los detalles antes de tomar una decisión.",
+      "Debemos anunciar la decisión antes de conocer los detalles.",
+      "Ya acordamos los detalles después de decidir."
+    ],
+    "correct": 0,
+    "explanation": "Uzgodnić szczegóły es acordar los detalles; zanim indica que esto debe ocurrir antes de decidir."
+  },
+  {
+    "level": "B2",
+    "question": "Elige la reformulación más fiel de «Nie bez znaczenia pozostaje fakt, że koszty stale rosną». ",
+    "options": [
+      "No deja de ser importante que los costes aumenten constantemente.",
+      "Los costes aumentan, pero carecen por completo de importancia.",
+      "Es imposible determinar si los costes han cambiado."
+    ],
+    "correct": 0,
+    "explanation": "Nie bez znaczenia es una expresión formal que significa que algo sí es relevante o importante."
+  },
+  {
+    "level": "B2",
+    "question": "Completa: «Jakkolwiek przekonująco by to ___, nie zmienia to istoty problemu».",
+    "options": [
+      "brzmiało",
+      "brzmiący",
+      "zabrzmieć"
+    ],
+    "correct": 0,
+    "explanation": "Jakkolwiek + forma verbal en pasado de subjuntivo/concesiva: jakkolwiek by to brzmiało."
+  },
+  {
+    "level": "B2",
+    "question": "¿Qué comunica «Trudno oprzeć się wrażeniu, że decyzję podjęto pochopnie»?",
+    "options": [
+      "Es difícil evitar la impresión de que la decisión se tomó precipitadamente.",
+      "Está demostrado que la decisión se tomó tras un análisis exhaustivo.",
+      "No existe ninguna impresión sobre cómo se tomó la decisión."
+    ],
+    "correct": 0,
+    "explanation": "Trudno oprzeć się wrażeniu expresa que cuesta evitar cierta impresión; pochopnie significa precipitadamente."
+  },
+  {
+    "level": "B2",
+    "question": "Completa: «Nie doszłoby do nieporozumienia, gdyby obie strony ___ swoje stanowiska precyzyjniej».",
+    "options": [
+      "przedstawiły",
+      "przedstawią",
+      "przedstawiają"
+    ],
+    "correct": 0,
+    "explanation": "Es una hipótesis irreal del pasado: gdyby + forma pasada plural (przedstawiły) y condicional doszłoby."
+  }
 ];
 let placementTestState = null;
 function createPlacementTestScreen() {
@@ -1565,7 +1755,7 @@ function createPlacementTestScreen() {
 function renderPlacementIntro() {
   const screen = createPlacementTestScreen();
   placementTestState = {index:0,answers:[]};
-  screen.innerHTML = '<section class="page-heading"><button type="button" class="back-button" data-placement-action="back">← Volver a cursos</button><span class="eyebrow">TU PUNTO DE PARTIDA</span><h1>Prueba de nivelación</h1><p>30 preguntas para evaluar comprensión, gramática y uso del polaco. No es un examen oficial y no bloquea ningún curso.</p></section><section class="placement-intro-card"><div class="placement-hero-icon">🧭</div><h2>Comprueba tu nivel real</h2><p>La prueba avanza desde A0 hasta B2. Responde sin traductor. Las respuestas se corrigen al final para medir lo que realmente sabes.</p><ul><li>30 preguntas · aproximadamente 15–20 minutos</li><li>6 preguntas por nivel</li><li>Necesitas al menos 5 de 6 para demostrar dominio de cada nivel</li></ul><button type="button" class="primary-button" data-placement-action="start">Comenzar prueba →</button></section>';
+  screen.innerHTML = '<section class="page-heading"><button type="button" class="back-button" data-placement-action="back">← Volver a cursos</button><span class="eyebrow">TU PUNTO DE PARTIDA</span><h1>Prueba de nivelación</h1><p>20 preguntas para evaluar comprensión, gramática, vocabulario y uso real del polaco. No es un examen oficial y no bloquea ningún curso.</p></section><section class="placement-intro-card"><div class="placement-hero-icon">🧭</div><h2>Comprueba tu nivel real</h2><p>La prueba avanza desde A0 hasta B2. Responde sin traductor. Las respuestas se corrigen al final para medir lo que realmente sabes.</p><ul><li>20 preguntas · aproximadamente 12–15 minutos</li><li>4 preguntas por nivel</li><li>Necesitas al menos 3 de 4 para demostrar dominio de cada nivel</li></ul><button type="button" class="primary-button" data-placement-action="start">Comenzar prueba →</button></section>';
 }
 function renderPlacementQuestion() {
   const screen = createPlacementTestScreen(), state = placementTestState;
@@ -1582,7 +1772,7 @@ function renderPlacementResult() {
   PLACEMENT_QUESTIONS.forEach((q,index)=>{if(placementTestState.answers[index]===q.correct)scores[q.level]++;});
   let recommendation = "A0";
   for (let i=0;i<levels.length;i++) {
-    if (scores[levels[i]]>=5) recommendation = i===levels.length-1 ? "B2" : levels[i+1];
+    if (scores[levels[i]]>=3) recommendation = i===levels.length-1 ? "B2" : levels[i+1];
     else break;
   }
   const placementRecord = {
@@ -1591,7 +1781,7 @@ function renderPlacementResult() {
     answers: placementTestState.answers.slice(),
     completedAt: new Date().toISOString(),
     questionCount: PLACEMENT_QUESTIONS.length,
-    thresholdPerLevel: 5
+    thresholdPerLevel: 3
   };
   try { localStorage.setItem("cze-amigo-placement-result-v1", JSON.stringify(placementRecord)); }
   catch (error) { console.warn("No se pudo guardar el resultado de nivelación:", error); }
