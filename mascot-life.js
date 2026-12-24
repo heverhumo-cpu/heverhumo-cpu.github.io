@@ -137,6 +137,19 @@
    if(event.key==="Enter"||event.key===" "){event.preventDefault();animate();}
   });
  }
+ function celebrateMission(detail={}){
+  if(!toggle)return;
+  const title=String(detail.title||"");
+  if(message)message.textContent="¡Misión completada"+(title?": "+title:"")+"! ¡Lo hiciste genial! ¡Vamos por la siguiente aventura!";
+  if(bubble){bubble.hidden=false;toggle.setAttribute("aria-expanded","true");}
+  toggle.classList.remove("alex-pose-hello","alex-pose-correct","alex-pose-xp","alex-pose-think","alex-pose-study","alex-pose-explore","alex-pose-cheer","alex-pose-award","alex-pose-win","alex-celebrating");
+  const img=$("img",toggle);
+  if(img){img.src="assets/alex-pose-3.webp?v=20261224-mission-celebration-01";img.style.display="block";}
+  toggle.classList.add("alex-pose-win","alex-celebrating");
+  void toggle.offsetWidth;
+  clearTimeout(toggle._alexMissionTimer);
+  toggle._alexMissionTimer=setTimeout(()=>{toggle.classList.remove("alex-pose-win","alex-celebrating");mood("calm");},2600);
+ }
  function celebrateLesson(detail={}){
   const level=String(detail.level||"");
   const title=String(detail.title||"");
@@ -203,6 +216,7 @@
   celebrate(detail={}){celebrateLesson(detail);}
  };
  window.addEventListener("czeamigo:lesson-completed",event=>celebrateLesson(event.detail||{}));
+ window.addEventListener("czeamigo:mission-completed",event=>celebrateMission(event.detail||{}));
  window.addEventListener("czeamigo:achievement-unlocked",()=>{if(toggle){toggle.classList.add("alex-pose-award");setTimeout(()=>toggle.classList.remove("alex-pose-award"),1500);}});
  window.addEventListener("czeamigo:course-opened",()=>mood("proud"));
  window.addEventListener("czeamigo:mission-started",()=>mood("excited"));
