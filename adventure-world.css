@@ -83,3 +83,28 @@ main{padding-bottom:calc(95px + env(safe-area-inset-bottom))!important}
  .feature-card{min-height:112px!important}
 }
 @media(prefers-reduced-motion:reduce){.app-screen,.feature-card,.mission-card,.course-card,.level-card,.ca-map-stop{animation:none!important;transition:none!important}}
+
+
+/* ÁLEX · reacciones visuales conectadas a los eventos reales */
+.eagle-companion-toggle{width:72px!important;height:72px!important;overflow:visible!important}
+.eagle-companion-toggle img{width:100%!important;height:100%!important;object-fit:contain!important;transform-origin:50% 82%;filter:drop-shadow(0 5px 5px #25415a35)}
+.eagle-companion-toggle.alex-pose-hello img{animation:alexHello .85s ease both}
+.eagle-companion-toggle.alex-pose-correct img{animation:alexCorrect .8s ease both}
+.eagle-companion-toggle.alex-pose-win img{animation:alexWin 1.45s cubic-bezier(.2,.8,.2,1) both}
+.eagle-companion-toggle.alex-pose-xp img{animation:alexXp 1.1s ease both}
+.eagle-companion-toggle.alex-pose-think img{animation:alexThink 1s ease both}
+.eagle-companion-toggle.alex-pose-study img{animation:alexStudy .9s ease both}
+.eagle-companion-toggle.alex-pose-explore img{animation:alexExplore 1s ease both}
+.eagle-companion-toggle.alex-pose-cheer img{animation:alexCheer .9s ease both}
+.eagle-companion-toggle.alex-pose-award img{animation:alexAward 1.2s ease both}
+@keyframes alexHello{0%,100%{transform:rotate(0)}30%{transform:rotate(-12deg) translateY(-4px)}65%{transform:rotate(10deg) translateY(-2px)}}
+@keyframes alexCorrect{0%,100%{transform:scale(1)}45%{transform:scale(1.16) rotate(-7deg)}}
+@keyframes alexWin{0%{transform:translateY(0) scale(1)}22%{transform:translateY(-19px) rotate(-10deg) scale(1.13)}48%{transform:translateY(-7px) rotate(9deg) scale(1.08)}72%{transform:translateY(-12px) rotate(-5deg)}100%{transform:translateY(0) scale(1)}}
+@keyframes alexXp{0%,100%{transform:translateY(0)}35%{transform:translateY(-13px) scale(1.12)}65%{transform:translateY(0) scale(.96)}}
+@keyframes alexThink{0%,100%{transform:rotate(0)}35%{transform:rotate(-9deg) translateY(-3px)}70%{transform:rotate(7deg)}}
+@keyframes alexStudy{0%,100%{transform:rotate(0)}40%{transform:rotate(-6deg) scale(.96)}}
+@keyframes alexExplore{0%,100%{transform:translateX(0)}30%{transform:translateX(-5px) rotate(-6deg)}70%{transform:translateX(5px) rotate(6deg)}}
+@keyframes alexCheer{0%,100%{transform:scale(1)}35%{transform:scale(1.13) rotate(8deg) translateY(-10px)}70%{transform:scale(1.05) rotate(-6deg)}}
+@keyframes alexAward{0%,100%{transform:scale(1)}35%{transform:scale(1.2) rotate(-8deg)}70%{transform:scale(1.12) rotate(8deg)}}
+@media(max-width:700px){.eagle-companion-toggle{width:66px!important;height:66px!important}}
+@media(prefers-reduced-motion:reduce){.eagle-companion-toggle img{animation:none!important}}
