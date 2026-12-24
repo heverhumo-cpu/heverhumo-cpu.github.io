@@ -22,7 +22,7 @@
   if(!toggle)return;
   toggle.classList.remove("is-excited","is-thinking","is-proud","is-idle","alex-pose-hello","alex-pose-correct","alex-pose-win","alex-pose-xp","alex-pose-think","alex-pose-study","alex-pose-explore","alex-pose-cheer","alex-pose-award");
   toggle.classList.add("is-"+value);
-  const poseMap={calm:"hello",idle:"hello",excited:"cheer",thinking:"think",proud:"correct"};
+  const poseMap={calm:"hello",idle:"hello",excited:"cheer",thinking:"think",proud:"correct",study:"study",explore:"explore"};
   toggle.classList.add("alex-pose-"+(poseMap[value]||"hello"));
   document.querySelectorAll(".eagle-mascot").forEach(el=>{
    el.classList.remove("mood-excited","mood-thinking","mood-proud","mood-calm");
@@ -154,7 +154,7 @@
   document.addEventListener("click",event=>{
    if(event.target.closest(".eagle-companion"))return;
    const view=event.target.closest("[data-view]");
-   if(view&&contextual[view.dataset.view])say(contextual[view.dataset.view],view.dataset.view==="misiones"?"excited":"calm");
+   if(view&&contextual[view.dataset.view]){const viewMood={inicio:"calm",misiones:"excited",cursos:"study",pasaporte:"explore",perfil:"proud",laboratorio:"thinking",polonia:"explore"};say(contextual[view.dataset.view],viewMood[view.dataset.view]||"calm");}
    if(event.target.closest("[data-level]"))say("¡Buena elección! Puedes empezar por este nivel y avanzar a tu ritmo.","proud");
    if(event.target.closest("[data-mission-start]"))say("¡Misión aceptada! Lee la situación con calma; te acompaño.","excited");
    if(event.target.closest("[data-lesson], [data-a1-action], [data-course-action]"))say("¡Una lección más! Primero comprende la frase y luego intenta recordarla sin mirar.","thinking");
