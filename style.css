@@ -6940,3 +6940,96 @@ textarea:focus-visible {
     transition: none;
   }
 }
+
+
+/* Cześć Amigo · identidad visual compartida para A1, A2, B1 y B2 */
+#curso-a1 .a1-roadmap-card,
+#curso-a2 .a1-roadmap-card,
+#curso-b1 .a1-roadmap-card,
+#curso-b2 .a1-roadmap-card {
+  --level-accent:#2B9B72;
+  --level-wash:#EFF8F1;
+  --level-glow:rgba(43,155,114,.16);
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  border:1px solid rgba(37,65,54,.11);
+  border-top:5px solid var(--level-accent);
+  border-radius:22px;
+  background:
+    radial-gradient(circle at 100% 0%,var(--level-glow) 0 112px,transparent 113px),
+    linear-gradient(140deg,#fff 0%,#FCFDF9 66%,var(--level-wash) 100%);
+  box-shadow:0 12px 28px rgba(34,64,51,.09);
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+#curso-a1 .a1-roadmap-card::after,
+#curso-a2 .a1-roadmap-card::after,
+#curso-b1 .a1-roadmap-card::after,
+#curso-b2 .a1-roadmap-card::after {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  width:92px;height:92px;
+  right:-34px;bottom:-43px;
+  border:12px solid color-mix(in srgb,var(--level-accent) 14%,transparent);
+  border-radius:50%;
+  pointer-events:none;
+}
+#curso-a1 .a1-roadmap-card:hover,
+#curso-a2 .a1-roadmap-card:hover,
+#curso-b1 .a1-roadmap-card:hover,
+#curso-b2 .a1-roadmap-card:hover {
+  transform:translateY(-3px);
+  box-shadow:0 17px 34px rgba(34,64,51,.14);
+}
+#curso-a1 .a1-roadmap-number,
+#curso-a2 .a1-roadmap-number,
+#curso-b1 .a1-roadmap-number,
+#curso-b2 .a1-roadmap-number {
+  width:58px;height:58px;
+  border:3px solid #fff;
+  border-radius:50%;
+  background:linear-gradient(145deg,color-mix(in srgb,var(--level-accent) 72%,white),var(--level-accent));
+  color:#fff;
+  font-size:17px;
+  box-shadow:0 7px 17px color-mix(in srgb,var(--level-accent) 25%,transparent),inset 0 1px 0 rgba(255,255,255,.4);
+}
+#curso-a1 .a1-roadmap-card h3,
+#curso-a2 .a1-roadmap-card h3,
+#curso-b1 .a1-roadmap-card h3,
+#curso-b2 .a1-roadmap-card h3 {color:#203D32;letter-spacing:-.02em}
+#curso-a1 .a1-roadmap-status,
+#curso-a2 .a1-roadmap-status,
+#curso-b1 .a1-roadmap-status,
+#curso-b2 .a1-roadmap-status {
+  display:inline-flex;
+  align-items:center;
+  min-height:28px;
+  padding:5px 10px;
+  border-radius:999px;
+  background:color-mix(in srgb,var(--level-accent) 12%,white);
+  color:var(--level-accent);
+}
+#curso-a1 .a1-roadmap-card:nth-child(6n+2),
+#curso-a2 .a1-roadmap-card:nth-child(6n+2),
+#curso-b1 .a1-roadmap-card:nth-child(6n+2),
+#curso-b2 .a1-roadmap-card:nth-child(6n+2) {--level-accent:#E87927;--level-wash:#FFF3E8;--level-glow:rgba(232,121,39,.16)}
+#curso-a1 .a1-roadmap-card:nth-child(6n+3),
+#curso-a2 .a1-roadmap-card:nth-child(6n+3),
+#curso-b1 .a1-roadmap-card:nth-child(6n+3),
+#curso-b2 .a1-roadmap-card:nth-child(6n+3) {--level-accent:#279BB9;--level-wash:#EAF7FA;--level-glow:rgba(39,155,185,.16)}
+#curso-a1 .a1-roadmap-card:nth-child(6n+4),
+#curso-a2 .a1-roadmap-card:nth-child(6n+4),
+#curso-b1 .a1-roadmap-card:nth-child(6n+4),
+#curso-b2 .a1-roadmap-card:nth-child(6n+4) {--level-accent:#8662BE;--level-wash:#F3EEFB;--level-glow:rgba(134,98,190,.16)}
+#curso-a1 .a1-roadmap-card:nth-child(6n+5),
+#curso-a2 .a1-roadmap-card:nth-child(6n+5),
+#curso-b1 .a1-roadmap-card:nth-child(6n+5),
+#curso-b2 .a1-roadmap-card:nth-child(6n+5) {--level-accent:#D85D78;--level-wash:#FFF0F3;--level-glow:rgba(216,93,120,.15)}
+#curso-a1 .a1-roadmap-card:nth-child(6n+6),
+#curso-a2 .a1-roadmap-card:nth-child(6n+6),
+#curso-b1 .a1-roadmap-card:nth-child(6n+6),
+#curso-b2 .a1-roadmap-card:nth-child(6n+6) {--level-accent:#A48D22;--level-wash:#FBF8E8;--level-glow:rgba(164,141,34,.16)}
+@media(prefers-reduced-motion:reduce){
+ #curso-a1 .a1-roadmap-card,#curso-a2 .a1-roadmap-card,#curso-b1 .a1-roadmap-card,#curso-b2 .a1-roadmap-card{transition:none}
+}
