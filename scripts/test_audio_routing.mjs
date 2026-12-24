@@ -31,6 +31,10 @@ const match=source.match(/const A0_ALPHABET = \[([\s\S]*?)\n  \];/);
 assert.ok(match,"Debe existir el catálogo de las 32 letras del alfabeto A0.");
 const alphabet=Function("return ["+match[1]+"]")();
 assert.equal(alphabet.length,32,"El alfabeto polaco debe contener 32 letras.");
+assert.ok(source.includes('class="a0-alphabet-audio-controls"'),"Las tarjetas del alfabeto deben agrupar sus controles de audio en una fila propia.");
+assert.ok(source.includes('title="Sonido aislado original de PolFon">▶</button>'),"El control PolFon debe mostrar solo el icono y no una etiqueta de texto desbordable.");
+assert.ok(source.includes('title="Escuchar palabra completa">▶</button>'),"El audio de la palabra debe mostrar solo el icono y conservar su audio completo.");
+assert.ok(!source.includes('>Fonema ▶</button>')&&!source.includes('>Palabra ▶</button>'),"No deben aparecer etiquetas largas dentro de los botones del alfabeto.");
 for(const [letter,word] of alphabet){
  const audio=vocab["vocab|"+word];
  assert.ok(audio, "Falta audio Piper para la letra "+letter+" con el ejemplo "+word);
