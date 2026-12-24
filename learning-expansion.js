@@ -56,7 +56,7 @@
     if(!$(".eagle-companion-tip",bubble)){
       const tip=document.createElement("p");
       tip.className="eagle-companion-tip";
-      tip.textContent="Consejo del águila: escucha, repite y usa la frase en una situación real.";
+      tip.textContent="Consejo de Álex: escucha, repite y usa la frase en una situación real.";
       bubble.appendChild(tip);
       const actions=document.createElement("div");
       actions.className="eagle-companion-actions";
