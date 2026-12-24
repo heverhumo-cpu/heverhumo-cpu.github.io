@@ -2082,6 +2082,14 @@ function showScreen(screenName) {
   if (screenName === "gramatica" && window.CzeAmigoGrammar?.render) window.CzeAmigoGrammar.render();
   if (screenName === "vocabulario" && typeof window.renderVocabularyModule === "function") window.renderVocabularyModule();
   if (screenName === "curso-a1" && typeof window.renderA1Module === "function") window.renderA1Module();
+  if (screenName === "curso-a0" && window.CzeAmigoA0?.renderRoute) {
+    const savedRoute = getCourseRoute();
+    window.CzeAmigoA0.renderRoute(
+      savedRoute && savedRoute.screen === "curso-a0"
+        ? savedRoute
+        : { screen: "curso-a0", view: "dashboard" }
+    );
+  }
 
   return true;
 }
