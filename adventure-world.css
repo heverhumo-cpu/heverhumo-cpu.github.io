@@ -1,0 +1,85 @@
+/* CZEŚĆ AMIGO · ADVENTURE WORLD VISUAL SYSTEM */
+:root{
+ --ca-ink:#193653;--ca-muted:#59718a;--ca-orange:#ff812b;--ca-orange-deep:#d95a24;
+ --ca-blue:#398fe0;--ca-cyan:#28b9c8;--ca-green:#48a85c;--ca-violet:#8a63d2;
+ --ca-pink:#e66c9d;--ca-yellow:#f4bd3e;--ca-line:rgba(38,75,111,.13);
+ --ca-card-shadow:0 12px 26px rgba(37,71,107,.10),inset 0 1px 0 rgba(255,255,255,.92);
+}
+body{background:radial-gradient(ellipse at 4% 12%,#dff4ff 0,transparent 32%),radial-gradient(ellipse at 96% 18%,#f7e5ff 0,transparent 29%),radial-gradient(ellipse at 70% 95%,#e0f8e9 0,transparent 34%),linear-gradient(145deg,#f5faff,#fff8ef 52%,#f2f8ff)!important;color:var(--ca-ink)!important}
+.header{background:rgba(255,255,255,.91)!important;border-bottom:1px solid var(--ca-line)!important;backdrop-filter:blur(16px)}
+.logo{color:#245b91!important;font-weight:900!important}
+.logo-icon{background:linear-gradient(145deg,#d9f4ff,#f3e5ff)!important;border-radius:15px!important;box-shadow:0 5px 13px #4776a51c}
+.header-stat{border:1px solid #fff!important;border-radius:14px!important;box-shadow:0 4px 12px #38587915}
+.header-streak{background:linear-gradient(135deg,#fff1d2,#ffd8b3)!important}
+.header-xp{background:linear-gradient(135deg,#fff7bf,#ffdf78)!important}
+main{padding-bottom:calc(95px + env(safe-area-inset-bottom))!important}
+.app-screen{animation:caScreenEnter .35s ease both}
+@keyframes caScreenEnter{from{opacity:.55;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+#inicio .welcome{position:relative;isolation:isolate;overflow:hidden;border:1px solid #d5e7fa!important;border-radius:30px!important;background:linear-gradient(122deg,#dff4ff 0%,#e9e9ff 48%,#fff0d9 100%)!important;box-shadow:0 17px 38px #4778a51c!important}
+#inicio .welcome:before{content:"";position:absolute;z-index:-1;width:210px;height:210px;right:-65px;top:-85px;border:24px solid #fff7;border-radius:50%}
+#inicio .welcome:after{content:"✦  ✧  ✦";position:absolute;right:20px;top:18px;color:#e8a43e;font-size:21px;letter-spacing:9px;opacity:.85}
+#inicio .welcome-content h1{color:#204e83!important;letter-spacing:-.04em!important;line-height:1.08!important}
+#inicio .welcome-content p{color:#4d6780!important}
+#inicio .welcome-content .eyebrow{color:#7952b7!important}
+.welcome-mascot{filter:drop-shadow(0 13px 10px #294b6630);transform-origin:50% 90%}
+.primary-button,.experience-action,.mission-card button,.course-card button{background:linear-gradient(135deg,#ffb34e,#ff842b 55%,#ed642d)!important;color:#fff!important;border:1px solid #ffc16e!important;box-shadow:0 5px 0 #c95324,0 9px 18px #ee762d30!important;border-radius:16px!important;font-weight:850!important}
+.primary-button:active,.experience-action:active{transform:translateY(3px)!important;box-shadow:0 2px 0 #c95324!important}
+.section-block,#ca-adventure-map,#ca-progress-companion,#ca-collectibles,#ca-today-panel{border-radius:25px!important;border:1px solid var(--ca-line)!important;box-shadow:var(--ca-card-shadow)!important}
+.section-heading h2,.page-heading h1{color:#214e78!important;letter-spacing:-.035em}
+.eyebrow{font-weight:900!important;letter-spacing:.095em!important}
+.feature-grid{gap:13px!important}
+.feature-card,.stat-card,.mission-card,.course-card,.level-card,.unit-card,.a1-roadmap-card,.daily-adventure-option,.ca-map-stop{
+ border:1px solid var(--ca-line)!important;border-radius:22px!important;box-shadow:0 9px 20px #355d8114,inset 0 1px 0 #fff!important;
+ transition:transform .2s ease,box-shadow .2s ease!important
+}
+.feature-card:active,.mission-card:active,.course-card:active,.level-card:active,.ca-map-stop:active{transform:scale(.985)!important}
+.feature-card:nth-child(5n+1),.stat-card:nth-child(5n+1){background:linear-gradient(145deg,#e3f4ff,#cfe9ff)!important}
+.feature-card:nth-child(5n+2),.stat-card:nth-child(5n+2){background:linear-gradient(145deg,#fff0d9,#ffdfb8)!important}
+.feature-card:nth-child(5n+3),.stat-card:nth-child(5n+3){background:linear-gradient(145deg,#f0e7ff,#dfd2ff)!important}
+.feature-card:nth-child(5n+4),.stat-card:nth-child(5n+4){background:linear-gradient(145deg,#def8ed,#c7efdf)!important}
+.feature-card:nth-child(5n),.stat-card:nth-child(5n){background:linear-gradient(145deg,#ffe8f0,#ffd5e4)!important}
+.feature-icon,.stat-icon{filter:drop-shadow(0 3px 3px #38516b20)}
+#ca-adventure-map{background:linear-gradient(130deg,#e2f5ff,#f0e9ff 54%,#fff0dc)!important}
+#ca-adventure-map .ca-tone-blue{background:linear-gradient(145deg,#e4f5ff,#cbe9ff)!important;border-top:5px solid #399fe0!important}
+#ca-adventure-map .ca-tone-orange{background:linear-gradient(145deg,#fff1dc,#ffdbb0)!important;border-top:5px solid #ff8a2c!important}
+#ca-adventure-map .ca-tone-violet{background:linear-gradient(145deg,#f2eaff,#dfd0ff)!important;border-top:5px solid #9364d7!important}
+#ca-adventure-map .ca-tone-teal{background:linear-gradient(145deg,#defaf2,#c4eee4)!important;border-top:5px solid #21aa9d!important}
+.ca-map-node{box-shadow:0 7px 15px #385a7b24!important}
+#ca-progress-companion{background:linear-gradient(135deg,#e8f7e6,#e1f4ff 55%,#f2e9ff)!important}
+.ca-progress-tile:nth-child(1){background:linear-gradient(145deg,#fff4c9,#ffdfa0)!important}
+.ca-progress-tile:nth-child(2){background:linear-gradient(145deg,#ffe8dc,#ffd0c0)!important}
+.ca-progress-tile:nth-child(3){background:linear-gradient(145deg,#eee4ff,#d9caff)!important}
+.ca-progress-tile:nth-child(4){background:linear-gradient(145deg,#d9f8ef,#bfeee0)!important}
+#ca-collectibles{background:linear-gradient(130deg,#fff2d9,#ffe8f1 52%,#e9e4ff)!important}
+.ca-badge-item{border-radius:18px!important;border:1px solid #fff!important;box-shadow:0 6px 15px #465b7314!important}
+.ca-badge-item:nth-child(3n+1){background:linear-gradient(145deg,#fff6d8,#ffe7a7)!important}
+.ca-badge-item:nth-child(3n+2){background:linear-gradient(145deg,#e2f4ff,#cfe8ff)!important}
+.ca-badge-item:nth-child(3n){background:linear-gradient(145deg,#f1e8ff,#dfd2ff)!important}
+#ca-today-panel{background:linear-gradient(125deg,#e3f8e9,#e0f4ff)!important}
+.ca-today-action{border:1px solid #fff!important;border-radius:17px!important;box-shadow:0 5px 13px #3b64801a!important}
+.main-navigation{background:rgba(255,255,255,.96)!important;border:1px solid #dbe8f5!important;box-shadow:0 -6px 24px #31577a1c!important;backdrop-filter:blur(18px)}
+.main-navigation .nav-link.active{background:linear-gradient(145deg,#dff7d9,#c8edc1)!important;color:#276b3b!important;border:1px solid #a9dfa0!important;border-radius:16px!important}
+.main-navigation .nav-link:nth-child(2) .nav-icon{color:#ed8a2b}
+.main-navigation .nav-link:nth-child(3) .nav-icon{color:#428fe0}
+.main-navigation .nav-link:nth-child(4) .nav-icon{color:#19aaa6}
+.main-navigation .nav-link:nth-child(5) .nav-icon{color:#9363ce}
+.eagle-companion-toggle{filter:drop-shadow(0 7px 9px #294b6638)}
+.eagle-companion-bubble{border:1px solid #d8e6f4!important;border-radius:22px!important;box-shadow:0 15px 34px #2c4f7026!important;background:linear-gradient(145deg,#fff,#f2f8ff)!important}
+.eagle-companion-toggle.is-excited img,.welcome-mascot.alex-tapped img{animation:caAlexBounce .8s cubic-bezier(.22,.75,.32,1) both}
+.eagle-companion-toggle.is-proud img{animation:caAlexProud .9s ease both}
+.eagle-companion-toggle.is-thinking img{animation:caAlexThink 1s ease both}
+.eagle-companion-toggle.alex-celebrating img{animation:caAlexWin 1.35s ease both}
+@keyframes caAlexBounce{0%,100%{transform:translateY(0)}35%{transform:translateY(-15px) rotate(-7deg)}70%{transform:translateY(-3px) rotate(5deg)}}
+@keyframes caAlexProud{0%,100%{transform:scale(1)}45%{transform:scale(1.13) rotate(-5deg)}}
+@keyframes caAlexThink{0%,100%{transform:rotate(0)}35%{transform:rotate(-8deg) translateY(-4px)}70%{transform:rotate(6deg)}}
+@keyframes caAlexWin{0%,100%{transform:translateY(0) scale(1)}25%{transform:translateY(-18px) rotate(-9deg) scale(1.12)}55%{transform:translateY(-8px) rotate(8deg) scale(1.08)}}
+@media(max-width:700px){
+ .main-navigation{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;position:fixed!important;left:10px!important;right:10px!important;bottom:calc(8px + env(safe-area-inset-bottom))!important;width:auto!important;z-index:1000!important;padding:7px 8px!important;border-radius:22px!important}
+ .main-navigation .nav-link{min-height:54px!important}
+ main{padding-bottom:calc(100px + env(safe-area-inset-bottom))!important}
+ #inicio .welcome{padding:23px!important}
+ #inicio .welcome-content h1{font-size:clamp(27px,7vw,38px)!important}
+ .feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .feature-card{min-height:112px!important}
+}
+@media(prefers-reduced-motion:reduce){.app-screen,.feature-card,.mission-card,.course-card,.level-card,.ca-map-stop{animation:none!important;transition:none!important}}
