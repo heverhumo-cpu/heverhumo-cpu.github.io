@@ -1608,14 +1608,14 @@ const PLACEMENT_QUESTIONS = [
   },
   {
     "level": "A2",
-    "question": "Completa: «Gdy ___ wcześniej, zdążylibyśmy na pociąg» (Si hubiéramos salido antes, habríamos llegado al tren).",
+    "question": "Completa: «___ wcześniej, zdążylibyśmy na pociąg» (Si hubiéramos salido antes, habríamos llegado al tren).",
     "options": [
-      "wyszliśmy",
-      "wyszlibyśmy",
-      "wyszli"
+      "Gdybyśmy wyszli",
+      "Gdy wyszliśmy",
+      "Gdybyśmy wychodzimy"
     ],
-    "correct": 2,
-    "explanation": "En esta hipótesis pasada, gdy + pasado (wyszli) se combina con zdążylibyśmy."
+    "correct": 0,
+    "explanation": "La hipótesis irreal pasada requiere gdybyśmy + participio: gdybyśmy wyszli."
   },
   {
     "level": "A2",
