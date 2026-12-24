@@ -1,0 +1,53 @@
+/* CZEŚĆ AMIGO · COLORFUL ADVENTURE REDESIGN */
+:root{
+ --ca-ink:#18334d;--ca-green:#478d43;--ca-orange:#ff8a24;--ca-blue:#3c9be8;
+ --ca-violet:#9360d5;--ca-teal:#21b7ad;--ca-pink:#ed6b9b;--ca-gold:#f3bd35;
+ --ca-surface:#fff;--ca-shadow:0 12px 30px rgba(34,66,100,.10);
+}
+body{background:radial-gradient(ellipse at 8% 8%,#e0f6ff 0,transparent 34%),radial-gradient(ellipse at 92% 20%,#f8e6ff 0,transparent 30%),linear-gradient(145deg,#f5f9ff,#fff6ed 55%,#effcf2)!important;color:var(--ca-ink)!important}
+.header{background:rgba(255,255,255,.92)!important;border-bottom:1px solid #dce8f4!important;backdrop-filter:blur(14px)}
+.logo{color:#315d9c!important}.logo-icon{background:linear-gradient(145deg,#d9f4ff,#f4e3ff)!important;border-radius:13px!important}
+.header-stat{border-radius:14px!important;padding:7px 10px!important}
+.header-streak{background:linear-gradient(135deg,#fff0d6,#ffd9b9)!important}
+.header-xp{background:linear-gradient(135deg,#fff5bf,#ffe08a)!important}
+main .section-block,#inicio .welcome,#ca-progress-companion,#ca-collectibles,#ca-adventure-map{box-shadow:var(--ca-shadow)!important}
+#inicio .welcome{background:linear-gradient(125deg,#dff4ff 0%,#f0e8ff 48%,#fff0d9 100%)!important;border:1px solid #d5e5f7!important;overflow:hidden}
+#inicio .welcome-content h1{color:#204e83!important}
+#inicio .welcome-content .eyebrow{color:#7a54b7!important}
+.primary-button{background:linear-gradient(115deg,#ff9e26,#ff6d36)!important;color:white!important;border:1px solid #ffbd62!important;box-shadow:0 6px 0 #d95b25,0 10px 18px #ff8a2440!important;transform:translateY(0);transition:transform .18s,filter .18s!important}
+.primary-button:active{transform:translateY(3px)!important;box-shadow:0 3px 0 #d95b25!important}
+.feature-card,.stat-card,.mission-card,.course-card,.ca-map-stop{border:1px solid #dce7f3!important;box-shadow:0 7px 18px rgba(39,70,105,.08)!important}
+#ca-adventure-map{background:linear-gradient(135deg,#e4f6ff,#f2eaff 52%,#fff1dd)!important;border:1px solid #d6e5f5!important}
+#ca-adventure-map .ca-tone-blue{background:linear-gradient(145deg,#e1f3ff,#cde7ff)!important;border-color:#a9d6f7!important}
+#ca-adventure-map .ca-tone-orange{background:linear-gradient(145deg,#fff0d9,#ffddbd)!important;border-color:#ffd09b!important}
+#ca-adventure-map .ca-tone-violet{background:linear-gradient(145deg,#f2e9ff,#e1d3ff)!important;border-color:#d1bafa!important}
+#ca-adventure-map .ca-tone-teal{background:linear-gradient(145deg,#ddfaf3,#c6f0e7)!important;border-color:#a8e4d8!important}
+#ca-progress-companion{background:linear-gradient(135deg,#f1f8e7,#e3f7ef 48%,#e1f2ff)!important;border-color:#d4e8d9!important}
+#ca-progress-companion .ca-progress-tile:nth-child(1){background:linear-gradient(145deg,#fff4c9,#ffe3a2)!important;border-color:#f5d47d!important}
+#ca-progress-companion .ca-progress-tile:nth-child(2){background:linear-gradient(145deg,#ffe8dc,#ffd2c5)!important;border-color:#f3c1b2!important}
+#ca-progress-companion .ca-progress-tile:nth-child(3){background:linear-gradient(145deg,#f0e5ff,#dfd0ff)!important;border-color:#d1baf4!important}
+#ca-progress-companion .ca-progress-tile:nth-child(4){background:linear-gradient(145deg,#dff8f2,#c9eee7)!important;border-color:#b4e3d8!important}
+#ca-collectibles{background:linear-gradient(135deg,#fff4d8,#ffe9f0 55%,#e9e4ff)!important;border-color:#f2d9bd!important}
+#ca-collectibles .ca-badge-item:nth-child(3n+1){background:linear-gradient(135deg,#fff4ce,#ffe2a2)!important}
+#ca-collectibles .ca-badge-item:nth-child(3n+2){background:linear-gradient(135deg,#e5f5ff,#d6e9ff)!important}
+#ca-collectibles .ca-badge-item:nth-child(3n){background:linear-gradient(135deg,#f4eaff,#e6d9ff)!important}
+.feature-card:nth-child(4n+1),.stat-card:nth-child(4n+1){background:linear-gradient(145deg,#e4f4ff,#d4eaff)!important}
+.feature-card:nth-child(4n+2),.stat-card:nth-child(4n+2){background:linear-gradient(145deg,#fff0d8,#ffe0b9)!important}
+.feature-card:nth-child(4n+3),.stat-card:nth-child(4n+3){background:linear-gradient(145deg,#eee5ff,#ded1ff)!important}
+.feature-card:nth-child(4n),.stat-card:nth-child(4n){background:linear-gradient(145deg,#def8f0,#c9efe4)!important}
+.main-navigation{border:1px solid #dbe8f5!important;box-shadow:0 12px 32px rgba(33,62,99,.17)!important}
+.main-navigation .nav-link.active{background:linear-gradient(145deg,#d9f6d2,#c5edbd)!important;color:#246b38!important;border:1px solid #a9dfa0!important;border-radius:17px!important}
+.main-navigation .nav-link:nth-child(2) .nav-icon{color:#f18a25}
+.main-navigation .nav-link:nth-child(3) .nav-icon{color:#478fe0}
+.main-navigation .nav-link:nth-child(4) .nav-icon{color:#1caeaa}
+.main-navigation .nav-link:nth-child(5) .nav-icon{color:#9864ce}
+.eagle-mascot img,.eagle-companion-toggle img{filter:drop-shadow(0 9px 10px rgba(47,65,84,.18));transform-origin:50% 85%}
+.eagle-mascot.mood-excited img,.eagle-companion-toggle.is-excited img{animation:alex-hop .72s ease-in-out}
+.eagle-mascot.mood-proud img,.eagle-companion-toggle.is-proud img{animation:alex-proud .9s ease-in-out}
+.eagle-mascot.mood-thinking img,.eagle-companion-toggle.is-thinking img{animation:alex-think 1.1s ease-in-out}
+.eagle-companion-toggle.alex-celebrating img{animation:alex-celebrate 1.45s ease-in-out}
+@keyframes alex-hop{0%,100%{transform:translateY(0) rotate(0)}35%{transform:translateY(-13px) rotate(-5deg)}70%{transform:translateY(-4px) rotate(5deg)}}
+@keyframes alex-proud{0%,100%{transform:scale(1)}45%{transform:scale(1.09) rotate(-4deg)}}
+@keyframes alex-think{0%,100%{transform:rotate(0)}30%{transform:rotate(-7deg) translateY(-3px)}65%{transform:rotate(5deg)}}
+@keyframes alex-celebrate{0%,100%{transform:translateY(0) rotate(0) scale(1)}25%{transform:translateY(-15px) rotate(-9deg) scale(1.08)}55%{transform:translateY(-7px) rotate(8deg) scale(1.04)}}
+@media(prefers-reduced-motion:reduce){.eagle-mascot img,.eagle-companion-toggle img{animation:none!important;transition:none!important}}
