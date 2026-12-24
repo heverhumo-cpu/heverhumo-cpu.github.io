@@ -6809,3 +6809,134 @@ textarea:focus-visible {
 .mission-scene-image{overflow:hidden;width:100%;border-radius:20px;background:#e8eee6;box-shadow:0 10px 24px rgba(27,54,43,.08)}
 .mission-scene-image img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:center;}
 @media (max-width:560px){.mission-scene-image{border-radius:18px}.mission-scene-image img{aspect-ratio:4/3}}
+
+
+/* Cześć Amigo · unidades A0 más vivas y fáciles de identificar */
+#curso-a0 .unit-card,
+#curso-a0 #a0-course-lessons .lesson-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid rgba(37, 65, 54, .10);
+  border-top: 5px solid var(--unit-accent, #2B9B72);
+  background:
+    radial-gradient(circle at 100% 0%, var(--unit-glow, rgba(43,155,114,.13)) 0 118px, transparent 119px),
+    linear-gradient(135deg, #FFFFFF 0%, #FBFCF8 72%, var(--unit-wash, #F0F8F1) 100%);
+  box-shadow: 0 12px 30px rgba(34, 64, 51, .09);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+#curso-a0 .unit-card:active,
+#curso-a0 #a0-course-lessons .lesson-card:active {
+  transform: translateY(2px);
+}
+
+#curso-a0 .unit-card::after,
+#curso-a0 #a0-course-lessons .lesson-card::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 104px;
+  height: 104px;
+  right: -38px;
+  bottom: -48px;
+  border: 13px solid var(--unit-ring, rgba(43,155,114,.10));
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+#curso-a0 .unit-card .unit-number,
+#curso-a0 #a0-course-lessons .lesson-card .unit-number {
+  display: grid;
+  place-items: center;
+  flex: 0 0 62px;
+  width: 62px;
+  height: 62px;
+  min-width: 62px;
+  min-height: 62px;
+  border: 3px solid rgba(255,255,255,.92);
+  border-radius: 50%;
+  background: linear-gradient(145deg, #39B985, #16865F);
+  color: #FFFFFF;
+  font-size: 19px;
+  font-weight: 850;
+  box-shadow: 0 7px 17px rgba(25, 125, 87, .25), inset 0 1px 0 rgba(255,255,255,.35);
+}
+
+#curso-a0 .unit-card:nth-child(6n + 2),
+#curso-a0 #a0-course-lessons .lesson-card:nth-child(6n + 2) {
+  --unit-accent: #F1842B;
+  --unit-glow: rgba(241,132,43,.16);
+  --unit-wash: #FFF4E8;
+  --unit-ring: rgba(241,132,43,.13);
+}
+#curso-a0 .unit-card:nth-child(6n + 2) .unit-number,
+#curso-a0 #a0-course-lessons .lesson-card:nth-child(6n + 2) .unit-number {
+  background: linear-gradient(145deg, #FFAD4D, #E96B19);
+  box-shadow: 0 7px 17px rgba(233,107,25,.25), inset 0 1px 0 rgba(255,255,255,.4);
+}
+
+#curso-a0 .unit-card:nth-child(6n + 3),
+#curso-a0 #a0-course-lessons .lesson-card:nth-child(6n + 3) {
+  --unit-accent: #269BC0;
+  --unit-glow: rgba(38,155,192,.16);
+  --unit-wash: #EAF7FB;
+  --unit-ring: rgba(38,155,192,.13);
+}
+#curso-a0 .unit-card:nth-child(6n + 3) .unit-number,
+#curso-a0 #a0-course-lessons .lesson-card:nth-child(6n + 3) .unit-number {
+  background: linear-gradient(145deg, #58C8DE, #1686B0);
+  box-shadow: 0 7px 17px rgba(22,134,176,.25), inset 0 1px 0 rgba(255,255,255,.4);
+}
+
+#curso-a0 .unit-card:nth-child(6n + 4),
+#curso-a0 #a0-course-lessons .lesson-card:nth-child(6n + 4) {
+  --unit-accent: #8A68C7;
+  --unit-glow: rgba(138,104,199,.16);
+  --unit-wash: #F3EEFC;
+  --unit-ring: rgba(138,104,199,.13);
+}
+#curso-a0 .unit-card:nth-child(6n + 4) .unit-number,
+#curso-a0 #a0-course-lessons .lesson-card:nth-child(6n + 4) .unit-number {
+  background: linear-gradient(145deg, #B18BE8, #7951B8);
+  box-shadow: 0 7px 17px rgba(121,81,184,.25), inset 0 1px 0 rgba(255,255,255,.4);
+}
+
+#curso-a0 .unit-card:nth-child(6n + 5),
+#curso-a0 #a0-course-lessons .lesson-card:nth-child(6n + 5) {
+  --unit-accent: #E66C79;
+  --unit-glow: rgba(230,108,121,.15);
+  --unit-wash: #FFF0F1;
+  --unit-ring: rgba(230,108,121,.13);
+}
+#curso-a0 .unit-card:nth-child(6n + 5) .unit-number,
+#curso-a0 #a0-course-lessons .lesson-card:nth-child(6n + 5) .unit-number {
+  background: linear-gradient(145deg, #F28C99, #D84E67);
+  box-shadow: 0 7px 17px rgba(216,78,103,.24), inset 0 1px 0 rgba(255,255,255,.4);
+}
+
+#curso-a0 .unit-card:nth-child(6n + 6),
+#curso-a0 #a0-course-lessons .lesson-card:nth-child(6n + 6) {
+  --unit-accent: #B5A52E;
+  --unit-glow: rgba(181,165,46,.16);
+  --unit-wash: #FBF8E8;
+  --unit-ring: rgba(181,165,46,.13);
+}
+#curso-a0 .unit-card:nth-child(6n + 6) .unit-number,
+#curso-a0 #a0-course-lessons .lesson-card:nth-child(6n + 6) .unit-number {
+  background: linear-gradient(145deg, #D5C64C, #9C8D1C);
+  box-shadow: 0 7px 17px rgba(156,141,28,.23), inset 0 1px 0 rgba(255,255,255,.4);
+}
+
+#curso-a0 .unit-card h3,
+#curso-a0 #a0-course-lessons .lesson-card h3 {
+  color: #203D32;
+  letter-spacing: -.02em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #curso-a0 .unit-card,
+  #curso-a0 #a0-course-lessons .lesson-card {
+    transition: none;
+  }
+}
