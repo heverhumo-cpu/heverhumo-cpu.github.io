@@ -110,25 +110,26 @@ main{padding-bottom:calc(95px + env(safe-area-inset-bottom))!important}
 @media(prefers-reduced-motion:reduce){.eagle-companion-toggle img{animation:none!important}}
 
 
-/* ÁLEX · sprite sheet 3×3 con nueve expresiones ilustradas */
+/* ÁLEX HD · recurso individual de alta definición */
 .eagle-companion-toggle{
- background-image:url("assets/alex-nine-poses.webp?v=20261224-alex-hd-01")!important;
+ background-image:url("assets/alex-hello-hd.webp?v=20261224-alex-hd-02")!important;
  background-repeat:no-repeat!important;
- background-size:300% 300%!important;
- background-position:0% 0%!important;
+ background-size:contain!important;
+ background-position:center bottom!important;
 }
 .eagle-companion-toggle>img{display:none!important}
-.eagle-companion-toggle.alex-pose-hello{background-position:0% 0%!important}
-.eagle-companion-toggle.alex-pose-correct{background-position:50% 0%!important}
-.eagle-companion-toggle.alex-pose-win{background-position:100% 0%!important}
-.eagle-companion-toggle.alex-pose-xp{background-position:0% 50%!important}
-.eagle-companion-toggle.alex-pose-think{background-position:50% 50%!important}
-.eagle-companion-toggle.alex-pose-study{background-position:100% 50%!important}
-.eagle-companion-toggle.alex-pose-explore{background-position:0% 100%!important}
-.eagle-companion-toggle.alex-pose-cheer{background-position:50% 100%!important}
-.eagle-companion-toggle.alex-pose-award{background-position:100% 100%!important}
-.eagle-companion-toggle.alex-pose-xp,.eagle-companion-toggle.alex-pose-win,.eagle-companion-toggle.alex-pose-award{background-size:300% 300%!important}
-
+.eagle-companion-toggle.alex-pose-hello,
+.eagle-companion-toggle.alex-pose-correct,
+.eagle-companion-toggle.alex-pose-win,
+.eagle-companion-toggle.alex-pose-xp,
+.eagle-companion-toggle.alex-pose-think,
+.eagle-companion-toggle.alex-pose-study,
+.eagle-companion-toggle.alex-pose-explore,
+.eagle-companion-toggle.alex-pose-cheer,
+.eagle-companion-toggle.alex-pose-award{
+ background-position:center bottom!important;
+ background-size:contain!important;
+}
 /* Animaciones aplicadas al contenedor del sprite (la imagen interna queda oculta) */
 .eagle-companion-toggle.alex-pose-hello{animation:alexHello .85s ease both}
 .eagle-companion-toggle.alex-pose-correct{animation:alexCorrect .8s ease both}
