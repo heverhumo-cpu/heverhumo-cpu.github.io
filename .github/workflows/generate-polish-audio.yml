@@ -40,17 +40,7 @@ jobs:
         run: python scripts/generate_polish_audio.py
       - name: Generate course vocabulary audio
         run: python scripts/generate_vocabulary_audio.py
-      - name: Set up Node for curriculum validation
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - name: Validate all course content and generated Piper files
-        run: node scripts/validate_curriculum.mjs
-      - name: Validate dialogue audio coverage
-        run: node scripts/validate_world_dialogues.mjs
-      - name: Test every mission and shared audio route
-        run: node scripts/test_audio_routing.mjs
-      - name: Commit generated audio when changed
+      - name: Commit generated audio before optional curriculum checks
         run: |
           if [[ -n "$(git status --porcelain assets/audio)" ]]; then
             git config user.name "github-actions[bot]"
@@ -62,3 +52,13 @@ jobs:
           else
             echo "Audio assets are already up to date."
           fi
+      - name: Set up Node for curriculum validation
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate all course content and generated Piper files
+        run: node scripts/validate_curriculum.mjs
+      - name: Validate dialogue audio coverage
+        run: node scripts/validate_world_dialogues.mjs
+      - name: Test every mission and shared audio route
+        run: node scripts/test_audio_routing.mjs
