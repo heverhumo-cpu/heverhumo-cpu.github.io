@@ -7033,3 +7033,9 @@ textarea:focus-visible {
 @media(prefers-reduced-motion:reduce){
  #curso-a1 .a1-roadmap-card,#curso-a2 .a1-roadmap-card,#curso-b1 .a1-roadmap-card,#curso-b2 .a1-roadmap-card{transition:none}
 }
+
+
+/* A0: evitar que la introducción duplicada oculte el itinerario */
+#curso-a0 #course-a0-content[hidden]{display:none!important}
+#curso-a0 #a0-course-lessons{display:block!important;visibility:visible!important;min-height:1px}
+#curso-a0 #a0-course-lessons>.section-block{display:block!important;visibility:visible!important}
