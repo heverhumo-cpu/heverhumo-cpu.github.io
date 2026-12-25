@@ -204,7 +204,22 @@
   function feedback(id,msg,good){const n=$("#"+id,root);if(n){n.textContent=msg;n.className="pw-feedback "+(good?"is-good":"is-bad");}}
   function answer(correct,id,goodMsg,badMsg){state.answers++;if(correct)state.correct++;save();feedback(id,correct?goodMsg:badMsg,correct);}
   let activeRecognition=null;
-  const normalizeSpeech=value=>String(value||"").toLocaleLowerCase("pl-PL").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ł/g,"l").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
+  const normalizeSpeech=value=>String(value||"").toLocaleLowerCase("pl-PL").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ł/g,"l").replace(/[^a-z0-9: ]/g," ").replace(/\b10(?::00|\s+00)?\b/g," dziesiata ").replace(/\b10\b/g," dziesiata ").replace(/\s+/g," ").trim();
+  function speechSimilarity(expected,actual){
+    const a=normalizeSpeech(expected),b=normalizeSpeech(actual);if(!a||!b)return 0;if(a===b)return 1;
+    const rows=Array.from({length:a.length+1},(_,i)=>i),prev=rows.slice();let before=prev.slice(),current=[];
+    for(let i=1;i<=a.length;i++){current=[i];for(let j=1;j<=b.length;j++)current[j]=Math.min(current[j-1]+1,before[j]+1,before[j-1]+(a[i-1]===b[j-1]?0:1));before=current;}
+    const charScore=1-before[b.length]/Math.max(a.length,b.length);
+    const aw=a.split(" "),bw=b.split(" ");let matched=0;
+    for(const word of aw){if(bw.some(other=>other===word||Math.max(word.length,other.length)>=4&&(()=>{let d=Array.from({length:word.length+1},(_,i)=>i);for(let i=1;i<=word.length;i++){let n=[i];for(let j=1;j<=other.length;j++)n[j]=Math.min(n[j-1]+1,d[j]+1,d[j-1]+(word[i-1]===other[j-1]?0:1));d=n;}return 1-d[other.length]/Math.max(word.length,other.length)>=.78;})()))matched++;}
+    const coverage=matched/Math.max(aw.length,bw.length);
+    return Math.max(charScore,coverage*.94);
+  }
+  function findSpeechOption(options,transcript){
+    let best={index:-1,score:0};
+    options.forEach((option,index)=>{const score=speechSimilarity(option[0],transcript);if(score>best.score)best={index,score};});
+    return best.score>=.78?best.index:-1;
+  }
   function stopTalkRecognition(){if(activeRecognition){try{activeRecognition.stop();}catch{}activeRecognition=null;}}
   function handleTalkAnswer(index,source="tap",transcript=""){
     stopTalkRecognition();
@@ -226,9 +241,9 @@
     recognition.onresult=event=>{
       const alternatives=Array.from(event.results[0]||[]).map(x=>x.transcript||"").filter(Boolean);
       const t=getTalkTurns()[turn];if(!t)return;let match=-1,heard="";
-      for(const phrase of alternatives){const normalized=normalizeSpeech(phrase);const found=t.opts.findIndex(option=>normalizeSpeech(option[0])===normalized);if(found>=0){match=found;heard=phrase;break;}}
+      let bestScore=0;for(const phrase of alternatives){const found=findSpeechOption(t.opts,phrase);if(found>=0){const score=speechSimilarity(t.opts[found][0],phrase);if(score>bestScore){match=found;heard=phrase;bestScore=score;}}}
       if(match>=0)handleTalkAnswer(match,"mic",heard);
-      else{heard=alternatives[0]||"";feedback("pw-talk-feedback",heard?"He entendido: «"+heard+"». No coincide exactamente con las respuestas de este ejercicio. Inténtalo otra vez, más despacio.":"No he podido reconocer la frase. Inténtalo de nuevo.",false);}
+      else{heard=alternatives[0]||"";feedback("pw-talk-feedback",heard?"He entendido: «"+heard+"». No he encontrado una coincidencia suficiente. Puedes repetirlo con naturalidad o elegir la respuesta en pantalla.":"No he podido reconocer la frase. Inténtalo de nuevo.",false);}
     };
     recognition.onerror=event=>{
       const messages={"not-allowed":"No hay permiso para usar el micrófono. Actívalo en los permisos del navegador.","service-not-allowed":"El servicio de reconocimiento de voz no está disponible.","no-speech":"No he detectado voz. Acerca el teléfono y vuelve a intentarlo.","audio-capture":"No encuentro un micrófono disponible.","network":"El servicio de reconocimiento necesita conexión a internet."};
