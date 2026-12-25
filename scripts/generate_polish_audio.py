@@ -15,7 +15,11 @@ VOICES = {
     "cafe": "pl_PL-gosia-medium", "neighbor": "pl_PL-gosia-medium",
     "office": "pl_PL-gosia-medium", "clinic": "pl_PL-gosia-medium",
     "pharmacy": "pl_PL-gosia-medium",
-    "shop": "pl_PL-mc_speech-medium", "station": "pl_PL-mc_speech-medium",
+    "neighbor": "pl_PL-justyna_wg_glos-medium",
+    "office": "pl_PL-zenski_wg_glos-medium",
+    "clinic": "pl_PL-justyna_wg_glos-medium",
+    "shop": "pl_PL-jarvis_wg_glos-medium",
+    "station": "pl_PL-meski_wg_glos-medium",
     "work": "pl_PL-mc_speech-medium",
 }
 ROLE_RE = re.compile(r'(?m)^\s{4}([a-z]+):\{name:"[^"]*",icon:"[^"]*",turns:\[(.*?)\]\},?', re.S)
