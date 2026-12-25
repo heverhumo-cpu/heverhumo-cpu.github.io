@@ -32,6 +32,6 @@ assert.ok(releaseWorkflow.includes('test "$DIRECT_PACKAGE" = "com.heverhumo.cesc
 assert.ok(releaseWorkflow.includes('test "$TARGET_SDK" = "36"'));
 assert.ok(releaseWorkflow.includes("android.permission.REQUEST_INSTALL_PACKAGES"));
 assert.match(buildWorkflow + releaseWorkflow, /DIALOG_ONLY=1 node android\/scripts\/download-dialog-audio\.mjs/, "Android solo debe empaquetar los audios de diálogo comprimidos.");
-assert.doesNotMatch(buildWorkflow + releaseWorkflow, /node android\/scripts\/download-dialog-audio\.mjs(?![^\\n]*DIALOG_ONLY=1)/, "No se permite descargar el catálogo completo de audio para Android.");
+assert.doesNotMatch(buildWorkflow + releaseWorkflow, /^\\s*node android\\/scripts\\/download-dialog-audio\\.mjs/m, "No se permite descargar el catálogo completo de audio para Android.");
 
 console.log("OK: Play variant uses the permanent app ID and removes external APK installation; direct variant retains its separate package and updater.");
