@@ -89,7 +89,13 @@ fun MissionsScreen(modifier: Modifier = Modifier) {
     LaunchedEffect(active?.id, step) {
         val mission = active ?: return@LaunchedEffect
         val phrase = mission.lines.getOrNull(step)?.first ?: return@LaunchedEffect
-        PolishDialogueAudio.play(context, phrase)
+        PolishDialogueAudio.play(context, phrase, when (mission.id) {
+            "mission-cafe" -> "cafe"
+            "mission-housing" -> "office"
+            "mission-train" -> "station"
+            "mission-work" -> "work"
+            else -> null
+        })
     }
     var speech by remember { mutableStateOf<TextToSpeech?>(null) }
     DisposableEffect(context) {
