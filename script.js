@@ -2809,13 +2809,15 @@ function normalizePiperLookupText(value) {
 function resolvePiperSource(vocab, dialogues, text, role = "") {
   const value = normalizePiperLookupText(text);
   if (!value) return null;
-  const vocabKey = "vocab|" + value;
-  if (vocab?.[vocabKey]) return vocab[vocabKey];
-  if (!dialogues) return null;
-  if (role) {
+  // La voz del personaje tiene prioridad sobre el vocabulario genérico.
+  // Así Anna conserva su voz femenina y Marek/Piotr/Tomek su voz masculina.
+  if (role && dialogues) {
     const roleKey = role + "|" + value;
     if (dialogues[roleKey]) return dialogues[roleKey];
   }
+  const vocabKey = "vocab|" + value;
+  if (vocab?.[vocabKey]) return vocab[vocabKey];
+  if (!dialogues) return null;
   const exact = Object.entries(dialogues).find(([key]) => key.endsWith("|" + value));
   if (exact) return exact[1];
   // Respaldo para diferencias de Unicode compuesto/descompuesto o espacios.
