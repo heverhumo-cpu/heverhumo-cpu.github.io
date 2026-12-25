@@ -86,6 +86,8 @@ jobs:
         run: node android/scripts/export-curriculum.mjs
       - name: Download Alex and mission illustrations
         run: node android/scripts/download-visual-assets.mjs
+      - name: Bundle compressed-size dialogue audio only
+        run: DIALOG_ONLY=1 node android/scripts/download-dialog-audio.mjs
       - name: Restore permanent signing key when configured
         env:
           KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
