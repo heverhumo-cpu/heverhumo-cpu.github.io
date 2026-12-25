@@ -12,9 +12,7 @@ OUT = ROOT / "assets" / "audio"
 VOICES = {
     # Voces asignadas por personaje: voces femeninas para Anna/Kasia/Zofia;
     # voz masculina más juvenil para Marek/Piotr/Tomek.
-    "cafe": "pl_PL-gosia-medium", "neighbor": "pl_PL-gosia-medium",
-    "office": "pl_PL-gosia-medium", "clinic": "pl_PL-gosia-medium",
-    "pharmacy": "pl_PL-gosia-medium",
+    "cafe": "pl_PL-gosia-medium",
     "neighbor": "pl_PL-justyna_wg_glos-medium",
     "office": "pl_PL-zenski_wg_glos-medium",
     "clinic": "pl_PL-justyna_wg_glos-medium",
