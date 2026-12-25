@@ -231,3 +231,57 @@ main{padding-bottom:calc(95px + env(safe-area-inset-bottom))!important}
 .eagle-companion-toggle::before{content:none!important;display:none!important;background:none!important}
 .eagle-companion-dot{z-index:3!important}
 @media(max-width:700px){.eagle-companion-toggle{width:74px!important;height:74px!important;min-width:74px!important;min-height:74px!important}}
+
+
+/* EVALUACIÓN · RESPUESTAS COMPACTAS Y CON CONTORNO CLARO */
+.placement-question-card .placement-options{
+ display:grid!important;
+ grid-template-columns:1fr!important;
+ gap:12px!important;
+ margin-top:18px!important;
+}
+.placement-question-card .placement-option{
+ box-sizing:border-box!important;
+ display:flex!important;
+ align-items:center!important;
+ justify-content:flex-start!important;
+ width:100%!important;
+ min-width:0!important;
+ min-height:64px!important;
+ height:auto!important;
+ padding:15px 18px!important;
+ border:1.5px solid #9BAFC0!important;
+ border-radius:15px!important;
+ background:#F8FBFF!important;
+ color:#263D50!important;
+ box-shadow:0 2px 0 rgba(43,69,88,.08)!important;
+ font-size:17px!important;
+ font-weight:650!important;
+ line-height:1.35!important;
+ text-align:left!important;
+ white-space:normal!important;
+}
+.placement-question-card .placement-option:nth-child(2){background:#FFF9EF!important}
+.placement-question-card .placement-option:nth-child(3){background:#F8F4FF!important}
+.placement-question-card .placement-option:not(:disabled):hover{
+ border-color:#3979B8!important;
+ box-shadow:0 3px 9px rgba(43,69,88,.12)!important;
+ transform:translateY(-1px);
+}
+.placement-question-card .placement-option.selected{
+ border:2px solid #2876B9!important;
+ background:#EAF3FF!important;
+ box-shadow:inset 0 0 0 1px rgba(40,118,185,.12)!important;
+}
+.placement-question-card .placement-option.correct{
+ border:2px solid #21845B!important;
+ background:#EAF7EF!important;
+}
+.placement-question-card .placement-option.incorrect{
+ border:2px solid #C94D61!important;
+ background:#FFF0F1!important;
+}
+@media(max-width:600px){
+ .placement-question-card .placement-options{gap:10px!important;margin-top:16px!important}
+ .placement-question-card .placement-option{min-height:60px!important;padding:13px 16px!important;font-size:16px!important;border-radius:13px!important}
+}
