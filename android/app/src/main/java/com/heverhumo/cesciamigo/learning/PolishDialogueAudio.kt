@@ -10,12 +10,14 @@ object PolishDialogueAudio {
     private var vocabularyIndex: JSONObject? = null
 
     @Synchronized
-    fun play(context: Context, phrase: String): Boolean {
+    fun play(context: Context, phrase: String, role: String? = null): Boolean {
         return try {
             val lookup = index ?: JSONObject(
                 context.assets.open("dialog-audio-index.json").bufferedReader(Charsets.UTF_8).use { it.readText() }
             ).also { index = it }
-            var assetPath = lookup.optString(phrase)
+            val roleKey = if (role.isNullOrBlank()) "" else "$role|$phrase"
+            var assetPath = if (roleKey.isNotBlank()) lookup.optString(roleKey) else ""
+            if (assetPath.isBlank()) assetPath = lookup.optString(phrase)
             if (assetPath.isBlank()) {
                 val vocabulary = vocabularyIndex ?: JSONObject(
                     context.assets.open("vocabulary-audio-index.json").bufferedReader(Charsets.UTF_8).use { it.readText() }
