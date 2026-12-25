@@ -7,7 +7,7 @@ on:
       - "a2-course.js"
       - "b1-b2-courses.js"
       - "course-mastery.js"
-      - "course-mastery.css"
+      - "course-mastery.css"\n      - "scripts/test_course_mastery.mjs"\n      - "scripts/test_course_mastery.mjs"
       - "poland-world.js"
       - "scripts/test_world_dialogues.mjs"
       - "scripts/validate_world_dialogues.mjs"
@@ -94,7 +94,7 @@ jobs:
           node --check vocabulary-practice.js
           node --check a2-course.js
           node --check b1-b2-courses.js
-          node --check course-mastery.js
+          node --check course-mastery.js\n          node --check scripts/test_course_mastery.mjs
           node --check scripts/test_world_dialogues.mjs
           node --check scripts/validate_world_dialogues.mjs
           node --check scripts/test_pronunciation.mjs
