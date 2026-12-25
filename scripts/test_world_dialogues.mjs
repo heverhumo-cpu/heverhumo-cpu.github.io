@@ -14,7 +14,7 @@ assert.equal(roles.length, 11, "Deben mantenerse los once personajes disponibles
 for (const [role, conversation] of Object.entries(conversations)) {
   for (const level of ["A1", "B1", "B2"]) {
     const turns = conversation.turns.filter(turn => (turn.level || "A1") === level);
-    const expected = level === "A1" ? 3 : (role === "work" || role === "office" ? 3 : 0);
+    const expected = level === "A1" ? ({pharmacy:5,housing:4,bus:4,restaurant:4}[role] || 3) : (role === "work" || role === "office" ? 3 : 0);
     assert.equal(turns.length, expected, role + " · " + level);
     if ((level === "B1" || level === "B2") && expected) {
       const positions = turns.map(turn => turn.opts.findIndex(option => option[2] === 1));
@@ -28,4 +28,4 @@ for (const [role, conversation] of Object.entries(conversations)) {
     }
   }
 }
-console.log("OK: 11 personajes, 33 turnos A1 y 12 turnos nuevos B1/B2 con tres opciones y una respuesta correcta.");
+console.log("OK: 11 personajes, 38 turnos A1 y 12 turnos B1/B2 con tres opciones y una respuesta correcta.");
