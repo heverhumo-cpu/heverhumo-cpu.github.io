@@ -37,6 +37,14 @@ jobs:
           python -m piper_tts.download_voices pl_PL-gosia-medium --data-dir voices
           python -m piper_tts.download_voices pl_PL-darkman-medium --data-dir voices
           python -m piper_tts.download_voices pl_PL-mc_speech-medium --data-dir voices
+          curl -fL --retry 3 "https://huggingface.co/WitoldG/polish_piper_models/resolve/main/pl_PL-justyna_wg_glos-medium.onnx" -o voices/pl_PL-justyna_wg_glos-medium.onnx
+          curl -fL --retry 3 "https://huggingface.co/WitoldG/polish_piper_models/resolve/main/pl_PL-justyna_wg_glos-medium.onnx.json" -o voices/pl_PL-justyna_wg_glos-medium.onnx.json
+          curl -fL --retry 3 "https://huggingface.co/WitoldG/polish_piper_models/resolve/main/pl_PL-zenski_wg_glos-medium.onnx" -o voices/pl_PL-zenski_wg_glos-medium.onnx
+          curl -fL --retry 3 "https://huggingface.co/WitoldG/polish_piper_models/resolve/main/pl_PL-zenski_wg_glos-medium.onnx.json" -o voices/pl_PL-zenski_wg_glos-medium.onnx.json
+          curl -fL --retry 3 "https://huggingface.co/WitoldG/polish_piper_models/resolve/main/pl_PL-jarvis_wg_glos-medium.onnx" -o voices/pl_PL-jarvis_wg_glos-medium.onnx
+          curl -fL --retry 3 "https://huggingface.co/WitoldG/polish_piper_models/resolve/main/pl_PL-jarvis_wg_glos-medium.onnx.json" -o voices/pl_PL-jarvis_wg_glos-medium.onnx.json
+          curl -fL --retry 3 "https://huggingface.co/WitoldG/polish_piper_models/resolve/main/pl_PL-meski_wg_glos-medium.onnx" -o voices/pl_PL-meski_wg_glos-medium.onnx
+          curl -fL --retry 3 "https://huggingface.co/WitoldG/polish_piper_models/resolve/main/pl_PL-meski_wg_glos-medium.onnx.json" -o voices/pl_PL-meski_wg_glos-medium.onnx.json
       - name: Generate dialogue audio
         run: python scripts/generate_polish_audio.py
       - name: Generate course vocabulary audio
