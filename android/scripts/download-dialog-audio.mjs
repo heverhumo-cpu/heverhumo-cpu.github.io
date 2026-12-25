@@ -56,9 +56,16 @@ await mapConcurrent(entries, async ([key, relative]) => {
   const destination = path.join(target, filename);
   await downloadFile(sourcePath, destination, "diálogo");
   index[sentence] = "dialog-audio/" + filename;
+  index[key] = "dialog-audio/" + filename;
 });
 fs.writeFileSync(path.join(root, "android/app/src/main/assets/dialog-audio-index.json"), JSON.stringify(index), "utf8");
 console.log("Audios originales integrados: " + entries.length + " diálogos.");
+
+if (process.env.DIALOG_ONLY === "1") {
+  fs.writeFileSync(path.join(root, "android/app/src/main/assets/dialog-audio-index.json"), JSON.stringify(index), "utf8");
+  console.log("Solo diálogos incluidos; el vocabulario queda fuera para mantener ligera la app.");
+  process.exit(0);
+}
 
 const vocabularyManifestPath = path.join(root, "assets/audio/vocabulary-manifest.json");
 const vocabularyManifest = JSON.parse(fs.readFileSync(vocabularyManifestPath, "utf8"));
