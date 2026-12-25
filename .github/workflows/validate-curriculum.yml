@@ -5,7 +5,7 @@ on:
     paths:
       - "script.js"
       - "a2-course.js"
-      - "b1-b2-courses.js"
+      - "b1-b2-courses.js"\n      - "course-mastery.js"\n      - "course-mastery.css"
       - "poland-world.js"
       - "scripts/test_world_dialogues.mjs"
       - "scripts/validate_world_dialogues.mjs"
@@ -91,7 +91,7 @@ jobs:
           node --check service-worker.js
           node --check vocabulary-practice.js
           node --check a2-course.js
-          node --check b1-b2-courses.js
+          node --check b1-b2-courses.js\n          node --check course-mastery.js
           node --check scripts/test_world_dialogues.mjs
           node --check scripts/validate_world_dialogues.mjs
           node --check scripts/test_pronunciation.mjs
