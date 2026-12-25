@@ -150,7 +150,7 @@
     {q:"Czy możesz ___ wolniej? (¿Puedes hablar más despacio?)",opts:["mówisz","mówić","mówię"],a:1,why:"Después de «możesz» usamos el infinitivo: «mówić»."},
     {q:"Szukam ___ do wynajęcia. (Busco un apartamento en alquiler.)",opts:["mieszkanie","mieszkania","mieszkaniem"],a:1,why:"«Szukać» requiere genitivo: «szukam mieszkania»."},
     {q:"Jadę ___ do pracy. (Voy en autobús al trabajo.)",opts:["autobusem","autobus","autobusu"],a:0,why:"El medio de transporte se expresa con instrumental: «autobusem»."},
-    {q:"Nie mam ___ czasu. (No tengo mucho tiempo.)",opts:["dużo","dużym","dużego"],a:2,why:"«Czasu» va en genitivo y el adjetivo concuerda: «dużego czasu»."},
+    {q:"Nie mam ___ czasu. (No tengo mucho tiempo.)",opts:["dużo","dużym","dużego"],a:0,why:"La expresión correcta es «dużo czasu»: mucho tiempo."},
     {q:"Moja córka ___ osiem miesięcy. (Mi hija tiene ocho meses.)",opts:["ma","mam","masz"],a:0,why:"Con «moja córka» usamos la tercera persona singular: «ma»."}
   ];
   const stories=[
