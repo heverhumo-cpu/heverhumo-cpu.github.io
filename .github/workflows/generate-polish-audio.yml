@@ -36,6 +36,7 @@ jobs:
         run: |
           python -m piper_tts.download_voices pl_PL-gosia-medium --data-dir voices
           python -m piper_tts.download_voices pl_PL-darkman-medium --data-dir voices
+          python -m piper_tts.download_voices pl_PL-mc_speech-medium --data-dir voices
       - name: Generate dialogue audio
         run: python scripts/generate_polish_audio.py
       - name: Generate course vocabulary audio
