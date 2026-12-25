@@ -10,11 +10,13 @@ MISSION_SOURCE = ROOT / "script.js"
 ADVANCED_MISSION_SOURCE = ROOT / "advanced-missions.js"
 OUT = ROOT / "assets" / "audio"
 VOICES = {
+    # Voces asignadas por personaje: voces femeninas para Anna/Kasia/Zofia;
+    # voz masculina más juvenil para Marek/Piotr/Tomek.
     "cafe": "pl_PL-gosia-medium", "neighbor": "pl_PL-gosia-medium",
     "office": "pl_PL-gosia-medium", "clinic": "pl_PL-gosia-medium",
     "pharmacy": "pl_PL-gosia-medium",
-    "shop": "pl_PL-darkman-medium", "station": "pl_PL-darkman-medium",
-    "work": "pl_PL-darkman-medium",
+    "shop": "pl_PL-mc_speech-medium", "station": "pl_PL-mc_speech-medium",
+    "work": "pl_PL-mc_speech-medium",
 }
 ROLE_RE = re.compile(r'(?m)^\s{4}([a-z]+):\{name:"[^"]*",icon:"[^"]*",turns:\[(.*?)\]\},?', re.S)
 PL_RE = re.compile(r'\bpl:"((?:\\.|[^"\\])*)"')
