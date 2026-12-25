@@ -24,3 +24,6 @@
 .mastery-model{padding:12px;border-radius:10px;background:#F2F5FF;color:#24466A!important;font-weight:700}
 .mastery-card details{margin-top:10px}.mastery-card summary{color:#276D91;font-weight:700;cursor:pointer}
 @media(max-width:520px){.mastery-workshop{padding:11px;border-radius:17px}.mastery-card{padding:13px}.mastery-draft-meta{flex-direction:column;gap:2px}}
+.mastery-writing-status{min-height:1.4em;margin:7px 2px;color:#94601f;font-size:13px;line-height:1.45}
+.mastery-writing-status.is-ready{color:#23734c;font-weight:700}
+.mastery-textarea:focus{outline:3px solid #B9D7F2;outline-offset:2px}
