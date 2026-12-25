@@ -6636,8 +6636,7 @@ function renderA0Question() {
             ${question.options.map((option, index) => `
               <button
                 type="button"
-                class="feature-card"
-                style="width:100%;margin-top:10px;text-align:left"
+                class="a0-answer-option"
                 data-a0-action="answer"
                 data-answer="${index}"
               >
