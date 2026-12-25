@@ -6603,16 +6603,16 @@ function renderA0Question() {
   const current = a0Session.index + 1;
   const percentage = Math.round(((current - 1) / total) * 100);
 
-  let html = renderA0Header(
-    a0Session.title,
-    a0Session.type === "lesson"
-      ? "Ejercicios de la lección"
-      : "Evaluación de unidad"
-  );
-
-  html += `
-    <section class="section-block">
-      <div class="progress">
+  // En una sesión activa evitamos repetir la cabecera del curso.
+  // El título y el contexto se integran en la tarjeta de progreso.
+  let html = `
+    <section class="section-block a0-session-shell">
+      <div class="progress a0-session-progress">
+        <div class="a0-session-heading">
+          <span class="eyebrow">CZEŚĆ AMIGO · NIVEL A0</span>
+          <h2>${escapeA0(a0Session.title)}</h2>
+          <p>${a0Session.type === "lesson" ? "Ejercicios de la lección" : "Evaluación de unidad"}</p>
+        </div>
         <div class="progress-info">
           <strong>Pregunta ${current} de ${total}</strong>
           <span>${percentage}%</span>
