@@ -76,7 +76,27 @@
     pharmacy:{name:"Farmacéutica",icon:"💊",turns:[
       {pl:"Dzień dobry. Co się dzieje?",es:"Buenos días. ¿Qué ocurre?",opts:[["Boli mnie głowa.","Me duele la cabeza.",1],["Szukam mieszkania.","Busco apartamento.",0],["Poproszę bilet.","Un billete, por favor.",0]],reply:"Rozumiem. Od kiedy boli?",next:"Te preguntan desde cuándo te duele."},
       {pl:"Od kiedy ma pan/pani te objawy?",es:"¿Desde cuándo tiene estos síntomas?",opts:[["Od wczoraj.","Desde ayer.",1],["W przyszłym tygodniu.","La semana próxima.",0],["Na peronie drugim.","En el andén dos.",0]],reply:"Dobrze. Czy ma pan/pani alergię?",next:"La conversación continúa con una pregunta importante."},
-      {pl:"Czy ma pan/pani alergię na leki?",es:"¿Tiene alergia a medicamentos?",opts:[["Nie, nie mam.","No, no tengo.",1],["Jestem studentem.","Soy estudiante.",0],["Dwie kawy, proszę.","Dos cafés, por favor.",0]],reply:"Dziękuję za informację.",next:"Ejercicio lingüístico: en una situación real sigue siempre las indicaciones del profesional sanitario."}
+      {pl:"Czy ma pan/pani alergię na leki?",es:"¿Tiene alergia a medicamentos?",opts:[["Nie, nie mam.","No, no tengo.",1],["Jestem studentem.","Soy estudiante.",0],["Dwie kawy, proszę.","Dos cafés, por favor.",0]],reply:"Dziękuję za informację.",next:"Ejercicio lingüístico: en una situación real sigue siempre las indicaciones del profesional sanitario."},
+      {pl:"Czy potrzebuje pan/pani czegoś na kaszel?",es:"¿Necesita algo para la tos?",opts:[["Tak, poproszę coś na kaszel.","Sí, algo para la tos, por favor.",1],["Poproszę bilet do Gdańska.","Un billete a Gdańsk, por favor.",0],["Szukam nowego mieszkania.","Busco un apartamento nuevo.",0]],reply:"Oczywiście. Czy ma pan/pani receptę?",next:"Te preguntan si tienes receta."},
+      {pl:"Czy ma pan/pani receptę?",es:"¿Tiene receta?",opts:[["Nie, nie mam recepty.","No, no tengo receta.",1],["Tak, mam rezerwację.","Sí, tengo una reserva.",0],["Jestem na dworcu.","Estoy en la estación.",0]],reply:"Rozumiem. Proszę porozmawiać z farmaceutą o odpowiednim produkcie.",next:"Has practicado cómo explicar lo que necesitas. En una farmacia real, consulta al profesional sobre el medicamento adecuado."}
+    ]},
+    housing:{name:"Alquiler de vivienda",icon:"🏠",turns:[
+      {pl:"Dzień dobry. Czy nadal szuka pan/pani mieszkania?",es:"Buenos días. ¿Sigue buscando apartamento?",opts:[["Tak, szukam mieszkania do wynajęcia.","Sí, busco un apartamento en alquiler.",1],["Poproszę dwie kawy.","Dos cafés, por favor.",0],["Jadę na lotnisko.","Voy al aeropuerto.",0]],reply:"Mam wolne mieszkanie z jednym pokojem.",next:"Te ofrecen un apartamento de una habitación."},
+      {pl:"Ile osób będzie tam mieszkać?",es:"¿Cuántas personas vivirán allí?",opts:[["Dwie osoby i dziecko.","Dos adultos y un niño.",1],["Dwa bilety ulgowe.","Dos billetes reducidos.",0],["Trzy kilogramy jabłek.","Tres kilos de manzanas.",0]],reply:"Dobrze. Mieszkanie jest umeblowane.",next:"Te dicen que está amueblado."},
+      {pl:"Kiedy chce pan/pani się wprowadzić?",es:"¿Cuándo quiere mudarse?",opts:[["Najlepiej od pierwszego marca.","Preferiblemente desde el primero de marzo.",1],["Poproszę rachunek.","La cuenta, por favor.",0],["Wczoraj wieczorem.","Ayer por la noche.",0]],reply:"To możliwe. Możemy umówić się na oglądanie.",next:"Puedes concertar una visita."},
+      {pl:"Czy pasuje panu/pani sobota o dziesiątej?",es:"¿Le viene bien el sábado a las diez?",opts:[["Tak, sobota o dziesiątej mi pasuje.","Sí, el sábado a las diez me viene bien.",1],["Nie mam przy sobie biletu.","No llevo el billete conmigo.",0],["Mieszkam obok apteki.","Vivo al lado de la farmacia.",0]],reply:"Świetnie. Do zobaczenia w sobotę!",next:"Has concertado una visita al apartamento."}
+    ]},
+    bus:{name:"Autobús urbano",icon:"🚌",turns:[
+      {pl:"Dzień dobry. Czy ten autobus jedzie do centrum?",es:"Buenos días. ¿Este autobús va al centro?",opts:[["Tak, jedzie do centrum.","Sí, va al centro.",1],["Poproszę herbatę.","Un té, por favor.",0],["Szukam lekarza.","Busco un médico.",0]],reply:"Tak. Proszę wsiadać.",next:"Confirmas que puedes subir."},
+      {pl:"Gdzie chce pan/pani wysiąść?",es:"¿Dónde quiere bajarse?",opts:[["Przy dworcu, proszę.","En la estación, por favor.",1],["Dwie kawy na wynos.","Dos cafés para llevar.",0],["W przyszłym tygodniu.","La semana que viene.",0]],reply:"Dobrze, powiem, kiedy będzie przystanek.",next:"El conductor te avisará."},
+      {pl:"Następny przystanek: dworzec główny.",es:"Siguiente parada: estación central.",opts:[["Dziękuję za informację.","Gracias por la información.",1],["Ile kosztuje chleb?","¿Cuánto cuesta el pan?",0],["Mam alergię na pyłki.","Tengo alergia al polen.",0]],reply:"Proszę bardzo.",next:"Te preparas para bajar."},
+      {pl:"Czy może mi pan/pani powiedzieć, gdzie kupię bilet?",es:"¿Puede decirme dónde puedo comprar un billete?",opts:[["Bilet można kupić w automacie na przystanku.","Puede comprar el billete en la máquina de la parada.",1],["Proszę wybrać zupę.","Elija una sopa, por favor.",0],["Mieszkanie jest umeblowane.","El apartamento está amueblado.",0]],reply:"Dziękuję i miłej podróży!",next:"Has practicado cómo pedir información sobre el transporte."}
+    ]},
+    restaurant:{name:"Restaurante",icon:"🍽️",turns:[
+      {pl:"Dzień dobry. Czy mają państwo rezerwację?",es:"Buenos días. ¿Tienen reserva?",opts:[["Tak, na dwie osoby.","Sí, para dos personas.",1],["Poproszę bilet miesięczny.","Un abono mensual, por favor.",0],["Jestem zmęczony.","Estoy cansado.",0]],reply:"Zapraszam do stolika przy oknie.",next:"Te indican tu mesa."},
+      {pl:"Czy podać menu?",es:"¿Les traigo el menú?",opts:[["Tak, poprosimy menu.","Sí, el menú, por favor.",1],["Nie rozumiem pociągu.","No entiendo el tren.",0],["Szukam apteki.","Busco una farmacia.",0]],reply:"Proszę bardzo. Czy podać coś do picia?",next:"Te preguntan qué quieres beber."},
+      {pl:"Co państwo chcą do picia?",es:"¿Qué desean beber?",opts:[["Poproszę wodę niegazowaną.","Agua sin gas, por favor.",1],["Poproszę nowy formularz.","Un formulario nuevo, por favor.",0],["Jadę do pracy.","Voy al trabajo.",0]],reply:"Oczywiście. Zaraz przyniosę.",next:"Has pedido una bebida."},
+      {pl:"Czy wszystko smakowało?",es:"¿Estuvo todo a su gusto?",opts:[["Tak, wszystko było bardzo dobre.","Sí, todo estaba muy bueno.",1],["Nie mam biletu.","No tengo billete.",0],["Mój autobus jest zielony.","Mi autobús es verde.",0]],reply:"Bardzo się cieszę. Dziękuję i zapraszam ponownie!",next:"Has terminado una comida en un restaurante."}
     ]}
   };
   const getTalkTurns=()=>{const c=conversations[role];return c?c.turns.filter(item=>(item.level||"A1")===talkLevel):[];};
@@ -121,7 +141,17 @@
     {q:"Jestem w ___. (Estoy en casa.)",opts:["domem","domu","dom"],a:1,why:"La ubicación con «w» usa locativo: «w domu»."},
     {q:"Cześć, ___! (¡Hola, Anna!)",opts:["Anna","Anny","Anno"],a:2,why:"El vocativo tradicional de «Anna» es «Anno»."},
     {q:"Panie ___! (¡Señor Marek!)",opts:["Marku","Marka","Markiem"],a:0,why:"Al dirigirse directamente a Marek se usa «Marku»."},
-    {q:"___, chodź tutaj! (¡Mamá, ven aquí!)",opts:["Mamę","Mamo","Mamy"],a:1,why:"Al llamar a mamá usamos el vocativo «Mamo»."}
+    {q:"___, chodź tutaj! (¡Mamá, ven aquí!)",opts:["Mamę","Mamo","Mamy"],a:1,why:"Al llamar a mamá usamos el vocativo «Mamo»."},
+    {q:"Codziennie ___ kawę. (Todos los días bebo café.)",opts:["piję","pijesz","pije"],a:0,why:"«Ja» se sobreentiende: la primera persona singular es «piję»."},
+    {q:"Oni ___ w Warszawie. (Ellos viven en Varsovia.)",opts:["mieszka","mieszkam","mieszkają"],a:2,why:"Con «oni» usamos la tercera persona plural: «mieszkają»."},
+    {q:"Wczoraj ___ do sklepu. (Ayer fui a la tienda.)",opts:["idę","poszedłem","pójdę"],a:1,why:"«Wczoraj» sitúa la acción en el pasado; «poszedłem» es la forma masculina de fui."},
+    {q:"Jutro ___ do lekarza. (Mañana iré al médico.)",opts:["poszedłem","idę wczoraj","pójdę"],a:2,why:"«Jutro» indica futuro; «pójdę» significa iré."},
+    {q:"Nie ___ po polsku bardzo dobrze. (No hablo polaco muy bien.)",opts:["mówię","mówisz","mówi"],a:0,why:"La primera persona singular de «mówić» es «mówię»."},
+    {q:"Czy możesz ___ wolniej? (¿Puedes hablar más despacio?)",opts:["mówisz","mówić","mówię"],a:1,why:"Después de «możesz» usamos el infinitivo: «mówić»."},
+    {q:"Szukam ___ do wynajęcia. (Busco un apartamento en alquiler.)",opts:["mieszkanie","mieszkania","mieszkaniem"],a:1,why:"«Szukać» requiere genitivo: «szukam mieszkania»."},
+    {q:"Jadę ___ do pracy. (Voy en autobús al trabajo.)",opts:["autobusem","autobus","autobusu"],a:0,why:"El medio de transporte se expresa con instrumental: «autobusem»."},
+    {q:"Nie mam ___ czasu. (No tengo mucho tiempo.)",opts:["dużo","dużym","dużego"],a:2,why:"«Czasu» va en genitivo y el adjetivo concuerda: «dużego czasu»."},
+    {q:"Moja córka ___ osiem miesięcy. (Mi hija tiene ocho meses.)",opts:["ma","mam","masz"],a:0,why:"Con «moja córka» usamos la tercera persona singular: «ma»."}
   ];
   const stories=[
     {id:"tram",title:"Un trayecto en tranvía",pl:"Rano jadę tramwajem do centrum. Kupuję bilet w automacie. Wysiadam obok starego miasta.",es:"Por la mañana voy en tranvía al centro. Compro un billete en la máquina. Bajo cerca del casco antiguo.",say:"RÁ-no YÁ-de tram-VÁ-yem do TSÉN-trum",q:"¿Dónde compra el billete?",opts:["En la máquina","En la cafetería","En casa"],a:0},
@@ -142,7 +172,12 @@
     {pl:"Gdzie jest toaleta?",es:"¿Dónde está el baño?",opts:["¿Dónde está el baño?","¿Dónde está la salida?","¿Dónde está la farmacia?"],a:0,pron:"GDYE yest to-a-LÉ-ta"},
     {pl:"Proszę mówić wolniej.",es:"Por favor, hable más despacio.",opts:["Por favor, repita.","Por favor, hable más despacio.","Por favor, escriba."],a:1,pron:"PRÓ-she MÚ-vich VÓL-nyey"},
     {pl:"Nie rozumiem tego słowa.",es:"No entiendo esta palabra.",opts:["No recuerdo esta palabra.","No entiendo esta palabra.","No conozco esta calle."],a:1,pron:"nye ro-ZÚ-myem TÉ-go SWÓ-va"},
-    {pl:"Ile to kosztuje?",es:"¿Cuánto cuesta?",opts:["¿Cuánto pesa?","¿Cuánto cuesta?","¿Cuánto tarda?"],a:1,pron:"Í-le to kosh-TÚ-ye"}
+    {pl:"Ile to kosztuje?",es:"¿Cuánto cuesta?",opts:["¿Cuánto pesa?","¿Cuánto cuesta?","¿Cuánto tarda?"],a:1,pron:"Í-le to kosh-TÚ-ye"},
+    {pl:"Czy mogę zapłacić kartą?",es:"¿Puedo pagar con tarjeta?",opts:["¿Puedo pagar con tarjeta?","¿Puedo reservar una mesa?","¿Puedo cambiar el billete?"],a:0,pron:"chi MÓ-ge za-PWA-chich KAR-ton"},
+    {pl:"Poproszę paragon.",es:"El recibo, por favor.",opts:["La factura del alquiler, por favor.","El recibo, por favor.","La carta, por favor."],a:1,pron:"po-PRÓ-she pa-RÁ-gon"},
+    {pl:"Zgubiłem klucze.",es:"He perdido las llaves.",opts:["He perdido el autobús.","He perdido las llaves.","He comprado zapatos."],a:1,pron:"zgu-BÍ-úem KLÚ-che"},
+    {pl:"Czy może pan powtórzyć?",es:"¿Puede repetir?",opts:["¿Puede repetir?","¿Puede esperar?","¿Puede escribir?"],a:0,pron:"chi MÓ-zhe pan pov-TÚ-zhich"},
+    {pl:"Jest mi zimno.",es:"Tengo frío.",opts:["Tengo hambre.","Tengo sueño.","Tengo frío."],a:2,pron:"yest mi ZHÍM-no"}
   ];
   const badges=[
     ["explorer","🧭","Explorador","Visita cinco lugares diferentes."],
