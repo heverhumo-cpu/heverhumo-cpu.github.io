@@ -309,3 +309,44 @@ main{padding-bottom:calc(95px + env(safe-area-inset-bottom))!important}
  #a0-question-options{gap:9px!important;margin-top:15px!important}
  #a0-question-options>.a0-answer-option{min-height:56px!important;padding:12px 15px!important;font-size:15px!important;border-radius:13px!important}
 }
+
+
+/* RESPUESTAS COMPACTAS Y CONSISTENTES EN TODOS LOS NIVELES A0–B2 */
+.a1-answer-options{
+ display:grid!important;
+ grid-template-columns:1fr!important;
+ gap:10px!important;
+ margin-top:16px!important;
+}
+.a1-answer-options>.a1-answer-option{
+ box-sizing:border-box!important;
+ display:flex!important;
+ align-items:center!important;
+ width:100%!important;
+ min-height:56px!important;
+ height:auto!important;
+ max-height:none!important;
+ margin:0!important;
+ padding:12px 16px!important;
+ border:1.5px solid #9AADC0!important;
+ border-left:3px solid #78966D!important;
+ border-radius:13px!important;
+ background:#F7FAFF!important;
+ color:#263D50!important;
+ box-shadow:0 2px 0 rgba(43,69,88,.07)!important;
+ font:650 15px/1.4 inherit!important;
+ text-align:left!important;
+ white-space:normal!important;
+}
+.a1-answer-options>.a1-answer-option:nth-child(2){background:#FFF8EB!important}
+.a1-answer-options>.a1-answer-option:nth-child(3){background:#F6F1FF!important}
+.a1-answer-options>.a1-answer-option:focus-visible{outline:3px solid #4C91C9!important;outline-offset:2px!important}
+.a1-answer-options>.a1-answer-option:active{transform:scale(.99)}
+.a1-answer-options>.a1-answer-option.selected{border:2px solid #2778B9!important;background:#EAF3FF!important}
+.a1-answer-options>.a1-answer-option.correct{border:2px solid #21845B!important;background:#EAF7EF!important;color:#205B3C!important}
+.a1-answer-options>.a1-answer-option.incorrect{border:2px solid #C94D61!important;background:#FFF0F1!important;color:#8E3342!important}
+.a1-answer-options>.a1-answer-option:disabled{opacity:1!important;cursor:default!important}
+@media(max-width:600px){
+ .a1-answer-options{gap:9px!important;margin-top:14px!important}
+ .a1-answer-options>.a1-answer-option{min-height:54px!important;padding:11px 14px!important;font-size:15px!important;border-radius:12px!important}
+}
