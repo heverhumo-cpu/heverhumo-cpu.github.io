@@ -9,7 +9,7 @@ assert.ok(start >= 0 && end > start, "Debe existir el catálogo de conversacione
 const literal = source.slice(start + startMarker.length, end).trim().replace(/;$/, "");
 const conversations = new Function("return (" + literal + ");")();
 const roles = Object.keys(conversations);
-assert.equal(roles.length, 8, "Deben mantenerse los ocho personajes originales.");
+assert.equal(roles.length, 11, "Deben mantenerse los once personajes disponibles.");
 
 for (const [role, conversation] of Object.entries(conversations)) {
   for (const level of ["A1", "B1", "B2"]) {
@@ -28,4 +28,4 @@ for (const [role, conversation] of Object.entries(conversations)) {
     }
   }
 }
-console.log("OK: 8 personajes, 24 turnos A1 y 12 turnos nuevos B1/B2 con tres opciones y una respuesta correcta.");
+console.log("OK: 11 personajes, 33 turnos A1 y 12 turnos nuevos B1/B2 con tres opciones y una respuesta correcta.");
