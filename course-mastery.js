@@ -1,4 +1,4 @@
-/* CZEŚĆ AMIGO · TALLER DE DOMINIO MCER A2–B2 */
+/* CZEŚĆ AMIGO · TALLER DE DOMINIO MCER A2–B2 · v2 */
 (()=>{"use strict";
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const P={
