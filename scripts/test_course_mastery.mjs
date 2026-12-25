@@ -34,6 +34,7 @@ for (const [level, min, max] of [["A2",60,80],["B1",120,160],["B2",180,220]]) {
   assert.ok(html.includes('data-mastery-max="'+max+'"'), level + " maximum writing target");
   assert.ok(html.includes("data-polish-audio"), level + " Polish audio controls");
   assert.ok(html.includes("data-practice-pronunciation"), level + " pronunciation practice");
+  assert.ok(html.includes("data-mastery-check"), level + " persistent self-assessment rubric");
 }
 assert.equal(window.CzeAmigoMastery.profiles.B2.min, 180);
 console.log("OK: A2/B1/B2 workshops render all four skills, mediation, audio and level-specific writing targets.");
