@@ -366,6 +366,16 @@ function normalizeProgress(savedProgress) {
         .slice(0, 100)
     : [];
 
+  // Recupera días de actividad respaldados por el historial antes de migrar.
+  const historyDates = current.history
+    .map((entry) => entry.date)
+    .filter((date) => Number.isFinite(dateToNumber(date)));
+  current.activeDates = uniqueArray([...current.activeDates, ...historyDates]).sort();
+
+  // Abrir y utilizar la app cuenta como actividad diaria, aunque la sesión
+  // no termine en una recompensa de XP.
+  registerActiveDayIn(current);
+
   return current;
 }
 
