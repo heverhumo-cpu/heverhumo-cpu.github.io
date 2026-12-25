@@ -89,3 +89,14 @@ html.native-app .level-card small{font-size:11px!important;line-height:1.35!impo
 html.native-app .placement-test-launch{min-height:88px!important;padding:13px 15px!important;border-radius:18px!important;border-left-width:5px!important;gap:12px!important;}
 html.native-app .placement-test-launch .placement-test-icon{width:64px!important;height:64px!important;}
 @media(max-width:380px){html.native-app .level-card{flex-basis:146px!important;width:146px!important;min-width:146px!important;height:174px!important;min-height:174px!important;padding:14px 10px!important;}}
+
+
+/* A0: una sola tarjeta de contexto para la sesión, sin cabecera duplicada. */
+.a0-session-shell{margin-top:12px}
+.a0-session-progress{display:block;padding:20px 20px 18px;border:1px solid #DCE4D7;border-top:5px solid #91A58A;border-radius:24px;background:#FBFCF8;box-shadow:0 8px 22px rgba(58,78,59,.07)}
+.a0-session-heading{margin:0 0 18px}
+.a0-session-heading .eyebrow{display:inline-flex;margin-bottom:8px;font-size:11px;letter-spacing:.09em;color:#6F856B}
+.a0-session-heading h2{margin:0;color:#29445F;font-size:clamp(20px,5vw,25px);line-height:1.2}
+.a0-session-heading p{margin:5px 0 0;color:#748174;font-size:14px;line-height:1.4}
+.a0-session-progress .progress-info{margin-bottom:10px}
+.a0-session-progress .progress-bar{height:9px;border-radius:99px;overflow:hidden}
