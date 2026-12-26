@@ -17,6 +17,8 @@ const positive = [
   ["ó", "u"],
   ["rzeka", "żeka"],
   ["chleb", "hleb"],
+  ["zero", "0"],
+  ["sześć", "6"],
   ["zatrudnienie", "zatrudnenie"]
 ];
 for (const [target, heard] of positive) {
