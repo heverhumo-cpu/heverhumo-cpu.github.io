@@ -98,7 +98,8 @@ function practice(button){
    setFeedback(feedback,"No he podido entender la respuesta. Inténtalo otra vez.",false);
    return;
   }
-  const best={transcript,comparison:compare(word,transcript)};
+  const evaluated=alternatives.map(item=>({...item,comparison:compare(word,item.transcript)}));
+   const best=evaluated.find(item=>item.comparison.correct)||evaluated.sort((a,b)=>b.comparison.similarity-a.comparison.similarity)[0]||{transcript,comparison:compare(word,transcript)};
   const wordId=button.dataset.wordId||"";
   const growth=window.CzeAmigoGrowth;
   let savedForReview=false;
@@ -109,7 +110,7 @@ function practice(button){
   }
   setFeedback(feedback,best.comparison.correct
    ?"¡Muy bien! ✓"
-   :"He oído «"+best.transcript+"». Inténtalo otra vez."+(savedForReview?" La añadiré a tu repaso personal.":""),best.comparison.correct);
+   :"El navegador entendió «"+transcript+"»"+(best.transcript!==transcript?" y también probó «"+best.transcript+"»":"")+". No pude confirmar la palabra. Inténtalo otra vez, un poco más despacio."+(savedForReview?" La guardaré para repasar.":""),best.comparison.correct);
  };
  recognition.onnomatch=()=>{
   if(active===session)setFeedback(feedback,"No he reconocido la palabra. Inténtalo otra vez.",false);
