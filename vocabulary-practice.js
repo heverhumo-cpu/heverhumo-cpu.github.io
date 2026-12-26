@@ -1,7 +1,9 @@
 (()=>{"use strict";
-const normalize=s=>String(s??"").toLocaleLowerCase("pl-PL").normalize("NFC").replace(/[.,!?;:„”"'()]/g," ").replace(/\s+/g," ").trim();
+const numberAliases={"0":"zero","1":"jeden","2":"dwa","3":"trzy","4":"cztery","5":"pięć","6":"sześć","7":"siedem","8":"osiem","9":"dziewięć","10":"dziesięć"};
+const normalize=s=>String(s??"").toLocaleLowerCase("pl-PL").normalize("NFC").replace(/[.,!?;:„”'"()]/g," ").replace(/\s+/g," ").trim();
+const canonical=s=>{const value=normalize(s);return numberAliases[value]||value;};
 function phoneticNormalize(value){
- return normalize(value)
+ return canonical(value)
   .replace(/rz/g,"ż")
   .replace(/ch/g,"h")
   .replace(/ó/g,"u"); // ł y w son sonidos distintos en polaco.
@@ -90,10 +92,8 @@ function practice(button){
  setFeedback(feedback,"Escuchando… Pronuncia la palabra.");
  recognition.onresult=event=>{
   if(active!==session)return;
-  // El navegador ordena las alternativas por confianza. Usar una alternativa
-  // secundaria para dar un acierto puede generar falsos positivos.
-  const primary=event.results?.[0]?.[0];
-  const transcript=String(primary?.transcript||"").trim();
+  const alternatives=Array.from(event.results?.[0]||[]).map(item=>({transcript:String(item?.transcript||"").trim(),confidence:Number(item?.confidence)||0})).filter(item=>item.transcript);
+  const transcript=alternatives[0]?.transcript||"";
   if(!transcript){
    setFeedback(feedback,"No he podido entender la respuesta. Inténtalo otra vez.",false);
    return;
