@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#E7ECD9">
   <meta name="description" content="Aprende polaco desde cero con Cześć Amigo. Cursos, misiones y aventuras para desenvolverte en Polonia.">
-  <script>window.CZE_AMIGO_NATIVE_APP = new URLSearchParams(location.search).get("app") === "android"; if (window.CZE_AMIGO_NATIVE_APP) document.documentElement.classList.add("native-app");</script>
+  <script>window.CZE_AMIGO_NATIVE_APP = new URLSearchParams(location.search).get("app") === "android"; if (window.CZE_AMIGO_NATIVE_APP) document.documentElement.classList.add("native-app"); document.documentElement.classList.add("ca-starting");</script>
   <title>Cześć Amigo | Aprende polaco</title>
   <link rel="stylesheet" href="style.css?v=20261224-alex-celebration-01">
   <link rel="stylesheet" href="experience.css?v=20261218-09">
@@ -18,21 +18,34 @@
   <link rel="stylesheet" href="learning-communication.css?v=20261220-audio-layout-02">
   <link rel="stylesheet" href="story-library.css?v=20261218-05">
   <link rel="stylesheet" href="account-system.css?v=20261219-privacy-02">
-  <link rel="stylesheet" href="course-experience.css?v=20261225-session-layout-01">\n  <link rel="stylesheet" href="course-mastery.css?v=20261225-cefr-mastery-02">
+  <link rel="stylesheet" href="course-experience.css?v=20261225-session-layout-01">
+  <link rel="stylesheet" href="course-mastery.css?v=20261225-cefr-mastery-02">
   <link rel="stylesheet" href="ads.css?v=20261219-ads-01">
   <link rel="stylesheet" href="verbs-reference.css?v=20261218-01">
   <link rel="stylesheet" href="grammar-course.css?v=20261218-02">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="assets/alex-icon.svg?v=20261219-03" type="image/svg+xml">
   <style>
-    [hidden] {
-      display: none !important;
-    }
+    [hidden] { display: none !important; }
+    .ca-startup { position:fixed; inset:0; z-index:99999; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; padding:24px; background:radial-gradient(circle at 50% 35%,#ffffff 0,#eaf8ef 48%,#d9f0e2 100%); opacity:1; visibility:visible; transition:opacity .35s ease,visibility .35s ease; }
+    .ca-starting .ca-startup { display:flex; }
+    .ca-startup.is-leaving { opacity:0; visibility:hidden; pointer-events:none; }
+    .ca-startup-brand { display:flex; align-items:center; gap:12px; color:#087b43; font-size:clamp(27px,7vw,38px); font-weight:850; letter-spacing:-1.2px; }
+    .ca-startup-brand img { width:64px; height:64px; object-fit:contain; filter:drop-shadow(0 5px 5px #174b3028); }
+    .ca-startup-flag { font-size:24px; line-height:1; }
+    .ca-startup-alex { width:min(48vw,190px); height:min(48vw,190px); object-fit:contain; margin-top:4px; animation:caStartupFloat 1.5s ease-in-out infinite; filter:drop-shadow(0 12px 10px #174b3025); }
+    .ca-startup-caption { color:#527262; font-size:14px; font-weight:650; letter-spacing:1.6px; text-transform:uppercase; }
+    .ca-startup-loader { width:76px; height:5px; overflow:hidden; border-radius:99px; background:#cfe4d6; margin-top:8px; }
+    .ca-startup-loader::after { content:""; display:block; width:42%; height:100%; border-radius:inherit; background:linear-gradient(90deg,#0b8747,#f59b27); animation:caStartupLoad 1.05s ease-in-out infinite; }
+    @keyframes caStartupFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+    @keyframes caStartupLoad { from{transform:translateX(-110%)} to{transform:translateX(250%)} }
+    @media(prefers-reduced-motion:reduce){.ca-startup-alex,.ca-startup-loader::after{animation:none}}
   </style>
   <script src="script.js?v=20261225-character-voices-01" defer></script>
   <script src="advanced-missions.js?v=20261224-missions-expansion-01" defer></script>
   <script src="vocabulary-practice.js?v=20261226-speech-alternatives-02" defer></script>
-  <script src="course-mastery.js?v=20261225-cefr-mastery-03" defer></script>\n  <script src="a2-course.js?v=20261225-cefr-mastery-01" defer></script>
+  <script src="course-mastery.js?v=20261225-cefr-mastery-03" defer></script>
+  <script src="a2-course.js?v=20261225-cefr-mastery-01" defer></script>
   <script src="b1-b2-courses.js?v=20261225-cefr-mastery-01" defer></script>
   <script src="experience.js?v=20261224-alex-brand-01" defer></script>
   <script src="mascot-life.js?v=20261224-mission-celebration-01" defer></script>
@@ -66,6 +79,13 @@
 </head>
 
 <body>
+  <div class="ca-startup" role="status" aria-label="Cześć Amigo está iniciando">
+    <div class="ca-startup-brand"><img src="assets/alex-icon.svg?v=20261219-03" alt=""><span>Cześć Amigo</span></div>
+    <div class="ca-startup-flag" aria-hidden="true">🇵🇱</div>
+    <img class="ca-startup-alex" src="assets/alex-full-body.webp?v=20261218-09" alt="Álex">
+    <div class="ca-startup-caption">Tu aventura comienza aquí</div>
+    <div class="ca-startup-loader" aria-hidden="true"></div>
+  </div>
   <!-- =====================================
        CABECERA Y NAVEGACIÓN
   ====================================== -->
@@ -890,6 +910,19 @@
   </footer>
 
 
+  <script>
+    (() => {
+      const splash = document.querySelector(".ca-startup");
+      const finish = () => {
+        if (!splash) return;
+        splash.classList.add("is-leaving");
+        document.documentElement.classList.remove("ca-starting");
+        window.setTimeout(() => splash.remove(), 420);
+      };
+      document.addEventListener("DOMContentLoaded", () => window.setTimeout(finish, 550), { once: true });
+      window.setTimeout(finish, 4000);
+    })();
+  </script>
   <script>
     if ("serviceWorker" in navigator && location.protocol === "https:") {
       window.addEventListener("load", () => {
