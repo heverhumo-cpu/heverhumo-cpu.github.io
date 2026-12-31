@@ -1,3 +1,4 @@
+<!-- Android launcher: eagle mascot -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="512" android:viewportHeight="512">
     <path android:fillColor="#743015" android:strokeColor="#4D210F" android:strokeWidth="7" android:pathData="M288,257 Q358,151 444,169 Q461,173 451,195 Q437,226 411,244 Q447,243 454,260 Q461,278 432,293 Q444,313 419,328 Q390,347 340,333 Z"/>
     <path android:fillColor="#C66B31" android:pathData="M315,254 Q356,184 414,185 Q390,223 347,266 Z M326,280 Q382,223 438,239 Q402,273 350,296 Z M326,306 Q384,277 427,292 Q393,323 345,326 Z"/>
